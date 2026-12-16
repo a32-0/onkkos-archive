@@ -46,8 +46,8 @@ export interface UpdateSources {
 }
 
 const FIRST_TRACKED_VERSION = 15;
-const UPDATE_NAME = /^Update (\d+\.\d+)$/;
-const RELEASE_OF = /(\d+\.\d+)/;
+const UPDATE_NAME = /^Update (\d+(?:\.\d+)?)$/;
+const RELEASE_OF = /(\d+\.\d+)|^Update (\d+)$/;
 const NUMERIC_ALIAS = /^[0-9]/;
 const VERSION_ALIAS = /^Update /;
 
@@ -253,7 +253,8 @@ function isRealDate(date: string | undefined): boolean {
 }
 
 export function releaseOfName(name: string | undefined): string | null {
-  const release = RELEASE_OF.exec(name ?? "")?.[1];
+  const match = RELEASE_OF.exec(name ?? "");
+  const release = match?.[1] ?? match?.[2];
   return release === undefined ? null : releaseOf(release);
 }
 

@@ -3,7 +3,9 @@
 How the app a player installs is built, run, packaged and updated. What it
 does is [spec 13](specs/13-desktop.md); this page says how. It lives in
 `desktop/`, with its own `package.json` and lockfile, outside the demo's
-install and build.
+install and build. Its own `pnpm-workspace.yaml` keeps it out of the root's
+workspace: without it pnpm installs the root in its place, with the root's
+version of pnpm.
 
 ## Running it from the tree
 

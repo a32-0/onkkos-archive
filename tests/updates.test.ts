@@ -4,6 +4,7 @@ import {
   bannerUpdates,
   gameUpdates,
   latestArsenal,
+  releaseOfName,
   updateFor,
   updateStanding,
 } from "@/domain/catalog/updates";
@@ -13,6 +14,33 @@ import { testGraph, testUpdates } from "./helpers";
 const graph = testGraph();
 const sources = testUpdates();
 const updates = gameUpdates(graph, sources);
+
+describe("the release an item's patch belongs to", () => {
+  it.each([
+    ["Update 45", "45"],
+    ["Update 45.0", "45"],
+    ["Update 43.5", "43.5"],
+    ["Hotfix 43.5.4", "43.5"],
+    ["Hotfix: Lunaro 4", null],
+    ["Update: Specters of the Rail 1", null],
+    ["Vanilla", null],
+    [undefined, null],
+  ])("reads %s as %s", (name, release) => {
+    expect(releaseOfName(name)).toBe(release);
+  });
+
+  it("gives a mainline named without a decimal its items and its page", () => {
+    const url = "https://wiki.warframe.com/w/Tau";
+    const date = "2026-12-09";
+    const found = gameUpdates(graph, {
+      ...sources,
+      entries: [...sources.entries, { introduced: { name: "Update 45", url, date } }],
+      patchNotes: [{ version: "45", name: "Tau", date, art: null, url: null }],
+    }).find((update) => update.version === "45");
+    expect(found?.wikiUrl).toBe(url);
+    expect(found?.items).toBe(1);
+  });
+});
 
 describe("the updates a returning player might remember", () => {
   it("lists a named minor update beside the majors", () => {

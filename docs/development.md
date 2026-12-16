@@ -7,6 +7,10 @@ to what CI runs on every push.
 
 - pnpm is the package manager (`packageManager` in `package.json`), and
   `pnpm-lock.yaml` is the only lockfile.
+- `pnpm-workspace.yaml` answers for the install scripts of `esbuild` and
+  `unrs-resolver`: neither runs, because both work without them. pnpm 12 stops
+  an install when a dependency's script has no answer, so a new one needs its
+  line under `allowBuilds`.
 - TypeScript runs in strict mode with `noUncheckedIndexedAccess`.
 - ESLint uses a flat config, `eslint.config.mjs`: `eslint-config-next`'s
   core-web-vitals and TypeScript presets plus `eslint-config-prettier`. Type

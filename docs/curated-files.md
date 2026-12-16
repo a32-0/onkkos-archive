@@ -121,8 +121,8 @@ over both.
  url: "https://wiki.warframe.com/w/Update_31#Update_31.5" }
 ```
 
-The list of updates keys on the entry whose `name` is exactly `Update N.0`
-and takes that entry's own `date`. The obvious alternative, the earliest date
+The list of updates keys on the entry whose `name` is exactly `Update N.0`,
+or `Update N` as Update 45 is written, and takes that entry's own `date`. The obvious alternative, the earliest date
 among items whose `parent` major is N, is wrong: `parent` carries
 retro-tagged noise and puts Fortuna in January 2018 instead of November. That
 date is not cosmetic; it becomes the month that drives what is new since, so
