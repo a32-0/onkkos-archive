@@ -2,6 +2,7 @@ import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { APP_NEWS } from "@/content/app-news";
 import { DEMO_ACCOUNT_IDS } from "@/infra/profile/fixture-source";
 
 interface Kept {
@@ -1253,5 +1254,86 @@ describe("the Mastery Rank (spec 04, spec 08, spec 10)", () => {
     expect(html).toMatch(/>Mastery Rank<[\s\S]*>Rank 28</);
     expect(html).toMatch(/>The shortest way<[\s\S]*>The test</);
     expect(html).toContain(">Take the Rank 28 test<");
+  });
+});
+
+describe("the notice after an update (BR-93)", () => {
+  const VERSION = APP_NEWS.version;
+  const NOTICE = "App updated";
+
+  beforeEach(() => {
+    vi.stubEnv("WF_EDITION", "app");
+    vi.stubEnv("WF_APP_VERSION", VERSION);
+    jar.set("wf_tour", { value: "seen", options: {} });
+  });
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  async function resume(step?: string): Promise<string> {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { default: CatchUpPage } = await import("@/app/catch-up/page");
+    return renderToStaticMarkup(
+      await CatchUpPage({ searchParams: Promise.resolve(step ? { step } : {}) }),
+    );
+  }
+
+  const updated = () => jar.set("wf_account", { value: ORDIS, options: {} });
+
+  it("shows to a player whose device knew no version, until they close it", async () => {
+    updated();
+    expect(await resume()).toContain(NOTICE);
+    await (await import("@/app/actions")).endNews();
+    expect(jar.get("wf_news")?.value).toBe(VERSION);
+    expect(await resume()).not.toContain(NOTICE);
+  });
+
+  it("shows again when the version seen was another", async () => {
+    updated();
+    jar.set("wf_news", { value: "0.0.1", options: {} });
+    expect(await resume()).toContain(NOTICE);
+  });
+
+  it("is not shown to someone who has just connected for the first time", async () => {
+    const form = new FormData();
+    form.set("profile", "ordis");
+    const { demo } = await import("@/app/actions");
+    await expect(demo(form)).rejects.toBeInstanceOf(Redirected);
+    expect(jar.get("wf_news")?.value).toBe(VERSION);
+    expect(await resume()).not.toContain(NOTICE);
+  });
+
+  it("still waits for a player who updated while disconnected", async () => {
+    jar.set("wf_news", { value: "0.0.1", options: {} });
+    const { connect } = await import("@/app/actions");
+    const form = new FormData();
+    form.set("accountId", ORDIS);
+    await expect(connect({ value: "", reason: null, retryAt: null }, form)).rejects.toBeInstanceOf(
+      Redirected,
+    );
+    expect(jar.get("wf_news")?.value).toBe("0.0.1");
+    expect(await resume()).toContain(NOTICE);
+  });
+
+  it("gives way to the first tour", async () => {
+    updated();
+    jar.delete("wf_tour");
+    const html = await resume();
+    expect(html).toContain("1 of 4");
+    expect(html).not.toContain(NOTICE);
+  });
+
+  it("is not shown where the tab bar is not, nor on the demo site", async () => {
+    updated();
+    expect(await resume("resume")).not.toContain(NOTICE);
+    vi.stubEnv("WF_EDITION", "demo");
+    expect(await resume()).not.toContain(NOTICE);
+  });
+
+  it("outlives Disconnect, since it belongs to the device", async () => {
+    updated();
+    const { disconnect, endNews } = await import("@/app/actions");
+    await endNews();
+    await expect(disconnect()).rejects.toMatchObject({ url: "/connect" });
+    expect(jar.get("wf_news")?.value).toBe(VERSION);
   });
 });

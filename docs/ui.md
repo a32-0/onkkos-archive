@@ -95,13 +95,14 @@ advanced search to Plan (spec 04).
 
 The app asks only what it cannot read.
 
-| Answer                           | Kept in                                         | Read by    |
-| -------------------------------- | ----------------------------------------------- | ---------- |
-| The account id                   | the `wf_account` cookie, a year, out of scripts | the server |
-| The month the player last played | the `wf_since` cookie, as `YYYY-MM`             | the server |
-| The last place opened            | the `wf_place` cookie, as `{system}/{place}`    | the server |
-| Whether Onkko speaks             | the `wf_onkko` cookie, a year (BR-64)           | the server |
-| The first tour was seen          | the `wf_tour` cookie, a year (T-45)             | the server |
+| Answer                              | Kept in                                         | Read by    |
+| ----------------------------------- | ----------------------------------------------- | ---------- |
+| The account id                      | the `wf_account` cookie, a year, out of scripts | the server |
+| The month the player last played    | the `wf_since` cookie, as `YYYY-MM`             | the server |
+| The last place opened               | the `wf_place` cookie, as `{system}/{place}`    | the server |
+| Whether Onkko speaks                | the `wf_onkko` cookie, a year (BR-64)           | the server |
+| The version whose notice was closed | the `wf_news` cookie, a year (BR-93)            | the server |
+| The first tour was seen             | the `wf_tour` cookie, a year (T-45)             | the server |
 
 `since` is a cookie because the server needs it while it renders
 Catch up, What's new and the map's update card.

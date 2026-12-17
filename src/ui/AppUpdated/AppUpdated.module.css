@@ -1,0 +1,77 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  box-sizing: border-box;
+  padding: var(--space-6);
+  border-radius: var(--radius-l);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.version {
+  composes: eyebrow from "../type.module.css";
+  margin: 0;
+  color: var(--ink-dim);
+}
+
+.title {
+  composes: heading from "../type.module.css";
+  margin: 0;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  composes: body-l from "../type.module.css";
+  --dot: 6px;
+  display: flex;
+  gap: var(--space-5);
+  color: var(--ink-muted);
+}
+
+.note::before {
+  flex: none;
+  width: var(--dot);
+  height: var(--dot);
+  margin-top: calc((1lh - var(--dot)) / 2);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  content: "";
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.link {
+  display: flex;
+  flex: 1 0 0;
+}
+
+.close {
+  --close-width: 120px;
+  display: flex;
+  width: var(--close-width);
+}
+
+@media (forced-colors: active) {
+  .note::before {
+    background: CanvasText;
+  }
+}

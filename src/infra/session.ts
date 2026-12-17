@@ -15,6 +15,7 @@ const PLACE_COOKIE = "wf_place";
 const ONKKO_COOKIE = "wf_onkko";
 const TOUR_COOKIE = "wf_tour";
 const TOUR_SEEN = "seen";
+const NEWS_COOKIE = "wf_news";
 const TOAST_COOKIE = "wf_toast";
 const CONNECTED = "connected";
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
@@ -82,6 +83,14 @@ export async function writeTourSeen(): Promise<void> {
 
 export async function forgetTour(): Promise<void> {
   (await cookies()).delete(TOUR_COOKIE);
+}
+
+export async function readNewsSeen(): Promise<string | null> {
+  return (await cookies()).get(NEWS_COOKIE)?.value ?? null;
+}
+
+export async function writeNewsSeen(version: string): Promise<void> {
+  (await cookies()).set(NEWS_COOKIE, version, secured(KEPT));
 }
 
 export async function readSince(): Promise<string | null> {

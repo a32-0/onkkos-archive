@@ -11,6 +11,7 @@ import { TopBar } from "@/ui/TopBar/TopBar";
 
 import { BackLink, Visit } from "./history";
 import { Link } from "./Link";
+import { News } from "./News";
 import { ReadToast } from "./ReadToast";
 import styles from "./Shell.module.css";
 import { tabItems, type ShellTab } from "./tabs";
@@ -85,6 +86,7 @@ export function Shell({
         </div>
       )}
       {chrome.tour && tabs && !bar && <Tour steps={tourSteps(tab)} end={chrome.endTour} />}
+      {chrome.news && tabs && !bar && <News end={chrome.endNews} />}
     </div>
   );
 }

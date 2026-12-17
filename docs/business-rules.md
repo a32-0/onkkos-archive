@@ -1670,3 +1670,21 @@ The other proposals went to the Archive page.
   100%. The row and the keys change the same level, which stays for the next
   start (spec 13, The window).
 - The demo site has no Zoom row: the browser zooms on its own.
+
+### BR-93 · After an update, the app says what changed, once
+
+- Component [`1358:270` App updated](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-270); frames
+  [`1358:7602` Star Chart — App updated](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7602) and
+  [`1358:7801` Star Chart — App updated — One note](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7801).
+- Type: behaviour.
+- Rule: the first time a tab's first screen opens on a new version of the app,
+  a dialog over it names the version and its changes. It shows once per
+  version, on the GitHub and the Store editions alike.
+- It holds one to three notes, the changes a player will notice most, the
+  biggest first. When the version brings others, a last point reads "And
+  more…". **Release notes ↗** opens the full notes on GitHub.
+- It is called "App updated" because "What's new" is Catch up's page, about
+  the game.
+- It never shows on a first install, where nothing has changed for the
+  player, nor on the demo site. When the first tour is due, the tour goes
+  first.

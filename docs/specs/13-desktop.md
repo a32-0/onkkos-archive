@@ -24,7 +24,8 @@ How each part is built is [`desktop.md`](../desktop.md).
 - [`1298:8454` Star Chart — Zoom 130%](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1298-8454): the map at 130%, the
   window 507 px wide and as tall as before (BR-92).
 
-No other state needs a frame. The update notice is the operating system's own
+No other state needs a frame here; the notice once a version has installed is
+spec 04's (BR-93). The notice that one is ready is the operating system's own
 notification, and every data failure is silent by design (below).
 
 ## Rules
@@ -154,6 +155,7 @@ AppImage mounts read-only. The one exception is the updater's cache, which
 | -------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------ |
 | The trimmed profile and every lock of spec 11                                                | One store file                | Each lock's own window, as spec 11                                                               |
 | `wf_account`, `wf_since`, `wf_place`, `wf_onkko`, `wf_tour`                                  | The window's cookies          | As on the demo                                                                                   |
+| `wf_news`, the last version whose notice was closed (BR-93)                                  | The window's cookies          | A year from when it was closed                                                                   |
 | `wf_zoom`, the zoom level (BR-92)                                                            | The window's cookies          | A year from its last change                                                                      |
 | Wiki prose and icons, Varzia, rotations                                                      | Next's fetch cache, in memory | A day at most, Varzia ten minutes; gone when the app closes                                      |
 | The current `data/`                                                                          | A data folder (below)         | Until a newer set replaces it                                                                    |

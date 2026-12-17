@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
+import { APP_NEWS } from "@/content/app-news";
 import { DESKTOP } from "@/content/desktop";
 import { SHELL } from "@/content/nav";
 
@@ -34,5 +37,20 @@ describe("the app's two starting frames (spec 13)", () => {
       "Please restart the app.",
     ]);
     expect(DESKTOP.restart).toBe("Restart");
+  });
+});
+
+describe("the notice after an update (BR-93)", () => {
+  it("has its notes written for the version the app is about to ship", () => {
+    const { version } = JSON.parse(readFileSync("desktop/package.json", "utf8")) as {
+      version: string;
+    };
+    expect(APP_NEWS.version).toBe(version);
+  });
+
+  it("holds one to three notes, none of them empty", () => {
+    expect(APP_NEWS.notes.length).toBeGreaterThanOrEqual(1);
+    expect(APP_NEWS.notes.length).toBeLessThanOrEqual(3);
+    for (const note of APP_NEWS.notes) expect(note.trim()).not.toBe("");
   });
 });

@@ -32,9 +32,11 @@ const CHROME = {
   player: PLAYER,
   voice: { met: true, on: true },
   tour: false,
+  news: false,
   disconnect: async () => {},
   setOnkko: async () => {},
   endTour: async () => {},
+  endNews: async () => {},
   resetTour: async () => {},
 };
 
