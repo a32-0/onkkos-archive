@@ -3,7 +3,9 @@
 How the app a player installs is built, run, packaged and updated. What it
 does is [spec 13](specs/13-desktop.md); this page says how. It lives in
 `desktop/`, with its own `package.json` and lockfile, outside the demo's
-install and build.
+install and build. Its own `pnpm-workspace.yaml` keeps it out of the root's
+workspace: without it pnpm installs the root in its place, with the root's
+version of pnpm.
 
 ## Running it from the tree
 
@@ -57,6 +59,7 @@ fixtures (`pnpm dev`); the app is for checking the app.
 | `src/server.ts`              | The kept port, the start's secret, the server started in a utility process, the wait until it answers, and the second server that checks a new data set                                                                                                                             |
 | `src/serve.ts`               | The utility process's entry: the guard, then Next's `server.js`                                                                                                                                                                                                                     |
 | `src/guard.ts`               | The check in front of Next: the secret and the `Host`, or `403`                                                                                                                                                                                                                     |
+| `src/zoom.ts`                | The three zoom levels, the step for each key, and the width each level needs                                                                                                                                                                                                        |
 | `src/window-bounds.ts`       | The size and place the window was left at, read back inside its limits and the screens                                                                                                                                                                                              |
 | `src/links.ts`               | Navigation held to the server's origin; the wiki, warframe.com and GitHub opened in the system's browser; **Restart** on Can't start relaunches the app                                                                                                                             |
 | `src/log.ts`                 | `app.log`: the server's output and the main process's warnings, each line stamped with its time                                                                                                                                                                                     |
@@ -78,6 +81,18 @@ inside the same limits and the height of the screen it opens on, so a smaller
 screen or a broken file opens at 390 by 844 or the screen's height. Checked on
 2026-10-23: widened to 520 by 760, closed, and reopened at 520 by 760.
 
+The zoom (BR-92) is the main process's. `src/zoom.ts` holds the levels, the
+keys and the width each level needs; `main.ts` applies the level with
+`setZoomFactor` on every `dom-ready`, catches Ctrl +, Ctrl − and Ctrl 0 in
+`before-input-event`, and takes Profile's choice from the utility process's
+`parentPort` (`src/infra/app-zoom.ts`). It writes the level to `wf_zoom` before
+applying it, so the page reads the new level on the `resize` the zoom fires.
+`setMinimumSize` sets the outer window, not the content as the constructor's
+`minWidth` does with `useContentSize`, so the main process adds the frame's
+width to it. Checked on 2026-11-19 in the staged app: at 130% the content stays
+507 wide when asked for 400; the keys step 130, 115, 130, 100; the level is back
+after a restart.
+
 The saved place stands while the middle of the title bar falls inside some
 screen's work area, so a window left partly past a screen's edge opens there.
 If that point is on no screen, or the file comes from a version that kept no
@@ -95,8 +110,10 @@ Checked on 2026-11-06 on two screens, at 100% and 200%, from the tree with a
 separate `--user-data-dir`: the place and size came back on both screens and
 stayed the same over three reopenings; closing while minimised kept both; a
 place on no screen and a file with no place opened centred at the saved size.
-The Linux build was not tried. Wayland does not let an app place its own
-window, so there the system still decides.
+On Linux the AppImage was tried on 2026-12-16, on KDE with Wayland, on
+a screen at 200%: a saved size of 520 by 760 came back and stayed the same over
+three openings. Wayland does not let an app place its own window, so there the
+system still decides the place.
 
 The scroll bar is hidden: the app inserts `html { scrollbar-width: none; }`
 into each page it loads, and the content keeps its full width. Chromium's
@@ -154,6 +171,12 @@ Checked on 2026-10-23, with the app running. The right secret on another
   the same rule.
 - `requestSingleInstanceLock`: opening the app again brings the open window
   forward instead of starting a second server.
+- Every page, in the app and on the demo site, is sent with
+  `frame-ancestors 'none'` and `X-Frame-Options: DENY` (no other site can
+  frame it), `X-Content-Type-Options: nosniff`, `Referrer-Policy:
+strict-origin-when-cross-origin` and a `Permissions-Policy` that turns off
+  the camera, the microphone and the location. They are set in
+  `next.config.ts`.
 
 Checked on 2026-10-23, with the app running: `require`, `process` and
 `module` are undefined in the window. A wiki link on Step by step reached the
@@ -166,7 +189,9 @@ sent to the browser. Close on **Desktop — Can't start** quit the app.
 The window's cookies are Chromium's, under the app's folder, kept per port
 (spec 13). The port lives in `port` under the app's folder, and the app takes
 another only when that one is taken. The cookies are flushed to disk before
-the app quits.
+the app quits. They carry no `Secure` flag here, since the window reads the
+server over plain `http://localhost`. On the demo site, served over HTTPS,
+every cookie is `Secure`.
 
 ## The data at each start
 
@@ -291,6 +316,27 @@ On uninstall, Windows removes the app's folder under `%APPDATA%`, and
 installer is not signed (spec 13), so SmartScreen shows "Windows protected
 your PC" on the first run: **More info**, then **Run anyway**. Windows
 remembers the choice for that file.
+
+#### Smart App Control
+
+Some Windows 11 machines have Smart App Control on (Windows Security, App &
+browser control). It is stricter than SmartScreen: a program Microsoft's
+cloud does not know is blocked unless it carries a valid signature, with no
+**Run anyway**
+([Microsoft's FAQ](https://support.microsoft.com/en-us/windows/smart-app-control-frequently-asked-questions-285ea03d-fa88-4d56-882e-6698afdb7003),
+read on 2026-12-17). It blocked the GitHub installer on a player's machine,
+where the Store edition installed normally.
+
+- The player's way in is the Store edition, which Microsoft signs. The README
+  and the release notes say so beside the installer.
+- With Smart App Control turned off, the installer runs (checked on a player's
+  machine). The README and the release notes name it second, after the Store, with
+  its risk: it protects the whole machine, and it cannot except one app. Microsoft's FAQ says recent Windows updates let it
+  be turned on again without reinstalling Windows.
+- An unsigned file starts with no reputation at each version, so this does not
+  fade with time. Only a signature from a certificate authority Windows trusts
+  would change it, and Smart App Control checks every program and library
+  it runs, not the installer alone.
 
 ### The Microsoft Store package
 
@@ -468,6 +514,16 @@ Windows, `~/.config/Onkko's Archive` on Linux. It holds `store.json` (spec
 data set has been downloaded, and Chromium's own folders, the cookies among
 them. Next's cache stays in memory, so the wiki and the worldstate are read
 again after each start.
+
+The app serves its images as they are (`images.unoptimized` in
+`next.config.ts`, for the app's target alone). Resizing them gained nothing
+for three local files, and on Linux it cost two things. Next keeps resized
+images in `.next/cache/images` beside the server, outside the cache handler,
+and the AppImage is mounted read-only, so each one left an `ENOENT` in
+`app.log`. And sharp, which resizes them, warns that it may clash with the GLib
+Electron loads (`SharpElectronLinux`, `GLib-GObject-CRITICAL`). Checked on
+2026-12-16 with the AppImage: the images show on the first screen and on Find
+your ID, and `app.log` has none of those lines.
 
 `app.log` keeps what the server prints and what the main process warns of,
 each line stamped with its time (`src/log.ts`). The server's output is piped

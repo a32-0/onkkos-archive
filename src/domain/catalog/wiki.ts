@@ -40,6 +40,7 @@ const offer = z.object({
   costs: z.record(z.string(), z.number()).nullable(),
   rank: z.string().nullable(),
   quest: z.string().nullable(),
+  count: z.number().default(1),
 });
 
 const vendor = z.object({
@@ -48,6 +49,7 @@ const vendor = z.object({
   link: z.string(),
   currency: z.string().nullable(),
   kind: z.string().nullable(),
+  place: z.string().nullable().default(null),
   offers: z.array(offer),
 });
 

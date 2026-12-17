@@ -50,7 +50,7 @@ describe("narrative_spine.yaml links", () => {
       ].sort(),
     );
     expect(byKind("warframe")).toHaveLength(12);
-    expect(byKind("main")).toHaveLength(24);
+    expect(byKind("main")).toHaveLength(26);
   });
 
   it("every off-path quest states its requirement and never moves the player", () => {
@@ -76,7 +76,17 @@ describe("narrative_spine.yaml links", () => {
 
   it("an arc's locations come from its quests, without repeats", () => {
     const arc = spine.arcs.find((a) => a.id === "void_war_saga");
-    expect(arc && arcLocations(arc)).toEqual(["Deimos", "Höllvania", "Zariman", "Uranus", "Venus"]);
+    expect(arc && arcLocations(arc)).toEqual([
+      "Deimos",
+      "Höllvania",
+      "Zariman",
+      "Dark Refractory",
+      "Eris",
+      "Fornax",
+      "Perita",
+      "Uranus",
+      "Venus",
+    ]);
   });
 
   it("arcs carry the official guide's names", () => {

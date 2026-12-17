@@ -413,7 +413,7 @@ describe("items that come from a system rather than a place", () => {
 
 describe("vaulted Primes and Varzia", () => {
   const vaulted = (inStock: boolean) => {
-    const item = itemNamed("Ember Prime");
+    const item = itemNamed("Saryn Prime");
     return stepPlan(data, dossier(item, data.arsenal), {
       now: NOW,
       masteryRank: 10,
@@ -426,8 +426,9 @@ describe("vaulted Primes and Varzia", () => {
   };
 
   it("reads a Prime whose every relic is vaulted as vaulted, and one that drops as not", () => {
-    expect(resolveAcquisition(data, itemNamed("Ember Prime")).system?.kind).toBe("vaulted");
+    expect(resolveAcquisition(data, itemNamed("Saryn Prime")).system?.kind).toBe("vaulted");
     expect(resolveAcquisition(data, itemNamed("Nyx Prime")).system).toBeNull();
+    expect(resolveAcquisition(data, itemNamed("Ember Prime")).system).toBeNull();
   });
 
   it("sends a vaulted Prime to Aya and Varzia, and offers it whole when she has it", () => {
@@ -435,7 +436,7 @@ describe("vaulted Primes and Varzia", () => {
     const status = rowsOf(sections[0]).find((row) => row.id === "vaulted");
     expect(status?.detail).toContainEqual({
       say: "resurgenceDetail",
-      item: "Ember Prime",
+      item: "Saryn Prime",
       expiry: "2026-10-29T18:00:00.000Z",
     });
     expect(rowsOf(sections[1]).map((row) => row.id)).toEqual(["aya", "varzia", "whole"]);
@@ -444,7 +445,7 @@ describe("vaulted Primes and Varzia", () => {
   it("drops the whole-item row and says the relics stopped when she does not", () => {
     const { sections } = vaulted(false);
     const status = rowsOf(sections[0]).find((row) => row.id === "vaulted");
-    expect(status?.detail).toContainEqual({ say: "vaultedDetail", item: "Ember Prime" });
+    expect(status?.detail).toContainEqual({ say: "vaultedDetail", item: "Saryn Prime" });
     expect(rowsOf(sections[1]).map((row) => row.id)).toEqual(["aya", "varzia"]);
   });
 

@@ -44,6 +44,8 @@ describe("the catalog search", () => {
   it("names the catalogue of each kind of thing", () => {
     expect(hitNamed("ember", "Ember Prime")).toMatchObject({ kind: "item", group: "arsenal" });
     expect(hitNamed("ember", "Ember Prime")?.type).toBe("Warframes");
+    expect(hitNamed("ember", "Ember Prime")?.vaulted).toBe(false);
+    expect(hitNamed("saryn", "Saryn Prime")?.vaulted).toBe(true);
     expect(hitNamed("serration", "Serration")?.group).toBe("mods");
     expect(hitNamed("energize", "Arcane Energize")?.group).toBe("arcanes");
     expect(hitNamed("axi a1", "Axi A1 Relic")?.group).toBe("relics");

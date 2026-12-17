@@ -2,6 +2,7 @@ import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { APP_NEWS } from "@/content/app-news";
 import { DEMO_ACCOUNT_IDS } from "@/infra/profile/fixture-source";
 
 interface Kept {
@@ -57,6 +58,25 @@ describe("the cookies (BR-46, spec 02, spec 04)", () => {
       maxAge: 60 * 60 * 24 * 365,
     });
     expect(await readAccountId()).toBe(ORDIS);
+  });
+
+  it("marks every cookie Secure on the demo site, served over HTTPS", async () => {
+    vi.stubEnv("WF_EDITION", "demo");
+    const { placeCookie, writeConnected, writeSince } = await import("@/infra/session");
+    await writeSince("2026-10");
+    await writeConnected();
+    expect(jar.get("wf_since")?.options).toMatchObject({ secure: true });
+    expect(jar.get("wf_toast")?.options).toMatchObject({ secure: true });
+    expect(placeCookie("origin", "Earth")).toMatchObject({ secure: true });
+    vi.unstubAllEnvs();
+  });
+
+  it("leaves Secure off in the app, which the desktop serves over plain localhost", async () => {
+    vi.stubEnv("WF_EDITION", "app");
+    const { writeSince } = await import("@/infra/session");
+    await writeSince("2026-10");
+    expect(jar.get("wf_since")?.options).not.toHaveProperty("secure");
+    vi.unstubAllEnvs();
   });
 
   it("leaves a one-minute note the toast can clear after Connect (BR-70)", async () => {
@@ -608,12 +628,12 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
     });
 
     it("sends a category with nothing new back to the Summary", async () => {
-      jar.set("wf_since", { value: "2026-10", options: {} });
+      jar.set("wf_since", { value: "2026-12", options: {} });
       await expect(category("warframes", "summary")).rejects.toThrow("/catch-up?step=summary");
     });
 
     it("lists the other updates on their own page, choosing one keeps the entrance", async () => {
-      jar.set("wf_since", { value: "2026-03", options: {} });
+      jar.set("wf_since", { value: "2026-06", options: {} });
       const { renderToStaticMarkup } = await import("react-dom/server");
       const { default: UpdatesPage } = await import("@/app/catch-up/updates/page");
       const html = renderToStaticMarkup(
@@ -622,7 +642,7 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
       expect(html).toContain("Updates");
       expect(html).toContain('name="step" value="resume"');
       expect(html).toMatch(
-        /aria-current="true"[^>]*>[\s\S]*?>Selected<[\s\S]*?>The Shadowgrapher</,
+        /aria-current="true"[^>]*>[\s\S]*?>Selected<[\s\S]*?>Jade Shadows: Constellations</,
       );
       expect(html.match(/>Selected</g)).toHaveLength(1);
       expect(html).not.toMatch(/<nav/);
@@ -648,10 +668,10 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
     });
 
     it("says up to date, and shows the empty state, when nothing shipped since", async () => {
-      jar.set("wf_since", { value: "2026-10", options: {} });
+      jar.set("wf_since", { value: "2026-12", options: {} });
       const html = await page();
       expect(html).toContain("You&#x27;re up to date");
-      expect(html).toContain("Nothing new since Oct 2026");
+      expect(html).toContain("Nothing new since Dec 2026");
       expect(html).toContain("The arsenal and the collection are as you left them.");
       expect(html).not.toContain(">Arsenal<");
       expect(html).not.toContain("This is what shipped since you left off.");
@@ -779,7 +799,7 @@ describe("the map (spec 07, BR-46)", () => {
     expect(await landing({})).toBe("/system?system=origin&place=Mars");
   });
 
-  it("never opens Tau, a place of another system, or a place it does not know", async () => {
+  it("never opens a place of another system, or a place it does not know", async () => {
     const { requireScreen, startHereOf } = await import("@/app/screen");
     const skip = startHereOf(await requireScreen());
     expect(await landing({ system: "tau", place: "Earth" })).toBe(skip);
@@ -853,7 +873,7 @@ describe("the map (spec 07, BR-46)", () => {
     expect(html).not.toMatch(/>View<|>To get</);
   });
 
-  it("puts one tag at most on a place, and dims Tau", async () => {
+  it("puts one tag at most on a place, and keeps Tau for who reaches it", async () => {
     jar.set("wf_since", { value: "2025-08", options: {} });
     const { renderToStaticMarkup } = await import("react-dom/server");
     const { default: PlacesPage } = await import("@/app/system/places/page");
@@ -871,7 +891,8 @@ describe("the map (spec 07, BR-46)", () => {
     const systems = renderToStaticMarkup(
       await SystemsPage({ searchParams: Promise.resolve(query) }),
     );
-    expect(systems).toMatch(/aria-disabled="true"[^]*>Tau</);
+    expect(systems).not.toContain(">Tau<");
+    expect(systems).not.toContain("Soon™");
     const { loadSystems } = await import("@/infra/place/load");
     const origin = loadSystems().systems.find((one) => one.id === "origin");
     const counts = [...systems.matchAll(/(\d+)\/(\d+)</g)].map((match) => Number(match[2]));
@@ -1233,5 +1254,86 @@ describe("the Mastery Rank (spec 04, spec 08, spec 10)", () => {
     expect(html).toMatch(/>Mastery Rank<[\s\S]*>Rank 28</);
     expect(html).toMatch(/>The shortest way<[\s\S]*>The test</);
     expect(html).toContain(">Take the Rank 28 test<");
+  });
+});
+
+describe("the notice after an update (BR-93)", () => {
+  const VERSION = APP_NEWS.version;
+  const NOTICE = "App updated";
+
+  beforeEach(() => {
+    vi.stubEnv("WF_EDITION", "app");
+    vi.stubEnv("WF_APP_VERSION", VERSION);
+    jar.set("wf_tour", { value: "seen", options: {} });
+  });
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  async function resume(step?: string): Promise<string> {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { default: CatchUpPage } = await import("@/app/catch-up/page");
+    return renderToStaticMarkup(
+      await CatchUpPage({ searchParams: Promise.resolve(step ? { step } : {}) }),
+    );
+  }
+
+  const updated = () => jar.set("wf_account", { value: ORDIS, options: {} });
+
+  it("shows to a player whose device knew no version, until they close it", async () => {
+    updated();
+    expect(await resume()).toContain(NOTICE);
+    await (await import("@/app/actions")).endNews();
+    expect(jar.get("wf_news")?.value).toBe(VERSION);
+    expect(await resume()).not.toContain(NOTICE);
+  });
+
+  it("shows again when the version seen was another", async () => {
+    updated();
+    jar.set("wf_news", { value: "0.0.1", options: {} });
+    expect(await resume()).toContain(NOTICE);
+  });
+
+  it("is not shown to someone who has just connected for the first time", async () => {
+    const form = new FormData();
+    form.set("profile", "ordis");
+    const { demo } = await import("@/app/actions");
+    await expect(demo(form)).rejects.toBeInstanceOf(Redirected);
+    expect(jar.get("wf_news")?.value).toBe(VERSION);
+    expect(await resume()).not.toContain(NOTICE);
+  });
+
+  it("still waits for a player who updated while disconnected", async () => {
+    jar.set("wf_news", { value: "0.0.1", options: {} });
+    const { connect } = await import("@/app/actions");
+    const form = new FormData();
+    form.set("accountId", ORDIS);
+    await expect(connect({ value: "", reason: null, retryAt: null }, form)).rejects.toBeInstanceOf(
+      Redirected,
+    );
+    expect(jar.get("wf_news")?.value).toBe("0.0.1");
+    expect(await resume()).toContain(NOTICE);
+  });
+
+  it("gives way to the first tour", async () => {
+    updated();
+    jar.delete("wf_tour");
+    const html = await resume();
+    expect(html).toContain("1 of 4");
+    expect(html).not.toContain(NOTICE);
+  });
+
+  it("is not shown where the tab bar is not, nor on the demo site", async () => {
+    updated();
+    expect(await resume("resume")).not.toContain(NOTICE);
+    vi.stubEnv("WF_EDITION", "demo");
+    expect(await resume()).not.toContain(NOTICE);
+  });
+
+  it("outlives Disconnect, since it belongs to the device", async () => {
+    updated();
+    const { disconnect, endNews } = await import("@/app/actions");
+    await endNews();
+    await expect(disconnect()).rejects.toMatchObject({ url: "/connect" });
+    expect(jar.get("wf_news")?.value).toBe(VERSION);
   });
 });

@@ -136,10 +136,18 @@ describe("systems", () => {
     expect(loadRegionResources().Zariman?.length).toBeGreaterThan(0);
   });
 
-  it("carries Tau as announced with nothing to browse", () => {
+  it("opens Tau on Fornax and Perita, both with things to find", () => {
     const tau = systems().find((system) => system.id === "tau");
-    expect(tau?.released).toBe(false);
-    expect(tau?.places).toEqual([]);
+    expect(tau?.released).toBe(true);
+    expect(tau?.places).toEqual(["Fornax", "Perita"]);
+    for (const place of tau?.places ?? []) {
+      expect(placeView(place)?.items.length, place).toBeGreaterThan(0);
+    }
+  });
+
+  it("keeps Eris under its own name, whatever the drop tables call it", () => {
+    expect(loadPlaceRewards()["Eris Mortem"]).toBeUndefined();
+    expect(loadPlaceRewards().Eris?.length).toBeGreaterThan(0);
   });
 });
 

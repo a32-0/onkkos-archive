@@ -1827,6 +1827,13 @@
    "link": "Credits",
    "image": "Hollars.png"
   },
+  "Bits": {
+   "rarity": null,
+   "type": "Currency",
+   "location": "Earn Credits by playing Warframe.",
+   "link": "Credits",
+   "image": "Bits.png"
+  },
   "Endo": {
    "rarity": null,
    "type": "Currency",
@@ -3244,7 +3251,7 @@
   "Mutalist Alad V Nav Coordinate": {
    "rarity": null,
    "type": "Resource",
-   "location": "Infestation Outbreaks Invasion Rewards, Hyf and Terrorem (Deimos), and Resource Caches found in Naeglar (Eris) and Formido (Deimos)",
+   "location": "Infestation Outbreaks Invasion Rewards, Hyf and Terrorem (Deimos), and Resource Caches found in Naeglar (Eris Mortem) and Formido (Deimos)",
    "link": "Mutalist Alad V Nav Coordinate",
    "image": "MutalistAladVNavCoordinate.png"
   },
@@ -3566,7 +3573,7 @@
   "Antiserum Injector Fragment": {
    "rarity": null,
    "type": "Research",
-   "location": "Oestrus on Eris",
+   "location": "Oestrus on Eris Mortem",
    "link": "Antiserum Injector Fragment",
    "image": "AntiserumInjectorFragment.png"
   },
@@ -4952,7 +4959,7 @@
   "Mutagen Sample": {
    "rarity": "Uncommon",
    "type": "Research",
-   "location": "Eris and Deimos",
+   "location": "Eris Mortem and Deimos",
    "link": "Mutagen Sample",
    "image": "MutagenSample.png"
   },
@@ -4994,7 +5001,7 @@
   "Nano Spores": {
    "rarity": "Common",
    "type": "Resource",
-   "location": "Saturn, Neptune, Eris, and Deimos",
+   "location": "Saturn, Neptune, Eris Mortem, and Deimos",
    "link": "Nano Spores",
    "image": "NanoSpores.png"
   },
@@ -5036,7 +5043,7 @@
   "Neurodes": {
    "rarity": "Rare",
    "type": "Resource",
-   "location": "Earth, Lua, Eris, and Deimos",
+   "location": "Earth, Lua, Eris Mortem, and Deimos",
    "link": "Neurodes",
    "image": "Neurodes.png"
   },
@@ -5190,7 +5197,7 @@
   "Oxium": {
    "rarity": null,
    "type": "Resource",
-   "location": "Venus, Jupiter, Mars, Neptune, Pluto, Eris, Europa, and Lua.",
+   "location": "Venus, Jupiter, Mars, Neptune, Pluto, Eris Mortem, Europa, and Lua.",
    "link": "Oxium",
    "image": "Oxium.png"
   },
@@ -5232,7 +5239,7 @@
   "Plastids": {
    "rarity": "Uncommon",
    "type": "Resource",
-   "location": "Phobos, Saturn, Uranus, Pluto, and Eris",
+   "location": "Phobos, Saturn, Uranus, Pluto, and Eris Mortem",
    "link": "Plastids",
    "image": "Plastids.png"
   },
@@ -5267,7 +5274,7 @@
   "Pustrels": {
    "rarity": null,
    "type": "Resource",
-   "location": "Eris",
+   "location": "Eris Mortem",
    "link": "Pustrels",
    "image": "Pustrels.png"
   },
@@ -6488,6 +6495,146 @@
    "location": null,
    "link": "Riven Splicer",
    "image": "RivenSplicer.png"
+  },
+  "Fornax Alliance Ace Card": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Tau (Fornax)",
+   "link": "Fornax Alliance Ace Card",
+   "image": "FornaxAlliancePortauAce.png"
+  },
+  "Fornax Alliance Joker Card": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Tau (Fornax)",
+   "link": "Fornax Alliance Joker Card",
+   "image": "FornaxAlliancePortauJoker.png"
+  },
+  "Fornax Alliance Jack Card": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Tau (Fornax)",
+   "link": "Fornax Alliance Jack Card",
+   "image": "FornaxAlliancePortauJack.png"
+  },
+  "Fornax Alliance Queen Card": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Tau (Fornax)",
+   "link": "Fornax Alliance Queen Card",
+   "image": "FornaxAlliancePortauQueen.png"
+  },
+  "Fornax Alliance King Card": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Tau (Fornax)",
+   "link": "Fornax Alliance King Card",
+   "image": "FornaxAlliancePortauKing.png"
+  },
+  "Chips": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Acquired from Bounties and Missions on Fornax (Tau).",
+   "link": "Chips",
+   "image": "Chips.png"
+  },
+  "Chimeric Distillate": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Acquired from Bounties and Missions on Fornax (Tau).",
+   "link": "Chimeric Distillate",
+   "image": "ChimericDistillate.png"
+  },
+  "Hive-Drowned Core": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Acquired from Vulchies and Hive-Drowned enemies on Fornax (Tau).",
+   "link": "Hive-Drowned Core",
+   "image": "HiveDrownedCore.png"
+  },
+  "Hydraulystic Fluid": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Acquired from Bounties and Missions on Fornax (Tau).",
+   "link": "Hydraulystic Fluid",
+   "image": "HydraulysticFluid.png"
+  },
+  "Lastbloom Signet": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Acquired from Bounties and Missions on Fornax (Tau).",
+   "link": "Lastbloom Signet",
+   "image": "LastbloomSignet.png"
+  },
+  "Sentient Vitalizer": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Acquired from Bounties and Missions on Fornax (Tau).",
+   "link": "Sentient Vitalizer",
+   "image": "SentientVitalizer.png"
+  },
+  "Universal Amniotika": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Acquired from Bounties and Missions on Fornax (Tau).",
+   "link": "Universal Amniotika",
+   "image": "UniversalAmniotika.png"
+  },
+  "Coleoptera Lashalus": {
+   "rarity": null,
+   "type": "Resource",
+   "location": null,
+   "link": "Coleoptera Lashalus",
+   "image": "ColeopteraLashalus.png"
+  },
+  "Coprophage Feaster": {
+   "rarity": null,
+   "type": "Resource",
+   "location": null,
+   "link": "Coprophage Feaster",
+   "image": "CoprophageFeaster.png"
+  },
+  "Blattodea Skitter": {
+   "rarity": null,
+   "type": "Resource",
+   "location": null,
+   "link": "Blattodea Skitter",
+   "image": "BlattodeaSkitter.png"
+  },
+  "Mantodea Imperatrix": {
+   "rarity": null,
+   "type": "Resource",
+   "location": null,
+   "link": "Mantodea Imperatrix",
+   "image": "MantodeaImperatrix.png"
+  },
+  "Apexis Gouger": {
+   "rarity": null,
+   "type": "Resource",
+   "location": null,
+   "link": "Apexis Gouger",
+   "image": "ApexisGouger.png"
+  },
+  "Vespidae Lashalus": {
+   "rarity": null,
+   "type": "Resource",
+   "location": null,
+   "link": "Vespidae Lashalus",
+   "image": "VespidaeLashalus.png"
+  },
+  "Anarch Inductor": {
+   "rarity": null,
+   "type": "Resource",
+   "location": null,
+   "link": "Anarch Inductor",
+   "image": "AnarchInductor.png"
+  },
+  "Distilled Lashali": {
+   "rarity": null,
+   "type": "Resource",
+   "location": "Perita Missions (Tau)",
+   "link": "Distilled Lashali",
+   "image": "DistilledLashali.png"
   },
   "Crimson Talent": {
    "rarity": null,

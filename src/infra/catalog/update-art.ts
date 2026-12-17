@@ -34,7 +34,11 @@ export function vendorArt(): Record<string, string> {
 const SOURCES = z.object({
   sources: z.record(
     z.string(),
-    z.object({ kind: z.enum(["enemy", "activity", "object"]), art: z.string().nullable() }),
+    z.object({
+      kind: z.enum(["enemy", "activity", "object"]),
+      art: z.string().nullable(),
+      steelPath: z.boolean().optional(),
+    }),
   ),
 });
 

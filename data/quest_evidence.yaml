@@ -2,6 +2,16 @@ version: 1
 last_verified: "2026-11-08"
 
 rules:
+  - quest: "Tau"
+    evidence: { kind: mission, tag: PeritaHub }
+    source: "https://wiki.warframe.com/w/Perita"
+    note: "The World-Seeder Oasis can only be reached with the quest completed."
+
+  - quest: "Prologue to Tau"
+    evidence: { kind: mission, tag: PeritaHub }
+    source: "https://wiki.warframe.com/w/Tau_(Quest)"
+    note: "Tau requires Prologue to Tau, so what proves one proves both."
+
   - quest: "Vor's Prize"
     evidence: { kind: mission, tag: EarthToVenusJunction }
     source: "https://wiki.warframe.com/w/Vor%27s_Prize"

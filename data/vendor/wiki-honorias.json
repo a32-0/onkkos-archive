@@ -73,6 +73,13 @@
     }
    ]
   },
+  "Amn-orlin Honoria": {
+   "description": "Purchased from the Fornax Alliance for 100,000 Chips.",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": []
+  },
   "Angel of Death Honoria": {
    "description": "Get 100 kills in a single mission.",
    "tags": [
@@ -172,6 +179,13 @@
     }
    ]
   },
+  "Blood in the Sand Honoria": {
+   "description": "Awarded for reaching the Rank of Glaive-Friend with the Cleaving Glaive.",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": []
+  },
   "Capit Honoria": {
    "description": "Awarded for completing the Capit XIII Sporoi challenge.",
    "tags": [
@@ -200,12 +214,36 @@
    ],
    "price": []
   },
+  "Clarion of Hope Honoria": {
+   "description": null,
+   "tags": [
+    "Roathe"
+   ],
+   "price": [
+    {
+     "currency": "Gyromag Systems",
+     "amount": 10
+    }
+   ]
+  },
   "Clem Honoria": {
    "description": "Awarded for completing 'A Man of Few Words'.",
    "tags": [
     "Quest"
    ],
    "price": []
+  },
+  "Clocked In Honoria": {
+   "description": "Purchased from Vyathan at Rank 5 Fornax Alliance for 50000.",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": [
+    {
+     "currency": "Standing",
+     "amount": 50000
+    }
+   ]
   },
   "Cœur Enflammé Honoria": {
    "description": "Awarded for beginning a relationship with Marie.",
@@ -269,6 +307,13 @@
     }
    ]
   },
+  "Demon of the Sump Honoria": {
+   "description": "Awarded for defeating Kigah and the Ancient Thumper on Perita.",
+   "tags": [
+    "Boss Fight"
+   ],
+   "price": []
+  },
   "Demoness Honoria": {
    "description": null,
    "tags": [
@@ -280,6 +325,13 @@
      "amount": 20
     }
    ]
+  },
+  "Detective Honoria": {
+   "description": "Awarded for solving all the cases in Fornax.",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": []
   },
   "Devil's Own Honoria": {
    "description": "Awarded for beginning a relationship with Roathe.",
@@ -488,6 +540,13 @@
    ],
    "price": []
   },
+  "Front Page News Honoria": {
+   "description": "Awarded for reaching the rank of Blockbuster with the Fornax Alliance.",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": []
+  },
   "Giant Slayer Honoria": {
    "description": "Awarded for defeating every Eidolon in Plains of Eidolon.",
    "tags": [
@@ -514,6 +573,13 @@
     }
    ]
   },
+  "Gumshoe Honoria": {
+   "description": "Awarded for solving the case of The First Block.",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": []
+  },
   "Hai-Luk's Wholesaler Honoria": {
    "description": "Awarded for catching 10 different Rare or Legendary Fish.",
    "tags": [
@@ -525,6 +591,13 @@
    "description": "Awarded for completing all 21 floors of The Descendia as Harrow.",
    "tags": [
     "Descendia"
+   ],
+   "price": []
+  },
+  "Hawkshaw Honoria": {
+   "description": "Awarded for solving the case of The Hauler's Debt.",
+   "tags": [
+    "Miscellaneous"
    ],
    "price": []
   },
@@ -563,6 +636,13 @@
    "description": "Awarded for beginning a relationship with Quincy.",
    "tags": [
     "KIM"
+   ],
+   "price": []
+  },
+  "Hey Kiddo Honoria": {
+   "description": "Awarded for completing the Quest 'Tau'.",
+   "tags": [
+    "Quest"
    ],
    "price": []
   },
@@ -729,6 +809,18 @@
     {
      "currency": "Lamentus",
      "amount": 200
+    }
+   ]
+  },
+  "Larynde's Front Row Honoria": {
+   "description": "Purchased from Takkatamma at Rank 5 Fornax Alliance for 50000.",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": [
+    {
+     "currency": "Standing",
+     "amount": 50000
     }
    ]
   },
@@ -1110,6 +1202,13 @@
    ],
    "price": []
   },
+  "Perita's Entomologist Honoria": {
+   "description": "Purchased from Catulast at Rank 5 Cleaving Glaive for 5000",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": []
+  },
   "Pizza Time for Honoria": {
    "description": "Awarded for completing the Quest 'The Hex Finale'.",
    "tags": [
@@ -1375,6 +1474,13 @@
     }
    ]
   },
+  "Tau's Constable Honoria": {
+   "description": "Awarded for solving the case of the Scandal at the Lastbloom.",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": []
+  },
   "Temporal Investigator Honoria": {
    "description": "Complete Elite Temporal Archimedea with max Research points.",
    "tags": [
@@ -1414,6 +1520,13 @@
      "amount": 500000
     }
    ]
+  },
+  "The Charitable Honoria": {
+   "description": "Awarded for helping 100 Sentients in Racket",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": []
   },
   "The Copper Kid Honoria": {
    "description": null,
@@ -1479,6 +1592,13 @@
     }
    ]
   },
+  "The Hunra's Most Wanted Honoria": {
+   "description": "Awarded for defeating all 5 Hokra Brothers.",
+   "tags": [
+    "Boss Fight"
+   ],
+   "price": []
+  },
   "The Invincible Honoria": {
    "description": null,
    "tags": [
@@ -1500,6 +1620,18 @@
     {
      "currency": "Severed Bile Sac",
      "amount": 50
+    }
+   ]
+  },
+  "The Last 'Frame of Fornax Honoria": {
+   "description": "Purchased from Takkatamma at Rank 5 Fornax Alliance for 50000.",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": [
+    {
+     "currency": "Standing",
+     "amount": 50000
     }
    ]
   },
@@ -1608,6 +1740,13 @@
     }
    ]
   },
+  "The Seven Crimes Of Honoria": {
+   "description": "Acquire Kullervo Prime.",
+   "tags": [
+    "Prime"
+   ],
+   "price": []
+  },
   "The Sunderer Honoria": {
    "description": null,
    "tags": [
@@ -1650,6 +1789,20 @@
      "amount": 5000
     }
    ]
+  },
+  "This Towns Not Big Enough For Honoria": {
+   "description": "Awarded for defeating Jeldrin & Zoff on Fornax.",
+   "tags": [
+    "Boss Fight"
+   ],
+   "price": []
+  },
+  "Thorn in Hunra's Side Honoria": {
+   "description": "Awarded for dealing 1,000,000 chips worth of damage in Mayhem.",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": []
   },
   "Ticker's Angel Honoria": {
    "description": null,
@@ -1707,6 +1860,13 @@
      "amount": 5000000
     }
    ]
+  },
+  "View from the Top Honoria": {
+   "description": "Awarded for becoming Larynde's Favorite.",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": []
   },
   "Volatile Mote Honoria": {
    "description": null,
@@ -1918,7 +2078,6 @@
   "The Moon Killer Honoria": {
    "description": null,
    "tags": [
-    "Praghasa",
     "Event"
    ],
    "price": [
@@ -1927,6 +2086,13 @@
      "amount": 175
     }
    ]
+  },
+  "The Haunted Honoria": {
+   "description": null,
+   "tags": [
+    "Event"
+   ],
+   "price": []
   }
  }
 }

@@ -13,6 +13,7 @@ const ALIASES: Record<string, string> = {
   "Plains of Eidolon": "Earth",
   "Cambion Drift": "Deimos",
   Cetus: "Earth",
+  "Eris Mortem": "Eris",
   Fortuna: "Venus",
   Necralisk: "Deimos",
   "Orokin Derelict": "Deimos",

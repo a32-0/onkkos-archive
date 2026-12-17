@@ -15,6 +15,7 @@ import type { CatalogData } from "@/domain/catalog/data";
 import { dossier } from "@/domain/catalog/dossier";
 import { BLUEPRINT_ART, type CatalogItem } from "@/domain/catalog/items";
 import { allPlaces } from "@/domain/catalog/places";
+import { vaultedPrime } from "@/domain/catalog/relics";
 import { briefOf, type BriefBlock } from "@/domain/catalog/summary";
 import { bestPlaces, itemLine, type WhatsNewSources } from "@/domain/catalog/whats-new";
 import { placeWithNodesLeft } from "@/domain/graph/steel-path";
@@ -157,7 +158,7 @@ export async function itemOf(screen: Screen, name: string): Promise<ItemFacts | 
   const view = collectible
     ? collectibleView(data, collectible, known, reach.places ?? known)
     : null;
-  const varzia = item?.isPrime && item.vaulted ? await fetchVarzia() : null;
+  const varzia = item?.isPrime && vaultedPrime(data.relics, item) ? await fetchVarzia() : null;
   const mode = quest?.kind === "mode";
   const placeLeft = quest && mode && quest.starChart ? placeLeftFor(screen, data, name) : null;
   const reader = {

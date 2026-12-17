@@ -8,11 +8,26 @@ const nextConfig: NextConfig = {
   agentRules: false,
   output: app ? "standalone" : undefined,
   cacheHandler: app ? path.join(import.meta.dirname, "desktop", "next-cache.cjs") : undefined,
+  images: app ? { unoptimized: true } : undefined,
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.*.*.*"],
   logging: {
     fetches: {
       fullUrl: true,
     },
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
   },
   serverExternalPackages: ["warframe-worldstate-data"],
   outputFileTracingIncludes: {

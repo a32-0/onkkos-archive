@@ -84,10 +84,11 @@ the place it comes from, the way a node is the place a Koumei part comes from.
 relic (the four refinements are four drop rows), keeps the intact and radiant
 odds, and joins two more sources:
 
-- The relic catalog for the icon and the `vaulted` flag. Vaulted is taken from
-  the catalog only. A relic missing from the drop tables is **not** vaulted
-  by inference: 40 relics are unvaulted in the catalog and only 34 appear in
-  `place-rewards.json`, so absence would lie six times (2026-10-13).
+- The relic catalog for the icon and the relic's own `drops`. A relic is
+  vaulted when neither those `drops` nor `place-rewards.json` gives it a
+  place. Both are read because `place-rewards.json` alone missed six live
+  relics (2026-10-13). The catalog's `vaulted` flag is not read: with Update
+  45 it marked new relics as vaulted and 17 gone ones as live (2026-12-16).
 - `place-rewards.json` for where the relic drops, best chance first, with the
   mission type stripped from the node name where DE repeats it
   (`Khufu Envoy (Caches)` running `Caches`).
@@ -111,7 +112,9 @@ pass through it.
 The step plan's relic gate follows the parts rather than the item's own
 `vaulted` flag: the catalog marks Nyx Prime vaulted while four of its relics
 still drop. A part's relics are alternatives, the first opened and the rest
-offered with "Or" (BR-49).
+offered with "Or" (BR-49). The search filter and the read of Varzia's stock
+follow the relics too, through `vaultedPrime()`: a Prime is vaulted when every
+relic that holds one of its parts is.
 
 ## Weapons inside a recipe
 

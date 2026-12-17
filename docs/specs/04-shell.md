@@ -125,7 +125,8 @@ replaced the player menu, a full-screen sheet:
    "The highest rank there is", opens nothing and has no empty state. A profile with no `XPInfo` keeps the avatar square, the name
    and the rank as `662:4642` draws them.
 2. **Settings**: a divider, then the settings as a grouped list, one row
-   each: **Language** (English, Español), **Onkko's Phrases** (On, Off) and
+   each: **Language** (English, Español), **Zoom** (100%, 115%, 130%; the app
+   alone, BR-92), **Onkko's Phrases** (On, Off) and
    **Tutorial** (Reset, a button 200 px wide). Onkko's Phrases shows once the
    player has reached Cetus (BR-64). Language shows disabled; it waits for a later
    version. Tutorial's Reset shows the first tour again: it forgets `wf_tour` and
@@ -224,6 +225,31 @@ sentences :
 - The server leaves the tour out of the page once `wf_tour` is set, so it
   never flashes in.
 
+## After an update
+
+Built by [BR-93](../business-rules.md#br-93--after-an-update-the-app-says-what-changed-once).
+In the app alone, the first screen with the tab bar on a new version opens a
+dialog over it ([`1358:7602` Star Chart — App updated](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7602),
+[`1358:7801` One note](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7801)): "Version {version}", "App updated", one to three
+notes, "And more…" when the version brings others, then **Release notes ↗**
+and **Got it** (120 px) in one row.
+
+- The words are in `src/content/app-news.ts`, for one version: the one in
+  `desktop/package.json`. A test fails when the two differ, so a version
+  cannot ship without its notes. They travel inside the app and need no
+  network.
+- It is a modal dialog: the focus starts on Got it, and Escape closes it.
+  Either keeps the version in `wf_news`, and it does not show again. Release
+  notes opens the browser and leaves the dialog open.
+- It shows when `wf_news` is not the running version. Connect writes the
+  running version when the device has none, so a first install sees nothing.
+  A player who comes from a version without this notice has an account and no
+  `wf_news`, and sees it.
+- A player who skips versions sees the notes of the one they now run.
+- It waits for the first tour to end. Disconnect leaves `wf_news`, as it does
+  `wf_tour`.
+- On a window too short for it, it scrolls inside itself.
+
 ## Data and sources
 
 - Display name, Mastery Rank: the profile, through the screen context.
@@ -236,7 +262,8 @@ sentences :
 
 ## Components
 
-Each is one component with its Storybook stories: `Alert`, `Toast`, `Header`, `PlayerChip`,
+Each is one component with its Storybook stories: `Alert`, `AppUpdated`
+(three notes and more, three notes, one note), `Toast`, `Header`, `PlayerChip`,
 `RankOverview` (In progress, Many to rank, Nothing to rank, Test ready,
 Highest rank), `ItemChip` (Default, Done, More, Hover, Focus), `EmptyState`,
 `TopBar`, `TabBar` and `Tab` (active, inactive), `List` holding a
@@ -261,7 +288,9 @@ Disconnect uses; Profile is a screen.
 10. With Cy, Profile shows "Mastery Rank 27" and the square filled to the
     share of the way to Rank 28, as a link to the goal, with no chips
     (`request.test.ts`, `rank-view.test.ts`).
-11. `pnpm check` passes.
+11. The notice after an update shows once per version, never on a first
+    install nor on the demo site (`request.test.ts`, `content.test.ts`).
+12. `pnpm check` passes.
 
 ## Frame corrections
 

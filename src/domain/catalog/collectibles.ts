@@ -12,6 +12,8 @@ type CollectibleFamily = "honoria" | "incarnon" | "ephemera";
 
 interface CollectibleOffer {
   vendor: string;
+  place: string | null;
+  count: number;
   link: string;
   currency: string | null;
   cost: number | null;
@@ -189,7 +191,7 @@ export function buildCollectibleCatalog(sources: CollectibleSources): Map<string
       drops: [],
       regions: [],
       relic,
-      offers: [],
+      offers: (offers.get(relic.name) ?? []).filter((offer) => offer.place !== null),
       honoria: null,
       incarnon: false,
       recipe: null,
@@ -277,6 +279,8 @@ function vendorIndex(wiki: Wiki): NameMap<CollectibleOffer[]> {
       const list = out.get(item) ?? [];
       list.push({
         vendor: vendor.name,
+        place: vendor.place,
+        count: offer.count,
         link: vendor.link,
         currency: vendor.currency,
         cost: offer.cost,

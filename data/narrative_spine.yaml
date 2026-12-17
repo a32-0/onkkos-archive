@@ -321,6 +321,25 @@ arcs:
         requirement: "The Lotus Eaters completed"
         start: "Codex → Quests, after The Lotus Eaters."
         locations: [Zariman, Deimos]
+      - quest: "Prologue to Tau"
+        wiki: "Prologue to Tau"
+        art: "https://wiki.warframe.com/images/thumb/PrologueToTau.png/480px-PrologueToTau.png"
+        release: "2026-10-28"
+        requirement: "The Hex and The Old Peace completed"
+        start: "Codex → Quests, after The Hex and The Old Peace; its short quests play in order."
+        parts: ["Vessel", "Eris Mortem"]
+        locations: [Dark Refractory, Eris]
+      - quest: "Tau"
+        wiki: "Tau (Quest)"
+        art: "https://wiki.warframe.com/images/thumb/TauQuest.png/480px-TauQuest.png"
+        release: "2026-12-09"
+        requirement: "Rising Tide and Prologue to Tau completed, and the Reliquary Key installed"
+        start: "Codex → Quests, after Prologue to Tau; board your Railjack to set out. It is played alone."
+        locations: [Fornax, Perita]
+        needs:
+          - need: Reliquary Key
+            how: "Interact with the Reliquary Drive inside your Railjack; a short mission on Lua gives you the key to install in it."
+            wiki: Reliquary Drive
       - quest: "Jade Shadows"
         wiki: "Jade Shadows"
         release: "2024-06-18"

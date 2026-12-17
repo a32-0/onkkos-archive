@@ -6,124 +6,124 @@
       "sha256": "c2800320b3d3463da60847fef4e38fabcf14f02f121c160751ae2bd33f3cac74"
     },
     "grafo.yaml": {
-      "size": 6937,
-      "sha256": "cbfdd91592eb07c23aa54a437359818a2aa56ed1b02d9a031497b0e1c78c11bd"
+      "size": 7053,
+      "sha256": "0b76a84b9c97b8e2eb9e1112f40933625f5ba68c20529f2d24b362c23fb470b4"
     },
     "mod_stats.yaml": {
-      "size": 346474,
-      "sha256": "06c7e4e661df7705c42c3b084527e31eee2f280f329f7b117330c1a4c2219c1b"
+      "size": 352967,
+      "sha256": "06276c832fa1b87cc8c094c24ff785e45e44495bbeae7a09acd2ce25b85226f4"
     },
     "narrative_spine.yaml": {
-      "size": 15212,
-      "sha256": "1f93945cd6d6d6aa6dd39a5b655bfe37501a4db0e3eedf2696abaf5d67b747d8"
+      "size": 16270,
+      "sha256": "ff6764b47d72c76b1cc6899ae42ad1ff32863c2c37e859fed01bdca783c313a3"
     },
     "quest_evidence.yaml": {
-      "size": 15539,
-      "sha256": "7ea66aabba412d84859e8c58a79cb1809d54af214c1fe1d839b064f1810498c1"
+      "size": 15941,
+      "sha256": "64529397234edb7dafef08e4b3d721fe0db70dc918cba8b6d2843a9897d8b833"
     },
     "sources.yaml": {
-      "size": 53458,
-      "sha256": "57acb0b0540fa249eb63a442906d0335b7400a7b8cad6f82c8089018c575083d"
+      "size": 53271,
+      "sha256": "071cf37a3f26ad89f60f0793d827b00db677ff4b60c134980ba92992cf9bbb0f"
     },
     "systems.yaml": {
-      "size": 1838,
-      "sha256": "b7090b313a7ff29c43fa10596b12039960f89ac30c5023e3a6aa7cf1180c842d"
+      "size": 1926,
+      "sha256": "451288a8c7a24b832df4a36b2fdf2a20d35984829288aba2fde44050c3453283"
     },
     "vendor/drop-sources.json": {
-      "size": 116294,
-      "sha256": "760bad4b536168d2a9d9a76ae972a99b753d49c912dc18803f80bb827c479d43"
+      "size": 120166,
+      "sha256": "6d66d637c2ac42cac25b2e5666330cd1449e1e501bedd2f5fde349c081055f91"
     },
     "vendor/items.json": {
-      "size": 20543633,
-      "sha256": "cb52cd275e93b71b36c35bb3fac8df710cb32733d566d9988b8ff992df0bff01"
+      "size": 21634667,
+      "sha256": "a272bb540e5a8a94a097ec87bf560acaa2e1bb6f71456d921b60d853b81d3912"
     },
     "vendor/manifest.json": {
       "size": 554,
-      "sha256": "0364645e91c0637ede896b5d7f5b5a637b3624d3b2e7f1be934008496306b662"
+      "sha256": "276a9ff4fcf511a86468cced2c27192949536d21760c8084712f60520cdf7382"
     },
     "vendor/patch-notes.json": {
-      "size": 25649,
-      "sha256": "7fd5adfb1f2134a29db19877f2b8aa65f99f74a11edb86ce0026c6edcad12639"
+      "size": 25870,
+      "sha256": "024c85da57434d61ba7cf2209a809da42ab79c21d16d9a08e139ed9e9e0ad375"
     },
     "vendor/place-rewards.json": {
-      "size": 1765948,
-      "sha256": "9e234a2cd8ed11438e9e0fc11dd81d9e3de53ecb63ed835c9993bbe970047b22"
+      "size": 1897109,
+      "sha256": "2f480cbf68f3c78bdfb1a4d95b75b8ac5aa514db8aac99535810feb3498972e3"
     },
     "vendor/region-resources.json": {
-      "size": 1862,
-      "sha256": "d9fefbeae1fe8d59b4db90581ec1c7eb3e3360a7a8908d449814cc6f2aff3347"
+      "size": 2083,
+      "sha256": "8481d9032c7ea93aaa5eb21f247c0e7e73d339d88f55dc3063bb77cf0daf4fb5"
     },
     "vendor/update-art.json": {
-      "size": 5178,
-      "sha256": "afab898c9ddc5d55eb6976f10ce311605fc12128f215e7fff0b4ac52bfe10ca6"
+      "size": 5563,
+      "sha256": "c2339be499270186f5bfc77ee9369272c3dbeda5f8f40fe777cf5d2428caa25a"
     },
     "vendor/vendor-art.json": {
-      "size": 2813,
-      "sha256": "a69f103b7c813b3465c8cf9e46081a89d6faeb6f685c4d34596e0ceaa1d8f6a7"
+      "size": 3034,
+      "sha256": "f1b6e04b448ad3e7f7d909e2e469a566272519860f45ce126e0702931ee0e695"
     },
     "vendor/wiki-adversaries.json": {
       "size": 2392,
       "sha256": "017b24616904a7be7692e6190285e2fddd4217df0de278903228afbd35373069"
     },
     "vendor/wiki-baro.json": {
-      "size": 48857,
-      "sha256": "52e137517e99249c2ad9a013fa44c8f4d88834e1ddd0da51cfb3ec0dcfa6f478"
+      "size": 49795,
+      "sha256": "d5ab1da9591a8898c95799b89881be166b44d378153bfabd5c91df799f60f840"
     },
     "vendor/wiki-blueprints.json": {
-      "size": 536433,
-      "sha256": "d6acafe68febf8ae7417d2a6a82d7911dfe29ab4fa7ed976022cb64d951259c0"
+      "size": 540467,
+      "sha256": "2a48b48c4c8e5040c6d4f08fef92dea7d41efc6572d0771223f4358ac51fef71"
     },
     "vendor/wiki-circuit.json": {
       "size": 3146,
       "sha256": "64cac121af9a3c0dea85e7e24f23326b8cad8dbd8edd812fb77484bb4acbc9df"
     },
     "vendor/wiki-companions.json": {
-      "size": 1159,
-      "sha256": "0d8809c047382a8c2635b2bafe3e4470633ab33ebfee51293ca9bad74e66191d"
+      "size": 1179,
+      "sha256": "5aca03be2725464c3f20aef7d5d57cd458de195fa998ca724f403fbcedd52c3e"
     },
     "vendor/wiki-honoria-tags.json": {
       "size": 3559,
       "sha256": "82cd7d2007407c076f4efcb8b5bd784242408f4a8a4254484b72d8dcc8f22619"
     },
     "vendor/wiki-honorias.json": {
-      "size": 34766,
-      "sha256": "87d13f01027708b3de1ebbb147e39d429626182f1bbc03cc78bea7dd76c1ae9c"
+      "size": 38347,
+      "sha256": "d86cbbfb19a419202acf864987f7078fbaf87d32750560dbb5d7e7d87b06271d"
     },
     "vendor/wiki-incarnons.json": {
       "size": 15693,
       "sha256": "062c03c7f03e5c424c73520470b2d5495d2bd846be8f3b7651e2ae0c16731c74"
     },
     "vendor/wiki-nodes.json": {
-      "size": 78496,
-      "sha256": "1fdce8cfd1c4667ba43bb198368b4bea0767cbc27a0f15e3c1d3f566002f31cf"
+      "size": 83732,
+      "sha256": "6f494b1c3fa9897def10c3947c98a813eea5ac5cac7c279c012b916e2650c250"
     },
     "vendor/wiki-pages.json": {
-      "size": 253722,
-      "sha256": "88391be465cc5dd9ef5f616baa86c117da7bcc6099179af3057a704482632182"
+      "size": 258460,
+      "sha256": "ad3fb96d6637df634f3c022017ec062fee8038ef5ef0d7d8e3188918bc1c3060"
     },
     "vendor/wiki-relics.json": {
-      "size": 476618,
-      "sha256": "26da0c98d0f8a8b133f38e8580dcafcaa02206cde068e3a8c0cad8ee8db33b6c"
+      "size": 501028,
+      "sha256": "111d5a6a5ce37a5d9abcb722bca468ad88ae4826562e977ecd0fc50e2007d6e3"
     },
     "vendor/wiki-research.json": {
       "size": 68668,
       "sha256": "c12d1c6a1cd3e087974c4d1aacdfcda475f7d23ac1e6031761cb33c4bef99338"
     },
     "vendor/wiki-resources.json": {
-      "size": 171756,
-      "sha256": "98e7fbecf6baa78bfb12a36d9ecf95c6350653ae21521a326741c5c98055ffb0"
+      "size": 175698,
+      "sha256": "cdc61eb062c02527fa9cea9c516ca87cbde296414885b48ac0391a3c3ede643c"
     },
     "vendor/wiki-titles.json": {
-      "size": 36154,
-      "sha256": "c33021aa25857930ddf24c5f85bd7f23c42fcad21fc451a7185d50a701a1baff"
+      "size": 37306,
+      "sha256": "15ed95b09c6b16431177ebd1e4d3f425d9e5fae41cdb749afa52a98db8521e0a"
     },
     "vendor/wiki-traits.json": {
-      "size": 26643,
-      "sha256": "2cf9ced9e43c45f98ec2e0c3272de1ba1ce67bbc7b4d6e954a8e996bfc55da33"
+      "size": 26793,
+      "sha256": "5346ea9b490ad3f0488d96e11691794e79d435df5d8b63dc1ff0c9b6e6190618"
     },
     "vendor/wiki-vendors.json": {
-      "size": 456773,
-      "sha256": "dcaa938b6c714ddac67c9db3df93137684cf78c8843bda0e497f08ef736a33b6"
+      "size": 470571,
+      "sha256": "bff3c27e9a7de87a6e33e8e4da6d43cf65ff69ed1c4e13c8eadf4e49f23f1e6a"
     }
   }
 }

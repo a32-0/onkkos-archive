@@ -94,8 +94,8 @@ The term may be empty: filters alone list everything they hold, by name.
   new and the Star Chart do ;
   Vehicles holds Archwing, Necramech and Railjack; Other holds Ephemera,
   Honoria and the rest, Kitgun parts and Misc items among them.
-- The state comes from the profile, as the hero reads it; vaulted from the
-  relic and Prime data the catalog already holds.
+- The state comes from the profile, as the hero reads it; a relic is
+  vaulted when nothing drops it, and a Prime when all its relics are.
 - Copy lives in `src/content/search.ts`.
 
 ## Components

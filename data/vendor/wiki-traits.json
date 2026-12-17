@@ -454,6 +454,9 @@
    "Syndicate",
    "Red Veil"
   ],
+  "Rauta Prime": [
+   "Prime"
+  ],
   "Reconifex": [
    "Tenno"
   ],
@@ -802,6 +805,9 @@
   "Coda Tysis": [
    "Infested",
    "Technocyte Coda"
+  ],
+  "Corecracker": [
+   "Tenno"
   ],
   "Cyanex": [
    "Corpus",
@@ -1914,6 +1920,10 @@
   "Vitrica": [
    "Orokin"
   ],
+  "Vitrica Prime": [
+   "Orokin",
+   "Prime"
+  ],
   "Volnus": [
    "Tenno"
   ],
@@ -2171,6 +2181,9 @@
   ],
   "Vulklok": [
    "Grineer"
+  ],
+  "Arcata": [
+   "Tenno"
   ],
   "Rampart": [
    "Grineer"

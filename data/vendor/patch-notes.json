@@ -1,6 +1,13 @@
 {
- "refreshedAt": "2026-10-16T04:39:38.658Z",
+ "refreshedAt": "2026-12-16T03:49:17.356Z",
  "updates": [
+  {
+   "version": "45",
+   "name": "Tau",
+   "date": "2026-12-09",
+   "art": "https://www-static.warframe.com/uploads/427bea48e4cd4dd651c263fea3cc825d.png",
+   "url": "https://www.warframe.com/patch-notes/pc/45-0-0"
+  },
   {
    "version": "44.1",
    "name": "Iceblade of Narin: The Icebind",

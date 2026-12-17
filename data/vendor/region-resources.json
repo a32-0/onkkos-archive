@@ -121,6 +121,18 @@
    "Alloy Plate",
    "Voidgel Orb",
    "Entrati Lanthorn"
+  ],
+  "Fornax": [
+   "Chimeric Distillate",
+   "Chips",
+   "Hive-Drowned Core",
+   "Hydraulystic Fluid",
+   "Lastbloom Signet",
+   "Sentient Vitalizer",
+   "Universal Amniotika"
+  ],
+  "Perita": [
+   "Distilled Lashali"
   ]
  }
 }

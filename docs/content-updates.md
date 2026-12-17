@@ -35,7 +35,7 @@ None of the sources announces a patch:
   (`parent: "43.0"`), its date and a link to the notes. The update an item
   belongs to is read from that name: `releaseOfName()` in
   `src/domain/catalog/updates.ts` turns `Hotfix 43.5.4` into `43.5` and
-  `Update 44.0` into `44`. A few old entries carry no version (`Vanilla`,
+  `Update 44.0` or `Update 45` into `44` and `45`. A few old entries carry no version (`Vanilla`,
   `TBA`); they belong to no update.
 - **DE's patch notes** (`pnpm data:patch-notes`) list every mainline and update
   with its name and date, hotfixes left out. The list of updates is

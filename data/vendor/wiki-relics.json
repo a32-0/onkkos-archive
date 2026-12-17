@@ -782,6 +782,108 @@
     }
    ]
   },
+  "Axi A24 Relic": {
+   "drops": [
+    {
+     "item": "Bronco Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Yareli Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Vitrica Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Afentis Prime",
+     "part": "Barrel",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Daikyu Prime",
+     "part": "Upper Limb",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Alternox Prime",
+     "part": "Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Axi A25 Relic": {
+   "drops": [
+    {
+     "item": "Fang Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Corufell Prime",
+     "part": "Stock",
+     "rarity": "Common"
+    },
+    {
+     "item": "Venato Prime",
+     "part": "Handle",
+     "rarity": "Common"
+    },
+    {
+     "item": "Styanax Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Vadarya Prime",
+     "part": "Receiver",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Athodai Prime",
+     "part": "Barrel",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Axi A27 Relic": {
+   "drops": [
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Ember Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Hikou Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Mag Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Scindo Prime",
+     "part": "Handle",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Akjagara Prime",
+     "part": "Barrel",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Axi B1 Relic": {
    "drops": [
     {
@@ -1091,33 +1193,67 @@
   "Axi B10 Relic": {
    "drops": [
     {
+     "item": "Burston Prime",
+     "part": "Stock",
+     "rarity": "Common"
+    },
+    {
      "item": "Forma",
      "part": "Blueprint",
      "rarity": "Common"
     },
     {
      "item": "Nautilus Prime",
-     "part": "Blueprint",
+     "part": "Carapace",
      "rarity": "Common"
     },
     {
      "item": "Burston Prime",
-     "part": "Blueprint",
-     "rarity": "Common"
-    },
-    {
-     "item": "Sevagoth Prime",
-     "part": "Systems Blueprint",
+     "part": "Barrel",
      "rarity": "Uncommon"
     },
     {
-     "item": "Epitaph Prime",
-     "part": "Barrel",
+     "item": "Nami Skyla Prime",
+     "part": "Handle",
      "rarity": "Uncommon"
     },
     {
      "item": "Ballistica Prime",
      "part": "Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Axi B13 Relic": {
+   "drops": [
+    {
+     "item": "Vectis Prime",
+     "part": "Barrel",
+     "rarity": "Common"
+    },
+    {
+     "item": "Mesa Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Carrier Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Frost Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Boar Prime",
+     "part": "Stock",
      "rarity": "Rare"
     }
    ]
@@ -1530,6 +1666,74 @@
     }
    ]
   },
+  "Axi C13 Relic": {
+   "drops": [
+    {
+     "item": "Bronco Prime",
+     "part": "Barrel",
+     "rarity": "Common"
+    },
+    {
+     "item": "Sarofang Prime",
+     "part": "Handle",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Braton Prime",
+     "part": "Receiver",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Voruna Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Caliban Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Axi C14 Relic": {
+   "drops": [
+    {
+     "item": "Burston Prime",
+     "part": "Stock",
+     "rarity": "Common"
+    },
+    {
+     "item": "Daikyu Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Vadarya",
+     "part": "Stock",
+     "rarity": "Common"
+    },
+    {
+     "item": "Perigale Prime",
+     "part": "Receiver",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Citrine Prime",
+     "part": "Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Axi D1 Relic": {
    "drops": [
     {
@@ -1900,6 +2104,40 @@
     {
      "item": "Fulmin Prime",
      "part": "Receiver",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Axi F6 Relic": {
+   "drops": [
+    {
+     "item": "Bronco Prime",
+     "part": "Barrel",
+     "rarity": "Common"
+    },
+    {
+     "item": "Latron Prime",
+     "part": "Barrel",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Reaper Prime",
+     "part": "Blade",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Redeemer Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Frost Prime",
+     "part": "Blueprint",
      "rarity": "Rare"
     }
    ]
@@ -3196,6 +3434,74 @@
     }
    ]
   },
+  "Axi K13 Relic": {
+   "drops": [
+    {
+     "item": "Caliban Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Steflos Prime",
+     "part": "Receiver",
+     "rarity": "Common"
+    },
+    {
+     "item": "Styanax Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Kestrel Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Rauta Prime",
+     "part": "Stock",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Kompressa Prime",
+     "part": "Barrel",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Axi K14 Relic": {
+   "drops": [
+    {
+     "item": "Lex Prime",
+     "part": "Barrel",
+     "rarity": "Common"
+    },
+    {
+     "item": "Afentis Prime",
+     "part": "Handle",
+     "rarity": "Common"
+    },
+    {
+     "item": "Paris Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Kompressa Prime",
+     "part": "Receiver",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Gyre Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Kullervo Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Axi L1 Relic": {
    "drops": [
     {
@@ -4049,6 +4355,11 @@
   "Axi N14 Relic": {
    "drops": [
     {
+     "item": "Bronco Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
      "item": "Forma",
      "part": "Blueprint",
      "rarity": "Common"
@@ -4060,22 +4371,51 @@
     },
     {
      "item": "Bronco Prime",
-     "part": "Blueprint",
-     "rarity": "Common"
-    },
-    {
-     "item": "Ballistica Prime",
-     "part": "Upper Limb",
-     "rarity": "Uncommon"
-    },
-    {
-     "item": "Nautilus Prime",
-     "part": "Carapace",
+     "part": "Barrel",
      "rarity": "Uncommon"
     },
     {
      "item": "Nami Skyla Prime",
      "part": "Blade",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Nautilus Prime",
+     "part": "Cerebrum",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Axi N26 Relic": {
+   "drops": [
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Reaper Prime",
+     "part": "Handle",
+     "rarity": "Common"
+    },
+    {
+     "item": "Vasto Prime",
+     "part": "Receiver",
+     "rarity": "Common"
+    },
+    {
+     "item": "Scindo Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Volt Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Nyx Prime",
+     "part": "Neuroptics Blueprint",
      "rarity": "Rare"
     }
    ]
@@ -5538,6 +5878,40 @@
     {
      "item": "Steflos Prime",
      "part": "Barrel",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Axi S22 Relic": {
+   "drops": [
+    {
+     "item": "Frost Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Ash Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Nova Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Vasto Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Scindo Prime",
+     "part": "Blade",
      "rarity": "Rare"
     }
    ]
@@ -7136,6 +7510,40 @@
     {
      "item": "Alternox Prime",
      "part": "Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Lith A14 Relic": {
+   "drops": [
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Braton Prime",
+     "part": "Stock",
+     "rarity": "Common"
+    },
+    {
+     "item": "Orthos Prime",
+     "part": "Handle",
+     "rarity": "Common"
+    },
+    {
+     "item": "Athodai Prime",
+     "part": "Receiver",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Kullervo Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Alternox Prime",
+     "part": "Stock",
      "rarity": "Rare"
     }
    ]
@@ -8942,6 +9350,74 @@
     }
    ]
   },
+  "Lith G15 Relic": {
+   "drops": [
+    {
+     "item": "Lex Prime",
+     "part": "Receiver",
+     "rarity": "Common"
+    },
+    {
+     "item": "Fang Prime",
+     "part": "Blade",
+     "rarity": "Common"
+    },
+    {
+     "item": "Akbronco Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Paris Prime",
+     "part": "Grip",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Gyre Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Lith G16 Relic": {
+   "drops": [
+    {
+     "item": "Bronco Prime",
+     "part": "Receiver",
+     "rarity": "Common"
+    },
+    {
+     "item": "Rhino Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Sicarus Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Boltor Prime",
+     "part": "Receiver",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Glaive Prime",
+     "part": "Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Lith H1 Relic": {
    "drops": [
     {
@@ -10336,6 +10812,74 @@
     }
    ]
   },
+  "Lith M11 Relic": {
+   "drops": [
+    {
+     "item": "Wyrm Prime",
+     "part": "Cerebrum",
+     "rarity": "Common"
+    },
+    {
+     "item": "Bo Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Volt Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Akjagara Prime",
+     "part": "Link",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Mag Prime",
+     "part": "Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Lith M12 Relic": {
+   "drops": [
+    {
+     "item": "Mag Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Bo Prime",
+     "part": "Ornament",
+     "rarity": "Common"
+    },
+    {
+     "item": "Nyx Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Vectis Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Mesa Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Lith N1 Relic": {
    "drops": [
     {
@@ -10982,6 +11526,40 @@
     }
    ]
   },
+  "Lith N27 Relic": {
+   "drops": [
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Hikou Prime",
+     "part": "Stars",
+     "rarity": "Common"
+    },
+    {
+     "item": "Reaper Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Ash Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Dakra Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Nova Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Lith O1 Relic": {
    "drops": [
     {
@@ -11114,6 +11692,40 @@
     {
      "item": "Okina Prime",
      "part": "Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Lith O8 Relic": {
+   "drops": [
+    {
+     "item": "Latron Prime",
+     "part": "Receiver",
+     "rarity": "Common"
+    },
+    {
+     "item": "Redeemer Prime",
+     "part": "Blade",
+     "rarity": "Common"
+    },
+    {
+     "item": "Loki Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Mesa Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Odonata Prime",
+     "part": "Wings Blueprint",
      "rarity": "Rare"
     }
    ]
@@ -11424,6 +12036,40 @@
     }
    ]
   },
+  "Lith P10 Relic": {
+   "drops": [
+    {
+     "item": "Burston Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Caliban Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Daikyu Prime",
+     "part": "Lower Limb",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Yareli Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Perigale Prime",
+     "part": "Barrel",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Lith Q1 Relic": {
    "drops": [
     {
@@ -11691,6 +12337,40 @@
     },
     {
      "item": "Revenant Prime",
+     "part": "Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Lith R6 Relic": {
+   "drops": [
+    {
+     "item": "Styanax Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Perigale Prime",
+     "part": "Stock",
+     "rarity": "Common"
+    },
+    {
+     "item": "Kompressa Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Fang Prime",
+     "part": "Handle",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Rauta Prime",
      "part": "Blueprint",
      "rarity": "Rare"
     }
@@ -12345,33 +13025,33 @@
   "Lith S20 Relic": {
    "drops": [
     {
+     "item": "Ballistica Prime",
+     "part": "Lower Limb",
+     "rarity": "Common"
+    },
+    {
+     "item": "Bronco Prime",
+     "part": "Receiver",
+     "rarity": "Common"
+    },
+    {
      "item": "Forma",
      "part": "Blueprint",
      "rarity": "Common"
     },
     {
-     "item": "Ballistica Prime",
-     "part": "Receiver",
-     "rarity": "Common"
-    },
-    {
-     "item": "Burston Prime",
-     "part": "Receiver",
-     "rarity": "Common"
-    },
-    {
-     "item": "Bronco Prime",
+     "item": "Epitaph Prime",
      "part": "Barrel",
-     "rarity": "Uncommon"
-    },
-    {
-     "item": "Hydroid Prime",
-     "part": "Blueprint",
      "rarity": "Uncommon"
     },
     {
      "item": "Sevagoth Prime",
      "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Sevagoth Prime",
+     "part": "Chassis Blueprint",
      "rarity": "Rare"
     }
    ]
@@ -13222,6 +13902,74 @@
     {
      "item": "Voruna Prime",
      "part": "Systems Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Lith V12 Relic": {
+   "drops": [
+    {
+     "item": "Bronco Prime",
+     "part": "Receiver",
+     "rarity": "Common"
+    },
+    {
+     "item": "Paris Prime",
+     "part": "String",
+     "rarity": "Common"
+    },
+    {
+     "item": "Braton Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Vadarya Prime",
+     "part": "Barrel",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Steflos Prime",
+     "part": "Stock",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Voruna Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Lith V20 Relic": {
+   "drops": [
+    {
+     "item": "Volt Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Latron Prime",
+     "part": "Stock",
+     "rarity": "Common"
+    },
+    {
+     "item": "Mag Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Wyrm Prime",
+     "part": "Systems",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Vectis Prime",
+     "part": "Receiver",
      "rarity": "Rare"
     }
    ]
@@ -14314,6 +15062,40 @@
     }
    ]
   },
+  "Meso B14 Relic": {
+   "drops": [
+    {
+     "item": "Ankyros Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Akbronco Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Rhino Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Glaive Prime",
+     "part": "Disc",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Boltor Prime",
+     "part": "Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Meso C1 Relic": {
    "drops": [
     {
@@ -14688,6 +15470,40 @@
     }
    ]
   },
+  "Meso C16 Relic": {
+   "drops": [
+    {
+     "item": "Odonata Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Ember Prime",
+     "part": "Chassis",
+     "rarity": "Common"
+    },
+    {
+     "item": "Boar Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Ash Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Carrier Prime",
+     "part": "Cerebrum",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Meso D1 Relic": {
    "drops": [
     {
@@ -14994,6 +15810,40 @@
     }
    ]
   },
+  "Meso D10 Relic": {
+   "drops": [
+    {
+     "item": "Gyre Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Perigale Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Voruna Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Sarofang Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Daikyu Prime",
+     "part": "Grip",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Meso E1 Relic": {
    "drops": [
     {
@@ -15240,28 +16090,62 @@
      "rarity": "Common"
     },
     {
+     "item": "Nami Skyla Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
      "item": "Sevagoth Prime",
      "part": "Neuroptics Blueprint",
      "rarity": "Common"
     },
     {
-     "item": "Bronco Prime",
-     "part": "Receiver",
-     "rarity": "Common"
-    },
-    {
      "item": "Hydroid Prime",
-     "part": "Neuroptics Blueprint",
+     "part": "Blueprint",
      "rarity": "Uncommon"
     },
     {
-     "item": "Ballistica Prime",
-     "part": "Lower Limb",
+     "item": "Nautilus Prime",
+     "part": "Systems",
      "rarity": "Uncommon"
     },
     {
      "item": "Epitaph Prime",
      "part": "Receiver",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Meso E9 Relic": {
+   "drops": [
+    {
+     "item": "Carrier Prime",
+     "part": "Carapace",
+     "rarity": "Common"
+    },
+    {
+     "item": "Akjagara Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Nyx Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Bo Prime",
+     "part": "Handle",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Ember Prime",
+     "part": "Blueprint",
      "rarity": "Rare"
     }
    ]
@@ -18870,6 +19754,108 @@
     }
    ]
   },
+  "Meso S16 Relic": {
+   "drops": [
+    {
+     "item": "Alternox Prime",
+     "part": "Receiver",
+     "rarity": "Common"
+    },
+    {
+     "item": "Corufell Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Bronco Prime",
+     "part": "Barrel",
+     "rarity": "Common"
+    },
+    {
+     "item": "Venato Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Kullervo Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Steflos Prime",
+     "part": "Barrel",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Meso S23 Relic": {
+   "drops": [
+    {
+     "item": "Carrier Prime",
+     "part": "Systems",
+     "rarity": "Common"
+    },
+    {
+     "item": "Nova Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Hikou Prime",
+     "part": "Pouch",
+     "rarity": "Common"
+    },
+    {
+     "item": "Boar Prime",
+     "part": "Barrel",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Soma Prime",
+     "part": "Stock",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Meso S24 Relic": {
+   "drops": [
+    {
+     "item": "Bronco Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Boltor Prime",
+     "part": "Barrel",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Ankyros Prime",
+     "part": "Blade",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Rhino Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Sicarus Prime",
+     "part": "Receiver",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Meso T1 Relic": {
    "drops": [
     {
@@ -19716,6 +20702,142 @@
     {
      "item": "Voruna Prime",
      "part": "Systems Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Meso V18 Relic": {
+   "drops": [
+    {
+     "item": "Athodai Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Rauta Prime",
+     "part": "Barrel",
+     "rarity": "Common"
+    },
+    {
+     "item": "Burston Prime",
+     "part": "Receiver",
+     "rarity": "Common"
+    },
+    {
+     "item": "Caliban Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Orthos Prime",
+     "part": "Blade",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Vadarya Prime",
+     "part": "Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Meso V19 Relic": {
+   "drops": [
+    {
+     "item": "Dakra Prime",
+     "part": "Handle",
+     "rarity": "Common"
+    },
+    {
+     "item": "Soma Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Wyrm Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Vectis Prime",
+     "part": "Stock",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Volt Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Meso V20 Relic": {
+   "drops": [
+    {
+     "item": "Vadarya Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Kestrel Prime",
+     "part": "Blade",
+     "rarity": "Common"
+    },
+    {
+     "item": "Paris Prime",
+     "part": "Upper Limb",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Kompressa Prime",
+     "part": "Receiver",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Vitrica Prime",
+     "part": "Handle",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Meso V21 Relic": {
+   "drops": [
+    {
+     "item": "Lex Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Kestrel Prime",
+     "part": "Blade",
+     "rarity": "Common"
+    },
+    {
+     "item": "Paris Prime",
+     "part": "Upper Limb",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Kompressa Prime",
+     "part": "Receiver",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Vitrica Prime",
+     "part": "Handle",
      "rarity": "Rare"
     }
    ]
@@ -20740,6 +21862,74 @@
     }
    ]
   },
+  "Neo A17 Relic": {
+   "drops": [
+    {
+     "item": "Daikyu Prime",
+     "part": "String",
+     "rarity": "Common"
+    },
+    {
+     "item": "Kullervo Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Sarofang Prime",
+     "part": "Handle",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Alternox Prime",
+     "part": "Barrel",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Afentis Prime",
+     "part": "Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Neo A26 Relic": {
+   "drops": [
+    {
+     "item": "Loki Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Boar Prime",
+     "part": "Receiver",
+     "rarity": "Common"
+    },
+    {
+     "item": "Frost Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Soma Prime",
+     "part": "Receiver",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Ash Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Neo B1 Relic": {
    "drops": [
     {
@@ -21420,6 +22610,40 @@
     }
    ]
   },
+  "Neo C12 Relic": {
+   "drops": [
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Lex Prime",
+     "part": "Receiver",
+     "rarity": "Common"
+    },
+    {
+     "item": "Burston Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Gyre Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Vitrica Prime",
+     "part": "Blade",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Caliban Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Rare"
+    }
+   ]
+  },
   "Neo D1 Relic": {
    "drops": [
     {
@@ -21756,6 +22980,40 @@
     {
      "item": "Daikyu Prime",
      "part": "Grip",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Neo D11 Relic": {
+   "drops": [
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Vasto Prime",
+     "part": "Barrel",
+     "rarity": "Common"
+    },
+    {
+     "item": "Nova Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Akjagara Prime",
+     "part": "Receiver",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Loki Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Dakra Prime",
+     "part": "Blade",
      "rarity": "Rare"
     }
    ]
@@ -22477,28 +23735,28 @@
   "Neo H5 Relic": {
    "drops": [
     {
+     "item": "Burston Prime",
+     "part": "Receiver",
+     "rarity": "Common"
+    },
+    {
+     "item": "Epitaph Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
      "item": "Forma",
      "part": "Blueprint",
      "rarity": "Common"
     },
     {
-     "item": "Burston Prime",
-     "part": "Stock",
-     "rarity": "Common"
-    },
-    {
-     "item": "Nami Skyla Prime",
-     "part": "Handle",
-     "rarity": "Common"
-    },
-    {
-     "item": "Nautilus Prime",
-     "part": "Systems",
+     "item": "Ballistica Prime",
+     "part": "String",
      "rarity": "Uncommon"
     },
     {
-     "item": "Sevagoth Prime",
-     "part": "Chassis Blueprint",
+     "item": "Ballistica Prime",
+     "part": "Upper Limb",
      "rarity": "Uncommon"
     },
     {
@@ -23082,6 +24340,40 @@
     {
      "item": "Larkspur Prime",
      "part": "Barrel",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Neo L9 Relic": {
+   "drops": [
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Soma Prime",
+     "part": "Barrel",
+     "rarity": "Common"
+    },
+    {
+     "item": "Wyrm Prime",
+     "part": "Carapace",
+     "rarity": "Common"
+    },
+    {
+     "item": "Mesa Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Odonata Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Loki Prime",
+     "part": "Systems Blueprint",
      "rarity": "Rare"
     }
    ]
@@ -24109,33 +25401,33 @@
   "Neo N25 Relic": {
    "drops": [
     {
+     "item": "Burston Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
      "item": "Forma",
      "part": "Blueprint",
      "rarity": "Common"
     },
     {
-     "item": "Epitaph Prime",
-     "part": "Blueprint",
+     "item": "Sevagoth Prime",
+     "part": "Systems Blueprint",
      "rarity": "Common"
     },
     {
      "item": "Ballistica Prime",
-     "part": "String",
-     "rarity": "Common"
-    },
-    {
-     "item": "Burston Prime",
-     "part": "Barrel",
+     "part": "Receiver",
      "rarity": "Uncommon"
     },
     {
-     "item": "Nami Skyla Prime",
-     "part": "Blueprint",
+     "item": "Hydroid Prime",
+     "part": "Neuroptics Blueprint",
      "rarity": "Uncommon"
     },
     {
      "item": "Nautilus Prime",
-     "part": "Cerebrum",
+     "part": "Blueprint",
      "rarity": "Rare"
     }
    ]
@@ -24850,6 +26142,108 @@
     {
      "item": "Redeemer Prime",
      "part": "Handle",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Neo R6 Relic": {
+   "drops": [
+    {
+     "item": "Burston Prime",
+     "part": "Barrel",
+     "rarity": "Common"
+    },
+    {
+     "item": "Paris Prime",
+     "part": "Lower Limb",
+     "rarity": "Common"
+    },
+    {
+     "item": "Citrine Prime",
+     "part": "Chassis Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Voruna Prime",
+     "part": "Neuroptics Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Akbronco Prime",
+     "part": "Link",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Rauta Prime",
+     "part": "Receiver",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Neo R7 Relic": {
+   "drops": [
+    {
+     "item": "Odonata Prime",
+     "part": "Harness Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Nyx Prime",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Common"
+    },
+    {
+     "item": "Ember Prime",
+     "part": "Systems Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Latron Prime",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Redeemer Prime",
+     "part": "Handle",
+     "rarity": "Rare"
+    }
+   ]
+  },
+  "Neo R8 Relic": {
+   "drops": [
+    {
+     "item": "Sicarus Prime",
+     "part": "Barrel",
+     "rarity": "Common"
+    },
+    {
+     "item": "Ankyros Prime",
+     "part": "Gauntlet",
+     "rarity": "Common"
+    },
+    {
+     "item": "Boltor Prime",
+     "part": "Stock",
+     "rarity": "Common"
+    },
+    {
+     "item": "Glaive Prime",
+     "part": "Blade",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Forma",
+     "part": "Blueprint",
+     "rarity": "Uncommon"
+    },
+    {
+     "item": "Rhino Prime",
+     "part": "Blueprint",
      "rarity": "Rare"
     }
    ]

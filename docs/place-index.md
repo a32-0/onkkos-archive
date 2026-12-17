@@ -115,16 +115,20 @@ system field. `data/systems.yaml` is therefore hand-written:
   chart right after the planet it sits `after` in `grafo.yaml`, and the Dojo
   last. A test holds the order.
 - Every place is spelled as `grafo.yaml` spells it, so reach can measure it.
-  The sources spell two of them otherwise, and `aliases` reads those under the
-  same name: the drop tables' `Dark Refractory, Deimos` and the wiki's
-  `Zariman Ten Zero`. The aliases are applied as the files are read, so nothing
+  The sources spell three of them otherwise, and `aliases` reads those under the
+  same name: the drop tables' `Dark Refractory, Deimos` and `Eris Mortem`, and
+  the wiki's `Zariman Ten Zero`. The aliases are applied as the files are read, so nothing
   downstream sees the other spelling.
 - Dark Refractory is a peer of Duviri and Höllvania, not a child of Deimos.
   The item-level drop string suggests a sub-area, but DE's own mission table
   lists it as a top-level key with four nodes, and in game it is reached from
   the Orbiter rather than from Deimos.
-- Tau is carried as announced, with `released: false` and no places, because
-  it has no nodes and no items.
+- Tau holds Fornax and Perita since Update 45. Both open with the quest Tau,
+  which the map does not read, so they sit after Sedna, as the Dark Refractory
+  does.
+- Eris is renamed Eris Mortem in the game once Prologue to Tau is completed, its
+  nodes unchanged, and the drop tables spell it so for everyone. The app keeps
+  "Eris": the new name gives away the quest to a player coming back.
 
 ## What a hub hands out
 

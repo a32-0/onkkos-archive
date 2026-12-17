@@ -11,6 +11,7 @@ const WIKI_API = "https://wiki.warframe.com/api.php";
 const STANDING = "Standing";
 const STOCK = "Stock (";
 const PAGES = ["Credits"];
+const STEEL_ESSENCE = "Steel Essence";
 const ROTATION_SPLIT = /,\s*Rotation\s+/;
 const NOT_A_SOURCE = /\/|\bBounty\b| Relic(\s*\(|$)/;
 
@@ -46,6 +47,15 @@ function sourceNames() {
     }
   }
   return [...names].filter((name) => !name.includes(", "));
+}
+
+function steelPathFoes() {
+  const { categories } = JSON.parse(readFileSync(path.join(OUT, "items.json"), "utf8"));
+  const essence = Object.values(categories)
+    .flat()
+    .find((item) => item.name === STEEL_ESSENCE);
+  if (!essence?.drops?.length) throw new Error(`no drop of ${STEEL_ESSENCE} in items.json`);
+  return new Set(essence.drops.filter((drop) => drop.chance === 100).map((drop) => drop.location));
 }
 
 function baseOf(name) {
@@ -289,6 +299,8 @@ async function sources() {
   const missing = [...out].filter(([name, one]) => one.art === null && WIKI_ART[name]);
   const chosen = await wikiArt(missing.map(([name]) => name));
   for (const [name, one] of missing) one.art = chosen.get(name);
+  const steel = steelPathFoes();
+  for (const [name, one] of out) if (one.kind === "enemy" && steel.has(name)) one.steelPath = true;
   const sorted = Object.fromEntries([...out].sort(([a], [b]) => a.localeCompare(b)));
   writeFileSync(
     path.join(OUT, "drop-sources.json"),

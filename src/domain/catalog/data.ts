@@ -14,6 +14,7 @@ export interface Opening {
 export interface DropSource {
   kind: "enemy" | "activity" | "object";
   art: string | null;
+  steelPath?: boolean;
 }
 
 export interface CatalogData {

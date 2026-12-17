@@ -105,7 +105,7 @@ the top, as `662:5177` draws it:
    system, 11 px for an update's name); at the floor it takes a second
    line, and past that ends in an ellipsis; the card never grows.
 4. The **place** (`Place overview`, `656:211`), on the page and not on a
-   card: its sphere in its colour inside a ring that fills counter-clockwise from
+   card: its sphere in its colour, 140 px, inside a 172 px ring with a 5 px edge that fills counter-clockwise from
    the top with the share of its readable items mastered; under it "{n}/{m}" in
    the display face and "Items mastered". The place counts items alone: a place is
    mastered by its items, never by its nodes, which the game already shows. While
@@ -210,7 +210,8 @@ its places are mastered, "{n}/{m} Mastered", counting the places that hold an
 item, or the Mastered tag when all are, **Start here** on the system that holds
 it, and the system on view highlighted. Only the systems with a place in reach
 are listed, then a More line, "2 more systems open as you go further." (BR-60).
-Tau reads "Soon™", cannot be chosen, and shows disabled, dimmed. Choosing a
+Tau is listed like the rest once it is in reach. A system not in the game yet
+reads "Soon™", cannot be chosen, and shows disabled, dimmed. Choosing a
 system returns to the place list, now listing that system's places.
 
 ## States
@@ -281,7 +282,7 @@ the sides, with `space-6` between the orb and the text.
 4. Start here sits on exactly one place, and on its system; Skip and the
    first Star Chart tab land there.
 5. The Star Chart tab reopens the last place viewed.
-6. Tau cannot be opened.
+6. Tau opens on Fornax and Perita, and is listed once Sedna is reached.
 7. With the Ordis fixture, the place list holds the places up to the frontier
    and the ones off the chart after them, then the beyond-reach state; the system
    list holds the systems with a place in reach; a category's page holds only

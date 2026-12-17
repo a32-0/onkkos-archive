@@ -154,9 +154,9 @@ describe("reach on the map (BR-59 to BR-62)", () => {
     expect(row?.listed && row.onView).toBe(true);
   });
 
-  it("lists the systems in reach, Tau as Soon™, and counts the rest", () => {
+  it("lists the systems in reach, and counts the rest, Tau among them", () => {
     const view = viewOf(ordis, "origin", "Earth", null);
-    expect(view.systems.find((one) => one.id === "tau")?.soon).toBe("Soon™");
+    expect(view.systems.some((one) => one.id === "tau")).toBe(false);
     expect(view.systems.length).toBeLessThan(systems.length);
     expect(view.moreSystems?.line).toMatch(/^(It opens|They open) as you go further\.$/);
   });
@@ -167,6 +167,7 @@ describe("reach on the map (BR-59 to BR-62)", () => {
     expect(origin.rows.every((row) => row.listed && row.gap === undefined)).toBe(true);
     expect(origin.more).toBeNull();
     expect(view.moreSystems).toBeNull();
+    expect(view.systems.find((one) => one.id === "tau")?.soon).toBeUndefined();
     expect(tilesOf(view).every((tile) => !tile.beyond)).toBe(true);
   });
 });

@@ -11,6 +11,7 @@ import { TopBar } from "@/ui/TopBar/TopBar";
 
 import { BackLink, Visit } from "./history";
 import { Link } from "./Link";
+import { News } from "./News";
 import { ReadToast } from "./ReadToast";
 import styles from "./Shell.module.css";
 import { tabItems, type ShellTab } from "./tabs";
@@ -20,6 +21,7 @@ import type { ShellChrome } from "./voice";
 export interface ShellBar {
   title: string;
   back: string;
+  heading?: boolean;
 }
 
 function tourSteps(tab: ShellTab | null): TourStep[] {
@@ -66,7 +68,15 @@ export function Shell({
             }
           />
         )}
-        {bar && <TopBar title={bar.title} back={bar.back} backLabel={SHELL.back} link={BackLink} />}
+        {bar && (
+          <TopBar
+            title={bar.title}
+            back={bar.back}
+            backLabel={SHELL.back}
+            heading={bar.heading}
+            link={BackLink}
+          />
+        )}
         <ReadToast player={player} />
       </div>
       <main className={styles.main}>{children}</main>
@@ -76,6 +86,7 @@ export function Shell({
         </div>
       )}
       {chrome.tour && tabs && !bar && <Tour steps={tourSteps(tab)} end={chrome.endTour} />}
+      {chrome.news && tabs && !bar && <News end={chrome.endNews} />}
     </div>
   );
 }

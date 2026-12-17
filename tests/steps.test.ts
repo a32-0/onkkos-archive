@@ -55,7 +55,8 @@ const SCENARIOS: [string, string[]][] = [
   ["Tenet Tetra", ["Prerequisites", "How to get", "Components"]],
   ["Prisma Gorgon", ["Prerequisites", "How to get", "Components"]],
   ["Gyre Prime", ["Prerequisites", "Blueprints", "Components"]],
-  ["Ember Prime", ["Prerequisites", "How to get", "Blueprints", "Components"]],
+  ["Ember Prime", ["Prerequisites", "Blueprints", "Components"]],
+  ["Saryn Prime", ["Prerequisites", "How to get", "Blueprints", "Components"]],
   ["Ivara Prime", ["Prerequisites", "How to get", "Blueprints", "Components"]],
   ["Chesa Kubrow", ["Prerequisites", "How to get", "Components"]],
   ["Adarza Kavat", ["Prerequisites", "How to get", "Components"]],
@@ -76,7 +77,7 @@ describe("Step by step draws each scenario as its frame does (spec 10)", () => {
     const rows = blueprints?.cards[0]?.groups[0]?.rows ?? [];
     expect(rows.map((row) => row.title)).toEqual(["Blueprint", "Chassis", "Neuroptics", "Systems"]);
     expect(rows.every((row) => typeof row.art === "string")).toBe(true);
-    expect(rows[0]?.detail).toBe("It drops at rotation C, 7.5% a run, so about 1 in 13 runs.");
+    expect(rows[0]?.detail).toBe("It drops at rotation C, 6.82% a run, so about 1 in 15 runs.");
   });
 
   it("gives Ash one card per part, each under its header, best odds first (BR-25)", () => {
@@ -423,13 +424,13 @@ describe("a collection item reads like an item (spec 10, BR-72)", () => {
   });
 
   it("gives a relic one node a row, its rotations joined", () => {
-    const how = rowsIn(collectiblePlanOf("Axi A21 Relic"), "how");
+    const how = rowsIn(collectiblePlanOf("Axi A24 Relic"), "how");
     expect(how[0]?.title).toEqual({ say: "playTitle", node: "Cerberus" });
     expect(
       how.every((row) => row.title.say !== "playTitle" || !row.title.node.includes(", ")),
     ).toBe(true);
     expect(how[0]?.detail).toEqual([
-      { say: "odds", rotation: "B–C", stage: null, chance: 14.29, runs: 7, unit: "run" },
+      { say: "odds", rotation: "B–C", stage: null, chance: 12.5, runs: 8, unit: "run" },
     ]);
   });
 
@@ -481,11 +482,85 @@ describe("a collection item reads like an item (spec 10, BR-72)", () => {
     );
   });
 
-  it("answers the endgame items no drop table lists", () => {
+  it("reads a relic as vaulted when nothing drops it, whatever its flag says", () => {
+    expect(data.relics.get("Axi A21 Relic")?.vaulted).toBe(true);
+    expect(rowsIn(collectiblePlanOf("Axi A21 Relic"), "how")[0]?.title.say).toBe(
+      "tradePlayerTitle",
+    );
+    expect(data.relics.get("Axi A24 Relic")?.vaulted).toBe(false);
+  });
+
+  it("sends each part of Brysko to the hub whose bounties drop it", () => {
+    const plan = planOf("Brysko");
+    const played = (part: string) =>
+      rowsIn(plan, `part:${part}`).flatMap((one) =>
+        one.title.say === "bountyTitle" ? [one.title.tier] : [],
+      );
+    expect(played("Systems")[0]).toMatch(/^Manifold 90-BF Bounty, Tier [34]$/);
+    expect(played("Chassis")[0]).toMatch(/^Elder Rustgarden Bounty, Tier [34]$/);
+    expect(played("Neuroptics")[0]).toMatch(/^Lastbloom Lounge Bounty, Tier [34]$/);
+  });
+
+  const sellers = (plan: StepPlan, id: string) =>
+    rowsIn(plan, id).flatMap((one) =>
+      one.title.say === "vendorTitle" ? [{ title: one.title, detail: one.detail[0] }] : [],
+    );
+
+  it("says who sells Update 45's things, read from the wiki's pages", () => {
+    for (const name of ["Meso C16 Relic", "Arcane Excision", "Aya"]) {
+      expect(sellers(collectiblePlanOf(name), "how"), name).toMatchObject([
+        { title: { vendor: "Catulast" }, detail: { place: "Perita", quest: "Tau" } },
+      ]);
+    }
+    expect(sellers(collectiblePlanOf("Arcane Transposition"), "how")).toMatchObject([
+      { title: { vendor: "Helamek" }, detail: { place: "Fornax", cost: 5000 } },
+    ]);
+    expect(sellers(planOf("Brysko"), "part:Systems")).toMatchObject([
+      { title: { vendor: "Takkatamma" }, detail: { cost: 20000, rank: "Feature" } },
+    ]);
+  });
+
+  it("names who sells an Honoria from its own text, not from its currency", () => {
+    const title = (name: string) => rowsIn(collectiblePlanOf(name), "how")[0]?.title;
+    expect(title("Larynde's Front Row Honoria")).toMatchObject({ vendor: "Takkatamma" });
+    expect(title("Defender Of The Earth Honoria")).toMatchObject({ vendor: "New Loka" });
+  });
+
+  it("says which enemies and bounties need the Steel Path", () => {
+    for (const name of ["Arcane Barricade", "Primary Merciless"]) {
+      const plan = collectiblePlanOf(name);
+      expect(rowsIn(plan, "prerequisites").map((one) => one.id)).toContain("unlock:The Steel Path");
+      for (const one of rowsIn(plan, "how")) {
+        expect(one.detail).toContainEqual({ say: "steelPathDetail" });
+      }
+    }
+    const bounty = rowsIn(collectiblePlanOf("Arcane Transposition"), "how")[0];
+    expect(bounty?.title).toMatchObject({ tier: "Fornax Bounty (Steel Path)" });
+  });
+
+  it("holds none of the ten Prime Legends as vaulted", () => {
+    for (const name of "Ash Ember Frost Loki Mag Mesa Nova Nyx Rhino Volt".split(" ")) {
+      const plan = planOf(`${name} Prime`);
+      const says = plan.sections.flatMap((one) =>
+        one.groups.flatMap((group) => group.rows.map((entry) => entry.title.say)),
+      );
+      expect(says, name).not.toContain("vaultedTitle");
+    }
+  });
+
+  it("reads an enemy whose name starts like a vendor's as an enemy", () => {
+    const how = rowsIn(collectiblePlanOf("Arcane Barricade"), "how");
+    expect(how[0]?.title).toEqual({ say: "defeatTitle", source: "Hokra-Ruuv (Level 0 - 100)" });
+  });
+
+  it("answers the endgame items from the drop tables and the curated sources", () => {
     const first = (name: string) => rowsIn(collectiblePlanOf(name), "how")[0]?.title.say;
     expect(first("Legendary Core")).toBe("weeklyTitle");
-    expect(first("Azure Archon Shard")).toBe("weeklyTitle");
-    expect(first("Tauforged Violet Archon Shard")).toBe("weeklyTitle");
+    for (const name of ["Azure Archon Shard", "Tauforged Violet Archon Shard"]) {
+      const says = rowsIn(collectiblePlanOf(name), "how").map((one) => one.title.say);
+      expect(says, name).toContain("playTitle");
+      expect(says, name).toContain("weeklyTitle");
+    }
     expect(first("Primed Flow")).toBe("baroTitle");
     expect(first("Primed Vigor")).toBe("tributeTitle");
     expect(first("Deconstructor")).toBe("bundledTitle");
