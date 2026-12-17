@@ -317,6 +317,27 @@ installer is not signed (spec 13), so SmartScreen shows "Windows protected
 your PC" on the first run: **More info**, then **Run anyway**. Windows
 remembers the choice for that file.
 
+#### Smart App Control
+
+Some Windows 11 machines have Smart App Control on (Windows Security, App &
+browser control). It is stricter than SmartScreen: a program Microsoft's
+cloud does not know is blocked unless it carries a valid signature, with no
+**Run anyway**
+([Microsoft's FAQ](https://support.microsoft.com/en-us/windows/smart-app-control-frequently-asked-questions-285ea03d-fa88-4d56-882e-6698afdb7003),
+read on 2026-12-17). It blocked the GitHub installer on a player's machine,
+where the Store edition installed normally.
+
+- The player's way in is the Store edition, which Microsoft signs. The README
+  and the release notes say so beside the installer.
+- With Smart App Control turned off, the installer runs (checked on a player's
+  machine). The README and the release notes name it second, after the Store, with
+  its risk: it protects the whole machine, and it cannot except one app. Microsoft's FAQ says recent Windows updates let it
+  be turned on again without reinstalling Windows.
+- An unsigned file starts with no reputation at each version, so this does not
+  fade with time. Only a signature from a certificate authority Windows trusts
+  would change it, and Smart App Control checks every program and library
+  it runs, not the installer alone.
+
 ### The Microsoft Store package
 
 The app's listing is

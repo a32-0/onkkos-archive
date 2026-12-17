@@ -64,10 +64,12 @@ like the app, and an update installs silently, with no window.
 The installer and the AppImage are not signed. A
 signature would prove who published a package and that nobody changed it
 since; without one, Windows shows SmartScreen's warning on the first run, and
-the README says what to press. What stands in its place: each package is
-built by the release workflow from the public source, which anyone can build
-themselves, and reaches the player only from the repository's GitHub
-Releases, over HTTPS.
+the README says what to press. Windows 11's Smart App Control, where it is
+on, can block the installer outright, and the README sends that player to the
+Store. What stands in a signature's place: each package is built by the
+release workflow from the public source, which anyone can build themselves,
+and reaches the player only from the repository's GitHub Releases, over
+HTTPS.
 
 The Microsoft Store package is signed by Microsoft when it passes certification,
 so it shows no warning. It is the same program: the release workflow builds it

@@ -4,7 +4,10 @@
 
 <p align="center">
 <a href="https://apps.microsoft.com/detail/9NVJBJD22L6D?referrer=appbadge&mode=full" target="_blank"  rel="noopener noreferrer">
-	<img src="https://get.microsoft.com/images/en-us%20light.svg" alt="Download from the Microsoft Store" width="200"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg">
+    <img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Download from the Microsoft Store" width="200">
+  </picture>
 </a>
 </p>
 
@@ -20,12 +23,12 @@
 profile and tells you what came out while you were away that you don't have
 yet, and how to get the next thing you want, step by step.</h3>
 
-| Where                    | How                                                                                                                                                                                                                                               |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Your browser**         | Try the [demo](https://onkkos-archive.vercel.app) with two sample players. Nothing to install. To see your own account, use the app.                                                                                                              |
-| **Windows 10 or 11**     | Get it from the [Microsoft Store](https://apps.microsoft.com/detail/9NVJBJD22L6D).                                                                                                                                                                |
-| **Windows, from GitHub** | Download `onkkos-archive-{version}-setup.exe` and run it. It installs for your user only, with no admin rights. The installer isn't signed, so the first time Windows says "Windows protected your PC", click **More info**, then **Run anyway**. |
-| **Linux**                | Download `onkkos-archive-{version}.AppImage`, make it executable (`chmod +x`) and open it.                                                                                                                                                        |
+| Where                    | How                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Your browser**         | Try the [demo](https://onkkos-archive.vercel.app) with two sample players. Nothing to install. To see your own account, use the app.                                                                                                                                                                                                                                                             |
+| **Windows 10 or 11**     | Get it from the [Microsoft Store](https://apps.microsoft.com/detail/9NVJBJD22L6D). Microsoft signs it, so Windows installs it without a warning.                                                                                                                                                                                                                                                 |
+| **Windows, from GitHub** | Download `onkkos-archive-{version}-setup.exe` and run it. It installs for your user only, with no admin rights. The installer isn't signed, so the first time Windows says "Windows protected your PC", click **More info**, then **Run anyway**. If Smart App Control blocks it, use the Store, or turn it off in Windows Security at your own risk: your whole computer loses that protection. |
+| **Linux**                | Download `onkkos-archive-{version}.AppImage`, make it executable (`chmod +x`) and open it.                                                                                                                                                                                                                                                                                                       |
 
 <p align="center">
   <img src="docs/readme/what-it-does.png" alt="What it does" width="100%">

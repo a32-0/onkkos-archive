@@ -313,19 +313,20 @@ Check every month or two, and after each mainline.
 
 ## When something goes wrong
 
-| What you see                                    | What to do                                                                                             |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `format:check` fails on GitHub                  | Run `pnpm format`, commit what it changed and push again                                               |
-| A check fails on GitHub but not on your machine | Run `pnpm install --frozen-lockfile`; the lockfile may be stale                                        |
-| `pnpm content:update` stops on a source         | That site is down. Wait and run it again; nothing was changed                                          |
-| The manifest test fails                         | Run `pnpm data:manifest` after changing anything in `data/`                                            |
-| The `data` workflow fails                       | A released app cannot read the new data. Raise the schema ([above](#when-the-data-changes-shape))      |
-| `app.log` says "cannot read the new set"        | The app kept its data. Check that `data/manifest.json`'s schema was raised                             |
-| A function is over the weight limit             | See [`development.md`](development.md#the-weight-of-a-function)                                        |
-| Electron starts as plain Node                   | Your shell sets `ELECTRON_RUN_AS_NODE`; clear it ([`desktop.md`](desktop.md#running-it-from-the-tree)) |
-| The app says DE isn't answering, for a while    | DE refused reads and the app waits thirty minutes. It recovers alone ([`api.md`](api.md#the-locks))    |
-| Windows warns about the installer               | Expected: the installer isn't signed. The README tells players what to click                           |
-| A player reports a problem you can't reproduce  | Ask for their `app.log` (below)                                                                        |
+| What you see                                    | What to do                                                                                                                                                                                                                                                |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `format:check` fails on GitHub                  | Run `pnpm format`, commit what it changed and push again                                                                                                                                                                                                  |
+| A check fails on GitHub but not on your machine | Run `pnpm install --frozen-lockfile`; the lockfile may be stale                                                                                                                                                                                           |
+| `pnpm content:update` stops on a source         | That site is down. Wait and run it again; nothing was changed                                                                                                                                                                                             |
+| The manifest test fails                         | Run `pnpm data:manifest` after changing anything in `data/`                                                                                                                                                                                               |
+| The `data` workflow fails                       | A released app cannot read the new data. Raise the schema ([above](#when-the-data-changes-shape))                                                                                                                                                         |
+| `app.log` says "cannot read the new set"        | The app kept its data. Check that `data/manifest.json`'s schema was raised                                                                                                                                                                                |
+| A function is over the weight limit             | See [`development.md`](development.md#the-weight-of-a-function)                                                                                                                                                                                           |
+| Electron starts as plain Node                   | Your shell sets `ELECTRON_RUN_AS_NODE`; clear it ([`desktop.md`](desktop.md#running-it-from-the-tree))                                                                                                                                                    |
+| The app says DE isn't answering, for a while    | DE refused reads and the app waits thirty minutes. It recovers alone ([`api.md`](api.md#the-locks))                                                                                                                                                       |
+| Windows warns about the installer               | Expected: the installer isn't signed. The README tells players what to click                                                                                                                                                                              |
+| Smart App Control blocks the installer          | Expected on some Windows 11 machines; only turning it off for the whole machine lets the installer run. Send the player to the Microsoft Store first; if they would rather turn it off, say what they risk ([`desktop.md`](desktop.md#smart-app-control)) |
+| A player reports a problem you can't reproduce  | Ask for their `app.log` (below)                                                                                                                                                                                                                           |
 
 `app.log` holds DE's refusals and failed updates
 ([`desktop.md`](desktop.md#where-it-writes)):
