@@ -37,8 +37,7 @@ export default async function MapCategoryPage({
     .flatMap((section) => section.groups)
     .find((one) => one.key === category);
   if (!group) redirect(placeRoute(at.system.id, at.place));
-  const asked = nextLens("left", readParam(query, "view") ?? "left");
-  const initial = !group.lenses || (asked === "new" && !view.newLens) ? "left" : asked;
+  const initial = group.lenses ? nextLens("left", readParam(query, "view") ?? "left") : "left";
   return (
     <MapCategory
       chrome={await chromeOf(screen)}
@@ -47,7 +46,6 @@ export default async function MapCategoryPage({
       systemName={view.systemName}
       place={view.place}
       orb={view.overview.orb}
-      newLens={view.newLens}
       empty={view.empty}
       initial={initial}
     />

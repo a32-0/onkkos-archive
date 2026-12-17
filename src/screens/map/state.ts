@@ -82,8 +82,6 @@ export interface MapView {
   place: string;
   systemName: string;
   overview: PlaceOverviewView;
-  newLens: boolean;
-  nothingLeft: { title: string; line: string } | null;
   empty: Record<Lens, { title: string; line: string }>;
   sections: MapSectionView[];
   system: string;

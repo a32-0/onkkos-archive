@@ -22,7 +22,7 @@ export const SummaryNothingNew: Story = {
   args: {
     icon: "hourglass",
     title: "Nothing new since Mar 2026",
-    line: "The arsenal and the collection are as you left them.",
+    line: "The arsenal and the collection have nothing from then on yet.",
   },
 };
 
@@ -31,14 +31,6 @@ export const GoalEveryGoalDone: Story = {
     icon: "flag",
     title: "Nothing left to suggest",
     line: "Every goal we curate is behind you. Name anything above and chase it.",
-  },
-};
-
-export const MapEverythingMastered: Story = {
-  args: {
-    icon: "explore",
-    title: "Nothing left on Earth",
-    line: "Every item it gives is mastered. Choose another place from the card above.",
   },
 };
 

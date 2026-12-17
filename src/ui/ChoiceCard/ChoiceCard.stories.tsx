@@ -10,7 +10,7 @@ const meta = {
     href: "#",
     icon: "hourglass",
     title: "Catch up",
-    line: "Pick the last update you played and see what came out since.",
+    line: "Pick an update and see what came out from then on.",
   },
   decorators: [
     (Story) => (

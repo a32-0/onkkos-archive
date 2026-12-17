@@ -1,13 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  bannerUpdates,
-  gameUpdates,
-  latestArsenal,
-  releaseOfName,
-  updateFor,
-  updateStanding,
-} from "@/domain/catalog/updates";
+import { bannerUpdates, gameUpdates, releaseOfName, updateFor } from "@/domain/catalog/updates";
 
 import { testGraph, testUpdates } from "./helpers";
 
@@ -141,47 +134,5 @@ describe("the updates a returning player might remember", () => {
     expect(art.length).toBeGreaterThan(0);
     const newest = banner[0];
     expect(newest?.art).toBe(sources.patchNotes.find((note) => note.version === "45")?.art);
-  });
-});
-
-describe("whether the player is up to date", () => {
-  const newest = updates[0]!;
-  const older = updates[3]!;
-  const owning = (names: readonly string[]) => ({
-    LoadOutInventory: { XPInfo: names.map((ItemType) => ({ ItemType, XP: 1 })) },
-  });
-  const shipped = latestArsenal(updates, sources.arsenal);
-
-  it("is current when the chosen month is the newest update", () => {
-    expect(updateStanding(graph, sources, newest.yearMonth, {})).toEqual({
-      update: newest,
-      current: true,
-    });
-  });
-
-  it("is current when the chosen month is after the newest update", () => {
-    expect(updateStanding(graph, sources, "9999-12", {})).toEqual({
-      update: newest,
-      current: true,
-    });
-  });
-
-  it("keeps the chosen update when the profile cannot show everything new", () => {
-    expect(updateStanding(graph, sources, older.yearMonth, {})).toEqual({
-      update: older,
-      current: false,
-    });
-    expect(updateStanding(graph, sources, older.yearMonth, owning(shipped.slice(1))).current).toBe(
-      false,
-    );
-  });
-
-  it("turns current on its own once every item of the newest update is in the profile", () => {
-    expect(shipped.length).toBeGreaterThan(0);
-    expect(updateStanding(graph, sources, older.yearMonth, owning(shipped))).toEqual({
-      update: newest,
-      current: true,
-    });
-    expect(updateStanding(graph, sources, null, owning(shipped)).current).toBe(true);
   });
 });

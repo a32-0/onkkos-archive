@@ -1,6 +1,5 @@
 import type { BeyondWords } from "@/content/reach";
 import type { IconName } from "@/ui/Icon/glyphs";
-import type { FeaturedCardKind } from "@/ui/FeaturedCard/FeaturedCard";
 
 interface SummaryTile {
   name: string;
@@ -33,7 +32,6 @@ export interface SummarySection {
 }
 
 export interface SummaryCardView {
-  kind: FeaturedCardKind;
   eyebrow: string;
   name: string;
   meta: string;

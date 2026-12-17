@@ -26,6 +26,7 @@ const ICONS: Readonly<Record<string, IconName>> = {
   unlock_steel_path: "skull",
   play_constellations: "auto-awesome",
   hunt_kuva_lich: "target",
+  play_tau: "rocket-launch",
 };
 
 const KIND_ICONS: Readonly<Record<GoalKind, IconName>> = {

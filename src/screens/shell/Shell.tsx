@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { APP } from "@/content/app";
 import { NAV, SHELL } from "@/content/nav";
 import { TOUR } from "@/content/tour";
-import { profileRoute } from "@/routes";
+import { profileRoute, ROUTES } from "@/routes";
 import { Header } from "@/ui/Header/Header";
 import { PlayerChip } from "@/ui/PlayerChip/PlayerChip";
 import { TabBar } from "@/ui/TabBar/TabBar";
@@ -58,6 +58,8 @@ export function Shell({
           <Header
             variant="chip"
             wordmark={APP.name}
+            home={ROUTES.system}
+            link={Link}
             chip={
               <PlayerChip
                 href={profileRoute(tab)}

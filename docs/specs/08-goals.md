@@ -110,16 +110,16 @@ or with no `XPInfo`, there is no card.
 
 The curated goals in `data/grafo.yaml`, except the deferred ones:
 
-| Goal                                                       | Card title                                                                   | Opens                                                      |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `unlock_next_planet`                                       | "Unlock the next planet"                                                     | The map on the frontier                                    |
-| `build_necramech`                                          | "Build a Necramech"                                                          | The Step by step of the Necramech the player lacks (BR-54) |
-| `build_helminth`                                           | "Build the Helminth"                                                         | The Step by step of the Helminth Segment                   |
-| `unlock_1999`                                              | "Play the Hex Quest"                                                         | The Step by step of The Hex quest                          |
-| `play_new_war`, `play_jade_shadows`, `play_constellations` | "Play The New War", "Play Jade Shadows", "Play Jade Shadows: Constellations" | The quest's Step by step                                   |
-| `hunt_archon`                                              | "Hunt an Archon"                                                             | The Step by step of the Archon Hunt                        |
-| `unlock_steel_path`                                        | "Unlock The Steel Path"                                                      | The Step by step of The Steel Path                         |
-| `hunt_kuva_lich`                                           | "Hunt a Kuva Lich"                                                           | The Step by step of the first Kuva weapon lacking          |
+| Goal                                                                   | Card title                                                                               | Opens                                                      |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `unlock_next_planet`                                                   | "Unlock the next planet"                                                                 | The map on the frontier                                    |
+| `build_necramech`                                                      | "Build a Necramech"                                                                      | The Step by step of the Necramech the player lacks (BR-54) |
+| `build_helminth`                                                       | "Build the Helminth"                                                                     | The Step by step of the Helminth Segment                   |
+| `unlock_1999`                                                          | "Play the Hex Quest"                                                                     | The Step by step of The Hex quest                          |
+| `play_new_war`, `play_jade_shadows`, `play_constellations`, `play_tau` | "Play The New War", "Play Jade Shadows", "Play Jade Shadows: Constellations", "Play Tau" | The quest's Step by step                                   |
+| `hunt_archon`                                                          | "Hunt an Archon"                                                                         | The Step by step of the Archon Hunt                        |
+| `unlock_steel_path`                                                    | "Unlock The Steel Path"                                                                  | The Step by step of The Steel Path                         |
+| `hunt_kuva_lich`                                                       | "Hunt a Kuva Lich"                                                                       | The Step by step of the first Kuva weapon lacking          |
 
 What each waits for, what proves it done and its icon are BR-86.
 

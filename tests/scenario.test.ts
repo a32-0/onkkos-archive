@@ -230,6 +230,31 @@ describe("an item resolved against the drop tables and the wiki", () => {
     expect(sources).not.toContain("Narmer Thumper Doma");
   });
 
+  it("reads the ranks of a vendor whose list has no rank 0 from the first one", () => {
+    const rankOf = (name: string, part: string) =>
+      resolveAcquisition(data, itemNamed(name))
+        .parts.find((one) => one.name === part)
+        ?.routes.flatMap((route) => (route.kind === "vendor" ? [route.rank] : []));
+    expect(rankOf("Voidrig", "Voidrig Casing")).toEqual(["Clearance: Agnesis"]);
+    expect(rankOf("Bonewidow", "Bonewidow Casing")).toEqual(["Clearance: Modus"]);
+    expect(rankOf("Bonewidow", "Blueprint")).toEqual(["Clearance: Odima"]);
+    expect(rankOf("Aegrit", "Blueprint")).toEqual(["Settlement"]);
+    expect(rankOf("Styanax", "Blueprint")).toEqual(["Home"]);
+  });
+
+  it("gives Voidrig's blueprint by Heart of Deimos first, then Necraloid", () => {
+    const main = resolveAcquisition(data, itemNamed("Voidrig")).parts.find(
+      (one) => one.name === "Blueprint",
+    );
+    expect(main?.routes).toEqual([
+      expect.objectContaining({
+        kind: "curated",
+        source: expect.objectContaining({ type: "quest", quest: "Heart of Deimos" }),
+      }),
+      expect.objectContaining({ kind: "vendor", vendor: "Necraloid", cost: 5000 }),
+    ]);
+  });
+
   it("puts a Conclave drop after every other route: Balla's blueprint is Hok's first", () => {
     const main = resolveAcquisition(data, itemNamed("Balla")).parts.find((one) => one.main);
     expect(main?.routes[0]).toEqual(expect.objectContaining({ kind: "vendor", vendor: "Hok" }));

@@ -3,7 +3,14 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import path from "node:path";
 
 import { REVIEW } from "@/content/review";
-import { reviewOf, rowChanges, type ReviewEntry, type ReviewNode } from "@/domain/catalog/review";
+import {
+  datedOf,
+  reviewOf,
+  rowChanges,
+  type Dated,
+  type ReviewEntry,
+  type ReviewNode,
+} from "@/domain/catalog/review";
 import { compareVersions, gameUpdates } from "@/domain/catalog/updates";
 import { catalogData, updateSources } from "@/infra/catalog/data";
 import { readItems } from "@/infra/catalog/items";
@@ -86,16 +93,16 @@ function restore(files: ReadonlyMap<string, string | null>): void {
   pnpm(["install", "--frozen-lockfile"]);
 }
 
-function snapshotNames(text: string): { version: string; names: Set<string> } {
+function snapshotDates(text: string): { version: string; dates: Map<string, Dated> } {
   const snapshot = JSON.parse(text) as {
     version: string;
-    categories: Record<string, { uniqueName?: string }[]>;
+    categories: Record<string, ReviewEntry[]>;
   };
-  const names = new Set<string>();
+  const dates = new Map<string, Dated>();
   for (const items of Object.values(snapshot.categories)) {
-    for (const item of items) if (item.uniqueName) names.add(item.uniqueName);
+    for (const item of items) if (item.uniqueName) dates.set(item.uniqueName, datedOf(item));
   }
-  return { version: snapshot.version, names };
+  return { version: snapshot.version, dates };
 }
 
 function nodesOf(text: string): ReviewNode[] {
@@ -153,7 +160,7 @@ function main(): number {
   const { dryRun, since } = options(process.argv.slice(2));
   const files = backUp();
   const mark = existsSync(MARK) ? readJson<Mark>(MARK) : null;
-  const before = snapshotNames(files.get(path.join(VENDOR, "items.json")) ?? "");
+  const before = snapshotDates(files.get(path.join(VENDOR, "items.json")) ?? "");
   const nodesBefore = new Set(
     nodesOf(files.get(path.join(VENDOR, "wiki-nodes.json")) ?? "").map((node) => node.name),
   );
@@ -176,7 +183,7 @@ function main(): number {
         data,
         updates,
         entries: readItems<ReviewEntry>(),
-        before: before.names,
+        before: before.dates,
         nodes: nodesOf(readFileSync(path.join(VENDOR, "wiki-nodes.json"), "utf8")),
         nodesBefore,
         places: places(),
@@ -194,7 +201,7 @@ function main(): number {
     writeManifest(path.join(ROOT, "data"));
     const passed = pnpm(["check"]);
     const today = new Date().toISOString().slice(0, 10);
-    const catalogTo = snapshotNames(after).version;
+    const catalogTo = snapshotDates(after).version;
     const report = renderReport(review, {
       date: today,
       catalogFrom: before.version,

@@ -18,6 +18,7 @@ export const MAP = {
   changeLocation: "Change location",
   changeSystem: "Change system",
   itemsMastered: "Items mastered",
+  everyPlace: "Every place mastered",
   fraction: (done: number, total: number) => `${done}/${total}`,
   progress: (place: string) => `Items mastered on ${place}`,
   rank: (rank: number, max: number) => `Rank ${rank}/${max}`,
@@ -43,8 +44,6 @@ export const MAP = {
     ephemera: { name: "Ephemera", one: "Ephemera", many: "Ephemera" },
     honoria: { name: "Honoria", one: "Honoria", many: "Honorias" },
   },
-  nothingLeft: (place: string) => `Nothing left on ${place}`,
-  nothingLeftLine: "Every item it gives is mastered. Choose another place from the card above.",
   emptyLens: {
     left: (place: string) => ({
       title: `Nothing left to get on ${place}`,
@@ -56,7 +55,7 @@ export const MAP = {
     }),
     new: (place: string) => ({
       title: `Nothing new on ${place}`,
-      line: "No item from this place came out after the update you chose.",
+      line: "Nothing from this place came out in the update you chose, or after it.",
     }),
   },
   search: "Search a planet, location or celestial body...",

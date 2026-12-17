@@ -17,7 +17,13 @@ export const WordmarkOnly: Story = { args: { variant: "wordmark", wordmark: "Onk
 export const WithChip: Story = {
   args: {
     variant: "chip",
+    home: "/system",
     wordmark: "Onkko's Archive",
     chip: <PlayerChip href="/profile" name="Cy" />,
   },
+};
+
+export const WordmarkFocus: Story = {
+  ...WithChip,
+  parameters: { pseudo: { focusVisible: true } },
 };

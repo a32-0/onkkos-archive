@@ -7,8 +7,7 @@ const meta = {
   title: "Cards/FeaturedCard",
   component: FeaturedCard,
   args: {
-    kind: "last-played",
-    eyebrow: "You last played",
+    eyebrow: "Counting from",
     name: "The Shadowgrapher",
     meta: "Update 42 · Mar 2026",
     art: SAMPLE_ART[2],
@@ -27,20 +26,6 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const LastPlayed: Story = {};
-
-export const UpToDate: Story = {
-  args: {
-    kind: "up-to-date",
-    eyebrow: "You're up to date",
-    name: "Amir's Shockwave",
-    meta: "Update 43.5 · Aug 2026",
-    art: SAMPLE_ART[0],
-  },
-};
-
-export const NoMonth: Story = {
-  args: { kind: "up-to-date", eyebrow: "You're up to date", meta: "" },
-};
+export const Chosen: Story = {};
 
 export const Focus: Story = { parameters: { pseudo: { focusVisible: true } } };

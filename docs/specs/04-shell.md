@@ -61,7 +61,8 @@ square and the display name on a card of `--surface`, `--space-4` inside it,
 with `--radius-m` corners, and a chevron pointing forward after the name
 (2026-10-22 and 2026-10-23, on `306:1099`). A
 thin red rule runs under the header.
-The chip opens Profile. The wordmark is not a link. The header shows on a
+The chip opens Profile. The wordmark opens the Star Chart, the app's home, as
+its tab does (BR-46). The header shows on a
 tab's root only.
 
 ### Top bar
@@ -209,7 +210,7 @@ sentences :
 | Step | Points at        | Frame                          | Words                                                                                                                                                                                                                                        |
 | ---- | ---------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1    | Star Chart's tab | `844:4776` Tour — 1 Star Chart | "The star chart, one place at a time. Change location to jump to another planet or system. The ring shows how much gear here you've mastered, ranked to the max. Only what you can master or collect is listed, not every item in the game." |
-| 2    | Catch up's tab   | `844:5065` Tour — 2 Catch up   | "Everything the game added since the update you last played, grouped by category. Name your last update and the app counts from there. Open a category to see each new thing and how to get it."                                             |
+| 2    | Catch up's tab   | `844:5065` Tour — 2 Catch up   | "Everything the game added from the update you pick on, grouped by category. The one you pick counts too. Open a category to see each new thing and how to get it."                                                                          |
 | 3    | Plan's tab       | `844:5354` Tour — 3 Plan       | "Pick one thing to chase: take a suggestion or search for it. You get the steps in order: what it needs, where each part drops and what to unlock first."                                                                                    |
 | 4    | The player chip  | `844:5643` Tour — 4 Profile    | "Your account, and when it's read again, every 12 hours. Change your settings or disconnect here. Tutorial plays this tour again."                                                                                                           |
 

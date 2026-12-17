@@ -18,13 +18,24 @@ describe("releasesSince", () => {
     expect(releases.undated).toBe(catalog.length - dated.length);
   });
 
-  it("never lists anything released on or before the month asked for", () => {
+  it("lists what came out in the month asked for and after, never before (BR-35)", () => {
     const releases = releasesSince(data, "2025-01", known, null);
     for (const group of releases.groups) {
       for (const entry of group.items) {
-        expect((entry.item.releaseDate ?? "").slice(0, 7) > "2025-01").toBe(true);
+        expect((entry.item.releaseDate ?? "").slice(0, 7) >= "2025-01").toBe(true);
       }
     }
+    const tau = releasesSince(data, "2026-12", known, null);
+    expect(tau.total).toBeGreaterThan(0);
+    expect(tau.collection.length).toBeGreaterThan(0);
+    expect(releasesSince(data, "2027-01", known, null).total).toBe(0);
+  });
+
+  it("keeps what a hotfix added later in the chosen update's month", () => {
+    const mods = releasesSince(data, "2026-08", known, null).collection.find(
+      (group) => group.group === "mods",
+    );
+    expect(mods?.items.map((item) => item.name)).toContain("Primed Polar Magazine");
   });
 
   it("returns fewer items the more recent the month", () => {
@@ -90,7 +101,8 @@ describe("releasesSince", () => {
     expect(shelves).toContain("mods");
     expect(shelves).toContain("relics");
     for (const group of releases.collection) {
-      for (const entry of group.items) expect(entry.releaseDate.slice(0, 7) > "2024-01").toBe(true);
+      for (const entry of group.items)
+        expect(entry.releaseDate.slice(0, 7) >= "2024-01").toBe(true);
     }
   });
 

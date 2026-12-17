@@ -156,7 +156,7 @@ arcs:
       - quest: "Rising Tide"
         wiki: "Rising Tide"
         release: "2019-11-22"
-        requirement: "The Second Dream completed"
+        requirement: "The War Within completed"
         start: "Codex → Quests. The Railjack Cephalon is built in the Foundry and installed at a Dry Dock (a Clan Dojo or a Relay)."
         locations: [Earth, Sedna, Lua]
       - quest: "Chains of Harrow"

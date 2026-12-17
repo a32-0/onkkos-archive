@@ -268,7 +268,7 @@ interface Says {
   };
   marketPriceBrief: { credits: number | null; platinum: number | null };
   questRewardTitle: { quest: string };
-  questRewardDetail: { choice: boolean };
+  questRewardDetail: { quest: string; choice: boolean };
   junctionTitle: { junction: string };
   junctionRewardDetail: { from: string | null };
   enigmaTitle: None;
@@ -654,7 +654,7 @@ function curatedFacts(
     case "quest":
       return {
         title: say("questRewardTitle", { quest: source.quest }),
-        detail: say("questRewardDetail", { choice: source.choice ?? false }),
+        detail: say("questRewardDetail", { quest: source.quest, choice: source.choice ?? false }),
         brief: [],
       };
     case "junction": {

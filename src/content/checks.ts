@@ -632,10 +632,10 @@ export const DETAILS = {
       credits === null ? `${number(platinum ?? 0)} platinum` : `${number(credits)} credits`;
     return `${sold} in your ship's Market for ${cost}.`;
   },
-  questRewardDetail: ({ choice }: { choice: boolean }) =>
+  questRewardDetail: ({ quest, choice }: { quest: string; choice: boolean }) =>
     choice
       ? "The quest lets you choose it as your starting weapon."
-      : "The quest gives it as a reward.",
+      : `${quest} gives it as a reward.`,
   junctionRewardDetail: ({ from }: { from: string | null }) =>
     from ? `On ${from}; clearing it gives the reward.` : "Clearing it gives the reward.",
   enigmaDetail: ({ chance }: { chance: number }) =>

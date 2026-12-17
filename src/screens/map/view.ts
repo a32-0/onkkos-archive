@@ -32,8 +32,8 @@ type Art = Readonly<Record<string, string>>;
 export interface MapViewInput {
   map: PlaceMap;
   standings: readonly SystemStanding[];
+  everyPlace: number | null;
   start: PlaceRef | null;
-  since: string | null;
   icons: Art;
   orbs: Art;
 }
@@ -133,7 +133,7 @@ function placeRow(
       ? { mastered: MAP.mastered }
       : standing.readable > 0 && { count: fraction(standing.done, standing.readable) }),
     ...(isStartAt(input.start, system, standing.place) && { startHere: MAP.startHere }),
-    ...(input.since !== null && standing.fresh && { isNew: MAP.newItems }),
+    ...(standing.fresh && { isNew: MAP.newItems }),
     ...(gap && { gap }),
     listed: standing.gap === null || onView,
     onView,
@@ -226,6 +226,7 @@ export function mapView(input: MapViewInput): MapView {
   );
   const hidden = input.standings.length - listed.length;
   const kinds = leftByKind(map, input);
+  const every = input.everyPlace;
   return {
     place: map.place,
     systemName: map.system.name,
@@ -233,15 +234,11 @@ export function mapView(input: MapViewInput): MapView {
       orb: input.orbs[map.place] ?? null,
       done: map.done,
       readable: map.readable,
-      count: MAP.fraction(map.done, map.readable),
-      label: MAP.itemsMastered,
+      count: every === null ? MAP.fraction(map.done, map.readable) : MAP.fraction(every, every),
+      label: every === null ? MAP.itemsMastered : MAP.everyPlace,
       progressLabel: MAP.progress(map.place),
       ...(kinds.length > 0 && !map.mastered && { left: { caption: MAP.stillToMaster, kinds } }),
     },
-    newLens: input.since !== null,
-    nothingLeft: map.nothingLeft
-      ? { title: MAP.nothingLeft(map.place), line: MAP.nothingLeftLine }
-      : null,
     empty: {
       left: MAP.emptyLens.left(map.place),
       mastered: MAP.emptyLens.mastered(map.place),

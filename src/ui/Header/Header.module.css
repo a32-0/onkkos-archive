@@ -16,3 +16,13 @@
   composes: bar;
   justify-content: center;
 }
+
+.home {
+  display: flex;
+  flex: none;
+}
+
+.home:focus-visible {
+  outline: var(--border-2) solid var(--focus);
+  outline-offset: var(--space-1);
+}

@@ -124,7 +124,7 @@ nodes:
       equals: "DeimosHub"
 
   entrati_rank_2:
-    label: "Rank 2+ with the Entrati (Cordon)"
+    label: "Rank 2+ with the Entrati (Acquaintance)"
     type: syndicate_rank
     requires: [planet_deimos]
     check:
@@ -279,3 +279,10 @@ goals:
       - "The Lotus Eaters"
       - "Whispers in the Walls"
       - "The Hex"
+
+  play_tau:
+    label: "Play Tau"
+    pathway: star_chart
+    quest: "Tau"
+    audience: veteran
+    after_quests: ["The Hex", "The Old Peace"]

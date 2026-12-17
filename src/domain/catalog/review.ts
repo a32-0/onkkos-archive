@@ -14,7 +14,20 @@ export interface ReviewEntry {
   uniqueName?: string;
   name?: string;
   category?: string;
+  releaseDate?: string;
   introduced?: { name?: string };
+}
+
+export interface Dated {
+  date: string | null;
+  patch: string | null;
+}
+
+interface Redated {
+  name: string;
+  kind: string;
+  before: Dated;
+  after: Dated;
 }
 
 export interface ReviewNode {
@@ -41,6 +54,7 @@ export interface ReviewedUpdate {
 export interface Review {
   updates: ReviewedUpdate[];
   late: Finding[];
+  redated: Redated[];
   nodes: Finding[];
 }
 
@@ -48,7 +62,7 @@ export interface ReviewSources {
   data: CatalogData;
   updates: readonly GameUpdate[];
   entries: readonly ReviewEntry[];
-  before: ReadonlySet<string>;
+  before: ReadonlyMap<string, Dated>;
   nodes: readonly ReviewNode[];
   nodesBefore: ReadonlySet<string>;
   places: ReadonlySet<string>;
@@ -69,6 +83,10 @@ const HOTFIX = /^Hotfix /;
 const PREREQUISITES = "prerequisites";
 const MASTERY_RANK = 10;
 
+export function datedOf(entry: ReviewEntry): Dated {
+  return { date: entry.releaseDate ?? null, patch: entry.introduced?.name ?? null };
+}
+
 export function isReviewed(version: string, from: ReviewFrom): boolean {
   if (from.from !== null) return compareVersions(version, from.from) < 0;
   return from.after !== null && compareVersions(version, from.after) <= 0;
@@ -82,16 +100,26 @@ export function reviewOf(sources: ReviewSources, from: ReviewFrom): Review {
 
   const windows = new Map<string, ReviewedUpdate>();
   const late: Finding[] = [];
+  const redated: Redated[] = [];
   const seen = new Set<string>();
 
   for (const entry of sources.entries) {
     const version = releaseOfName(entry.introduced?.name);
-    const fresh = entry.uniqueName !== undefined && !sources.before.has(entry.uniqueName);
+    const before =
+      entry.uniqueName === undefined ? undefined : sources.before.get(entry.uniqueName);
+    const fresh = entry.uniqueName !== undefined && before === undefined;
+    const after = datedOf(entry);
+    const moved =
+      before !== undefined && (before.date !== after.date || before.patch !== after.patch);
     const due = version !== null && !isReviewed(version, from);
-    if (!due && !fresh) continue;
+    if (!due && !fresh && !moved) continue;
     const finding = findingOf(sources, entry);
     if (finding === null || seen.has(finding.name)) continue;
     seen.add(finding.name);
+    if (!due && before !== undefined) {
+      redated.push({ name: finding.name, kind: finding.kind, before, after });
+      continue;
+    }
     if (!due || version === null) {
       late.push(finding);
       continue;
@@ -121,6 +149,7 @@ export function reviewOf(sources: ReviewSources, from: ReviewFrom): Review {
   return {
     updates,
     late: sortFindings(late),
+    redated: redated.sort((a, b) => a.name.localeCompare(b.name)),
     nodes: sortFindings(newNodes(sources)),
   };
 }

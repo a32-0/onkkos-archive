@@ -11,7 +11,7 @@ export const TOUR = {
     },
     resume: {
       title: "Catch up",
-      body: "Everything the game added since the update you last played, grouped by category. Name your last update and the app counts from there. Open a category to see each new thing and how to get it.",
+      body: "Everything the game added from the update you pick on, grouped by category. The one you pick counts too. Open a category to see each new thing and how to get it.",
     },
     goal: {
       title: "Plan",

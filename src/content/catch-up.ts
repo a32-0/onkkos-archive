@@ -1,6 +1,6 @@
 export const RESUME = {
   title: "Catch up",
-  lead: "Pick the last update you played. Onkko shows what came out since then.",
+  lead: "Pick an update. Onkko shows what came out from then on.",
   search: "Search an update or a date...",
   newest: "Newest",
   selected: "Selected",
@@ -13,12 +13,11 @@ export const RESUME = {
 
 export const SUMMARY = {
   title: "What's new",
-  lead: "What came out since your last update. Open a category to see how to get each one.",
-  lastPlayed: "You last played",
-  upToDate: "You're up to date",
+  lead: "What came out from your update on. Open a category to see how to get each one.",
+  countingFrom: "Counting from",
   updates: "Updates",
-  updatesLead: "Pick the last update you played. What's new counts from there.",
-  categoryLead: "New since your last update. Pick one to see how to get it.",
+  updatesLead: "Pick an update. What's new counts from there.",
+  categoryLead: "What came out from your update on. Pick one to see how to get it.",
   arsenal: "Arsenal",
   collection: "Collection",
   count: (count: number) => `${count} New`,
@@ -49,6 +48,6 @@ export const SUMMARY = {
     },
   }),
   nothingNew: (month: string) => `Nothing new since ${month}`,
-  nothingNewLine: "The arsenal and the collection are as you left them.",
+  nothingNewLine: "The arsenal and the collection have nothing from then on yet.",
   skip: "Skip",
 } as const;

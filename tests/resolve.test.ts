@@ -42,6 +42,7 @@ describe("resolveGoal", () => {
         "play_constellations",
         "play_jade_shadows",
         "play_new_war",
+        "play_tau",
         "unlock_1999",
         "unlock_next_planet",
         "unlock_steel_path",

@@ -79,7 +79,6 @@ export interface PlaceMap {
   mastered: boolean;
   rank: number | null;
   sections: { catalog: Catalog; groups: MapGroup[] }[];
-  nothingLeft: boolean;
 }
 
 export interface MapInput {
@@ -88,13 +87,13 @@ export interface MapInput {
   view: PlaceView | null;
   ranks: Ranks;
   reach: Reach;
-  since: string | null;
+  since: string;
   lineOf: (name: string) => ItemLine;
   masteryReqOf: (name: string) => number;
 }
 
-function isFresh(item: PlaceItem, since: string | null): boolean {
-  return since !== null && item.releaseDate !== null && item.releaseDate.slice(0, 7) > since;
+function isFresh(item: PlaceItem, since: string): boolean {
+  return item.releaseDate !== null && item.releaseDate.slice(0, 7) >= since;
 }
 
 function routeOf(item: PlaceItem): TileRoute | null {
@@ -154,9 +153,6 @@ export function placeMap(input: MapInput): PlaceMap {
     mastered: isComplete(completion),
     rank: whole ? null : input.reach.rank,
     sections,
-    nothingLeft: sections.every((section) =>
-      section.groups.every((group) => group.tiles.every((tile) => !tile.left)),
-    ),
   };
 }
 
@@ -178,12 +174,20 @@ export interface SystemStanding {
   inReach: boolean;
 }
 
+export function masteredPlaces(standings: readonly SystemStanding[]): number | null {
+  const places = standings
+    .filter((standing) => standing.system.released)
+    .flatMap((standing) => standing.places)
+    .filter((place) => place.readable > 0);
+  return places.length > 0 && places.every((place) => place.mastered) ? places.length : null;
+}
+
 export function systemStandings(
   systems: readonly SystemEntry[],
   index: ReadonlyMap<string, PlaceView>,
   ranks: Ranks,
   reach: Reach,
-  since: string | null,
+  since: string,
 ): SystemStanding[] {
   return systems.map((system) => {
     const places = system.places.map((place) => {

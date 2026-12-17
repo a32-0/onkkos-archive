@@ -38,6 +38,10 @@ export const GOALS = {
       title: "Play Jade Shadows",
       line: "Jade's blueprint, and Ascension on Uranus, where her parts and Evensong drop.",
     },
+    play_tau: {
+      title: "Play Tau",
+      line: "Brysko's blueprint, and the Tau System: Fornax, where his parts drop, and Perita.",
+    },
     play_constellations: {
       title: "Play Jade Shadows: Constellations",
       line: "Sirius & Orion's blueprint, and Uranus Proxima, where their parts drop.",

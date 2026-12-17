@@ -72,7 +72,6 @@ export function updateSources(): UpdateSources {
     patchNotes: patchNotes(),
     spine: loadSpine(),
     art: updateArt(),
-    arsenal: arsenalCatalog(),
   };
   return cachedUpdates;
 }

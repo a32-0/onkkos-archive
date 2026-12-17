@@ -121,12 +121,11 @@ describe("the shell around a screen (spec 04)", () => {
     expect(html).not.toContain("<nav");
   });
 
-  it("never makes the wordmark a link", () => {
-    const html = shell(null, true);
+  it("makes the wordmark the way home, to the Star Chart", () => {
+    const html = shell("goal", true);
     const header = /<header[\s\S]*?<\/header>/.exec(html)?.[0] ?? "";
-    const links = header.match(/<a [^>]*>/g) ?? [];
-    expect(links.every((link) => /href="\/(system|catch-up|goals|profile)[?"]/.test(link))).toBe(
-      true,
+    expect(header).toMatch(
+      /<a [^>]*href="\/system"[^>]*><svg[^>]*aria-label="Onkko&#x27;s Archive"/,
     );
   });
 

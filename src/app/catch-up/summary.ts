@@ -2,7 +2,7 @@ import "server-only";
 
 import { RESUME, SUMMARY } from "@/content/catch-up";
 import { allPlaces } from "@/domain/catalog/places";
-import { gameUpdates, updateStanding, type GameUpdate } from "@/domain/catalog/updates";
+import { gameUpdates, updateFor, type GameUpdate } from "@/domain/catalog/updates";
 import { bestPlaces, whatsNew } from "@/domain/catalog/whats-new";
 import { readReach } from "@/domain/place/reach";
 import { itemRanks } from "@/domain/place/state";
@@ -26,12 +26,11 @@ export function metaOf(update: GameUpdate): string {
 
 export function cardOf(
   update: GameUpdate | null,
-  current: boolean,
+  eyebrow: string,
   fallback: string,
 ): SummaryCardView {
   return {
-    kind: current ? "up-to-date" : "last-played",
-    eyebrow: current ? SUMMARY.upToDate : SUMMARY.lastPlayed,
+    eyebrow,
     name: update?.name ?? fallback,
     meta: update ? metaOf(update) : "",
     art: update?.art ?? null,
@@ -40,9 +39,7 @@ export function cardOf(
 
 export function chosenUpdate(screen: Screen, since: string | null): string | null {
   if (since === null) return null;
-  return (
-    updateStanding(screen.graph, updateSources(), since, screen.profile).update?.version ?? null
-  );
+  return updateFor(screen.graph, updateSources(), since)?.version ?? null;
 }
 
 export function everyUpdate(screen: Screen, since: string | null): SummaryUpdate[] {
@@ -65,7 +62,7 @@ export async function summaryOf(
   screen: Screen,
   since: string,
 ): Promise<{ card: SummaryCardView; sections: SummarySection[]; month: string }> {
-  const { update, current } = updateStanding(screen.graph, updateSources(), since, screen.profile);
+  const update = updateFor(screen.graph, updateSources(), since);
   const news = whatsNew(
     {
       data: catalogData(),
@@ -78,7 +75,7 @@ export async function summaryOf(
     since,
   );
   return {
-    card: cardOf(update, current, describeMonth(since)),
+    card: cardOf(update, SUMMARY.countingFrom, describeMonth(since)),
     sections: summarySections(news, await gameIcons()),
     month: shortMonth(since),
   };

@@ -40,8 +40,8 @@ yet, and how to get the next thing you want, step by step.</h3>
 
 ### Catch up
 
-Pick the last update you played. **What's new** lists everything that came out
-since then, by category, and marks the ones you're missing.
+Pick an update. **What's new** lists everything that came out from then on, that
+update included, by category, and marks the ones you're missing.
 
 </td>
 <td width="50%" valign="top">

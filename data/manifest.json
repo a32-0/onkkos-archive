@@ -6,24 +6,24 @@
       "sha256": "c2800320b3d3463da60847fef4e38fabcf14f02f121c160751ae2bd33f3cac74"
     },
     "grafo.yaml": {
-      "size": 7053,
-      "sha256": "0b76a84b9c97b8e2eb9e1112f40933625f5ba68c20529f2d24b362c23fb470b4"
+      "size": 7204,
+      "sha256": "204dab18530feabd80a01423009d81d7eac9c685febd68a92cd53b6bf9e2eb9d"
     },
     "mod_stats.yaml": {
       "size": 352967,
       "sha256": "06276c832fa1b87cc8c094c24ff785e45e44495bbeae7a09acd2ce25b85226f4"
     },
     "narrative_spine.yaml": {
-      "size": 16270,
-      "sha256": "ff6764b47d72c76b1cc6899ae42ad1ff32863c2c37e859fed01bdca783c313a3"
+      "size": 16268,
+      "sha256": "cb916069f7356336900f1aca6e09db1b4ed32611a69410b2e07355eb8c60e019"
     },
     "quest_evidence.yaml": {
       "size": 15941,
       "sha256": "64529397234edb7dafef08e4b3d721fe0db70dc918cba8b6d2843a9897d8b833"
     },
     "sources.yaml": {
-      "size": 53271,
-      "sha256": "071cf37a3f26ad89f60f0793d827b00db677ff4b60c134980ba92992cf9bbb0f"
+      "size": 53385,
+      "sha256": "d6748c4a26581933658aa3919ff150bfd3fe54e32e0f34edd70d23c8f3fd8de0"
     },
     "systems.yaml": {
       "size": 1926,
@@ -98,8 +98,8 @@
       "sha256": "6f494b1c3fa9897def10c3947c98a813eea5ac5cac7c279c012b916e2650c250"
     },
     "vendor/wiki-pages.json": {
-      "size": 258460,
-      "sha256": "ad3fb96d6637df634f3c022017ec062fee8038ef5ef0d7d8e3188918bc1c3060"
+      "size": 258489,
+      "sha256": "9dbba60b7f68ca1938a7bda807963f5bb69dbfcbb5d04e1901ae529ce03add55"
     },
     "vendor/wiki-relics.json": {
       "size": 501028,
@@ -122,8 +122,8 @@
       "sha256": "5346ea9b490ad3f0488d96e11691794e79d435df5d8b63dc1ff0c9b6e6190618"
     },
     "vendor/wiki-vendors.json": {
-      "size": 470571,
-      "sha256": "bff3c27e9a7de87a6e33e8e4da6d43cf65ff69ed1c4e13c8eadf4e49f23f1e6a"
+      "size": 471075,
+      "sha256": "c9621fd68a9027d1a1a5d0f478b0c3229af477e1c4147e89914b31381dbb7889"
     }
   }
 }
