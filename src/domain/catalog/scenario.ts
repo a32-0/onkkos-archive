@@ -79,6 +79,7 @@ interface ResearchRoute {
 interface VendorRoute {
   kind: "vendor";
   vendor: string;
+  place?: string | null;
   link: string;
   currency: string | null;
   cost: number | null;
@@ -346,6 +347,10 @@ function rewardRoute(wiki: Wiki, route: RewardRoute): DropRoute | EndlessRoute |
   };
 }
 
+function soldBy(location: string, vendor: string): boolean {
+  return location.startsWith(vendor) && !/^[\p{L}\p{N}]/u.test(location.slice(vendor.length));
+}
+
 function catalogRoutes(wiki: Wiki, drops: readonly CatalogDrop[]): Route[] {
   const out: Route[] = [];
   for (const drop of drops) {
@@ -367,7 +372,7 @@ function catalogRoutes(wiki: Wiki, drops: readonly CatalogDrop[]): Route[] {
       continue;
     }
     if (location.includes("/") || BOUNTY_TEXT.test(location)) continue;
-    if (vendorNames(wiki).some((name) => location.startsWith(name))) continue;
+    if (vendorNames(wiki).some((name) => soldBy(location, name))) continue;
     const [source = location, rotation] = location.split(ROTATION_SPLIT);
     out.push({
       kind: "enemy",
@@ -404,6 +409,7 @@ function vendorRoutes(wiki: Wiki, item: string, part: string, main: boolean): Ve
       out.push({
         kind: "vendor",
         vendor: vendor.name,
+        place: vendor.place,
         link: vendor.link,
         currency: vendor.currency,
         cost: offer.cost,

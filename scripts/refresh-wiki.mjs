@@ -172,6 +172,102 @@ function buildVendors(raw) {
   });
 }
 
+const VENDOR_PAGES = ["Catulast", "Helamek", "Takkatamma"];
+const STANDING = "Standing";
+const HUB = "Hub";
+const STANDING_OFFER =
+  /\{\{SynOfferBox\|[^|}]*\|([^|}]*)\|([^|}]*)\|([\d,]+)\|?(?:Rank \d+: )?([^}]*)\}\}/g;
+const GALLERY_OFFER = /\|\[\[(?:([^\]|]*)\|)?([^\]]+)\]\]<br>\{\{sc\|([\d,]+)\}\}/gi;
+const TRADE_OFFER =
+  /\{\{OfferingsBox\|[^|}]*\|([^|}]*)\|(?:(\d+) )?([^|}]*)\|([^|}]*)\|([\d,]+)\}\}/g;
+const WIKI_LINK = /\[\[([^\]|#]+)/g;
+const QUEST_LINK = /\[\[([^\]|]+?)(?: \(Quest\))?(?:\|[^\]]*)?\]\]/;
+
+function amount(text) {
+  return Number(text.replaceAll(",", ""));
+}
+
+function pageOffers(wikitext) {
+  const standing = [
+    ...[...wikitext.matchAll(STANDING_OFFER)].map(([, link, item, cost, rank]) => ({
+      link: link.split("#")[0],
+      item,
+      cost: amount(cost),
+      rank: rank.trim() || null,
+    })),
+    ...[...wikitext.matchAll(GALLERY_OFFER)].map(([, link, item, cost]) => ({
+      link: link ?? item,
+      item,
+      cost: amount(cost),
+      rank: null,
+    })),
+  ].map((offer) => ({ ...offer, currency: STANDING, count: 1 }));
+  const trades = [...wikitext.matchAll(TRADE_OFFER)].map(
+    ([, link, count, item, currency, cost]) => ({
+      link,
+      item,
+      cost: amount(cost),
+      rank: null,
+      currency,
+      count: Number(count ?? 1),
+    }),
+  );
+  return [...standing, ...trades];
+}
+
+async function salePage(title) {
+  const main = await page(`${title}/Main`).catch(() => "");
+  return main || (await page(title).catch(() => ""));
+}
+
+function rankAsked(line, cost) {
+  const price = cost.toLocaleString("en-US");
+  const asked = new RegExp(`${price}'''[^.,;]*?Rank \\d+ -['\\s]*([A-Z][\\w-]*)`);
+  return asked.exec(line)?.[1] ?? null;
+}
+
+async function pageVendors(name, nodes) {
+  const hubs = new Map(nodes.filter((node) => node.type === HUB).map((node) => [node.name, node]));
+  const hubIn = (text) =>
+    [...text.matchAll(WIKI_LINK)].map(([, title]) => hubs.get(title)).find(Boolean);
+  const wikitext = await page(name);
+  const offers = pageOffers(wikitext);
+  if (offers.length === 0) throw new Error(`${name}'s page lists no offer`);
+  let hub = hubIn(wikitext);
+  const read = new Map();
+  for (const offer of offers) {
+    if (offer.currency !== STANDING || (offer.rank !== null && hub)) continue;
+    if (!read.has(offer.link)) {
+      const lines = (await salePage(offer.link)).split("\n");
+      read.set(offer.link, lines.filter((line) => line.includes(`[[${name}]]`)).join("\n"));
+    }
+    const told = read.get(offer.link);
+    hub ??= hubIn(told);
+    offer.rank ??= rankAsked(told, offer.cost);
+  }
+  if (!hub) throw new Error(`no page says which hub ${name} is in`);
+  const quest = QUEST_LINK.exec(hub.requirements ?? "")?.[1] ?? null;
+  return [...new Set(offers.map((offer) => offer.currency))].map((currency) => ({
+    name,
+    key: currency === STANDING ? name : `${name}, ${currency}`,
+    link: name,
+    currency,
+    kind: "Page",
+    place: hub.planet,
+    offers: offers
+      .filter((offer) => offer.currency === currency)
+      .map(({ item, count, cost, rank }) => ({
+        item,
+        type: "",
+        cost,
+        costs: null,
+        rank,
+        quest,
+        ...(count > 1 ? { count } : {}),
+      })),
+  }));
+}
+
 const WEAPON_MODULES = ["primary", "secondary", "melee", "archwing", "companion", "misc"];
 
 async function buildTraits(titles) {
@@ -441,6 +537,10 @@ async function main() {
   const resources = buildResources(parseLuaLocal(await source("Resources"), "ResourceData"));
   const research = buildResearch(await module("Research"));
   const vendors = buildVendors(await module("Vendors"));
+  for (const name of VENDOR_PAGES) {
+    if (vendors.some((vendor) => vendor.name === name)) continue;
+    vendors.push(...(await pageVendors(name, nodes)));
+  }
   const titles = {};
   const traits = await buildTraits(titles);
   const baro = buildBaro(await module("Baro"));

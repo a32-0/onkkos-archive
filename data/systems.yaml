@@ -1,6 +1,7 @@
 aliases:
   "Dark Refractory, Deimos": Dark Refractory
   "Zariman Ten Zero": Zariman
+  "Eris Mortem": Eris
 
 hubs:
   The Circuit: Duviri
@@ -40,6 +41,8 @@ colors:
   "Pluto Proxima": "#8ad8e0"
   "Veil Proxima": "#c71d00"
   "Dark Refractory": "#d4320b"
+  Fornax: "#a855f7"
+  Perita: "#5fa8ff"
 
 systems:
   - id: origin
@@ -95,5 +98,7 @@ systems:
       - Dark Refractory
   - id: tau
     name: Tau
-    released: false
-    places: []
+    released: true
+    places:
+      - Fornax
+      - Perita

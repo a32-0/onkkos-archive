@@ -45,7 +45,7 @@ export interface RawRelic {
   name?: string;
   imageName?: string;
   wikiaUrl?: string;
-  vaulted?: boolean;
+  drops?: unknown[];
   rewards?: { chance?: number; rarity?: string; item?: { name?: string } }[];
 }
 
@@ -59,6 +59,10 @@ const UNNAMED = /\bundefined\b/;
 export function relicName(refined: string): string {
   const base = REFINED.exec(refined)?.[1];
   return base ? `${base} Relic` : refined;
+}
+
+function dropped(relic: RawRelic, farms: readonly RelicFarm[] | undefined): boolean {
+  return (relic.drops?.length ?? 0) > 0 || (farms?.length ?? 0) > 0;
 }
 
 export function buildRelicCatalog(raw: RawRelic[], rewards: PlaceRewards): Map<string, Relic> {
@@ -85,7 +89,7 @@ export function buildRelicCatalog(raw: RawRelic[], rewards: PlaceRewards): Map<s
       uniqueName: intact.uniqueName ?? "",
       imageUrl: intact.imageName ? `${ICON_BASE}/${intact.imageName}` : null,
       wikiUrl: intact.wikiaUrl ?? null,
-      vaulted: intact.vaulted === true,
+      vaulted: !dropped(intact, farms.get(name)),
       rewards: (set.Intact?.rewards ?? [])
         .filter((reward) => typeof reward.item?.name === "string")
         .map((reward) => ({
@@ -100,6 +104,16 @@ export function buildRelicCatalog(raw: RawRelic[], rewards: PlaceRewards): Map<s
   }
 
   return relics;
+}
+
+export function vaultedPrime(
+  relics: ReadonlyMap<string, Relic>,
+  item: { name: string; vaulted: boolean },
+): boolean {
+  const own = [...relics.values()].filter((relic) =>
+    relic.rewards.some((reward) => reward.name.startsWith(`${item.name} `)),
+  );
+  return own.length === 0 ? item.vaulted : own.every((relic) => relic.vaulted);
 }
 
 export function relicOffers(

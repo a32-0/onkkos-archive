@@ -804,18 +804,6 @@ stats:
       }
     note: It works on the weapons you are not holding, so a switch finds them loaded.
 
-  - stat: Ammo Efficiency
-    outcome: Spends less ammo
-    down: Spends more ammo
-    example:
-      {
-        math: cost,
-        base: 30,
-        unit: "",
-        line: "Firing {base} rounds spends {after} from the magazine.",
-      }
-    note: At 100%, shots do not spend ammo while it lasts.
-
   - stat: Blast Radius
     outcome: Wider explosions
     down: Smaller explosions
@@ -972,6 +960,23 @@ stats:
     down: Takes more Toxin damage
     example: { math: cost, base: 100, unit: "", line: "A Toxin hit of {base} does {after}." }
     note: "Toxin goes through shields, so this guards health."
+
+  - stat: Tau Damage
+    outcome: Adds Tau damage
+    example:
+      { math: add, base: 100, unit: "", line: "A weapon that does {base} damage adds {added} Tau." }
+    note: "Its status raises the status chance of the hits that follow, up to 100% at 10 stacks."
+
+  - stat: Weakpoint Damage to enemies open to Mercy Kills
+    outcome: "Hits weak points harder on enemies you can finish"
+    example:
+      {
+        math: grow,
+        base: 100,
+        unit: "",
+        line: "A weak point hit of {base} damage does {after} on an enemy open to a mercy kill.",
+      }
+    note: "A mercy kill is the finisher on an enemy that shows the mercy prompt."
 
   - stat: Tau Resistance
     outcome: Takes less Tau damage
@@ -2141,18 +2146,6 @@ stats:
     down: "Grinds go slower"
     example: { math: grow, base: 100, unit: "%", line: "A grind at {base} speed goes at {after}." }
     note: "Grinding is riding the K-Drive along a rail or edge."
-
-  - stat: damage if no enemies are within 10m
-    outcome: "Hits harder from far away"
-    down: "Hits softer from far away"
-    example:
-      {
-        math: grow,
-        base: 100,
-        unit: "",
-        line: "A shot of {base} damage does {after} with no enemy in 10 m.",
-      }
-    note: "It stops the moment an enemy comes within 10 m."
 
   - stat: Status Duration on Self
     outcome: "Status effects on you last longer"
@@ -4332,15 +4325,6 @@ mods:
           }
         note: "It stops at 15 stacks, and starts when you reload."
 
-  - mod: "Combat Reload"
-    lines:
-      - match: "increase reload speed by +120%"
-        outcome: "Headshots speed up your reload"
-        amount: "+120%"
-        stat: "Reload Speed"
-        example: { before: 2, after: 0.91, unit: " s", line: "A reload of 2 s takes 0.91 s." }
-        note: "Only after 5 pellets hit the head, lasts 3 s."
-
   - mod: "Critical Precision"
     lines:
       - match: "Headshots increase Critical Chance by 10%"
@@ -4350,21 +4334,6 @@ mods:
         example:
           { before: 0, after: 500, unit: "%", line: "50 headshots add +500% critical chance." }
         note: "Burst fire only. A burst that misses with every shot takes up to 100% back."
-
-  - mod: "Eximus Advantage"
-    lines:
-      - match: "Headshots on Eximus enemies increase Secondary Damage"
-        outcome: "Headshots on Eximus boost your secondary"
-        amount: "+600%"
-        stat: "Secondary damage"
-        example:
-          {
-            before: 100,
-            after: 700,
-            unit: "",
-            line: "A pistol shot of 100 damage does 700 for 10 s.",
-          }
-        note: "Only after a headshot on an Eximus enemy."
 
   - mod: "Exposing Harpoon"
     lines:
@@ -4380,16 +4349,6 @@ mods:
             line: "A weapon with 20% critical chance gets 80% for 15 s.",
           }
         note: "Only after you pull an enemy."
-
-  - mod: "Metamorphic Magazine"
-    lines:
-      - match: "Inflicting 20 cumulative attacks"
-        outcome: "Enough hits turn an enemy to stone"
-        amount: "20"
-        stat: "Hits to petrify"
-        example:
-          { before: 0, after: 20, unit: "", line: "The 20th hit on an enemy petrifies it for 5 s." }
-        note: "The hits add up on one enemy."
 
   - mod: "Photon Overcharge"
     lines:
@@ -4706,12 +4665,246 @@ mods:
 
   - mod: "Infernum"
     lines:
-      - match: "Release Fireballs for 1500Heat Damage"
+      - match: "Release Fireballs for 1500 Heat Damage"
         outcome: "Infernalis fires fireballs"
         amount: "1,500"
         stat: "Heat damage"
         example: { before: 0, after: 1500, unit: "", line: "Each fireball deals 1,500 Heat." }
         note: "Infernalis augment: grabbing runes in flight makes bigger volleys."
+
+  - mod: "Auger Strike"
+    lines:
+      - match: "Increase max stacks of Puncture Status by +1"
+        outcome: "Puncture builds up one stack more"
+        amount: "+1"
+        stat: "Puncture stacks"
+        example:
+          {
+            before: 5,
+            after: 6,
+            unit: "",
+            line: "An enemy that holds 5 stacks of Puncture holds 6.",
+          }
+        note: "Each stack weakens the enemy's hits and makes critical hits on it more likely."
+
+  - mod: "Bore"
+    lines:
+      - match: "Increase max stacks of Puncture Status by +1"
+        outcome: "Puncture builds up one stack more"
+        amount: "+1"
+        stat: "Puncture stacks"
+        example:
+          {
+            before: 5,
+            after: 6,
+            unit: "",
+            line: "An enemy that holds 5 stacks of Puncture holds 6.",
+          }
+        note: "Each stack weakens the enemy's hits and makes critical hits on it more likely."
+
+  - mod: "Breach Loader"
+    lines:
+      - match: "Increase max stacks of Puncture Status by +1"
+        outcome: "Puncture builds up one stack more"
+        amount: "+1"
+        stat: "Puncture stacks"
+        example:
+          {
+            before: 5,
+            after: 6,
+            unit: "",
+            line: "An enemy that holds 5 stacks of Puncture holds 6.",
+          }
+        note: "Each stack weakens the enemy's hits and makes critical hits on it more likely."
+
+  - mod: "Piercing Caliber"
+    lines:
+      - match: "Increase max stacks of Puncture Status by +1"
+        outcome: "Puncture builds up one stack more"
+        amount: "+1"
+        stat: "Puncture stacks"
+        example:
+          {
+            before: 5,
+            after: 6,
+            unit: "",
+            line: "An enemy that holds 5 stacks of Puncture holds 6.",
+          }
+        note: "Each stack weakens the enemy's hits and makes critical hits on it more likely."
+
+  - mod: "Brain Storm"
+    lines:
+      - match: "40% chance for Infinite Ammo for 2s"
+        outcome: "Headshots can stop the weapon spending ammo"
+        amount: "40%"
+        stat: "Chance of free ammo"
+        example:
+          {
+            before: 0,
+            after: 4,
+            unit: "",
+            line: "Of 10 headshots, about 4 give 2 s of infinite ammo.",
+          }
+        note: "It counts only on headshots; another one starts the 2 s again."
+
+  - mod: "Skull Shots"
+    lines:
+      - match: "40% chance for Infinite Ammo for 2s"
+        outcome: "Headshots can stop the weapon spending ammo"
+        amount: "40%"
+        stat: "Chance of free ammo"
+        example:
+          {
+            before: 0,
+            after: 4,
+            unit: "",
+            line: "Of 10 headshots, about 4 give 2 s of infinite ammo.",
+          }
+        note: "It counts only on headshots; another one starts the 2 s again."
+
+  - mod: "Blazing Glory"
+    lines:
+      - match: "Glory on High kills add 10% Melee Heat Damage"
+        outcome: "Glory on High kills heat up your melee"
+        amount: "+10%"
+        stat: "Melee Heat per kill"
+        example:
+          {
+            before: 0,
+            after: 100,
+            unit: "%",
+            line: "10 kills with Glory on High add 100% Heat to your melee.",
+          }
+        note: "Glory on High augment: up to 250%, for 25 s after the ability ends."
+
+  - mod: "Detonation Injector"
+    lines:
+      - match: "Enemies dispatched with Mercy Kills explode in a 9m radius"
+        outcome: "Mercy kills explode"
+        amount: "45%"
+        stat: "Remaining health as Blast"
+        example:
+          {
+            before: 0,
+            after: 450,
+            unit: "",
+            line: "An enemy finished with 1,000 health left bursts for 450 Blast within 9 m.",
+          }
+        note: "A mercy kill is the finisher on an enemy that shows the mercy prompt."
+
+  - mod: "Elemental Focus"
+    lines:
+      - match: "Squad Receives +12% Status Chance"
+        outcome: "More status effects for the whole squad"
+        amount: "+12%"
+        stat: "Status Chance"
+        example:
+          {
+            before: 20,
+            after: 22.4,
+            unit: "%",
+            line: "A weapon with 20% status chance gets 22.4%.",
+          }
+        note: "It is an aura. It adds to other status chance mods."
+
+  - mod: "Essence Siphon"
+    lines:
+      - match: "Eximus Mercy Kills refill Primary and Secondary magazines"
+        outcome: "Finishing an Eximus refills your magazines"
+        amount: "10 s"
+        stat: "Elemental ammo"
+        example:
+          {
+            before: 0,
+            after: 10,
+            unit: " s",
+            line: "A mercy kill on an Eximus gives 10 s of elemental ammo.",
+          }
+        note: "The element is picked at random."
+
+  - mod: "Evasive Recovery"
+    lines:
+      - match: "+450 Armor and +30 Health Regen for 5s after parkour move"
+        outcome: "Parkour toughens and heals you"
+        amount: "+450"
+        stat: "Armor"
+        example:
+          {
+            before: 300,
+            after: 750,
+            unit: "",
+            line: "A Warframe with 300 armor has 750 for 5 s after the move.",
+          }
+        note: "It also heals 30 health a second. Bullet jumps, double jumps, rolls and wall dashes count."
+
+  - mod: "Point Attraction"
+    lines:
+      - match: "Weak Point hits apply Void Status effect"
+        outcome: "Weak point hits pull your shots in"
+        amount: "2 s"
+        stat: "Bullet attractor"
+        example:
+          {
+            before: 0,
+            after: 2,
+            unit: " s",
+            line: "A weak point hit draws the shots near it for 2 s.",
+          }
+        note: "A weak point is a head or another spot the game marks as one."
+
+  - mod: "Rakhali's Charge"
+    lines:
+      - match: "Dagath mounts her warhorse Rakhali"
+        outcome: "Dagath rides her warhorse"
+        amount: "+15%"
+        stat: "Max Health per kill"
+        example:
+          {
+            before: 100,
+            after: 250,
+            unit: "%",
+            line: "10 kills from the saddle take 100% health to 250%.",
+          }
+        note: "Rakhali's Cavalry augment: up to 15 stacks, shared with allies, 30 s. Trampling and secondary kills count."
+
+  - mod: "Redline Barrage"
+    lines:
+      - match: "Accumulate up to 35 energy bolts"
+        outcome: "Redline stores energy bolts to launch"
+        amount: "35"
+        stat: "Energy bolts"
+        example: { before: 0, after: 10, unit: "", line: "10 s of Redline store 10 bolts." }
+        note: "Redline augment: each enemy run over stores 2 more. Tap launches a quarter of them, hold launches all and ends Redline."
+
+  - mod: "Sentient Training"
+    lines:
+      - match: "Squad Receives +60% Overshield Capacity"
+        outcome: "The whole squad holds more overshields"
+        amount: "+60%"
+        stat: "Overshield capacity"
+        example:
+          {
+            before: 1200,
+            after: 1920,
+            unit: "",
+            line: "A Warframe that holds 1,200 overshields holds 1,920.",
+          }
+        note: "It is an aura."
+
+  - mod: "Undying Rampage"
+    lines:
+      - match: "on Melee Kill, Inaros sacrifices 2% Max Health"
+        outcome: "Inaros trades health for melee damage"
+        amount: "+20%"
+        stat: "Melee damage per kill"
+        example:
+          {
+            before: 100,
+            after: 300,
+            unit: "",
+            line: "After 10 melee kills, a hit of 100 damage does 300.",
+          }
+        note: "Passive augment: each kill costs 2% of his max health, up to 40 kills. In bleedout that health refills the revive meter."
 
   - mod: "Truth's Flame"
     lines:
@@ -5371,7 +5564,7 @@ mods:
 
   - mod: "Amalgam Furax Body Count"
     lines:
-      - match: "Melee kills Blast and stagger enemies in 15m"
+      - match: "Melee kills apply Blast Status Effect and stagger enemies in 15m"
         outcome: "Melee kills knock enemies back"
         amount: "15 m"
         stat: "Blast reach"

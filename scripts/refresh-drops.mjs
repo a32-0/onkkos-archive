@@ -10,6 +10,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "data", "vendor");
 
 const DROPS = "https://raw.githubusercontent.com/WFCD/warframe-drop-data/gh-pages/data";
+const DE_TABLES = "https://www.warframe.com/droptables";
 const WIKI = "https://wiki.warframe.com/index.php";
 const WIKI_API = "https://wiki.warframe.com/api.php";
 
@@ -21,6 +22,18 @@ const BOUNTY_PLACES = {
   "zarimanRewards.json": "Zariman",
   "hexRewards.json": "Höllvania",
 };
+
+const FORNAX = "Fornax";
+const FORNAX_TITLE = "Tau Fornax Bounty Rewards:</h3>";
+const FORNAX_HUBS = {
+  Docks: "Manifold 90-BF",
+  Junkyard: "Elder Rustgarden",
+  Casino: "Lastbloom Lounge",
+};
+
+const ARCANE_NAME = /^\s*Name = "([^"]+)"/gm;
+const STEEL_PATH_ROW =
+  /\[\[Steel Path\]\] \[\[Fornax\]\] \[\[Bounty\|Bounties\]\]\s*\n\|\s*([\d.]+)%/;
 
 async function getJson(url) {
   const response = await fetch(url, { headers: { accept: "application/json" } });
@@ -109,6 +122,61 @@ function buildBounty(raw, place) {
   return { place, entries };
 }
 
+function buildFornaxBounties(html) {
+  const start = html.indexOf(FORNAX_TITLE);
+  if (start < 0) throw new Error("DE's drop tables have no Fornax bounties");
+  const body = html.slice(start + FORNAX_TITLE.length);
+  const end = body.indexOf("<h3");
+  const tiers = new Map();
+  const entries = [];
+  for (const block of (end < 0 ? body : body.slice(0, end)).split('<th colspan="3">').slice(1)) {
+    const area = /^Level\s+\d+ - \d+ Tau Fornax (\w+) Bounty</.exec(block)?.[1];
+    const hub = FORNAX_HUBS[area];
+    if (!hub) throw new Error(`unknown Fornax bounty: ${block.slice(0, 60)}`);
+    const rewards = [
+      ...block.matchAll(/<td><\/td><td>([^<]+)<\/td><td>([\w ]+) \(([\d.]+)%\)<\/td>/g),
+    ].map(([, item, rarity, chance]) => ({
+      rotation: null,
+      item,
+      chance: Number(chance),
+      rarity,
+    }));
+    if (rewards.length < 2) continue;
+    const tier = (tiers.get(hub) ?? 0) + 1;
+    tiers.set(hub, tier);
+    entries.push({
+      node: `${hub} Bounty, Tier ${tier}`,
+      mission: "Bounty",
+      isEvent: false,
+      rewards,
+    });
+  }
+  if (entries.length === 0) throw new Error("no Fornax bounty could be read");
+  return entries;
+}
+
+async function steelPathBounty() {
+  const lua = await getText(`${WIKI}?title=Module:Arcane/data&action=raw`);
+  const names = [...new Set([...lua.matchAll(ARCANE_NAME)].map(([, name]) => name))];
+  if (names.length === 0) throw new Error("the wiki's arcanes could not be read");
+  const rewards = [];
+  for (let i = 0; i < names.length; i += 40) {
+    const titles = encodeURIComponent(names.slice(i, i + 40).join("|"));
+    const payload = await getJson(
+      `${WIKI_API}?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&titles=${titles}`,
+    );
+    for (const { title, revisions } of Object.values(payload.query?.pages ?? {})) {
+      const chance = STEEL_PATH_ROW.exec(revisions?.[0]?.slots?.main?.["*"] ?? "")?.[1];
+      if (chance) {
+        rewards.push({ rotation: null, item: title, chance: Number(chance), rarity: null });
+      }
+    }
+  }
+  if (rewards.length === 0) return [];
+  rewards.sort((a, b) => a.item.localeCompare(b.item));
+  return [{ node: `${FORNAX} Bounty (Steel Path)`, mission: "Bounty", isEvent: false, rewards }];
+}
+
 function parseRegionResources(lua) {
   const start = lua.indexOf('["RegionResources"]');
   if (start < 0) throw new Error("RegionResources not found");
@@ -190,6 +258,12 @@ async function main() {
     const { entries } = buildBounty(await getJson(`${DROPS}/${file}`), place);
     missions[place] = [...(missions[place] ?? []), ...entries];
   }
+
+  missions[FORNAX] = [
+    ...(missions[FORNAX] ?? []),
+    ...buildFornaxBounties(await getText(DE_TABLES)),
+    ...(await steelPathBounty()),
+  ];
 
   const lua = await getText(`${WIKI}?title=Module:Missions/data&action=raw`);
   const regionResources = parseRegionResources(lua);

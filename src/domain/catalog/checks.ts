@@ -106,6 +106,8 @@ interface Says {
   vendorBlueprintTitle: { vendor: string };
   vendorDetail: {
     vendor: string;
+    place?: string | null;
+    count?: number;
     cost: number | null;
     currency: string | null;
     rank: string | null;
@@ -166,6 +168,7 @@ interface Says {
 
   anyMissionTitle: { place: string };
   chanceUnknownDetail: None;
+  steelPathDetail: None;
   regionDetail: { rarity: string | null };
   tradePlayerTitle: None;
   blueprintDropsDetail: None;
@@ -383,6 +386,7 @@ export interface Reader {
 }
 
 const ALTERNATIVES_SHOWN = 4;
+const STANDING = "Standing";
 const ENEMY_FLOOR = 0.5;
 const ENEMY = "enemy";
 const PHASE = /^Level [\d\s-]+?\s+(.+?) - Phase (\d+)$/i;
@@ -826,6 +830,7 @@ function routeDetail(data: CatalogData, reader: Reader, route: Route, status = t
       return parts(
         oddsDetail(odds(route.rotation, null, route.chance, unitOf(data, route))) ??
           say("chanceUnknownDetail"),
+        onSteelPath(data, route) ? say("steelPathDetail") : null,
       );
     case "relic":
       return parts(relicOddsDetail(relicFacts(route, status)));
@@ -837,6 +842,7 @@ function routeDetail(data: CatalogData, reader: Reader, route: Route, status = t
           ? say("locatorDetail", { key: route.key, vendor: route.vendor, node: route.unlocks })
           : say("vendorDetail", {
               vendor: route.vendor,
+              place: route.place,
               cost: route.cost,
               currency: route.currency,
               rank: route.rank,
@@ -970,13 +976,22 @@ function routeRow(
   }
 }
 
+function waysListed(routes: readonly Route[]): Route[] {
+  const shown = routes.slice(0, ALTERNATIVES_SHOWN);
+  if (shown.some((route) => route.kind === "vendor")) return shown;
+  const seller = routes
+    .slice(ALTERNATIVES_SHOWN)
+    .find((route) => route.kind === "vendor" && Boolean(route.place));
+  return seller ? [...shown.slice(0, ALTERNATIVES_SHOWN - 1), seller] : shown;
+}
+
 function alternativeRows(
   data: CatalogData,
   reader: Reader,
   part: ResolvedPart,
   status: boolean,
 ): StepRow[] {
-  const shown = part.routes.slice(0, ALTERNATIVES_SHOWN);
+  const shown = waysListed(part.routes);
   const kind = shown[0]?.kind;
   const best = bestFlags(shown.map((route) => (route.kind === kind ? chanceOf(route) : null)));
   return shown.map((route, index) => ({
@@ -1290,6 +1305,8 @@ function gearFacts(
       detail: parts(
         say("vendorDetail", {
           vendor: sold.vendor.name,
+          place: sold.vendor.place,
+          count: sold.offer.count,
           cost: sold.offer.cost,
           currency: sold.vendor.currency,
           rank: sold.offer.rank,
@@ -2240,7 +2257,7 @@ function itemPlan(data: CatalogData, reader: Reader, view: Dossier): StepPlan {
 
   if (shape === "none" || shape === "unknown" || found.scenario === "no-recipe") {
     const routes = shape === "unknown" ? [] : (found.parts[0]?.routes ?? []);
-    const [only, ...rest] = routes.slice(0, ALTERNATIVES_SHOWN);
+    const [only, ...rest] = waysListed(routes);
     sections.push(
       section("how", say("sectionHowToGet"), [
         only
@@ -2336,6 +2353,10 @@ function defeated(data: CatalogData, route: EnemyRoute): boolean {
   );
 }
 
+function onSteelPath(data: CatalogData, route: Route | undefined): boolean {
+  return route?.kind === "enemy" && data.dropSources[baseOf(route.source)]?.steelPath === true;
+}
+
 function unitOf(data: CatalogData, route: EnemyRoute): OddsUnit {
   return defeated(data, route) ? "kill" : "run";
 }
@@ -2385,12 +2406,10 @@ function foundRows(
   reader: Reader,
   collectible: CollectibleView["collectible"],
   routes: readonly Route[],
+  room: number,
 ): StepRow[] {
   const regions = regionRows(data, collectible);
-  const rows = [
-    ...regions,
-    ...collectibleRouteRows(data, reader, routes, ALTERNATIVES_SHOWN - regions.length),
-  ];
+  const rows = [...regions, ...collectibleRouteRows(data, reader, routes, room - regions.length)];
   return rows.map((one, index) => ({ ...one, alternative: index > 0 }));
 }
 
@@ -2458,7 +2477,10 @@ function incarnonRows(data: CatalogData, reader: Reader, name: string): StepRow[
   return rows;
 }
 
+const SOLD_AT_RANK = /^Purchased from (?:the )?(.+?) at (Rank \d+)\b/;
+
 function vendorByCurrency(data: CatalogData, currency: string): string | null {
+  if (currency === STANDING) return null;
   return (
     data.wiki.vendors.find((vendor) => sameName(vendor.currency ?? "", currency))?.name ?? null
   );
@@ -2472,8 +2494,10 @@ function honoriaRows(
   if (!honoria) return { rows: [], quests: [] };
   const tag = honoria.tags.map((one) => data.wiki.honoriaTags.get(one)).find(Boolean) ?? null;
   const price = honoria.price.length > 0 ? say("costs", { costs: honoria.price }) : null;
+  const seller = SOLD_AT_RANK.exec(honoria.description ?? "");
   const vendor =
     tag?.vendor ??
+    seller?.[1] ??
     honoria.price.map((one) => vendorByCurrency(data, one.currency)).find(Boolean) ??
     (honoria.tags.includes(FOCUS_TAG) ? FOCUS_STORE : null);
   if (price !== null && vendor !== null) {
@@ -2485,7 +2509,7 @@ function honoriaRows(
               vendor,
               place: tag?.place ?? null,
               costs: honoria.price,
-              rank: null,
+              rank: seller?.[2] ?? null,
               built: null,
               earned: null,
             }),
@@ -2589,6 +2613,8 @@ function vendorRows(collectible: CollectibleView["collectible"], room: number): 
         detail: parts(
           say("vendorDetail", {
             vendor: offer.vendor,
+            place: offer.place,
+            count: offer.count,
             cost: offer.cost,
             currency: offer.currency,
             rank: offer.rank,
@@ -2597,7 +2623,7 @@ function vendorRows(collectible: CollectibleView["collectible"], room: number): 
           }),
         ),
         brief: parts(priceBrief(offer.cost, offer.currency, offer.rank)),
-        where: [offer.vendor],
+        where: parts(offer.place ?? offer.vendor),
         prose: lead(offer.link),
         wikiTitle: offer.link,
       },
@@ -2684,7 +2710,8 @@ function collectiblePlan(data: CatalogData, reader: Reader, view: CollectibleVie
   const honoria = honoriaRows(data, collectible);
   const curated = curatedCollectibleRows(data, reader, collectible.name);
   const relic = blueprintRelicRow(data, collectible);
-  const found = foundRows(data, reader, collectible, routes);
+  const kept = collectible.offers.some((offer) => offer.place !== null) ? 1 : 0;
+  const found = foundRows(data, reader, collectible, routes, ALTERNATIVES_SHOWN - kept);
   const how = [
     ...(relic ? [relic] : []),
     ...found,
@@ -2696,7 +2723,7 @@ function collectiblePlan(data: CatalogData, reader: Reader, view: CollectibleVie
   ];
   if (how.length === 0 && collectible.source !== null) how.push(sourceRow(data, collectible));
   const listed = new Set(how.map(titleKey));
-  const vendors = vendorRows(collectible, Math.max(ALTERNATIVES_SHOWN - how.length, 0)).filter(
+  const vendors = vendorRows(collectible, Math.max(ALTERNATIVES_SHOWN - how.length, kept)).filter(
     (entry) => !listed.has(titleKey(entry)),
   );
   how.push(...vendors);
@@ -2735,7 +2762,13 @@ function collectiblePlan(data: CatalogData, reader: Reader, view: CollectibleVie
     ),
   ];
   const requires = incarnon?.requires ?? [];
-  const unlocks = requires.filter((name) => sameName(name, STEEL_PATH));
+  const steelPathOnly =
+    routes.length > 0 &&
+    how.length === found.length &&
+    routes.every((route) => onSteelPath(data, route));
+  const unlocks = steelPathOnly
+    ? [STEEL_PATH]
+    : requires.filter((name) => sameName(name, STEEL_PATH));
   const prerequisites = [
     ...requirementRows(data, routeRequirements(data, first), collectible.name),
     ...questRowsFor(data, [

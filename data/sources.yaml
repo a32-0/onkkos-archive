@@ -21,6 +21,7 @@ vendors:
   - { vendor: Grandmother, quests: [Heart of Deimos], cite: Heart of Deimos }
   - { vendor: Daughter, quests: [Heart of Deimos], cite: Heart of Deimos }
   - { vendor: Otak, quests: [Heart of Deimos], cite: Heart of Deimos }
+  - { vendor: Chief Neressh, quests: [Tau], cite: Perita }
 
 stores:
   - store: Exchange Scuttler Husks
@@ -30,6 +31,35 @@ stores:
     cite: Scuttler Husk
 
 items:
+  - item: Brysko
+    cite: Brysko
+    routes:
+      - { type: quest, quest: Tau, part: Blueprint }
+
+  - item: Kinbound Gunslinger
+    cite: Kinbound Gunslinger
+    routes:
+      - { type: quest, quest: "Jade Shadows: Constellations" }
+
+  - item: Kinbound Hornet Strike
+    cite: Kinbound Hornet Strike
+    routes:
+      - { type: quest, quest: "Jade Shadows: Constellations" }
+
+  - item: Helios Simaris Skin
+    cite: Cephalon Simaris
+    routes:
+      - type: vendor
+        vendor: Cephalon Simaris
+        costs: [{ currency: Standing, amount: 100000 }]
+
+  - item: Orokin Derelict Plaza Scene
+    cite: Cephalon Simaris
+    routes:
+      - type: vendor
+        vendor: Cephalon Simaris
+        costs: [{ currency: Standing, amount: 100000 }]
+
   - item: Argo & Vel
     cite: Argo & Vel
     routes:
@@ -573,35 +603,17 @@ items:
       - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 20 }] }
       - { type: nightwave, ranks: [{ season: "Nora's Mix Volume 6", rank: 15 }] }
 
-  - item: "Combat Reload"
-    cite: "Combat Reload"
-    routes:
-      - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 20 }] }
-      - { type: nightwave, ranks: [{ season: "Nora's Mix Volume 1", rank: 23 }] }
-
   - item: "Critical Precision"
     cite: "Critical Precision"
     routes:
       - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 20 }] }
       - { type: nightwave, ranks: [{ season: "Nora's Mix Volume 2", rank: 13 }] }
 
-  - item: "Eximus Advantage"
-    cite: "Eximus Advantage"
-    routes:
-      - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 20 }] }
-      - { type: nightwave, ranks: [{ season: "Nora's Mix Volume 3", rank: 13 }] }
-
   - item: "Exposing Harpoon"
     cite: "Exposing Harpoon"
     routes:
       - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 20 }] }
       - { type: nightwave, ranks: [{ season: "Series 2: The Emissary", rank: 20 }] }
-
-  - item: "Metamorphic Magazine"
-    cite: "Metamorphic Magazine"
-    routes:
-      - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 20 }] }
-      - { type: nightwave, ranks: [{ season: "Nora's Mix Volume 3", rank: 23 }] }
 
   - item: "Meticulous Aim"
     cite: "Meticulous Aim"
@@ -626,12 +638,6 @@ items:
     routes:
       - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 20 }] }
       - { type: nightwave, ranks: [{ season: "Series 3", rank: 23 }] }
-
-  - item: "Range Advantage"
-    cite: "Range Advantage"
-    routes:
-      - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 20 }] }
-      - { type: nightwave, ranks: [{ season: "Nora's Mix Volume 1", rank: 20 }] }
 
   - item: "Sentient Barrage"
     cite: "Sentient Barrage"

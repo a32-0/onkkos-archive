@@ -20,6 +20,10 @@
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/AladVPortrait_d.png?9ac19"
   },
+  "Alliance Clotholyst": {
+   "kind": "enemy",
+   "art": null
+  },
   "Amalgam Alkonost": {
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/AmalgamAlkonost.png?24dac"
@@ -114,7 +118,7 @@
   },
   "Ancient Infested": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/FactionsInfested.png?ee4f6"
+   "art": "https://wiki.warframe.com/images/GolemFullAvatar.png?49439"
   },
   "Ancient Maggot": {
    "kind": "enemy",
@@ -132,13 +136,18 @@
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/AncientProtector.png?5d286"
   },
+  "Ancient Thumper": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/AncientThumper.png?17472"
+  },
   "Ancient Undying Flyer": {
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/UndyingFlyer.png?5aba4"
   },
   "Angst": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/Angst.png?24e32"
+   "art": "https://wiki.warframe.com/images/Angst.png?24e32",
+   "steelPath": true
   },
   "Another Betrayer": {
    "kind": "activity",
@@ -592,6 +601,10 @@
    "kind": "object",
    "art": null
   },
+  "Cephalon Simaris": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/SimarisSigil%28xYellow%29%28xLight%29.png?3e3ec"
+  },
   "Charger": {
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/Charger.png?b4e20"
@@ -1024,6 +1037,10 @@
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/CrewmanShotgun.png?ad7ce"
   },
+  "Dorakk": {
+   "kind": "enemy",
+   "art": null
+  },
   "Draga": {
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/FrogLancer.png?e5eb7"
@@ -1091,6 +1108,42 @@
   "Drover Bursa": {
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/RiotMoaControl.png?cbf15"
+  },
+  "Drowner Aerofolis": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/DrownerAerofolis.png?82ca2"
+  },
+  "Drowner Aeroglabe": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/DrownerAeroglabe.png?db4a9"
+  },
+  "Drowner Aerospira": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/DrownerAerospira.png?76005"
+  },
+  "Drowner Alkonost": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/DrownerAlkonost.png?22735"
+  },
+  "Drowner Brachiolyst": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/DrownerBrachiolyst.png?2c08f"
+  },
+  "Drowner Clotholyst": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/DrownerClotholyst.png?fad05"
+  },
+  "Drowner Raknolyst": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/DrownerRaknolyst.png?5aa25"
+  },
+  "Drowner Soldato": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/DrownerSoldato.png?ef955"
+  },
+  "Drowner Stevidact": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/DrownerStevidact.png?30419"
   },
   "Dru Pesfor": {
    "kind": "enemy",
@@ -1291,6 +1344,10 @@
   "Emperor Condroc": {
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/CondrocCommon.png?8289b"
+  },
+  "Engineer": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/TaroEngineer.png?32a76"
   },
   "Enter Nihil's Oubliette": {
    "kind": "object",
@@ -1642,7 +1699,8 @@
   },
   "H-09 Apex": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/H-09ApexTank.png?4d16b"
+   "art": "https://wiki.warframe.com/images/H-09ApexTank.png?4d16b",
+   "steelPath": true
   },
   "H-09 Efervon Tank": {
    "kind": "enemy",
@@ -1679,6 +1737,31 @@
   "Hemocyte": {
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/EidolonLephantis.png?db94a"
+  },
+  "Hokra-Ruuv": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/HokraRuuv.png?91c97",
+   "steelPath": true
+  },
+  "Hokra-Skoth": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/HokraSkoth.png?9da79",
+   "steelPath": true
+  },
+  "Hokra-Sten": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/HokraSten.png?96a67",
+   "steelPath": true
+  },
+  "Hokra-Vekk": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/HokraVekk.png?d0b88",
+   "steelPath": true
+  },
+  "Hokra-Zef": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/HokraZef.png?8813e",
+   "steelPath": true
   },
   "Hot Mess": {
    "kind": "activity",
@@ -1718,11 +1801,11 @@
   },
   "Infested Corpus": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/thumb/Infested_Corpus_WB.png/480px-Infested_Corpus_WB.png?aed70"
+   "art": "https://wiki.warframe.com/images/GolemFullAvatar.png?49439"
   },
   "Infested Grineer": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/thumb/Infested_Grineer_WB.png/480px-Infested_Grineer_WB.png?52792"
+   "art": "https://wiki.warframe.com/images/GolemFullAvatar.png?49439"
   },
   "Infested Mesa": {
    "kind": "enemy",
@@ -2166,11 +2249,13 @@
   },
   "Malice": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/Malice.png?e85c9"
+   "art": "https://wiki.warframe.com/images/Malice.png?e85c9",
+   "steelPath": true
   },
   "Mania": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/Mania.png?24e32"
+   "art": "https://wiki.warframe.com/images/Mania.png?24e32",
+   "steelPath": true
   },
   "Manic Bombard": {
    "kind": "enemy",
@@ -2202,7 +2287,8 @@
   },
   "Misery": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/Misery.png?9b2fa"
+   "art": "https://wiki.warframe.com/images/Misery.png?9b2fa",
+   "steelPath": true
   },
   "Mite Raknoid": {
    "kind": "enemy",
@@ -2932,6 +3018,10 @@
    "kind": "activity",
    "art": "https://wiki.warframe.com/images/SanctuaryOnslaught.png?0bc6d"
   },
+  "Sandstorm Commander": {
+   "kind": "enemy",
+   "art": null
+  },
   "Sap Comba": {
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/FogComba.png?208e0"
@@ -3220,9 +3310,61 @@
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/Summulyst.png?426bb"
   },
+  "Sump Arcus": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/SumpArcus.png?724b7"
+  },
+  "Sump Bloodeye": {
+   "kind": "enemy",
+   "art": null
+  },
+  "Sump Breachgunner": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/SumpBreachgunner.png?aac37"
+  },
+  "Sump Bushi": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/SumpBushi.png?c578c"
+  },
+  "Sump Captor": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/SumpCaptor.png?f35ae"
+  },
+  "Sump Cataphract": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/SumpCataphract.png?c21c4"
+  },
+  "Sump Feldsher": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/SumpFeldsher.png?69680"
+  },
+  "Sump Fusilier": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/SumpFusilier.png?d08f6"
+  },
+  "Sump Grenadier": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/SumpGrenadier.png?55d89"
+  },
+  "Sump Marauder": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/SumpMarauder.png?16c6d"
+  },
+  "Sump Sandstalker": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/SumpSandstalker.png?0b6ec"
+  },
+  "Sump Yabusame": {
+   "kind": "enemy",
+   "art": null
+  },
   "Sunkiller": {
    "kind": "enemy",
    "art": "https://wiki.warframe.com/images/Warframe_soundtrack_2_cover.jpg?175f0"
+  },
+  "Support Drone": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/SupportDrone.png?f2f32"
   },
   "Survival Storage Container": {
    "kind": "object",
@@ -3638,7 +3780,8 @@
   },
   "Torment": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/Torment.png?9712a"
+   "art": "https://wiki.warframe.com/images/Torment.png?9712a",
+   "steelPath": true
   },
   "Toxic Ancient": {
    "kind": "enemy",
@@ -3902,7 +4045,8 @@
   },
   "Violence": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/Violence.png?36f3e"
+   "art": "https://wiki.warframe.com/images/Violence.png?36f3e",
+   "steelPath": true
   },
   "Vivisect Director": {
    "kind": "enemy",
@@ -3923,6 +4067,10 @@
   "Void Storm": {
    "kind": "activity",
    "art": "https://wiki.warframe.com/images/Void_Fissure_selection.jpg?5b88b"
+  },
+  "Void Surplus": {
+   "kind": "enemy",
+   "art": "https://wiki.warframe.com/images/VoidSurplus.png?8331f"
   },
   "Volatile Runner": {
    "kind": "enemy",

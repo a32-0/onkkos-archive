@@ -110,8 +110,10 @@ Checked on 2026-11-06 on two screens, at 100% and 200%, from the tree with a
 separate `--user-data-dir`: the place and size came back on both screens and
 stayed the same over three reopenings; closing while minimised kept both; a
 place on no screen and a file with no place opened centred at the saved size.
-The Linux build was not tried. Wayland does not let an app place its own
-window, so there the system still decides.
+On Linux the AppImage was tried on 2026-12-16, on KDE with Wayland, on
+a screen at 200%: a saved size of 520 by 760 came back and stayed the same over
+three openings. Wayland does not let an app place its own window, so there the
+system still decides the place.
 
 The scroll bar is hidden: the app inserts `html { scrollbar-width: none; }`
 into each page it loads, and the content keeps its full width. Chromium's
@@ -491,6 +493,16 @@ Windows, `~/.config/Onkko's Archive` on Linux. It holds `store.json` (spec
 data set has been downloaded, and Chromium's own folders, the cookies among
 them. Next's cache stays in memory, so the wiki and the worldstate are read
 again after each start.
+
+The app serves its images as they are (`images.unoptimized` in
+`next.config.ts`, for the app's target alone). Resizing them gained nothing
+for three local files, and on Linux it cost two things. Next keeps resized
+images in `.next/cache/images` beside the server, outside the cache handler,
+and the AppImage is mounted read-only, so each one left an `ENOENT` in
+`app.log`. And sharp, which resizes them, warns that it may clash with the GLib
+Electron loads (`SharpElectronLinux`, `GLib-GObject-CRITICAL`). Checked on
+2026-12-16 with the AppImage: the images show on the first screen and on Find
+your ID, and `app.log` has none of those lines.
 
 `app.log` keeps what the server prints and what the main process warns of,
 each line stamped with its time (`src/log.ts`). The server's output is piped

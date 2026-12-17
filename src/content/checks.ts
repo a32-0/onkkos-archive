@@ -351,17 +351,25 @@ export const DETAILS = {
     `Sold in your ship's Market for ${number(credits)} credits.`,
   vendorDetail: ({
     vendor,
+    place,
+    count = 1,
     cost,
     currency,
     rank,
     quest,
     blueprint,
-  }: Price & { vendor: string; quest: string | null; blueprint?: boolean }) => {
+  }: Price & {
+    vendor: string;
+    place?: string | null;
+    count?: number;
+    quest: string | null;
+    blueprint?: boolean;
+  }) => {
     const sold = price(cost, currency);
     const at = rank ? `, at ${rank}` : "";
     const after = quest ? `, once ${quest} is done` : "";
-    const what = blueprint ? "its blueprint" : "it";
-    return `${vendor} sells ${what}${sold ? ` for ${sold}` : ""}${at}${after}.`;
+    const what = blueprint ? "its blueprint" : count > 1 ? number(count) : "it";
+    return `${vendor}${place ? ` in ${place}` : ""} sells ${what}${sold ? ` for ${sold}` : ""}${at}${after}.`;
   },
   locatorDetail: ({ key, vendor, node }: { key: string; vendor: string; node: string | null }) =>
     node ? `Buy the ${key} from ${vendor}, then play ${node}.` : `Buy the ${key} from ${vendor}.`,
@@ -491,6 +499,7 @@ export const DETAILS = {
       : `${capital(article(rarity))} ${rarity.toLowerCase()} resource there: enemies and containers drop it in any mission.`,
   blueprintDropsDetail: () => "Its blueprint drops here.",
   chanceUnknownDetail: () => "The drop tables list it here without a chance.",
+  steelPathDetail: () => "It only appears on the Steel Path.",
   relicVaulted: () => "Vaulted: it no longer drops, but players who kept one can trade it to you.",
   relicStillDrops: () => "Not vaulted, but no current drop table lists it.",
 

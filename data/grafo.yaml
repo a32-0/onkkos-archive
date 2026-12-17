@@ -91,6 +91,12 @@ off_chart_places:
   - place: Veil Proxima
     after: Sedna
     unlocked_by: "Rising Tide"
+  - place: Fornax
+    after: Sedna
+    unlocked_by: "Tau"
+  - place: Perita
+    after: Sedna
+    unlocked_by: "Tau"
 
 update_names:
   - version: 17

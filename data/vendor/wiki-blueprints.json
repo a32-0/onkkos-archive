@@ -3553,6 +3553,25 @@
     }
    ]
   },
+  "Dabormu": {
+   "result": "Dabormu",
+   "credits": 25000,
+   "bpCost": null,
+   "marketCost": null,
+   "seconds": 43200,
+   "parts": [
+    {
+     "name": "Handle",
+     "count": 2,
+     "type": "Item"
+    },
+    {
+     "name": "Blade",
+     "count": 2,
+     "type": "Item"
+    }
+   ]
+  },
   "Daikyu Prime": {
    "result": "Daikyu Prime",
    "credits": 15000,
@@ -12012,6 +12031,25 @@
     }
    ]
   },
+  "Rain & Shine": {
+   "result": "Rain & Shine",
+   "credits": 25000,
+   "bpCost": null,
+   "marketCost": null,
+   "seconds": 43200,
+   "parts": [
+    {
+     "name": "Right Gauntlet",
+     "count": 1,
+     "type": "Item"
+    },
+    {
+     "name": "Left Gauntlet",
+     "count": 1,
+     "type": "Item"
+    }
+   ]
+  },
   "Rathbone": {
    "result": "Rathbone",
    "credits": 25000,
@@ -12065,6 +12103,35 @@
     },
     {
      "name": "Pathos Clamp",
+     "count": 10,
+     "type": "Resource"
+    }
+   ]
+  },
+  "Rauta Prime": {
+   "result": "Rauta Prime",
+   "credits": 15000,
+   "bpCost": null,
+   "marketCost": null,
+   "seconds": 43200,
+   "parts": [
+    {
+     "name": "Barrel",
+     "count": 1,
+     "type": "PrimePart"
+    },
+    {
+     "name": "Receiver",
+     "count": 1,
+     "type": "PrimePart"
+    },
+    {
+     "name": "Stock",
+     "count": 1,
+     "type": "PrimePart"
+    },
+    {
+     "name": "Orokin Cell",
      "count": 10,
      "type": "Resource"
     }
@@ -16877,6 +16944,30 @@
     }
    ]
   },
+  "Vitrica Prime": {
+   "result": "Vitrica Prime",
+   "credits": 15000,
+   "bpCost": null,
+   "marketCost": null,
+   "seconds": 43200,
+   "parts": [
+    {
+     "name": "Orokin Cell",
+     "count": 15,
+     "type": "Resource"
+    },
+    {
+     "name": "Handle",
+     "count": 1,
+     "type": "PrimePart"
+    },
+    {
+     "name": "Blade",
+     "count": 1,
+     "type": "PrimePart"
+    }
+   ]
+  },
   "Volnus": {
    "result": "Volnus",
    "credits": 20000,
@@ -16927,6 +17018,30 @@
      "name": "Orokin Cell",
      "count": 15,
      "type": "Resource"
+    }
+   ]
+  },
+  "Vondar": {
+   "result": "Vondar",
+   "credits": 25000,
+   "bpCost": null,
+   "marketCost": null,
+   "seconds": 86400,
+   "parts": [
+    {
+     "name": "Barrel",
+     "count": 1,
+     "type": "Item"
+    },
+    {
+     "name": "Receiver",
+     "count": 1,
+     "type": "Item"
+    },
+    {
+     "name": "Stock",
+     "count": 1,
+     "type": "Item"
     }
    ]
   },
@@ -19498,8 +19613,8 @@
      "type": "Item"
     },
     {
-     "name": "[PH]",
-     "count": 1,
+     "name": "Chimeric Distillate",
+     "count": 10,
      "type": "Resource"
     }
    ]
@@ -19512,23 +19627,23 @@
    "seconds": 43200,
    "parts": [
     {
-     "name": "[PH]",
-     "count": 3,
+     "name": "Hydraulystic Fluid",
+     "count": 80,
      "type": "Resource"
     },
     {
-     "name": "[PH]",
-     "count": 3250,
+     "name": "Lastbloom Signet",
+     "count": 40,
      "type": "Resource"
     },
     {
-     "name": "[PH]",
-     "count": 100,
+     "name": "Hive-Drowned Core",
+     "count": 150,
      "type": "Resource"
     },
     {
-     "name": "[PH]",
-     "count": 5,
+     "name": "Distilled Lashali",
+     "count": 80,
      "type": "Resource"
     }
    ]
@@ -19541,23 +19656,23 @@
    "seconds": 43200,
    "parts": [
     {
-     "name": "[PH]",
-     "count": 3,
+     "name": "Sentient Vitalizer",
+     "count": 1010,
      "type": "Resource"
     },
     {
-     "name": "[PH]",
-     "count": 2850,
+     "name": "Lastbloom Signet",
+     "count": 150,
      "type": "Resource"
     },
     {
-     "name": "[PH]",
+     "name": "Universal Amniotika",
      "count": 50,
      "type": "Resource"
     },
     {
-     "name": "[PH]",
-     "count": 5,
+     "name": "Hive-Drowned Core",
+     "count": 250,
      "type": "Resource"
     }
    ]
@@ -19570,23 +19685,23 @@
    "seconds": 43200,
    "parts": [
     {
-     "name": "[PH]",
-     "count": 3,
+     "name": "Sentient Vitalizer",
+     "count": 300,
      "type": "Resource"
     },
     {
-     "name": "[PH]",
-     "count": 2500,
+     "name": "Universal Amniotika",
+     "count": 120,
      "type": "Resource"
     },
     {
-     "name": "[PH]",
-     "count": 10,
+     "name": "Hive-Drowned Core",
+     "count": 200,
      "type": "Resource"
     },
     {
-     "name": "[PH]",
-     "count": 5,
+     "name": "Distilled Lashali",
+     "count": 80,
      "type": "Resource"
     }
    ]
@@ -24361,6 +24476,122 @@
     {
      "name": "Ueymag",
      "count": 100,
+     "type": "Resource"
+    }
+   ]
+  },
+  "Kullervo Prime": {
+   "result": "Kullervo Prime",
+   "credits": 25000,
+   "bpCost": null,
+   "marketCost": null,
+   "seconds": 259200,
+   "parts": [
+    {
+     "name": "Prime Neuroptics",
+     "count": 1,
+     "type": "Item"
+    },
+    {
+     "name": "Prime Chassis",
+     "count": 1,
+     "type": "Item"
+    },
+    {
+     "name": "Prime Systems",
+     "count": 1,
+     "type": "Item"
+    },
+    {
+     "name": "Orokin Cell",
+     "count": 5,
+     "type": "Resource"
+    }
+   ]
+  },
+  "Kullervo Prime Chassis": {
+   "result": "Kullervo Prime Chassis",
+   "credits": 15000,
+   "bpCost": null,
+   "marketCost": null,
+   "seconds": 43200,
+   "parts": [
+    {
+     "name": "Tellurium",
+     "count": 2,
+     "type": "Resource"
+    },
+    {
+     "name": "Plastids",
+     "count": 450,
+     "type": "Resource"
+    },
+    {
+     "name": "Polymer Bundle",
+     "count": 1425,
+     "type": "Resource"
+    },
+    {
+     "name": "Alloy Plate",
+     "count": 5500,
+     "type": "Resource"
+    }
+   ]
+  },
+  "Kullervo Prime Neuroptics": {
+   "result": "Kullervo Prime Neuroptics",
+   "credits": 15000,
+   "bpCost": null,
+   "marketCost": null,
+   "seconds": 43200,
+   "parts": [
+    {
+     "name": "Argon Crystal",
+     "count": 2,
+     "type": "Resource"
+    },
+    {
+     "name": "Cryotic",
+     "count": 600,
+     "type": "Resource"
+    },
+    {
+     "name": "Circuits",
+     "count": 1100,
+     "type": "Resource"
+    },
+    {
+     "name": "Nano Spores",
+     "count": 4975,
+     "type": "Resource"
+    }
+   ]
+  },
+  "Kullervo Prime Systems": {
+   "result": "Kullervo Prime Systems",
+   "credits": 15000,
+   "bpCost": null,
+   "marketCost": null,
+   "seconds": 43200,
+   "parts": [
+    {
+     "name": "Nitain Extract",
+     "count": 2,
+     "type": "Resource"
+    },
+    {
+     "name": "Neurodes",
+     "count": 3,
+     "type": "Resource"
+    },
+    {
+     "name": "Rubedo",
+     "count": 1250,
+     "type": "Resource"
+    },
+    {
+     "name": "Salvage",
+     "count": 3800,
      "type": "Resource"
     }
    ]

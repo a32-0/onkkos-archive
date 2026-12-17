@@ -627,12 +627,12 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
     });
 
     it("sends a category with nothing new back to the Summary", async () => {
-      jar.set("wf_since", { value: "2026-10", options: {} });
+      jar.set("wf_since", { value: "2026-12", options: {} });
       await expect(category("warframes", "summary")).rejects.toThrow("/catch-up?step=summary");
     });
 
     it("lists the other updates on their own page, choosing one keeps the entrance", async () => {
-      jar.set("wf_since", { value: "2026-03", options: {} });
+      jar.set("wf_since", { value: "2026-06", options: {} });
       const { renderToStaticMarkup } = await import("react-dom/server");
       const { default: UpdatesPage } = await import("@/app/catch-up/updates/page");
       const html = renderToStaticMarkup(
@@ -641,7 +641,7 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
       expect(html).toContain("Updates");
       expect(html).toContain('name="step" value="resume"');
       expect(html).toMatch(
-        /aria-current="true"[^>]*>[\s\S]*?>Selected<[\s\S]*?>The Shadowgrapher</,
+        /aria-current="true"[^>]*>[\s\S]*?>Selected<[\s\S]*?>Jade Shadows: Constellations</,
       );
       expect(html.match(/>Selected</g)).toHaveLength(1);
       expect(html).not.toMatch(/<nav/);
@@ -667,10 +667,10 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
     });
 
     it("says up to date, and shows the empty state, when nothing shipped since", async () => {
-      jar.set("wf_since", { value: "2026-10", options: {} });
+      jar.set("wf_since", { value: "2026-12", options: {} });
       const html = await page();
       expect(html).toContain("You&#x27;re up to date");
-      expect(html).toContain("Nothing new since Oct 2026");
+      expect(html).toContain("Nothing new since Dec 2026");
       expect(html).toContain("The arsenal and the collection are as you left them.");
       expect(html).not.toContain(">Arsenal<");
       expect(html).not.toContain("This is what shipped since you left off.");
@@ -798,7 +798,7 @@ describe("the map (spec 07, BR-46)", () => {
     expect(await landing({})).toBe("/system?system=origin&place=Mars");
   });
 
-  it("never opens Tau, a place of another system, or a place it does not know", async () => {
+  it("never opens a place of another system, or a place it does not know", async () => {
     const { requireScreen, startHereOf } = await import("@/app/screen");
     const skip = startHereOf(await requireScreen());
     expect(await landing({ system: "tau", place: "Earth" })).toBe(skip);
@@ -872,7 +872,7 @@ describe("the map (spec 07, BR-46)", () => {
     expect(html).not.toMatch(/>View<|>To get</);
   });
 
-  it("puts one tag at most on a place, and dims Tau", async () => {
+  it("puts one tag at most on a place, and keeps Tau for who reaches it", async () => {
     jar.set("wf_since", { value: "2025-08", options: {} });
     const { renderToStaticMarkup } = await import("react-dom/server");
     const { default: PlacesPage } = await import("@/app/system/places/page");
@@ -890,7 +890,8 @@ describe("the map (spec 07, BR-46)", () => {
     const systems = renderToStaticMarkup(
       await SystemsPage({ searchParams: Promise.resolve(query) }),
     );
-    expect(systems).toMatch(/aria-disabled="true"[^]*>Tau</);
+    expect(systems).not.toContain(">Tau<");
+    expect(systems).not.toContain("Soon™");
     const { loadSystems } = await import("@/infra/place/load");
     const origin = loadSystems().systems.find((one) => one.id === "origin");
     const counts = [...systems.matchAll(/(\d+)\/(\d+)</g)].map((match) => Number(match[2]));

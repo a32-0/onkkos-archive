@@ -114,7 +114,7 @@ describe("relics as the place a Prime part comes from", () => {
   });
 
   it("leads every part of a Prime that still drops with a relic that still drops", () => {
-    for (const name of ["Nyx Prime", "Caliban Prime"]) {
+    for (const name of ["Nyx Prime", "Caliban Prime", "Kullervo Prime", "Ember Prime"]) {
       for (const part of resolveAcquisition(data, itemNamed(name)).parts) {
         const first = part.routes[0];
         expect(first?.kind === "relic" && !first.offer.vaulted).toBe(true);
@@ -123,7 +123,7 @@ describe("relics as the place a Prime part comes from", () => {
   });
 
   it("marks every relic of a vaulted Prime as vaulted", () => {
-    const offers = resolveAcquisition(data, itemNamed("Ember Prime")).parts.flatMap((part) =>
+    const offers = resolveAcquisition(data, itemNamed("Saryn Prime")).parts.flatMap((part) =>
       part.routes.flatMap((route) => (route.kind === "relic" ? [route.offer] : [])),
     );
     expect(offers.length).toBeGreaterThan(0);
@@ -184,7 +184,7 @@ describe("the relics in the step plan (BR-49, BR-50)", () => {
 
 describe("a vaulted Prime in Prime Resurgence (BR-49)", () => {
   const data = testData();
-  const prime = itemNamed("Ember Prime");
+  const prime = itemNamed("Saryn Prime");
   const relicName = [...data.relics.keys()].find((name) =>
     data.wiki.relics.get(name)?.drops.some((drop) => drop.item === prime.name),
   );

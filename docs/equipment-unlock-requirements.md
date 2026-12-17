@@ -134,7 +134,7 @@ a vaulted relic has no farm.
 
 The cost was file size: `Relics.json` is 8.3 MB, and the app first chose not
 to load it. The relic catalog now reads it for each relic's icon and its
-`vaulted` flag, and where a relic drops comes from `place-rewards.json`
+`drops`, which say whether it is vaulted, and where a relic drops comes from `place-rewards.json`
 ([`items.md`](items.md)).
 
 Vault status is carried per item: `vaulted`, `vaultDate`, `estimatedVaultDate`.

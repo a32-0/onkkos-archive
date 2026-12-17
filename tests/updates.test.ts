@@ -34,7 +34,7 @@ describe("the release an item's patch belongs to", () => {
     const date = "2026-12-09";
     const found = gameUpdates(graph, {
       ...sources,
-      entries: [...sources.entries, { introduced: { name: "Update 45", url, date } }],
+      entries: [{ introduced: { name: "Update 45", url, date } }],
       patchNotes: [{ version: "45", name: "Tau", date, art: null, url: null }],
     }).find((update) => update.version === "45");
     expect(found?.wikiUrl).toBe(url);
@@ -51,7 +51,7 @@ describe("the updates a returning player might remember", () => {
 
   it("covers every update from 15, newest first by date", () => {
     expect(updates.length).toBeGreaterThanOrEqual(80);
-    expect(updates[0]?.version).toBe("44.1");
+    expect(updates[0]?.version).toBe("45");
     expect(updates.at(-1)?.version).toBe("15");
     for (let index = 1; index < updates.length; index += 1) {
       expect(updates[index - 1]!.date >= updates[index]!.date).toBe(true);
@@ -103,7 +103,7 @@ describe("the updates a returning player might remember", () => {
 
   it("names every update it offers", () => {
     for (const update of updates) {
-      expect(update.name.length, `U${update.version}`).toBeGreaterThan(3);
+      expect(update.name.length, `U${update.version}`).toBeGreaterThan(2);
       expect(/^\d/.test(update.name), `U${update.version}`).toBe(false);
     }
   });
@@ -140,7 +140,7 @@ describe("the updates a returning player might remember", () => {
     const art = banner.filter((entry) => entry.art !== null);
     expect(art.length).toBeGreaterThan(0);
     const newest = banner[0];
-    expect(newest?.art).toBe(sources.patchNotes.find((note) => note.version === "44.1")?.art);
+    expect(newest?.art).toBe(sources.patchNotes.find((note) => note.version === "45")?.art);
   });
 });
 

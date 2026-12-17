@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   agentRules: false,
   output: app ? "standalone" : undefined,
   cacheHandler: app ? path.join(import.meta.dirname, "desktop", "next-cache.cjs") : undefined,
+  images: app ? { unoptimized: true } : undefined,
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.*.*.*"],
   logging: {
     fetches: {

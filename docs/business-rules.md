@@ -315,8 +315,9 @@ cite one. The Figma comment id is given beside each for traceability.
 - Frame `270:786`, the system list.
 - Type: content.
 - Rule: the systems are listed in this order: Origin, Pom-2 PC, Duviri,
-  Empyrean Proxima, Dark Refractory, Tau. A system not in the game yet (Tau)
-  reads "Soon™" and cannot be opened.
+  Empyrean Proxima, Dark Refractory, Tau. Tau opened with Update 45, and opens
+  here like any other system. A system announced and not in the game yet reads
+  "Soon™" and cannot be opened; none is today.
 - The list holds the systems with a place in the player's reach, in this
   order, and counts the rest (BR-60).
 
@@ -991,8 +992,8 @@ past it.
   then the empty state of BR-61: "3 more out of reach", "Clear the Venus
   Junction, on Earth, to open the next." The system list shows the systems with
   a place in reach, then "2 more out of reach", "They open as you go further."
-  Tau keeps "Soon™":
-  it is in no one's reach yet.
+  Tau's places, Fornax and Perita, come into reach with Sedna, as the Dark
+  Refractory does.
 - The place list's search filters every place of the system. A place beyond
   reach shows in its hits as the Beyond reach row, the gap in place of the
   mastered count.

@@ -1084,6 +1084,14 @@
      "quest": null
     },
     {
+     "item": "Redline Barrage",
+     "type": "Mod",
+     "cost": 25000,
+     "costs": null,
+     "rank": "Maxim",
+     "quest": null
+    },
+    {
      "item": "Conductive Sphere",
      "type": "Mod",
      "cost": 25000,
@@ -1164,7 +1172,23 @@
      "quest": null
     },
     {
+     "item": "Undying Rampage",
+     "type": "Mod",
+     "cost": 25000,
+     "costs": null,
+     "rank": "Maxim",
+     "quest": null
+    },
+    {
      "item": "Jade's Judgment",
+     "type": "Mod",
+     "cost": 25000,
+     "costs": null,
+     "rank": "Maxim",
+     "quest": null
+    },
+    {
+     "item": "Blazing Glory",
      "type": "Mod",
      "cost": 25000,
      "costs": null,
@@ -4810,6 +4834,295 @@
    ]
   },
   {
+   "name": "Chief Neressh",
+   "key": "Chief Neressh",
+   "link": "Chief Neressh",
+   "currency": "Standing",
+   "kind": "Store",
+   "offers": [
+    {
+     "item": "Catulast Operator Sylket",
+     "type": "Cosmetic",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Ancient Foe",
+     "quest": null
+    },
+    {
+     "item": "Dazannah Lever Rifle Skin",
+     "type": "Cosmetic",
+     "cost": 10000,
+     "costs": null,
+     "rank": "Ancient Foe",
+     "quest": null
+    },
+    {
+     "item": "Dazannah Nikana Skin",
+     "type": "Cosmetic",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Ancient Foe",
+     "quest": null
+    },
+    {
+     "item": "Dazannah Staff Skin",
+     "type": "Cosmetic",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Ancient Foe",
+     "quest": null
+    },
+    {
+     "item": "Sump Kigah Stencil",
+     "type": "Decoration",
+     "cost": 5000,
+     "costs": null,
+     "rank": "Ancient Foe",
+     "quest": null
+    },
+    {
+     "item": "Cleaving Glaive Scrawl Stencil",
+     "type": "Decoration",
+     "cost": 5000,
+     "costs": null,
+     "rank": "Ancient Foe",
+     "quest": null
+    },
+    {
+     "item": "Dazannah Saddle",
+     "type": "Cosmetic",
+     "cost": 10000,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": null
+    },
+    {
+     "item": "Cleaving Glaive Square Syandana",
+     "type": "Cosmetic",
+     "cost": 15000,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": null
+    },
+    {
+     "item": "Sump Shawl Syandana",
+     "type": "Cosmetic",
+     "cost": 25000,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": null
+    },
+    {
+     "item": "Dazannah Kunai Skin",
+     "type": "Cosmetic",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": null
+    },
+    {
+     "item": "Uriel Mural",
+     "type": "Decoration",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": null
+    },
+    {
+     "item": "Sump War Scrawl Stencil",
+     "type": "Decoration",
+     "cost": 5000,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": null
+    },
+    {
+     "item": "Cleaving Glaive The Old Ways Stencil",
+     "type": "Decoration",
+     "cost": 5000,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": null
+    },
+    {
+     "item": "Cleaving Glaive Two Tails Syandana",
+     "type": "Cosmetic",
+     "cost": 15000,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": null
+    },
+    {
+     "item": "Dazannah Bow Skin",
+     "type": "Cosmetic",
+     "cost": 10000,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": null
+    },
+    {
+     "item": "Wartorn Perita Scene",
+     "type": "Captura",
+     "cost": 50000,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": null
+    },
+    {
+     "item": "Keepers of the Old Ways Scene",
+     "type": "Captura",
+     "cost": 50000,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": null
+    },
+    {
+     "item": "Adis Floof Bloom",
+     "type": "Decoration",
+     "cost": 15000,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": null
+    },
+    {
+     "item": "Excalibur Mural",
+     "type": "Decoration",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": null
+    },
+    {
+     "item": "Sump Raid Stencil",
+     "type": "Decoration",
+     "cost": 5000,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": null
+    },
+    {
+     "item": "Cleaving Glaive Blazon Stencil",
+     "type": "Decoration",
+     "cost": 5000,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": null
+    },
+    {
+     "item": "Sump Kaithe Skin",
+     "type": "Cosmetic",
+     "cost": 50000,
+     "costs": null,
+     "rank": "Sump-Killer",
+     "quest": null
+    },
+    {
+     "item": "Dazannah Chamfron",
+     "type": "Cosmetic",
+     "cost": 25000,
+     "costs": null,
+     "rank": "Sump-Killer",
+     "quest": null
+    },
+    {
+     "item": "Sump Signa",
+     "type": "Cosmetic",
+     "cost": 50000,
+     "costs": null,
+     "rank": "Sump-Killer",
+     "quest": null
+    },
+    {
+     "item": "Dazannah Hammer Skin",
+     "type": "Cosmetic",
+     "cost": 25000,
+     "costs": null,
+     "rank": "Sump-Killer",
+     "quest": null
+    },
+    {
+     "item": "Thumper Graveyard Scene",
+     "type": "Captura",
+     "cost": 50000,
+     "costs": null,
+     "rank": "Sump-Killer",
+     "quest": null
+    },
+    {
+     "item": "Oasis of Hope Scene",
+     "type": "Captura",
+     "cost": 50000,
+     "costs": null,
+     "rank": "Sump-Killer",
+     "quest": null
+    },
+    {
+     "item": "Sump Pauldrons",
+     "type": "Cosmetic",
+     "cost": 15000,
+     "costs": null,
+     "rank": "Sump-Killer",
+     "quest": null
+    },
+    {
+     "item": "Kigah Signa",
+     "type": "Cosmetic",
+     "cost": 75000,
+     "costs": null,
+     "rank": "Glaive-Friend",
+     "quest": null
+    },
+    {
+     "item": "Sump Warbanner Syandana",
+     "type": "Cosmetic",
+     "cost": 75000,
+     "costs": null,
+     "rank": "Glaive-Friend",
+     "quest": null
+    },
+    {
+     "item": "Dazannah Archgun Skin",
+     "type": "Cosmetic",
+     "cost": 15000,
+     "costs": null,
+     "rank": "Glaive-Friend",
+     "quest": null
+    },
+    {
+     "item": "Dazannah Glaive Skin",
+     "type": "Cosmetic",
+     "cost": 15000,
+     "costs": null,
+     "rank": "Glaive-Friend",
+     "quest": null
+    },
+    {
+     "item": "Sclera Tint Eyedrops",
+     "type": "Cosmetic",
+     "cost": 100000,
+     "costs": null,
+     "rank": "Glaive-Friend",
+     "quest": null
+    },
+    {
+     "item": "Skaut Prime Skin",
+     "type": "Cosmetic",
+     "cost": 100000,
+     "costs": null,
+     "rank": "Glaive-Friend",
+     "quest": null
+    },
+    {
+     "item": "Verdant Ephemera",
+     "type": "Cosmetic",
+     "cost": 75000,
+     "costs": null,
+     "rank": "Glaive-Friend",
+     "quest": null
+    }
+   ]
+  },
+  {
    "name": "Conclave",
    "key": "Conclave",
    "link": "Conclave",
@@ -6573,7 +6886,7 @@
     {
      "item": "Soaktron Rifle Skin",
      "type": "Cosmetic",
-     "cost": 490,
+     "cost": 340,
      "costs": null,
      "rank": null,
      "quest": null
@@ -15752,6 +16065,14 @@
      "quest": null
     },
     {
+     "item": "Rakhali's Charge",
+     "type": "Mod",
+     "cost": 25000,
+     "costs": null,
+     "rank": "Exalted",
+     "quest": null
+    },
+    {
      "item": "Fireball Frenzy",
      "type": "Mod",
      "cost": 25000,
@@ -15873,6 +16194,14 @@
     },
     {
      "item": "Jade's Judgment",
+     "type": "Mod",
+     "cost": 25000,
+     "costs": null,
+     "rank": "Exalted",
+     "quest": null
+    },
+    {
+     "item": "Blazing Glory",
      "type": "Mod",
      "cost": 25000,
      "costs": null,
@@ -20915,6 +21244,14 @@
      "quest": null
     },
     {
+     "item": "Rakhali's Charge",
+     "type": "Mod",
+     "cost": 25000,
+     "costs": null,
+     "rank": "Partner",
+     "quest": null
+    },
+    {
      "item": "Mach Crash",
      "type": "Mod",
      "cost": 25000,
@@ -20924,6 +21261,14 @@
     },
     {
      "item": "Thermal Transfer",
+     "type": "Mod",
+     "cost": 25000,
+     "costs": null,
+     "rank": "Partner",
+     "quest": null
+    },
+    {
+     "item": "Redline Barrage",
      "type": "Mod",
      "cost": 25000,
      "costs": null,
@@ -21004,6 +21349,14 @@
     },
     {
      "item": "Negation Armor",
+     "type": "Mod",
+     "cost": 25000,
+     "costs": null,
+     "rank": "Partner",
+     "quest": null
+    },
+    {
+     "item": "Undying Rampage",
      "type": "Mod",
      "cost": 25000,
      "costs": null,
@@ -22264,7 +22617,7 @@
    "kind": "Store",
    "offers": [
     {
-     "item": "Lith K5 Relic",
+     "item": "Lith S20 Relic",
      "type": "Relic",
      "cost": 1,
      "costs": null,
@@ -22272,7 +22625,7 @@
      "quest": null
     },
     {
-     "item": "Lith M7 Relic",
+     "item": "Meso E8 Relic",
      "type": "Relic",
      "cost": 1,
      "costs": null,
@@ -22280,7 +22633,7 @@
      "quest": null
     },
     {
-     "item": "Meso E5 Relic",
+     "item": "Neo H5 Relic",
      "type": "Relic",
      "cost": 1,
      "costs": null,
@@ -22288,7 +22641,7 @@
      "quest": null
     },
     {
-     "item": "Neo B6 Relic",
+     "item": "Neo N25 Relic",
      "type": "Relic",
      "cost": 1,
      "costs": null,
@@ -22296,7 +22649,7 @@
      "quest": null
     },
     {
-     "item": "Axi H5 Relic",
+     "item": "Axi B10 Relic",
      "type": "Relic",
      "cost": 1,
      "costs": null,
@@ -22304,7 +22657,7 @@
      "quest": null
     },
     {
-     "item": "Axi A12 Relic",
+     "item": "Axi N14 Relic",
      "type": "Relic",
      "cost": 1,
      "costs": null,
@@ -22423,6 +22776,16 @@
     },
     {
      "item": "Static Reactor Prime Sigil",
+     "type": "Cosmetic",
+     "cost": null,
+     "costs": {
+      "Regal Aya": 1
+     },
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Octavia Iridos Skin",
      "type": "Cosmetic",
      "cost": null,
      "costs": {
@@ -24019,6 +24382,369 @@
      "costs": null,
      "rank": null,
      "quest": null
+    }
+   ]
+  },
+  {
+   "name": "Catulast",
+   "key": "Catulast",
+   "link": "Catulast",
+   "currency": "Standing",
+   "kind": "Page",
+   "place": "Perita",
+   "offers": [
+    {
+     "item": "Arcane Excision",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Glaive-Friend",
+     "quest": "Tau"
+    },
+    {
+     "item": "Arcane Glacier",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Glaive-Friend",
+     "quest": "Tau"
+    },
+    {
+     "item": "Arcane Rapport",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Glaive-Friend",
+     "quest": "Tau"
+    },
+    {
+     "item": "Axi A27 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Axi B13 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": "Tau"
+    },
+    {
+     "item": "Axi F6 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Sump-Killer",
+     "quest": "Tau"
+    },
+    {
+     "item": "Axi N26 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Axi S22 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": "Tau"
+    },
+    {
+     "item": "Lith G16 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Lith M11 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Lith M12 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Lith N27 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": "Tau"
+    },
+    {
+     "item": "Lith O8 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": "Tau"
+    },
+    {
+     "item": "Lith V20 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Meso B14 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Meso C16 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Meso E9 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Meso S23 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Sump-Killer",
+     "quest": "Tau"
+    },
+    {
+     "item": "Meso S24 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Meso V19 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Neo A26 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": "Tau"
+    },
+    {
+     "item": "Neo D11 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Sump-Killer",
+     "quest": "Tau"
+    },
+    {
+     "item": "Neo L9 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Tolerated",
+     "quest": "Tau"
+    },
+    {
+     "item": "Neo R7 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Neo R8 Relic",
+     "type": "",
+     "cost": 7500,
+     "costs": null,
+     "rank": "Distrusted",
+     "quest": "Tau"
+    },
+    {
+     "item": "Entomologist Honoria",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": "Glaive-Friend",
+     "quest": "Tau"
+    },
+    {
+     "item": "Primary Darkshot",
+     "type": "",
+     "cost": 5500,
+     "costs": null,
+     "rank": "Sump-Killer",
+     "quest": "Tau"
+    }
+   ]
+  },
+  {
+   "name": "Catulast",
+   "key": "Catulast, Distilled Lashali",
+   "link": "Catulast",
+   "currency": "Distilled Lashali",
+   "kind": "Page",
+   "place": "Perita",
+   "offers": [
+    {
+     "item": "Aya",
+     "type": "",
+     "cost": 225,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau",
+     "count": 15
+    },
+    {
+     "item": "Aya",
+     "type": "",
+     "cost": 150,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau",
+     "count": 10
+    },
+    {
+     "item": "Aya",
+     "type": "",
+     "cost": 75,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "Helamek",
+   "key": "Helamek",
+   "link": "Helamek",
+   "currency": "Standing",
+   "kind": "Page",
+   "place": "Fornax",
+   "offers": [
+    {
+     "item": "Secondary Dauntless",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    },
+    {
+     "item": "Shotgun Chipflip",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    },
+    {
+     "item": "Melee Scourge",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    },
+    {
+     "item": "Arcane Transposition",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    }
+   ]
+  },
+  {
+   "name": "Takkatamma",
+   "key": "Takkatamma",
+   "link": "Takkatamma",
+   "currency": "Standing",
+   "kind": "Page",
+   "place": "Fornax",
+   "offers": [
+    {
+     "item": "Brysko Chassis Blueprint",
+     "type": "",
+     "cost": 20000,
+     "costs": null,
+     "rank": "Feature",
+     "quest": "Tau"
+    },
+    {
+     "item": "Brysko Neuroptics Blueprint",
+     "type": "",
+     "cost": 20000,
+     "costs": null,
+     "rank": "Feature",
+     "quest": "Tau"
+    },
+    {
+     "item": "Brysko Systems Blueprint",
+     "type": "",
+     "cost": 20000,
+     "costs": null,
+     "rank": "Feature",
+     "quest": "Tau"
+    },
+    {
+     "item": "Brysko Blueprint",
+     "type": "",
+     "cost": 50000,
+     "costs": null,
+     "rank": "Celebrity",
+     "quest": "Tau"
+    },
+    {
+     "item": "Larynde's Front Row Honoria",
+     "type": "",
+     "cost": 50000,
+     "costs": null,
+     "rank": "Blockbuster",
+     "quest": "Tau"
+    },
+    {
+     "item": "The Last 'frame of Fornax Honoria",
+     "type": "",
+     "cost": 50000,
+     "costs": null,
+     "rank": "Blockbuster",
+     "quest": "Tau"
     }
    ]
   }

@@ -19,29 +19,29 @@ Row states:
 The scenarios. Each is a case the grammar must place, and each is an
 acceptance test:
 
-| Frame       | Item             | What it proves                                                                            |
-| ----------- | ---------------- | ----------------------------------------------------------------------------------------- |
-| `677:7827`  | Dante            | Every part from one place: How to get once, a flat Blueprints list                        |
-| `677:8763`  | Ash              | Every part from a different place: one section per part, ordered by odds                  |
-| `677:8135`  | Ember            | Parts share a place, the main blueprint is bought: "Buy … Blueprint" closes Prerequisites |
-| `677:8443`  | Gyre             | One hub, different bounty tiers: one section per part, each its tier                      |
-| `677:9075`  | Nezha            | No drop table: researched in the dojo, "Join or create a clan"                            |
-| `677:10331` | Kuva Sobek       | A Kuva Lich: steps, then an alternative ("Or trade…"), prerequisites to the root          |
-| `677:12268` | Tenet Tetra      | A Sister of Parvos: the same system as Kuva                                               |
-| `677:12568` | Prisma Gorgon    | Baro Ki'Teer: a rotating vendor, paid in Ducats and Credits                               |
-| `677:9379`  | Gyre Prime       | A Prime in rotation: relics per part                                                      |
-| `677:9695`  | Ember Prime      | A vaulted Prime: the Prime Vaulted status row, vaulted relics                             |
-| `677:10011` | Ivara Prime      | A vaulted Prime in Resurgence: Acquire Aya, Visit Varzia, then relics                     |
-| `677:11052` | Chesa Kubrow     | Bred: gear, optional steps, the Incubator                                                 |
-| `677:11660` | Adarza Kavat     | Bred from genetic codes                                                                   |
-| `677:10748` | Bhaira Hound     | Two systems composed: the Sister plan plus "Assemble the Hound"                           |
-| `677:11964` | Vizier Predasite | Revived by Son: a procedure of steps                                                      |
-| `677:11356` | Vasca Kavat      | A special companion: infection, no Mastery row                                            |
-| `979:7226`  | Bronco           | A Circuit reward: "Play the Circuit", the tier in the detail (BR-74)                      |
-| `979:6517`  | Ferrite          | A resource any mission drops: "Play any mission on {planet}", then its best drop (BR-72)  |
-| `979:6676`  | Fieldron         | A built resource: its drop, where its blueprint comes from, the foundry, Components       |
-| `979:6915`  | Axi A21 Relic    | A relic: one node a row, rotations joined, "Or" for the rest                              |
-| `979:7074`  | Axi A2 Relic     | A vaulted relic: "Trade for it with another player", then Baro Ki'Teer                    |
+| Frame       | Item             | What it proves                                                                                                                                  |
+| ----------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `677:7827`  | Dante            | Every part from one place: How to get once, a flat Blueprints list                                                                              |
+| `677:8763`  | Ash              | Every part from a different place: one section per part, ordered by odds                                                                        |
+| `677:8135`  | Ember            | Parts share a place, the main blueprint is bought: "Buy … Blueprint" closes Prerequisites                                                       |
+| `677:8443`  | Gyre             | One hub, different bounty tiers: one section per part, each its tier                                                                            |
+| `677:9075`  | Nezha            | No drop table: researched in the dojo, "Join or create a clan"                                                                                  |
+| `677:10331` | Kuva Sobek       | A Kuva Lich: steps, then an alternative ("Or trade…"), prerequisites to the root                                                                |
+| `677:12268` | Tenet Tetra      | A Sister of Parvos: the same system as Kuva                                                                                                     |
+| `677:12568` | Prisma Gorgon    | Baro Ki'Teer: a rotating vendor, paid in Ducats and Credits                                                                                     |
+| `677:9379`  | Gyre Prime       | A Prime in rotation: relics per part                                                                                                            |
+| `677:9695`  | Ember Prime      | A vaulted Prime: the Prime Vaulted status row, vaulted relics. Ember Prime itself came back for good with Update 45; Saryn Prime reads so today |
+| `677:10011` | Ivara Prime      | A vaulted Prime in Resurgence: Acquire Aya, Visit Varzia, then relics                                                                           |
+| `677:11052` | Chesa Kubrow     | Bred: gear, optional steps, the Incubator                                                                                                       |
+| `677:11660` | Adarza Kavat     | Bred from genetic codes                                                                                                                         |
+| `677:10748` | Bhaira Hound     | Two systems composed: the Sister plan plus "Assemble the Hound"                                                                                 |
+| `677:11964` | Vizier Predasite | Revived by Son: a procedure of steps                                                                                                            |
+| `677:11356` | Vasca Kavat      | A special companion: infection, no Mastery row                                                                                                  |
+| `979:7226`  | Bronco           | A Circuit reward: "Play the Circuit", the tier in the detail (BR-74)                                                                            |
+| `979:6517`  | Ferrite          | A resource any mission drops: "Play any mission on {planet}", then its best drop (BR-72)                                                        |
+| `979:6676`  | Fieldron         | A built resource: its drop, where its blueprint comes from, the foundry, Components                                                             |
+| `979:6915`  | Axi A21 Relic    | A relic: one node a row, rotations joined, "Or" for the rest. Axi A21 itself stopped dropping by Update 45                                      |
+| `979:7074`  | Axi A2 Relic     | A vaulted relic: "Trade for it with another player", then Baro Ki'Teer                                                                          |
 
 The data decides every title, reading and passage (BR-33); the frames' layout,
 row types, states and order are the design. They will drift as the game data
@@ -163,6 +163,11 @@ Each row:
   (BR-30). A page the wiki doesn't have is never linked: the row opens the
   page of what it is for instead (BR-73).
 
+When a vendor whose place is known sells the thing and other ways fill the
+four, the vendor takes the last one: Catulast sells the arcanes Perita's
+missions drop. An enemy that only appears on the Steel Path says so, and when
+every way is one of them, Prerequisites adds "Unlock The Steel Path".
+
 When missions fill a collection item's four ways, the fourth is the best enemy
 at 0.5% a kill or more, per kill
 ([BR-83](../business-rules.md#br-83--a-drop-from-an-enemy-is-never-left-out-by-missions),
@@ -204,7 +209,9 @@ the item's grammar with no Blueprints section: Prerequisites from its first
 way, How to get with up to four ways (a resource's planets first, "Play any
 mission on {planet}", then its drops by odds), then the blueprint's source
 and "Build it in your foundry" when it is built, and Components from its
-recipe. A vaulted relic has no way left but trading and Baro Ki'Teer.
+recipe. A vaulted relic has no way left but trading and Baro Ki'Teer. A relic
+is vaulted when DE's drop tables give it nowhere: `@wfcd/items`' own flag had
+Update 45's new relics as vaulted and 17 gone ones as not.
 
 ## A quest's Step by step (BR-37)
 

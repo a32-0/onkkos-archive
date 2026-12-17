@@ -1,5 +1,6 @@
 import type { Collectible, CollectibleGroup } from "@/domain/catalog/collectibles";
 import type { CatalogData } from "@/domain/catalog/data";
+import { vaultedPrime } from "@/domain/catalog/relics";
 
 type SearchGroup = "arsenal" | CollectibleGroup | "places" | "quests";
 
@@ -76,7 +77,7 @@ function index(data: CatalogData, places: ReadonlyMap<string, unknown>): Entry[]
       name: item.name,
       type: item.kind,
       family: null,
-      vaulted: item.vaulted,
+      vaulted: item.isPrime ? vaultedPrime(data.relics, item) : item.vaulted,
       imageUrl: item.imageUrl,
     },
   }));

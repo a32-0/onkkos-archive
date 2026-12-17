@@ -39,11 +39,12 @@ describe("every item is answered from data, not prose alone", () => {
 
 describe("what the sources leave out or fill in", () => {
   it("leaves out a Honoria or an Ephemera no source says how to get", () => {
-    for (const name of ["Conquera Honoria", "Eskhatos Infinitas Ephemera"]) {
+    for (const name of ["Conquera Honoria"]) {
       expect(data.collectibles.has(name)).toBe(false);
     }
     expect(data.collectibles.has("Big Spender Honoria")).toBe(true);
     expect(data.collectibles.has("Seonang Ephemera")).toBe(true);
+    expect(data.collectibles.has("Eskhatos Infinitas Ephemera")).toBe(true);
   });
 
   it("reads a part's relics from the relics' rewards when the part carries no drops", () => {
