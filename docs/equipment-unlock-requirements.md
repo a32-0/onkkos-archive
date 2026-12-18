@@ -219,7 +219,7 @@ random; they cluster into acquisition systems the catalog does not model:
 | Dex               |     4 | anniversary gift, annual                                         |
 
 Three Warframes in that list deserve naming because they sit on the critical
-path of real goals: **Voidrig** (Isolation Vault, Deimos), **Excalibur Umbra**
+path of real goals: **Voidrig** (_Heart of Deimos_), **Excalibur Umbra**
 (_The Sacrifice_) and **Orion & Sirius** (recent release). None is derivable;
 each needs a curated rule or a wiki link.
 

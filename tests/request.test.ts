@@ -546,7 +546,7 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
   it("from the tab: the tab bar, five cards newest first, Show more and Skip", async () => {
     jar.set("wf_account", { value: CY, options: {} });
     const html = await page();
-    expect(html).toContain("Pick the last update you played.");
+    expect(html).toContain("Pick an update.");
     expect(html).toContain("Once, long ago, I would look backwards");
     expect(html).toMatch(/<nav[^>]*>/);
     expect(html.match(/<button [^>]*name="since"/g)).toHaveLength(5);
@@ -569,7 +569,7 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
   it("from Where to start, shows Catch up even when a month is already chosen", async () => {
     jar.set("wf_account", { value: CY, options: {} });
     jar.set("wf_since", { value: "2026-03", options: {} });
-    expect(await page("resume")).toContain("Pick the last update you played.");
+    expect(await page("resume")).toContain("Pick an update.");
   });
 
   describe("What's new", () => {
@@ -582,8 +582,8 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
     it("from the tab: the title, the lead, the card, the categories, Skip and the tab bar", async () => {
       jar.set("wf_since", { value: "2026-03", options: {} });
       const html = await page();
-      expect(html).toContain("What came out since your last update.");
-      expect(html).toContain("You last played");
+      expect(html).toContain("What came out from your update on.");
+      expect(html).toContain("Counting from");
       expect(html).toContain("The Shadowgrapher");
       expect(html).toMatch(/Update 42 · Mar 2026/);
       expect(html).toContain('href="/catch-up/updates?from=resume"');
@@ -600,7 +600,7 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
     it("from Where to start: the same What's new with no tab bar", async () => {
       jar.set("wf_since", { value: "2026-03", options: {} });
       const html = await page("summary");
-      expect(html).toContain("What came out since your last update.");
+      expect(html).toContain("What came out from your update on.");
       expect(html).not.toMatch(/<nav/);
       expect(html).toMatch(/href="\/catch-up\/warframes\?step=summary"/);
     });
@@ -622,13 +622,13 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
       const html = await category("warframes");
       expect(html).toContain("Warframes");
       expect(html).toContain('aria-label="Back"');
-      expect(html).toContain("New since your last update. Pick one to see how to get it.");
+      expect(html).toContain("What came out from your update on. Pick one to see how to get it.");
       expect(html).toMatch(/href="\/item\?name=[^"]+&amp;from=resume"/);
       expect(html).not.toMatch(/<nav/);
     });
 
     it("sends a category with nothing new back to the Summary", async () => {
-      jar.set("wf_since", { value: "2026-12", options: {} });
+      jar.set("wf_since", { value: "2027-01", options: {} });
       await expect(category("warframes", "summary")).rejects.toThrow("/catch-up?step=summary");
     });
 
@@ -662,17 +662,37 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
       expect(updates.filter((one) => one.selected)).toHaveLength(1);
     });
 
+    it("marks the update picked, and names it on the card (BR-11, BR-75)", async () => {
+      const { requireScreen } = await import("@/app/screen");
+      const { everyUpdate, summaryOf } = await import("@/app/catch-up/summary");
+      const screen = await requireScreen();
+      expect((await summaryOf(screen, "2026-09")).card).toMatchObject({
+        eyebrow: "Counting from",
+        name: "Iceblade of Narin",
+      });
+      const selected = everyUpdate(screen, "2026-09").filter((one) => one.selected);
+      expect(selected.map((one) => one.name)).toEqual(["Iceblade of Narin"]);
+    });
+
     it("names the update a folded month belongs to", async () => {
       jar.set("wf_since", { value: "2024-02", options: {} });
       expect(await page()).toContain("Whispers in the Walls");
     });
 
-    it("says up to date, and shows the empty state, when nothing shipped since", async () => {
+    it("shows what the newest update brought when it is the one picked (BR-35)", async () => {
       jar.set("wf_since", { value: "2026-12", options: {} });
       const html = await page();
-      expect(html).toContain("You&#x27;re up to date");
-      expect(html).toContain("Nothing new since Dec 2026");
-      expect(html).toContain("The arsenal and the collection are as you left them.");
+      expect(html).toContain("Counting from");
+      expect(html).toContain(">Tau<");
+      expect(html).toMatch(/\d+ New/);
+      expect(html).not.toContain("Nothing new since");
+    });
+
+    it("shows the empty state when the catalog dates nothing from then on", async () => {
+      jar.set("wf_since", { value: "2027-01", options: {} });
+      const html = await page();
+      expect(html).toContain("Nothing new since Jan 2027");
+      expect(html).toContain("The arsenal and the collection have nothing from then on yet.");
       expect(html).not.toContain(">Arsenal<");
       expect(html).not.toContain("This is what shipped since you left off.");
       expect(html).toContain(">Skip<");
@@ -810,7 +830,7 @@ describe("the map (spec 07, BR-46)", () => {
   it("draws the card, Change location, the place, the categories and the Star Chart tab", async () => {
     jar.set("wf_since", { value: "2025-08", options: {} });
     const html = await page({ system: "origin", place: "Earth" });
-    expect(html).toContain("You last played");
+    expect(html).toContain("Counting from");
     expect(html).toContain('href="/catch-up/updates?from=navigation"');
     expect(html).toContain(">Earth<");
     expect(html).toContain('href="/system/places?system=origin&amp;place=Earth"');
@@ -823,10 +843,11 @@ describe("the map (spec 07, BR-46)", () => {
     );
   });
 
-  it("takes a player who skipped the month as up to date, with no date on the card", async () => {
+  it("counts from the newest update until one is picked, and keeps nothing (BR-11)", async () => {
     const html = await page({ system: "origin", place: "Earth" });
-    expect(html).toContain("You&#x27;re up to date");
-    expect(html).not.toMatch(/Update [\d.]+ · /);
+    expect(html).toContain("Counting from");
+    expect(html).toContain("Update 45 · Dec 2026");
+    expect(jar.has("wf_since")).toBe(false);
   });
 
   async function category(name: string, query: Record<string, string>): Promise<string> {
@@ -849,13 +870,12 @@ describe("the map (spec 07, BR-46)", () => {
     expect(html).toMatch(/aria-pressed="true"[^>]*>To get</);
   });
 
-  it("offers no New on a category without a month", async () => {
+  it("offers New on a category before any update is picked", async () => {
     const html = await category("warframes", { system: "origin", place: "Earth" });
-    expect(html).toMatch(/>To get<[\s\S]*>Mastered</);
-    expect(html).not.toMatch(/>New</);
+    expect(html).toMatch(/>To get<[\s\S]*>Mastered<[\s\S]*>New</);
   });
 
-  it("reopens a category on the view its link keeps, and never on New without a month", async () => {
+  it("reopens a category on the view its link keeps", async () => {
     const mastered = await category("warframes", {
       system: "origin",
       place: "Earth",
@@ -863,7 +883,7 @@ describe("the map (spec 07, BR-46)", () => {
     });
     expect(mastered).toMatch(/aria-pressed="true"[^>]*>Mastered</);
     const fresh = await category("warframes", { system: "origin", place: "Earth", view: "new" });
-    expect(fresh).toMatch(/aria-pressed="true"[^>]*>To get</);
+    expect(fresh).toMatch(/aria-pressed="true"[^>]*>New</);
   });
 
   it("gives a Collection category no View, since it gives no mastery", async () => {

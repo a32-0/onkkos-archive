@@ -63,7 +63,7 @@ function newestFirst<T>(items: T[], date: (one: T) => string, name: (one: T) => 
 
 function collectionSince(data: CatalogData, since: string): CollectedGroup[] {
   const fresh = data.arsenal.filter(
-    (item) => item.isPrime && item.releaseDate !== null && item.releaseDate.slice(0, 7) > since,
+    (item) => item.isPrime && item.releaseDate !== null && item.releaseDate.slice(0, 7) >= since,
   );
   const buckets = new Map<CollectionShelf, CollectedItem[]>();
   const add = (group: CollectionShelf, entry: CollectedItem) => {
@@ -75,7 +75,7 @@ function collectionSince(data: CatalogData, since: string): CollectedGroup[] {
   for (const collectible of data.collectibles.values()) {
     if (collectible.group === "mods" || collectible.group === "arcanes") {
       const date = collectible.releaseDate;
-      if (date === null || date.slice(0, 7) <= since) continue;
+      if (date === null || date.slice(0, 7) < since) continue;
       add(collectible.group, {
         name: collectible.name,
         imageUrl: collectible.imageUrl,
@@ -130,7 +130,7 @@ export function releasesSince(
       undated += 1;
       continue;
     }
-    if (item.releaseDate.slice(0, 7) <= since) continue;
+    if (item.releaseDate.slice(0, 7) < since) continue;
 
     const entry: ReleasedItem = {
       item,

@@ -3,10 +3,7 @@ import { fit } from "../fit";
 import type { LinkComponent } from "../link";
 import styles from "./FeaturedCard.module.css";
 
-export type FeaturedCardKind = "last-played" | "up-to-date";
-
 export function FeaturedCard({
-  kind,
   eyebrow,
   name,
   meta,
@@ -14,7 +11,6 @@ export function FeaturedCard({
   href,
   link,
 }: {
-  kind: FeaturedCardKind;
   eyebrow: string;
   name: string;
   meta: string;
@@ -27,7 +23,7 @@ export function FeaturedCard({
     <Link href={href} className={styles.card}>
       {art ? <img className={styles.art} src={art} alt="" /> : <span className={styles.blank} />}
       <span className={styles.text}>
-        <span className={styles[kind]}>{eyebrow}</span>
+        <span className={styles.eyebrow}>{eyebrow}</span>
         <span className={styles.name} style={fit(name)}>
           {name}
         </span>

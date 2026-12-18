@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { NameMap, type Wiki } from "@/domain/catalog/wiki";
 import type { CatalogEntry } from "@/domain/place/catalog";
 import { hubAcquisition } from "@/domain/place/hubs";
-import { placeMap, systemStandings } from "@/domain/place/map";
+import { masteredPlaces, placeMap, systemStandings } from "@/domain/place/map";
 import { readReach } from "@/domain/place/reach";
 import { allPlaces } from "@/domain/catalog/places";
 import { bestPlaces, itemLine } from "@/domain/catalog/whats-new";
@@ -27,12 +27,13 @@ function viewOf(
   profile: RawProfile,
   system: string,
   place: string,
-  since: string | null,
+  since: string,
   real = false,
 ): MapView {
   const entry = systems.find((one) => one.id === system)!;
   const ranks = itemRanks(profile, placeCatalog().entries);
   const reach = readReach(graph, profile);
+  const standings = systemStandings(systems, index, ranks, reach, since);
   return mapView({
     map: placeMap({
       system: entry,
@@ -56,9 +57,9 @@ function viewOf(
         : () => ({ reading: ["Somewhere"], where: [] }),
       masteryReqOf: (name) => masteryOf.get(name) ?? 0,
     }),
-    standings: systemStandings(systems, index, ranks, reach, since),
+    standings,
+    everyPlace: masteredPlaces(standings),
     start: startHere(graph, profile, systems, index, ranks),
-    since,
     icons: {},
     orbs: {},
   });
@@ -91,11 +92,15 @@ describe("the lens (BR-45)", () => {
     expect(drop?.place).toMatch(/\S · \S/);
   });
 
-  it("offers New only with a month", () => {
-    expect(view.newLens).toBe(true);
-    const none = viewOf(cy, "origin", "Earth", null);
-    expect(none.newLens).toBe(false);
-    expect(tilesOf(none).every((tile) => !tile.fresh)).toBe(true);
+  it("calls new what came out from the month on", () => {
+    const fresh = (since: string) =>
+      systems
+        .filter((one) => one.released)
+        .flatMap((one) => one.places.map((place) => viewOf(cy, one.id, place, since)))
+        .flatMap(tilesOf)
+        .filter((tile) => tile.fresh).length;
+    expect(fresh("2026-12")).toBeGreaterThan(0);
+    expect(fresh("2025-08")).toBeGreaterThan(fresh("2026-12"));
   });
 
   it("gives each category a key its page is found by", () => {
@@ -117,7 +122,7 @@ describe("reach on the map (BR-59 to BR-62)", () => {
   it("holds back what Mastery Rank 2 cannot reach and counts it by rank alone", () => {
     const groups = systems
       .find((one) => one.id === "origin")!
-      .places.flatMap((place) => viewOf(ordis, "origin", place, null).sections)
+      .places.flatMap((place) => viewOf(ordis, "origin", place, "2026-12").sections)
       .flatMap((section) => section.groups);
     const held = groups.find((group) => group.more.left !== null);
     expect(held?.more.left?.line).toMatch(
@@ -130,7 +135,7 @@ describe("reach on the map (BR-59 to BR-62)", () => {
   });
 
   it("lists the places up to the frontier, then what is beyond, and finds the rest by search", () => {
-    const view = viewOf(ordis, "origin", "Earth", null);
+    const view = viewOf(ordis, "origin", "Earth", "2026-12");
     const origin = view.places.find((one) => one.id === "origin")!;
     const listed = origin.rows.filter((row) => row.listed);
     expect(listed.length).toBeGreaterThan(0);
@@ -144,9 +149,9 @@ describe("reach on the map (BR-59 to BR-62)", () => {
   });
 
   it("shows a place beyond reach whole when it is opened, and keeps it listed", () => {
-    const view = viewOf(ordis, "origin", "Earth", null);
+    const view = viewOf(ordis, "origin", "Earth", "2026-12");
     const far = view.places.find((one) => one.id === "origin")!.rows.find((row) => !row.listed)!;
-    const opened = viewOf(ordis, "origin", far.name, null);
+    const opened = viewOf(ordis, "origin", far.name, "2026-12");
     expect(tilesOf(opened).every((tile) => !tile.beyond)).toBe(true);
     const row = opened.places
       .find((one) => one.id === "origin")!
@@ -155,14 +160,14 @@ describe("reach on the map (BR-59 to BR-62)", () => {
   });
 
   it("lists the systems in reach, and counts the rest, Tau among them", () => {
-    const view = viewOf(ordis, "origin", "Earth", null);
+    const view = viewOf(ordis, "origin", "Earth", "2026-12");
     expect(view.systems.some((one) => one.id === "tau")).toBe(false);
     expect(view.systems.length).toBeLessThan(systems.length);
     expect(view.moreSystems?.line).toMatch(/^(It opens|They open) as you go further\.$/);
   });
 
   it("shows every place, system and item, with nothing counted away, to a profile it cannot place", () => {
-    const view = viewOf({}, "origin", "Earth", null);
+    const view = viewOf({}, "origin", "Earth", "2026-12");
     const origin = view.places.find((one) => one.id === "origin")!;
     expect(origin.rows.every((row) => row.listed && row.gap === undefined)).toBe(true);
     expect(origin.more).toBeNull();
@@ -174,7 +179,7 @@ describe("reach on the map (BR-59 to BR-62)", () => {
 
 describe("a lens with nothing to show", () => {
   it("leaves a category empty, and names the place in its empty state", () => {
-    const view = viewOf(fixture("profile-new-player"), "origin", "Earth", null);
+    const view = viewOf(fixture("profile-new-player"), "origin", "Earth", "2026-12");
     const groups = view.sections.flatMap((section) => section.groups);
     expect(groups.every((group) => shownIn(group, "mastered").tiles.length === 0)).toBe(true);
     expect(view.empty.mastered.title).toBe("Nothing mastered on Earth yet");
@@ -184,7 +189,7 @@ describe("a lens with nothing to show", () => {
 
 describe("the system list", () => {
   it("gives every system a satellite, its second place's or the neutral one", () => {
-    const view = viewOf(fixture("profile-cy"), "origin", "Earth", null);
+    const view = viewOf(fixture("profile-cy"), "origin", "Earth", "2026-12");
     expect(view.systems.every((one) => "satellite" in one)).toBe(true);
     expect(view.systems.find((one) => one.id === "duviri")?.satellite ?? null).toBeNull();
   });
@@ -192,7 +197,7 @@ describe("the system list", () => {
 
 describe("Start here (BR-44)", () => {
   it("sits on exactly one place, and on its system", () => {
-    const view = viewOf(fixture("profile-ordis"), "origin", "Earth", null);
+    const view = viewOf(fixture("profile-ordis"), "origin", "Earth", "2026-12");
     const marked = view.places.flatMap((one) => one.rows).filter((row) => row.startHere);
     expect(marked).toHaveLength(1);
     expect(view.systems.filter((one) => one.startHere)).toHaveLength(1);
@@ -201,7 +206,7 @@ describe("Start here (BR-44)", () => {
 
 describe("the place overview", () => {
   it("counts what is still to master here by kind, in reach, and nothing once mastered", () => {
-    const view = viewOf(fixture("profile-cy"), "origin", "Earth", null);
+    const view = viewOf(fixture("profile-cy"), "origin", "Earth", "2026-12");
     const arsenal = view.sections.find((section) => section.id === "arsenal")?.groups ?? [];
     const expected = arsenal
       .map((group) => ({
@@ -211,11 +216,13 @@ describe("the place overview", () => {
       .filter((kind) => kind.count > 0);
     expect(view.overview.left?.kinds.map(({ name, count }) => ({ name, count }))).toEqual(expected);
     expect(view.overview.left?.caption).toBe("Still to master here");
-    expect(viewOf(fixture("profile-cy"), "origin", "Phobos", null).overview.left).toBeUndefined();
+    expect(
+      viewOf(fixture("profile-cy"), "origin", "Phobos", "2026-12").overview.left,
+    ).toBeUndefined();
   });
 
   it("counts the items mastered", () => {
-    const view = viewOf(fixture("profile-cy"), "origin", "Earth", null);
+    const view = viewOf(fixture("profile-cy"), "origin", "Earth", "2026-12");
     expect(view.overview.done).toBeLessThanOrEqual(view.overview.readable);
     expect(view.overview.count).toMatch(/^\d+\/\d+$/);
   });
@@ -238,7 +245,7 @@ describe("the Collection groups with a place (owner, 2026-10-16)", () => {
       ["origin", "Deimos", "map-honoria"],
       ["origin", "Venus", "map-ephemera"],
     ] as const) {
-      const tiles = viewOf(cy, system, place, null, true)
+      const tiles = viewOf(cy, system, place, "2026-12", true)
         .sections.flatMap((section) => section.groups)
         .find((one) => one.id === group)!.tiles;
       expect(tiles.length, place).toBeGreaterThan(0);
@@ -289,14 +296,14 @@ describe("each place's sphere", () => {
   });
 
   it("names the place it is about, and counts items alone", () => {
-    const view = viewOf(fixture("profile-cy"), "origin", "Earth", null);
+    const view = viewOf(fixture("profile-cy"), "origin", "Earth", "2026-12");
     expect(view.place).toBe("Earth");
     expect(view.systemName).toBe("Origin");
     expect(Object.keys(view.overview)).not.toContain("nodes");
   });
 
   it("says the rank of an item short of its maximum before its place", () => {
-    const view = viewOf(fixture("profile-cy"), "origin", "Earth", null);
+    const view = viewOf(fixture("profile-cy"), "origin", "Earth", "2026-12");
     for (const tile of tilesOf(view).filter((one) => one.place.startsWith("Rank "))) {
       expect(tile.place).toMatch(/^Rank \d+\/\d+( · .+)?$/);
     }
@@ -318,7 +325,7 @@ describe("names inside their group", () => {
 describe("a relic on the Star Chart", () => {
   it("opens its own page, named as the catalog names it", () => {
     for (const place of ["Earth", "Mars"]) {
-      const relics = viewOf(fixture("profile-cy"), "origin", place, null)
+      const relics = viewOf(fixture("profile-cy"), "origin", place, "2026-12")
         .sections.flatMap((section) => section.groups)
         .filter((group) => group.key === "relics")
         .flatMap((group) => group.tiles);
@@ -328,5 +335,57 @@ describe("a relic on the Star Chart", () => {
         expect(data.relics.has(name), name).toBe(true);
       }
     }
+  });
+});
+
+describe("every place mastered", () => {
+  const cy = fixture("profile-cy");
+  const all: RawProfile = {
+    ...cy,
+    LoadOutInventory: {
+      ...cy.LoadOutInventory,
+      XPInfo: [...placeCatalog().entries.values()]
+        .filter((entry) => entry.masterable)
+        .map((entry) => ({ ItemType: entry.uniqueName, XP: 100_000_000 })),
+    },
+  };
+
+  it("says so under the ring of any place, with no chips", () => {
+    for (const place of ["Earth", "Venus"]) {
+      const view = viewOf(all, "origin", place, "2026-12");
+      expect(view.overview.label).toBe("Every place mastered");
+      expect(view.overview.count).toMatch(/^(\d+)\/\1$/);
+      expect(view.overview.left).toBeUndefined();
+    }
+  });
+
+  it("counts the places that hold an item, and tags every one of them and every system", () => {
+    const view = viewOf(all, "origin", "Earth", "2026-12");
+    const held = systems
+      .filter((one) => one.released)
+      .flatMap((one) => one.places)
+      .filter((place) => (index.get(place)?.items ?? []).some((item) => item.masterable));
+    expect(view.overview.count).toBe(`${held.length}/${held.length}`);
+    const tagged = view.places.flatMap((one) => one.rows).filter((row) => row.mastered);
+    expect(tagged).toHaveLength(held.length);
+  });
+
+  it("keeps the place's own count while one item anywhere is left", () => {
+    const xp = all.LoadOutInventory?.XPInfo ?? [];
+    const earth = new Set((index.get("Earth")?.items ?? []).map((item) => item.uniqueName));
+    const elsewhere = [...index.entries()]
+      .filter(([place]) => place !== "Earth")
+      .flatMap(([, view]) => view.items)
+      .find((item) => item.masterable && !earth.has(item.uniqueName));
+    const short: RawProfile = {
+      ...all,
+      LoadOutInventory: {
+        ...all.LoadOutInventory,
+        XPInfo: xp.filter((one) => one.ItemType !== elsewhere?.uniqueName),
+      },
+    };
+    const view = viewOf(short, "origin", "Earth", "2026-12");
+    expect(view.overview.label).toBe("Items mastered");
+    expect(view.overview.done).toBe(view.overview.readable);
   });
 });

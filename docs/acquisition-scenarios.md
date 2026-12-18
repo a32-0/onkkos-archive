@@ -132,9 +132,12 @@ rather than adding it as an alternative.
 
 - **A vendor read from a drop string defers to the wiki's own entry**, which
   carries the price. It defers only when both name the same vendor and agree
-  on the rank. Aegrit is the case that does not merge: DE's string says
-  Chipper at _Settlement_, and the wiki's Kahl's Garrison entry says _Home_ for
-  30 Stock. Both are kept rather than one guessed right.
+  on the rank, whatever the case and punctuation: DE's "NecraLoid (Loid),
+  Clearance Odima" is the wiki's Necraloid at _Clearance: Odima_. When the two
+  disagree on the rank, both are kept rather than one guessed right.
+- **A rank's number counts from the wiki's own list.** Most vendors list a rank
+  0 ("Neutral") first; Necraloid, Conclave and Kahl's Garrison do not, so their
+  list starts at rank 1 (`buildVendors()` in `scripts/refresh-wiki.mjs`).
 
 ## What fills each part of the wireframes
 

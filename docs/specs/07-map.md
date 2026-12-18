@@ -4,7 +4,8 @@ The game's map, one place at a time, and what each place holds for this
 player. The map is a menu: the place on view, how much of it is mastered, and
 its categories. A category opens its own page, which by default shows what is
 left to get there; the player can switch to what they have already mastered,
-or to what is new since they last played. It opens where the player left it,
+or to what is new from the update they picked on. It opens where the player left
+it,
 or where they should start.
 
 ## Frames
@@ -17,10 +18,10 @@ or where they should start.
 - [`662:6528` Locations](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-6528): the place list, a page.
 - [`662:6556` Systems](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-6556): the system list, a page.
 
-- [`676:5901` Star Chart — No month](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=676-5901): no date on the card, no New anywhere.
-- [`676:5988` Star Chart — Everything mastered](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=676-5988): the mastered place, then the
-  empty state (explore, "Nothing left on {place}", "Every item it gives is
-  mastered. Choose another place from the card above.").
+- [`676:5988` Star Chart — Everything mastered](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=676-5988): the mastered place, its
+  Arsenal categories tagged Mastered, and no empty state.
+- [`1375:7916` Star Chart — Every place mastered](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1375-7916): every item of every
+  place mastered (BR-77).
 - [`676:6098` Star Chart>Warframes — Mastered chosen](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=676-6098): View with Mastered
   chosen.
 - [`676:6158` Star Chart>Warframes — Beyond reach](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=676-6158): the page ends in the More
@@ -32,8 +33,8 @@ or where they should start.
   empty state ("Nothing mastered on {place} yet", "What you master from this
   place shows up here.").
 - [`676:6350` Star Chart>Warframes — Nothing new](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=676-6350): New chosen, the empty state
-  ("Nothing new on {place}", "No item from this place came out after the
-  update you chose.").
+  ("Nothing new on {place}", "Nothing from this place came out in the
+  update you chose, or after it.").
 - [`677:6385` Locations — New player](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-6385): the place list up to the
   frontier, then the beyond-reach state.
 - [`677:6457` Locations — No match](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-6457): the search with no hit: the empty
@@ -48,8 +49,8 @@ or where they should start.
   and [BR-44](../business-rules.md#br-44--start-here-marks-the-frontier-or-the-focus):
   the frontier, the focus and Start here.
 - [BR-11](../business-rules.md#br-11--say-plainly-where-the-game-stands-now)
-  and [BR-13](../business-rules.md#br-13--the-last-played-card-opens-the-update-list):
-  the last-played card, shared with What's new.
+  and [BR-13](../business-rules.md#br-13--the-chosen-update-card-opens-the-update-list):
+  the chosen-update card, shared with What's new.
 - [BR-36](../business-rules.md#br-36--from-whats-new-an-item-or-skip-to-a-place):
   the map is where both features end.
 - [BR-39](../business-rules.md#br-39--wider-than-the-frames-the-layout-follows-width-classes),
@@ -93,10 +94,9 @@ the top, as `662:5177` draws it:
 
 1. The header with the player chip, and Onkko's line, "We watch, we
    anticipate, we intercede."
-2. The **last-played card** (spec 06, the same component and states), which
+2. The **chosen-update card** (spec 06, the same component and states), which
    opens Updates and re-measures New from the chosen month. With no month
-   kept, the player is taken as up to date: the card reads "You're up to
-   date" and names the newest update.
+   kept, both count from the newest update (BR-11, `newestMonth()`).
 3. **Change location** (`Place switcher`): "Change location" as kicker, the
    place's name in the display face and a chevron that opens the place list.
    It, the Updates card above it and Change system on the place list are
@@ -114,7 +114,9 @@ the top, as `662:5177` draws it:
    no other word, with "Still to master here" over them (BR-65). Each chip opens
    that category's list for the place, on what is left, as its Arsenal row does,
    so its count reads in `--link`. When every readable item is mastered the ring
-   closes in the mastered colour and the chips go.
+   closes in the mastered colour and the chips go. When that is so of every
+   place, the words under the ring become how many places there are, "31/31",
+   and "Every place mastered" (BR-77, `masteredPlaces()`).
 5. The **Arsenal** divider and its categories, one per catalogue: Warframes,
    Primary, Secondary, Melee, Archgun, Archmelee, Amp, Companion, Necramech,
    Archwing, Railjack.
@@ -216,18 +218,19 @@ system returns to the place list, now listing that system's places.
 
 ## States
 
-| State                               | What shows                                                                       |
-| ----------------------------------- | -------------------------------------------------------------------------------- |
-| A category's page, To get (default) | What is left (BR-45)                                                             |
-| Mastered or New chosen              | Only that                                                                        |
-| The chosen view leaves nothing      | View, then the empty state that names the place (BR-45)                          |
-| No month (`wf_since` unset)         | No New option, no New tag on places; the card reads "You're up to date", no date |
-| Everything mastered                 | The ring closed in the mastered colour, no chips, then the empty state           |
-| Search with no match (place list)   | The empty state under the field                                                  |
-| Places or systems beyond reach      | The lists end in the empty state (`1078:7370`, BR-60)                            |
-| A hit beyond reach (place list)     | `Place row` Beyond reach (`526:112`, BR-62)                                      |
-| Items beyond reach in a category    | The page ends in the empty state; nothing else, `1078:7306` (BR-61)              |
-| A place beyond reach on view        | The place whole, still listed while on view (BR-60)                              |
+| State                               | What shows                                                                                           |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| A category's page, To get (default) | What is left (BR-45)                                                                                 |
+| Mastered or New chosen              | Only that                                                                                            |
+| The chosen view leaves nothing      | View, then the empty state that names the place (BR-45)                                              |
+| No month (`wf_since` unset)         | As with the newest update picked: the card names it, and New holds what it brought (BR-11)           |
+| Everything mastered                 | The ring closed in the mastered colour, no chips, no empty state (BR-45)                             |
+| Every place mastered                | The closed ring, the count of places and "Every place mastered"; no empty state (`1375:7916`, BR-77) |
+| Search with no match (place list)   | The empty state under the field                                                                      |
+| Places or systems beyond reach      | The lists end in the empty state (`1078:7370`, BR-60)                                                |
+| A hit beyond reach (place list)     | `Place row` Beyond reach (`526:112`, BR-62)                                                          |
+| Items beyond reach in a category    | The page ends in the empty state; nothing else, `1078:7306` (BR-61)                                  |
+| A place beyond reach on view        | The place whole, still listed while on view (BR-60)                                                  |
 
 ## Data and sources
 
@@ -241,7 +244,7 @@ system returns to the place list, now listing that system's places.
   (`src/domain/place/tile.ts`) over DE's drop tables and the wiki's modules.
 - Item state: `src/domain/place/state.ts` (`done | ranked | absent | unknown`),
   from `XPInfo`.
-- New: `releasesSince()` from the month in `wf_since`.
+- New: `releasesSince()` from the month in `wf_since`, or the newest update's.
 - The frontier: `findNextPlanet`; the focus: `findFocus` beside it, as
   defined above, with tests. Start here: `startHere()` in
   `src/domain/place/start-here.ts`, built with Where to start (spec 03).

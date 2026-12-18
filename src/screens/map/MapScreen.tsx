@@ -3,7 +3,6 @@ import { MAP } from "@/content/system";
 import { VOICE } from "@/content/voice";
 import { mapCategoryRoute, placesRoute, updatesRoute } from "@/routes";
 import { Divider } from "@/ui/Divider/Divider";
-import { EmptyState } from "@/ui/EmptyState/EmptyState";
 import { FeaturedCard } from "@/ui/FeaturedCard/FeaturedCard";
 import { List, ListEntry } from "@/ui/List/List";
 import { ListItem } from "@/ui/ListItem/ListItem";
@@ -44,13 +43,6 @@ export function MapScreen({
             />
           </div>
           <PlaceOverview {...view.overview} link={Link} />
-          {view.nothingLeft && (
-            <EmptyState
-              icon="explore"
-              title={view.nothingLeft.title}
-              line={view.nothingLeft.line}
-            />
-          )}
           {view.sections.map((section) => (
             <section key={section.id} className={styles.section}>
               <Divider label={section.label} />

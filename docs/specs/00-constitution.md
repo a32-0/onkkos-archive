@@ -52,8 +52,9 @@ moves, then the frame in Figma, then the spec, then the code, with its tests.
 
 ## Scope: two features, and nothing beside them
 
-- **Catch up**: what came out in the arsenal and the collection since the
-  update the player last played, as the What's new frame draws it (BR-35).
+- **Catch up**: what came out in the arsenal and the collection from the
+  update the player picks on, that one included, as the What's new frame draws
+  it (BR-35).
 - **Plan**: the Step by step of an item or a quest, reached from a
   suggestion or from anything with a known source found through the search on
   Plan (BR-37), and the way to the player's next Mastery Rank (BR-76).
@@ -71,8 +72,8 @@ A title says what the page is for; its lead says what to do there.
 | ---------------------- | ----------------------------------------------------------------------------- | ------------------ |
 | **Where to start**     | The screen after Connect: pick Catch up or Plan                               | Two ways in        |
 | **Star Chart**         | The tab and page that show one place and what is left on it                   | Navigation, Map    |
-| **Catch up**           | The tab, and its first page: pick the last update played                      | Resume             |
-| **What's new**         | Catch up's second page: what came out since that update, by category          | Summary            |
+| **Catch up**           | The tab, and its first page: pick the update to count from                    | Resume             |
+| **What's new**         | Catch up's second page: what came out from that update on, by category        | Summary            |
 | **Plan**               | The tab and page: search for anything, or take a suggestion, to get its steps | Goal, Reach a goal |
 | **Overview**           | An item's short view: what it needs and where it comes from                   | the item's Summary |
 | **Step by step**       | An item's long view: every step in the order played                           |                    |

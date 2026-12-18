@@ -32,7 +32,6 @@ export function MapCategory({
   systemName,
   place,
   orb,
-  newLens,
   empty,
   initial,
 }: {
@@ -42,13 +41,12 @@ export function MapCategory({
   systemName: string;
   place: string;
   orb: string | null;
-  newLens: boolean;
   empty: Record<Lens, { title: string; line: string }>;
   initial: Lens;
 }) {
   const kept = useSearchParams().get("view");
   const [lens, setLens] = useState<Lens>(() =>
-    group.lenses && kept && (kept !== "new" || newLens) ? nextLens(initial, kept) : initial,
+    group.lenses && kept ? nextLens(initial, kept) : initial,
   );
   const choose = (value: string) => {
     const next = nextLens(lens, value);
@@ -73,7 +71,7 @@ export function MapCategory({
           <ControlRow label={MAP.view}>
             <Segmented
               label={MAP.view}
-              options={newLens ? [TO_GET, MASTERED, NEW] : [TO_GET, MASTERED]}
+              options={[TO_GET, MASTERED, NEW]}
               chosen={lens}
               onChoose={choose}
             />

@@ -3,7 +3,7 @@ export const FEATURES = {
   lead: "Pick one. You can switch any time from the tab bar.",
   catchUp: {
     title: "Catch up",
-    line: "Pick the last update you played and see what came out since.",
+    line: "Pick an update and see what came out from then on.",
   },
   goals: {
     title: "Plan",

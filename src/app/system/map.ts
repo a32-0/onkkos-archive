@@ -3,14 +3,16 @@ import "server-only";
 import { redirect } from "next/navigation";
 
 import { cardOf } from "@/app/catch-up/summary";
+import { SUMMARY } from "@/content/catch-up";
 import { allPlaces } from "@/domain/catalog/places";
-import { gameUpdates, updateStanding } from "@/domain/catalog/updates";
+import { newestMonth, updateFor } from "@/domain/catalog/updates";
 import { bestPlaces, itemLine, masteryReqOf } from "@/domain/catalog/whats-new";
-import { placeMap, systemStandings } from "@/domain/place/map";
+import { masteredPlaces, placeMap, systemStandings } from "@/domain/place/map";
 import { readReach } from "@/domain/place/reach";
 import type { SystemEntry } from "@/domain/place/schema";
 import { firstPlace, startHere, type PlaceRef } from "@/domain/place/start-here";
 import { itemRanks } from "@/domain/place/state";
+import { describeMonth, toYearMonth } from "@/domain/since";
 import { readParam, type ResolvedSearchParams } from "@/domain/types/next";
 import { catalogData, updateSources } from "@/infra/catalog/data";
 import { loadSystems, placeCatalog, placeIndex } from "@/infra/place/load";
@@ -72,7 +74,9 @@ export async function mapOf(
   at: MapAt,
   start: PlaceRef | null,
 ): Promise<{ view: MapView; card: SummaryCardView }> {
-  const since = await readSince();
+  const updateData = updateSources();
+  const chosen = await readSince();
+  const since = chosen ?? newestMonth(screen.graph, updateData) ?? toYearMonth(new Date());
   const { systems, colors } = loadSystems();
   const index = placeIndex();
   const data = catalogData();
@@ -96,22 +100,21 @@ export async function mapOf(
     masteryReqOf: (name) => masteryReqOf(data, name),
   });
 
-  const updateData = updateSources();
-  const { update, current } =
-    since === null
-      ? { update: gameUpdates(screen.graph, updateData)[0] ?? null, current: true }
-      : updateStanding(screen.graph, updateData, since, screen.profile);
-
-  const card = cardOf(update, current, "");
+  const standings = systemStandings(systems, index, ranks, reach, since);
+  const card = cardOf(
+    updateFor(screen.graph, updateData, since),
+    SUMMARY.countingFrom,
+    describeMonth(since),
+  );
   return {
     view: mapView({
       map,
-      standings: systemStandings(systems, index, ranks, reach, since),
+      standings,
+      everyPlace: masteredPlaces(standings),
       start,
-      since,
       icons: await gameIcons(),
       orbs: colors,
     }),
-    card: since === null ? { ...card, meta: "" } : card,
+    card,
   };
 }

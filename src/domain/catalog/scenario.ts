@@ -391,7 +391,7 @@ export function partName(item: string, part: string): string {
 const PLURAL = /s$/;
 
 function offerNames(item: string, part: string, main: boolean): string[] {
-  if (main) return [`${item} Blueprint`, item];
+  if (main) return [`${item} Blueprint`, `${item} Necramech Blueprint`, item];
   const full = partName(item, part);
   const single = full.replace(PLURAL, "");
   return [`${full} Blueprint`, full, `${single} Blueprint`, single];
@@ -501,6 +501,12 @@ function oddsFirst(a: Route, b: Route): number {
   return conclave || (chanceOf(b) ?? 0) - (chanceOf(a) ?? 0);
 }
 
+const UNSPOKEN = /[^\p{L}\p{N}]/gu;
+
+function samePlain(a: string, b: string): boolean {
+  return a.toLowerCase().replace(UNSPOKEN, "") === b.toLowerCase().replace(UNSPOKEN, "");
+}
+
 function dedupeVendors(routes: Route[]): Route[] {
   const priced = routes.filter(
     (route): route is VendorRoute => route.kind === "vendor" && route.cost !== null,
@@ -509,8 +515,8 @@ function dedupeVendors(routes: Route[]): Route[] {
     if (route.kind !== "vendor" || route.cost !== null) return true;
     return !priced.some(
       (other) =>
-        (other.vendor === route.vendor || other.vendor === route.link) &&
-        (other.rank === null || route.rank === null || other.rank === route.rank),
+        (samePlain(other.vendor, route.vendor) || samePlain(other.vendor, route.link)) &&
+        (other.rank === null || route.rank === null || samePlain(other.rank, route.rank)),
     );
   });
 }

@@ -1,8 +1,8 @@
 # 05 · Catch up
 
-Where a returning player says which game update they last played, by picking
-it from the list of updates, choosing a month or typing a date. Catch up
-then measures everything from that day.
+Where a player says which game update to count from, by picking it from the
+list of updates, which a name, a number or a date filters. Catch up then shows
+everything from that update on, that one included (BR-35).
 
 ## Frames
 
@@ -21,6 +21,8 @@ then measures everything from that day.
   which updates are listed, one card per name.
 - [BR-10](../business-rules.md#br-10--update-card-title-band): the card's
   title band.
+- [BR-35](../business-rules.md#br-35--catch-up-is-what-whats-new-draws): the
+  chosen update is counted too.
 - [BR-39](../business-rules.md#br-39--wider-than-the-frames-the-layout-follows-width-classes):
   wider than the frame.
 - [BR-40](../business-rules.md#br-40--before-the-map-skip-goes-to-the-map):
@@ -41,8 +43,8 @@ top, as `662:4709` draws it:
 2. Onkko's line, "Once, long ago, I would look backwards, feeling for the
    fading tendrils of our might-have-beens.", once the player has reached
    Cetus and has not turned the phrases off (BR-64).
-3. **Catch up**, and "Pick the last update you played. Onkko shows what came
-   out since then.".
+3. **Catch up**, and "Pick an update. Onkko shows what came out from then
+   on."
 4. The search field, "Search an update or a date...", alone (`Search field`, `463:79`).
 5. The update cards, newest first, one per name (BR-09). The newest wears
    **Newest**, and the one the player already chose wears **Selected**

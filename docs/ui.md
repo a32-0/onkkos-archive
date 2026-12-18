@@ -31,7 +31,7 @@ how much a screen shows.
 | `/connect/find-your-id`                   | Where the gid cookie is, per browser, with a screenshot of each; More help on `/connect` opens it                                            | 02     | `895:5723` Find your ID                                                         |
 | `/features`                               | Where to start: Catch up or Plan                                                                                                             | 03     | `661:4591` Where to start                                                       |
 | `/catch-up`                               | Catch up, the update picker, with no month kept; What's new once `wf_since` holds one                                                        | 05, 06 | `662:4709` Catch up, `662:4885` What's new and their states                     |
-| `/catch-up/{category}`                    | What a category brought since the month, under the top bar                                                                                   | 06     | `662:5040` What's new>Warframes                                                 |
+| `/catch-up/{category}`                    | What a category brought from the month on, under the top bar                                                                                 | 06     | `662:5040` What's new>Warframes                                                 |
 | `/catch-up/updates`                       | Every update, with Catch up's search; opened from What's new or from the map                                                                 | 06     | `662:6072` What's new>Updates                                                   |
 | `/system?system=&place=`                  | The Star Chart: a place, what it holds for this player, its mastery and the update card                                                      | 07     | `662:5177` Star Chart, `662:6188` Star Chart — Viewport                         |
 | `/system/{category}?system=&place=&view=` | What a category holds at the place, by lens (To get, Mastered, New)                                                                          | 07     | `662:6837` Star Chart>Warframes and its states                                  |
@@ -98,7 +98,7 @@ The app asks only what it cannot read.
 | Answer                              | Kept in                                         | Read by    |
 | ----------------------------------- | ----------------------------------------------- | ---------- |
 | The account id                      | the `wf_account` cookie, a year, out of scripts | the server |
-| The month the player last played    | the `wf_since` cookie, as `YYYY-MM`             | the server |
+| The month the player counts from    | the `wf_since` cookie, as `YYYY-MM`             | the server |
 | The last place opened               | the `wf_place` cookie, as `{system}/{place}`    | the server |
 | Whether Onkko speaks                | the `wf_onkko` cookie, a year (BR-64)           | the server |
 | The version whose notice was closed | the `wf_news` cookie, a year (BR-93)            | the server |
@@ -113,7 +113,8 @@ Two things set it, and neither blocks the player.
 
 **When they stopped playing.** `wf_since` sets how much What's new holds: the
 last update brings a handful of items, six years back brings hundreds. With
-no month, Catch up asks for one, and the map shows no New lens and no New tag.
+no month, Catch up asks for one, and the map counts from the newest update
+(BR-11).
 A player who has not reached Venus is never asked (BR-03): they have no month
 to measure from.
 

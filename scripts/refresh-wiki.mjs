@@ -147,6 +147,10 @@ function buildResearch(raw) {
 function buildVendors(raw) {
   return Object.entries(raw.Vendors ?? {}).map(([key, vendor]) => {
     const ranks = vendor.Ranks ? vendor.Ranks : null;
+    const rankAt = (number) =>
+      ranks === null
+        ? null
+        : ((Array.isArray(ranks) ? ranks[number - 1] : ranks[number]) ?? number);
     return {
       name: vendor.Name ?? key,
       key,
@@ -164,7 +168,7 @@ function buildVendors(raw) {
             cost && typeof cost === "object"
               ? Object.fromEntries(Object.entries(cost).map(([name, n]) => [name, Number(n)]))
               : null,
-          rank: typeof prereq === "number" && ranks ? String(ranks[prereq] ?? prereq) : null,
+          rank: typeof prereq === "number" && ranks ? String(rankAt(prereq)) : null,
           quest: typeof prereq === "string" ? prereq.replace(/ \(Quest\)$/, "") : null,
         };
       }),

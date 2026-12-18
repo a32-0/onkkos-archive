@@ -19,8 +19,8 @@ DE ships three kinds of patch. Only the first two start a review:
 **A hotfix never starts a review, but what it brings is never lost.** Hotfixes
 do add items, Hotfix 43.5.4 among them. Each hotfix is folded into the update
 it follows: the review of Update 43.5 also lists what Hotfixes 43.5.1 to
-43.5.4 added, and whatever a hotfix adds after the last update waits for the
-next one.
+43.5.4 added. What a hotfix adds after its update was reviewed comes in the next
+time the command runs, listed apart as late.
 
 ### Where the kind comes from
 
@@ -67,10 +67,10 @@ What it does, in order (`scripts/content-update.ts`):
    (`pnpm data:patch-notes`). If one fails, the wiki's API being down for
    example, it puts every source back, says which one failed, and stops.
 3. **Finds what is new**: every update after the one last reviewed; every item
-   the catalog did not have before, whatever its update; every node the wiki's
-   missions gained. If there is none, it says so, puts every source back, and
-   stops: a hotfix alone, or a catalog version that adds nothing, is never
-   reviewed.
+   the catalog did not have before, whatever its update; every item it had whose
+   date or patch changed; every node the wiki's missions gained. If there is none, it says so, puts every source back, and
+   stops: a hotfix that adds no item, or a catalog version that changes neither
+   an item nor a date, is never reviewed.
 4. **Sorts each new thing into a level** (below).
 5. **Writes `data/manifest.json`** (`pnpm data:manifest`): each file the
    server reads, with its size and SHA-256, and the schema. The desktop app
@@ -173,6 +173,11 @@ Wiki data: Baro changed.
 An item that reaches the catalog after its update was reviewed is listed under
 "New in the catalog, from updates already reviewed", and a new node under "New
 places", each in the same three levels.
+
+An item the app already had, whose date or patch the catalog corrected, is
+listed under "Dates the catalog corrected", with what it read before and what it
+reads now. What's new counts by that date, so the correction is kept even when
+nothing else is new. It has no level: there is nothing to curate.
 
 ## The files
 

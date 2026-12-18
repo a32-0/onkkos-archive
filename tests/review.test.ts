@@ -89,8 +89,18 @@ function sources(overrides: Partial<ReviewSources> = {}): ReviewSources {
         category: "Mods",
         introduced: { name: "Update 43.0" },
       },
+      {
+        uniqueName: "/Test/Redated",
+        name: "Redated Mod",
+        category: "Mods",
+        releaseDate: "2026-09-23",
+        introduced: { name: "Update 44.0" },
+      },
     ],
-    before: new Set(["/Test/Old"]),
+    before: new Map([
+      ["/Test/Old", { date: null, patch: "Update 43.0" }],
+      ["/Test/Redated", { date: null, patch: null }],
+    ]),
     nodes: [
       { name: "Old Node", planet: "Earth" },
       { name: "New Node", planet: "Earth" },
@@ -153,6 +163,26 @@ describe("the three levels", () => {
     expect(mainline?.findings.map((one) => one.name)).toEqual(["Example Mod"]);
   });
 
+  it("keeps an item the app had whose date the catalog corrected, apart from what is new", () => {
+    expect(review.redated).toEqual([
+      {
+        name: "Redated Mod",
+        kind: "Mods",
+        before: { date: null, patch: null },
+        after: { date: "2026-09-23", patch: "Update 44.0" },
+      },
+    ]);
+    const alone = reviewOf(
+      sources({
+        updates: [],
+        nodes: [],
+        entries: sources().entries.filter((one) => one.name === "Redated Mod"),
+      }),
+      { after: "44.1", from: null },
+    );
+    expect(isEmpty(alone)).toBe(false);
+  });
+
   it("lets a new node on a known planet in, and asks for the planet of one that is not", () => {
     expect(named("New Node")?.level).toBe("own");
     expect(named("Far Node")).toMatchObject({ level: "source", missing: "planet" });
@@ -189,6 +219,12 @@ describe("the report", () => {
     expect(report).toContain("**Example Dice** (Dice)");
     expect(report).toContain("Wiki data: Vendors and Missions changed.");
     expect(report).toContain("Drop tables: 2 rows changed, 1 added, 0 removed.");
+  });
+
+  it("says which dates the catalog corrected, before and now", () => {
+    expect(report).toContain("The catalog corrected when 1 item came out.");
+    expect(report).toContain("## Dates the catalog corrected");
+    expect(report).toMatch(/Redated Mod \| Mods \| No date \| Update 44\.0, 2026-09-23/);
   });
 
   it("counts what it found in the three levels", () => {

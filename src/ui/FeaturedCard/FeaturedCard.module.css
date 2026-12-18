@@ -46,11 +46,7 @@
   min-width: 0;
 }
 
-.last-played {
-  composes: badge from "../type.module.css";
-}
-
-.up-to-date {
+.eyebrow {
   composes: badge from "../type.module.css";
   color: var(--accent);
 }

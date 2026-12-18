@@ -31,6 +31,11 @@ stores:
     cite: Scuttler Husk
 
 items:
+  - item: Voidrig
+    cite: Voidrig
+    routes:
+      - { type: quest, quest: Heart of Deimos, part: Blueprint }
+
   - item: Brysko
     cite: Brysko
     routes:

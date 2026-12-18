@@ -1,8 +1,5 @@
-import type { CatalogItem } from "@/domain/catalog/items";
 import type { Graph } from "@/domain/graph/schema";
 import type { NarrativeSpine } from "@/domain/narrative/schema";
-import { ownedArsenal } from "@/domain/profile/arsenal";
-import type { RawProfile } from "@/domain/types/profile";
 
 export interface GameUpdate {
   version: string;
@@ -42,7 +39,6 @@ export interface UpdateSources {
   patchNotes: readonly PatchNote[];
   spine: NarrativeSpine;
   art: Readonly<Record<string, string>>;
-  arsenal: CatalogItem[];
 }
 
 const FIRST_TRACKED_VERSION = 15;
@@ -60,6 +56,10 @@ const anchorCache = new WeakMap<readonly Introduced[], CatalogAnchors>();
 
 export function gameUpdates(graph: Graph, sources: UpdateSources): GameUpdate[] {
   return buildUpdates(graph, sources);
+}
+
+export function newestMonth(graph: Graph, sources: UpdateSources): string | null {
+  return gameUpdates(graph, sources)[0]?.yearMonth ?? null;
 }
 
 export function updateFor(
@@ -92,54 +92,6 @@ export function bannerUpdates(graph: Graph, sources: UpdateSources): BannerEntry
     yearMonth,
     art,
   }));
-}
-
-interface UpdateStanding {
-  update: GameUpdate | null;
-  current: boolean;
-}
-
-export function latestArsenal(
-  updates: readonly GameUpdate[],
-  arsenal: readonly CatalogItem[],
-): string[] {
-  for (const update of updates) {
-    const shipped = arsenal.filter(
-      (item) => item.releaseDate !== null && item.releaseDate >= update.date,
-    );
-    if (shipped.length > 0) return shipped.map((item) => item.uniqueName);
-  }
-  return [];
-}
-
-function ownsLatest(
-  updates: readonly GameUpdate[],
-  arsenal: readonly CatalogItem[],
-  owned: ReadonlySet<string> | null,
-): boolean {
-  if (owned === null) return false;
-  const shipped = latestArsenal(updates, arsenal);
-  return shipped.length > 0 && shipped.every((name) => owned.has(name));
-}
-
-export function updateStanding(
-  graph: Graph,
-  sources: UpdateSources,
-  since: string | null,
-  profile: RawProfile,
-): UpdateStanding {
-  const arsenal = ownedArsenal(profile, sources.arsenal);
-  const owned = arsenal.readable
-    ? new Set(arsenal.items.map((entry) => entry.item.uniqueName))
-    : null;
-  const all = gameUpdates(graph, sources);
-  const newest = all[0] ?? null;
-  const chosen = since ? playedIn(all, since) : null;
-  const caughtUp = since !== null && newest !== null && since >= newest.yearMonth;
-  if (newest && (caughtUp || ownsLatest(all, sources.arsenal, owned))) {
-    return { update: newest, current: true };
-  }
-  return { update: chosen, current: false };
 }
 
 function readAnchors(entries: readonly Introduced[]): CatalogAnchors {

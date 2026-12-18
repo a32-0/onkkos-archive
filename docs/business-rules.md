@@ -120,10 +120,17 @@ cite one. The Figma comment id is given beside each for traceability.
 - Frames [`206:774` What's new](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=206-774),
   `257:653`, `264:67`.
 - Type: content.
-- Rule: Catch up shows what shipped since the chosen update, under
-  Arsenal and Collection, and nothing else. Story quests, the live
-  Nightwave ("Running now") and the suggested goal ("Pick up") are not part
+- Rule: Catch up shows what shipped from the chosen update on, that update
+  included, under Arsenal and Collection, and nothing else. Story quests, the
+  live Nightwave ("Running now") and the suggested goal ("Pick up") are not part
   of it.
+- The chosen update counts since 2026-12-17. Before, What's new started after
+  it, so a player who picked the newest one to see what it brought found an
+  empty page. Including it answers both readings, "show me Tau" and "I stopped
+  at Iceblade of Narin", and a player who left in the middle of an update had
+  not seen all of it either. It shows more, never less, as BR-09 does.
+- It counts by month, so what a hotfix added later in the same month is in
+  too. The Star Chart's New (BR-45) counts the same way.
 
 ### BR-36 · From What's new: an item, or Skip to a place
 
@@ -278,13 +285,13 @@ cite one. The Figma comment id is given beside each for traceability.
   three options, To get, Mastered and New, and one is always chosen, To get
   first (2026-10-16: with no name, the default was hard to read).
   Mastered shows only what is mastered here; New shows only what shipped
-  since the player's month, mastered or not.
-- New needs a month. Without `wf_since` the New option is not shown; the
-  player is taken as up to date (spec 07).
+  from the player's month on, that month included (BR-35), mastered or not.
+- New always has a month: the player's, or the newest update's until they pick
+  one (BR-11).
 - A group with nothing to show under the current lens does not render, and a
-  divider with no group under it does not render either. A place where every
-  arsenal item is mastered and that holds no collectible shows the empty state
-  under its card (spec 07).
+  divider with no group under it does not render either. A place with
+  every arsenal item mastered has no empty state: its closed ring and its
+  Mastered tags say it (spec 07).
 - When the chosen lens leaves no group at all, Show stays and an empty state
   under it says so, naming the place: "Nothing left to get on {place}", "Nothing
   mastered on {place} yet" or "Nothing new on {place}".
@@ -306,6 +313,8 @@ cite one. The Figma comment id is given beside each for traceability.
   on this device. The first time, it opens on Start here (BR-44), and with no
   Start here, on the first place of the Origin System. Skip always opens
   Start here, whatever was viewed last.
+- The wordmark in the header is the way home: it opens the Star Chart as the
+  tab does, from every screen with the player chip (2026-12-17).
 - The place is kept in a cookie, `wf_place`, as `{system}/{place}`, because the
   server renders the map. It is a convenience: losing it only reopens on Start
   here.
@@ -370,8 +379,8 @@ cite one. The Figma comment id is given beside each for traceability.
   2026-10-05, and the line then drafted still promised quests, which
   BR-35 took out of Catch up. The owner chose to correct the frame with
   these two lines, which the build then follows:
-- "Catch up": "Pick the last update you played and see what came out
-  since."
+- "Catch up": "Pick an update and see what came out from then on."
+  (reworded with BR-35, 2026-12-17)
 - "Plan": "Pick one thing you want and get the steps to it, in order, read
   from your profile."
   and collection".
@@ -415,7 +424,7 @@ cite one. The Figma comment id is given beside each for traceability.
 - A read that fails waits twelve hours too, counted from the try, and the
   profile last read stays on screen meanwhile (BR-69).
 
-## Catch up: picking the last update played
+## Catch up: picking the update to count from
 
 ### BR-08 · Type a date in the search
 
@@ -440,7 +449,11 @@ cite one. The Figma comment id is given beside each for traceability.
 - Since 2026-10-15 that index is the list's source : `pnpm
 data:patch-notes` keeps every update it names, 41.1 Vauban Heirloom and 39.1
   Caliban Prime included, with DE's name, date and art. Hotfixes are not
-  updates and stay out. The catalog's `introduced` fills what the index lacks:
+  updates and stay out: DE titles them "Tau: Hotfix 45.0.4", and the reader
+  passes over any title with "Hotfix" in it. What a hotfix adds still reaches
+  Catch up as an item, by its own date, once the catalog carries it
+  ([`content-updates.md`](content-updates.md#what-counts-as-an-update)).
+  The catalog's `introduced` fills what the index lacks:
   the updates before 19, and a date the index leaves out.
 - One card per name. Before Update 24 DE named the
   numbered updates after the major they followed, so 22 to 22.11 all read
@@ -463,19 +476,16 @@ data:patch-notes` keeps every update it names, 41.1 Vauban Heirloom and 39.1
 - Frame [`257:1090` Featured card](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=257-1090)
   · pin (278, 23) · layer: Featured card description container · comment `1933352580`
 - Type: state and behaviour.
-- Rule: when the player is on the newest update, the card says so in its
-  eyebrow: "You're up to date", in gold, in place of "You last played". It
-  is the up-to-date variant of the card BR-13 opens.
-- Rule: the card reaches that state on its own. An update counts as caught up
-  when the profile shows every arsenal item it released in `XPInfo`. When the
-  newest update is caught up, the card shows "You're up to date" whatever
-  month the player chose.
-- Only what the profile can read counts. Mods, resources and other
-  collectibles are not in the profile, so they never hold the card back.
-- The card can say "up to date" while Catch up
-  still lists what shipped since an older chosen month, because the month the
-  player picked is not rewritten. And `XPInfo` holds what was ever ranked, so
-  an item bought and never levelled does not count as owned yet.
+- Rule: the card says what What's new and New count from, in its eyebrow and in
+  the accent: "Counting from", over the update the player picked.
+- Until the player picks one, the Star Chart counts from the newest update and
+  the card says so the same way (2026-12-17). Nothing is kept: when a newer
+  update comes out, the default moves to it. Catch up still asks, because there
+  the answer is the whole page.
+- "You're up to date" is retired (2026-12-17). It showed when the profile held
+  every arsenal item of the newest update alone, never the mods, the arcanes or
+  what older updates brought, so it promised more than it knew. It also named
+  the newest update while the list counted from another one.
 
 ## Catch up: What's new
 
@@ -497,7 +507,7 @@ in force: BR-12, BR-13 and BR-14.
 - What lies beyond the player's reach is counted instead, in the group's More
   line, and still counts in the group's "{n} NEW" (BR-61).
 
-### BR-13 · The last-played card opens the update list
+### BR-13 · The chosen-update card opens the update list
 
 - Frame `206:774` · pin (347, 280) · layer: Featured card (the "You last
   played" card's chevron) · comment `1933213835`
@@ -1365,7 +1375,8 @@ The other proposals went to the Archive page.
 - Component [`1007:390` Rank overview](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1007-390); frames
   [`1004:7696` Profile — Mastery Rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1004-7696), [`1009:7351` — Many to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7351),
   [`1009:7440` — Nothing to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7440), [`1009:7526` — Test ready](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7526) and
-  [`1009:7612` — Highest rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7612).
+  [`1009:7612` — Highest rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7612);
+  [`1375:7916` Star Chart — Every place mastered](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1375-7916).
 - Type: state.
 - Rule: the place card's ring (BR-65), made square because the wiki's art and
   the player's glyph are square. The frame is 172 px, its edge 5 px, the art
@@ -1389,6 +1400,11 @@ The other proposals went to the Archive page.
   place does, and reads "The highest rank there is", with nothing under it:
   reaching it is not an absence, so it has no empty state. Only Profile shows it,
   since the goal is gone at that rank.
+- The Star Chart has the same end (2026-12-17). When every item of every place
+  in the game is mastered, any place's ring is closed already, and what it
+  reads under it changes: how many places there are, "31/31", and "Every place
+  mastered". No chips, and no empty state. It counts the items places give, so one that only the Market or
+  an event hands out does not hold it back.
 - Profile wears the player's glyph in the square; the goal wears the wiki's
   icon of the rank it chases.
 - Profile shows no chips and no empty state: the square and its share open
@@ -1513,7 +1529,8 @@ The other proposals went to the Archive page.
 
 - Frames [`1142:7324` Plan — Milestones](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7324),
   [`1142:7408` — After The New War](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7408),
-  [`1142:7500` — After Jade Shadows](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7500)
+  [`1142:7500` — After Jade Shadows](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7500),
+  [`1382:7860` — After The Hex](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1382-7860)
   and [`1165:8337` Plan>Milestones reached](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1165-8337).
 - Type: content and ordering.
 - Rule: the walls the wiki documents are suggestions on Plan. Each waits for
@@ -1522,6 +1539,8 @@ The other proposals went to the Archive page.
   Several may open together; that is a player further along.
 - Each card says what the player gets, the wiki's fact and not advice, and
   carries an icon no other card uses.
+- What makes a milestone, where the cards come from and the candidates are in
+  [`milestones.md`](milestones.md).
 
 | Card                              | Waits for                                           | Opens                                                                  | Gone when                                                                 | Icon                      |
 | --------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------- |
@@ -1535,6 +1554,7 @@ The other proposals went to the Archive page.
 | Play Jade Shadows                 | The New War                                         | The quest's Step by step                                               | Its Honoria, Brutus or Pontis Tower                                       | `dark_mode`               |
 | Play Jade Shadows: Constellations | Jade Shadows                                        | The quest's Step by step                                               | Its Honoria, Pontis Tower, Pride, Wrath or War Prime                      | `auto_awesome`            |
 | Play the Hex Quest                | Whispers in the Walls                               | The quest's Step by step                                               | The Hex's syndicate or Höllvania                                          | `auto_stories`            |
+| Play Tau                          | The Hex, The Old Peace                              | The quest's Step by step                                               | Perita                                                                    | `rocket_launch`           |
 
 - The Steel Path asks for every node before The New War, Lua's and the Kuva
   Fortress's included, except the Mutalist Alad V and Jordas Golem

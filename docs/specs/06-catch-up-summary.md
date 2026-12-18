@@ -1,8 +1,8 @@
 # 06 · Catch up: What's new
 
 The answer to "what did I miss?": everything added to the arsenal and the
-collection since the update the player last played. What's new is a menu of
-categories, each counting what is new; a category opens its own page, and
+collection from the update the player picked on, that one included. What's new
+is a menu of categories, each counting what is new; a category opens its own page, and
 each thing on it opens its item page. Skip goes to the map.
 
 ## Frames
@@ -10,11 +10,9 @@ each thing on it opens its item page. Skip goes to the map.
 - [`662:4885` What's new](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-4885): the menu, from the Catch up tab.
 - [`679:4789` What's new — From Where to start](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=679-4789): the onboarding entrance, with
   Skip and no tab bar (BR-41).
-- [`675:5489` What's new — Up to date](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-5489): the card when the player is up to
-  date, then the empty state: nothing came out after the newest update.
 - [`675:5527` What's new — Nothing new](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-5527): the card, then the empty state,
   Onkko's line and Skip.
-- [`662:6072` What's new>Updates](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-6072): the update list the last-played card
+- [`662:6072` What's new>Updates](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-6072): the update list the chosen-update card
   opens.
 - [`662:5040` What's new>Warframes](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-5040): a category's page.
 - [`675:5570` What's new>Warframes — Beyond reach](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-5570): the page ends in the
@@ -30,10 +28,10 @@ each thing on it opens its item page. Skip goes to the map.
 ## Rules
 
 - [BR-11](../business-rules.md#br-11--say-plainly-where-the-game-stands-now):
-  the up-to-date card.
+  what the card says it counts from.
 - [BR-12](../business-rules.md#br-12--everything-new-that-the-sources-record):
   everything new a source dates, and nothing it does not.
-- [BR-13](../business-rules.md#br-13--the-last-played-card-opens-the-update-list):
+- [BR-13](../business-rules.md#br-13--the-chosen-update-card-opens-the-update-list):
   the card opens the update list.
 - [BR-15](../business-rules.md#br-15--no-mastered-or-rank-here-only-new):
   no Mastered or Rank marker, only NEW; an Arsenal category has a View.
@@ -62,9 +60,9 @@ draws it:
    (BR-41).
 2. Onkko's line, "We are prepared to provide.", once the player has reached
    Cetus and has not turned the phrases off (BR-64).
-3. **What's new**, and the lead "What came out since your last update. Open a
+3. **What's new**, and the lead "What came out from your update on. Open a
    category to see how to get each one."
-4. The **last-played card**: the update's art, "You last played", its name and
+4. The **chosen-update card**: the update's art, "Counting from", its name and
    "Update {version} · {Mon} {year}", and a chevron.
 5. The **Arsenal** divider and its categories: Warframes, Weapons, Companions,
    Vehicles (BR-16).
@@ -87,9 +85,9 @@ Ephemera and Honoria have no dated source, so they never appear.
 ### A category's page
 
 Route `/catch-up/{category}`, under the top bar titled with the category
-(spec 04), as `662:5040` draws it: Onkko's line, the lead "New since you
-left off. Pick one to see how to get it.", and what is new and in the
-player's reach (BR-59), one `Summary row` each in a grouped list.
+(spec 04), as `662:5040` draws it: Onkko's line, the lead "What came out
+from your update on. Pick one to see how to get it.", and what is new and in
+the player's reach (BR-59), one `Summary row` each in a grouped list.
 
 A row is the item's art, its name in the display face without the word its
 category already says ("Hunhow" under Honoria, "Axi A21" under Relics), and
@@ -119,10 +117,10 @@ What is new and beyond reach is not drawn: the page ends in the empty state,
 opens nothing. A category whose new things are all beyond reach shows only that
 state, titled "{n} new {kind} out of reach".
 
-### The last-played card
+### The chosen-update card
 
 - The chevron opens **Updates** (`662:6072`), a page under the top bar, with
-  the lead "Pick the last update you played. What's new counts from there.", then
+  the lead "Pick an update. What's new counts from there.", then
   Catch up's search field, which filters by name, number or date as BR-08 sets
   and shows Catch up's empty state when nothing matches : every update newest
   first as update cards (spec 05), the newest game update still carrying
@@ -132,8 +130,8 @@ state, titled "{n} new {kind} out of reach".
   five, then "Show more", five more each time, as on Catch up. Choosing one sets
   `wf_since` and returns to What's new from that month, keeping the entrance.
   Back returns without a change.
-- When the player is up to date (BR-11) the eyebrow reads "You're up to date"
-  in the accent colour (`675:5489`), with the newest update's name and date.
+- The eyebrow reads "Counting from", in the accent colour, whatever the profile
+  holds (BR-11).
 
 ### Skip
 
@@ -142,15 +140,19 @@ Opens the map on the frontier, or on the focus when there is no frontier
 
 ## States
 
-| State                       | Frame                                                                         |
-| --------------------------- | ----------------------------------------------------------------------------- |
-| The menu                    | `662:4885`; from Where to start, `679:4789`                                   |
-| A category's page           | `662:5040`                                                                    |
-| Something new beyond reach  | The page ends in the empty state (`675:5570`, BR-61)                          |
-| An Arsenal category's View  | `1072:7647`, `1072:7703`; nothing in it, `1072:7759`                          |
-| Updates open                | `662:6072`                                                                    |
-| Up to date                  | `675:5489`                                                                    |
-| Nothing new since the month | The card, the empty state, Onkko's line and Skip; no lead, no divider, no row |
+| State                      | Frame                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------- |
+| The menu                   | `662:4885`; from Where to start, `679:4789`                                   |
+| A category's page          | `662:5040`                                                                    |
+| Something new beyond reach | The page ends in the empty state (`675:5570`, BR-61)                          |
+| An Arsenal category's View | `1072:7647`, `1072:7703`; nothing in it, `1072:7759`                          |
+| Updates open               | `662:6072`                                                                    |
+| Nothing from the month on  | The card, the empty state, Onkko's line and Skip; no lead, no divider, no row |
+
+Nothing from the month on happens when the catalog dates nothing from then on:
+an update that added no item, or one so new that the catalog does not carry it
+yet. The empty state reads "Nothing new since {Mon} {year}" and "The arsenal and
+the collection have nothing from then on yet."
 
 Skip follows the last list, or the empty state, as the frames draw it; it is
 not held to the foot of the window.
@@ -160,7 +162,8 @@ not held to the foot of the window.
 - What shipped: `releasesSince()` and `shelfOf()` in
   `src/domain/catalog/releases.ts`, from `releaseDate` and `introduced` in
   `@wfcd/items`, and Prime parts for relics (BR-12); a month counts what
-  shipped after it. `whatsNew()` in `src/domain/catalog/whats-new.ts` splits
+  shipped in it and after it (BR-35).
+  `whatsNew()` in `src/domain/catalog/whats-new.ts` splits
   each category into what is in reach and what is counted (BR-59, BR-61): an
   item's rank against `PlayerLevel`, and the place of its best route in the
   place index (`bestPlaces()`), or a collectible's best route, against the
@@ -177,7 +180,7 @@ not held to the foot of the window.
 
 ## Components
 
-`FeaturedCard` (last played, up to date), `Divider`, `List` and `ListItem`
+`FeaturedCard`, `Divider`, `List` and `ListItem`
 (with a badge), `SummaryRow`, `UpdateCard`, `TopBar`,
 `EmptyState`, `OnkkoLine`, and `Button` (secondary for Skip,
 text for "Show more"), each with its stories.
@@ -190,7 +193,8 @@ text for "Show more"), each with its stories.
    them.
 4. A category opens its page; a row opens its item with the Catch up tab lit;
    Skip opens the map on the frontier or the focus.
-5. Choosing an update in Updates re-measures from its month.
+5. Choosing an update in Updates re-measures from its month, that month
+   included: the newest update shows what it brought.
 6. No quests, no Nightwave, no suggested goal anywhere on the screen.
 7. With the Ordis fixture (Mastery Rank 2), a category's page shows only what
    is in reach and ends in its beyond-reach state, and "{n} New" counts both. With no

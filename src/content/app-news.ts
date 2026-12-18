@@ -1,9 +1,9 @@
 export const APP_NEWS = {
-  version: "2.3.0",
+  version: "2.4.0",
   notes: [
-    "Tau is on the Star Chart: Fornax, Perita and the gear they bring.",
-    "Zoom makes everything larger. Choose it in Profile, or press Ctrl + and Ctrl −.",
-    "Step by step names more vendors, and where to find them.",
+    "Play Tau is a new milestone in Plan, with every step to get there.",
+    "Catch up now counts the update you pick, and the Star Chart starts from the newest one.",
+    "Step by step asks for the right rank with Necraloid, Conclave and Kahl's Garrison.",
   ],
   hasMore: true,
 } as const;

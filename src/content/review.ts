@@ -23,6 +23,13 @@ export const REVIEW = {
   empty: "The catalog has nothing from it yet; the next review lists what it brought.",
   late: "## New in the catalog, from updates already reviewed",
   lateLead: "The catalog added these after their update was reviewed.",
+  redated: "## Dates the catalog corrected",
+  redatedLead:
+    "The app already had these; what changed is when they came out, which What's new counts by.",
+  redatedHead: ["What", "Kind", "Before", "Now"],
+  redatedCount: (count: number) =>
+    `The catalog corrected when ${plural(count, "item", "items")} came out.`,
+  noDate: "No date",
   places: "## New places",
   newToApp: "### New to the app — needs you",
   fresh: (name: string, kind: string) =>
