@@ -325,8 +325,12 @@ has no place on the map. `place-index.md` explains where the rows are read.
 
 ## `systems.yaml`: the systems and their places
 
-The systems in BR-47's order, each with `id`, `name`, `released` and its
-`places`. The Origin System's places follow `star_chart_order`, each place off
+The systems in BR-47's order, each with `id`, `name`, `released`, its
+`places` and, when its sphere isn't its first place's, its `color`. `colors`
+gives every place's sphere. The owner chose the systems' on 2026-12-18: Origin
+yellow like its sun, Pom-2 console green, Duviri electric blue, Empyrean a
+darker yellow, the Dark Refractory infernal red, and Tau bright white, with
+Fornax a greyish red and Perita green. The Origin System's places follow `star_chart_order`, each place off
 the chart after the planet it sits `after` in `grafo.yaml`, and the Dojo
 (BR-57) last. A system announced and not in the game yet is `released: false`
 with no places; none is today. `aliases` maps a

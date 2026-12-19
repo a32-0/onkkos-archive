@@ -13,13 +13,13 @@ import type { RawProfile } from "@/domain/types/profile";
 import { loadSystems, placeCatalog, placeIndex } from "@/infra/place/load";
 import { nextLens, shownIn, shownUnder } from "@/screens/map/lens";
 import type { Lens, MapView } from "@/screens/map/state";
-import { mapView } from "@/screens/map/view";
+import { mapView, systemOrb } from "@/screens/map/view";
 
 import { fixture, testData, testGraph } from "./helpers";
 
 const graph = testGraph();
 const data = testData();
-const { systems } = loadSystems();
+const { systems, colors } = loadSystems();
 const index = placeIndex();
 const masteryOf = new Map(data.arsenal.map((item) => [item.name, item.masteryReq]));
 
@@ -188,6 +188,18 @@ describe("a lens with nothing to show", () => {
 });
 
 describe("the system list", () => {
+  it("draws a system in its own colour, or its first place's when it has none", () => {
+    const orbOf = (id: string) =>
+      systemOrb(
+        systems.find((one) => one.id === id)!,
+        colors,
+      );
+    expect(orbOf("origin")).not.toBe(colors["Earth"]);
+    expect(orbOf("origin")).toBe(systems.find((one) => one.id === "origin")?.color);
+    expect(orbOf("duviri")).toBe(colors["Duviri"]);
+    expect(systemOrb({ ...systems[0]!, color: undefined, places: [] }, colors)).toBeNull();
+  });
+
   it("gives every system a satellite, its second place's or the neutral one", () => {
     const view = viewOf(fixture("profile-cy"), "origin", "Earth", "2026-12");
     expect(view.systems.every((one) => "satellite" in one)).toBe(true);

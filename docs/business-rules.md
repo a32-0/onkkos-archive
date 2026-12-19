@@ -1515,7 +1515,7 @@ The other proposals went to the Archive page.
 
 ### BR-85 · In Step by step, only Blueprints and Components carry art
 
-- Frame [`662:7143` Item>Step by step](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-7143)
+- Frame [`677:7827` Item>Step by step — Every part from one place](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-7827)
   and the `Step row` variants with art (`1087:7320`, `1087:7328`, `1087:7336`).
 - Type: content.
 - Rule: below the item's hero, art belongs to Blueprints (a flat list's rows, a

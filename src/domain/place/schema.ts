@@ -81,9 +81,12 @@ export function normalizeRegionResources(input: unknown): RegionResources {
 
 export const DOJO = "Dojo";
 
+const sphereColor = z.string().regex(/^#[0-9a-f]{6}$/);
+
 const rawSystem = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
+  color: sphereColor.optional(),
   places: z.array(z.string()),
   released: z.boolean(),
 });
@@ -91,13 +94,14 @@ const rawSystem = z.object({
 const rawSystemsFile = z.object({
   aliases: z.record(z.string(), z.string().min(1)),
   hubs: z.record(z.string(), z.string().min(1)),
-  colors: z.record(z.string(), z.string().regex(/^#[0-9a-f]{6}$/)),
+  colors: z.record(z.string(), sphereColor),
   systems: z.array(rawSystem).min(1),
 });
 
 export interface SystemEntry {
   id: string;
   name: string;
+  color?: string | undefined;
   places: string[];
   released: boolean;
 }

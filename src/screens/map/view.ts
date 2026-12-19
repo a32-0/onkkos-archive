@@ -169,7 +169,7 @@ function placeList(input: MapViewInput): PlaceListSystem[] {
       return {
         id: standing.system.id,
         name: standing.system.name,
-        orb: input.orbs[standing.system.places[0] ?? ""] ?? null,
+        orb: systemOrb(standing.system, input.orbs),
         rows: standing.places.map((place) =>
           placeRow(place, standing.system.id, input, place.place === onView),
         ),
@@ -178,15 +178,19 @@ function placeList(input: MapViewInput): PlaceListSystem[] {
     });
 }
 
+export function systemOrb(system: SystemStanding["system"], orbs: Art): string | null {
+  return system.color ?? orbs[system.places[0] ?? ""] ?? null;
+}
+
 function systemRow(standing: SystemStanding, input: MapViewInput): SystemRowView {
   const { system } = standing;
-  const [first, second] = system.places;
+  const second = system.places[1];
   const places = standing.places.filter((place) => place.readable > 0);
   const done = places.filter((place) => place.mastered).length;
   return {
     id: system.id,
     name: system.name,
-    orb: first ? (input.orbs[first] ?? null) : null,
+    orb: systemOrb(system, input.orbs),
     satellite: second ? (input.orbs[second] ?? null) : null,
     ...(!system.released
       ? { soon: MAP.soon }

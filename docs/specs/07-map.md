@@ -205,8 +205,9 @@ Choosing a place returns to the map, on that place.
 The system card's chevron opens `662:6556`, a page under the top bar whose back
 returns to the place list: Onkko's line, **Choose a system**, "You can switch at
 any time.", and the systems in BR-47's order as one grouped list, each with its
-symbol (a large orb and a small one beside it, its satellite): its first place's
-sphere, and its second place's as the satellite, or the neutral sphere when it
+symbol (a large orb and a small one beside it, its satellite): its own
+colour, or its first place's when `systems.yaml` gives it none, and its second
+place's as the satellite, or the neutral sphere when it
 has no second place, as every `System row` draws one, its name and how many of
 its places are mastered, "{n}/{m} Mastered", counting the places that hold an
 item, or the Mastered tag when all are, **Start here** on the system that holds

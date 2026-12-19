@@ -132,7 +132,7 @@ replaced the player menu, a full-screen sheet:
    player has reached Cetus (BR-64). Language shows disabled; it waits for a later
    version. Tutorial's Reset shows the first tour again: it forgets `wf_tour` and
    opens the map, where the tour starts (T-45).
-3. **About**, in the app alone (`819:48` Profile — App): a divider, then two
+3. **About**, in the app alone (`819:48` Profile — App, `913:5958` — Installs on restart): a divider, then two
    rows: **Version**, the app's version in `--ink-muted`, and **Updates**, a
    **Check** button 200 px wide that asks GitHub Releases at once (spec 13,
    "Updates"). The demo site shows neither. The version comes from the main
@@ -189,6 +189,8 @@ form, Warning BR-69's in Profile, Success the toast. Nothing uses Informative
 yet.
 
 ### The wait
+
+Frame [`1394:8202` Wait — Between two screens](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1394-8202).
 
 Every link and every form that sends the player on shows the loading screen
 (`LoadingCard`, spec 02's Loading) once the wait passes 400 ms (BR-71). The

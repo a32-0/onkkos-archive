@@ -36,7 +36,7 @@ button became **Help me find my ID** in every one of them.
 Drawn on 2026-10-06 under **Documented states**, from the states this spec
 describes and no earlier frame drew. Their texts are sample values:
 
-- The Error state of [`947:159` Alert](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=947-159), on the Design System page: `--alert-error` ground, `--alert-error-ink` text and its `error` icon, 18 px, padded `space/5` (12 px) on every side (2026-10-29 and 2026-11-01). Each BR-38 message (Invalid ID, Not found, Not answering, Unreadable, Limited) is an example in [`956:6488` Alert — Examples](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=956-6488). The Error frame shows Invalid ID. Until 2026-11-01 the messages were the variants of an Error band component.
+- The Error state of [`947:159` Alert](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=947-159), on the Design System page: `--alert-error` ground, `--alert-error-ink` text and its `error` icon, 18 px, padded `space/5` (12 px) on every side (2026-10-29 and 2026-11-01). Each BR-38 message (Invalid ID, Not found, Not answering, Unreadable, Limited) is an example in [`956:6488` Alert — Examples](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=956-6488). The Error frame shows Invalid ID, and since 2026-12-18 each of the other four has its own: `1394:7918` Not found, `1394:7989` Not answering, `1394:8060` Unreadable and `1394:8131` Limited. Until 2026-11-01 the messages were the variants of an Error band component.
 
 ## Rules
 

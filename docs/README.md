@@ -23,6 +23,7 @@ The reference pages:
 | [`engine.md`](engine.md)                                               | The rules engine over `grafo.yaml`, and which goals it offers   |
 | [`narrative.md`](narrative.md)                                         | What the profile can prove of the story                         |
 | [`milestones.md`](milestones.md)                                       | What makes a milestone on Plan, its sources and the candidates  |
+| [`figma-map.md`](figma-map.md)                                         | Which frame and which Figma component each screen and part is   |
 | [`deferred.md`](deferred.md)                                           | What was set aside for a later version                          |
 | [`equipment-unlock-requirements.md`](equipment-unlock-requirements.md) | Every gate an item can have, and whether the profile shows it   |
 | [`place-index.md`](place-index.md)                                     | Where the place index comes from, and what it cannot answer     |

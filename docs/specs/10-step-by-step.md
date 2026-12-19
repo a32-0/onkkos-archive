@@ -6,7 +6,8 @@ version of the short answer on the item's page, and it is built exactly as the f
 
 ## Frames
 
-- [`662:7143` Item>Step by step](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-7143):
+- [`677:7827` Item>Step by step — Every part from one place](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-7827):
+  the page at its plainest; the scenarios below are the rest.
 
 Row states:
 
@@ -102,7 +103,7 @@ In this order; a section with nothing in it does not render.
    header, "{Part} Blueprint" with the part's art as its icon, ordered by
    best odds (BR-25).
 4. **Components**: what the player collects, in groups split by a plain
-   line inside the card, as `662:7558` draws it: first what only that place gives,
+   line inside the card, as the frames draw it: first what only that place gives,
    then the rest. What a gear's recipe asks for is added in: a resource the plan
    already needs is summed into its row, and credits into the one credits row.
    What only an optional step's gear asks for is summed the same way into one last

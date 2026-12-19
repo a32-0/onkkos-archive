@@ -22,6 +22,8 @@ each thing on it opens its item page. Skip goes to the map.
   [`1072:7703` — Mastered chosen](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1072-7703) and
   [`1072:7759` — Nothing to get](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1072-7759): the View of an Arsenal
   category (BR-15).
+- [`1394:8437` What's new>Updates — No match](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1394-8437): a
+  search no update answers, the `auto-stories` empty state.
 - [`1178:8780` What's new>Warframes — Nothing mastered](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1178-8780): Mastered chosen
   when no new warframe is mastered yet, the `explore` empty state.
 
