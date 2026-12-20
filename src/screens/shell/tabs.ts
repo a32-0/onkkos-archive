@@ -8,7 +8,7 @@ export type ShellTab = "navigation" | "resume" | "goal";
 const TABS: readonly { tab: ShellTab; href: string; icon: IconName }[] = [
   { tab: "navigation", href: ROUTES.system, icon: "explore" },
   { tab: "resume", href: ROUTES.catchUp, icon: "hourglass" },
-  { tab: "goal", href: ROUTES.goals, icon: "flag" },
+  { tab: "goal", href: ROUTES.goals, icon: "search" },
 ];
 
 export function tabItems(active: ShellTab | null): TabBarItem[] {

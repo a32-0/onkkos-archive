@@ -31,10 +31,16 @@ const text = (parts: readonly { text: string }[]) => parts.map((part) => part.te
 const CHROME = {
   player: PLAYER,
   voice: { met: true, on: true },
+  relief: "on" as const,
+  motion: null,
   tour: false,
   news: false,
+  unlocks: null,
   disconnect: async () => {},
   setOnkko: async () => {},
+  setRelief: async () => {},
+  setMotion: async () => {},
+  endUnlocks: async () => {},
   endTour: async () => {},
   endNews: async () => {},
   resetTour: async () => {},
@@ -46,12 +52,31 @@ function shell(tab: ShellTab | null, tabs: boolean, bar?: ShellBar): string {
   );
 }
 
+describe("the look chosen in Profile (BR-95)", () => {
+  const profile = (look: Partial<typeof CHROME> | { motion: "on" | "off" }) =>
+    renderToStaticMarkup(
+      createElement(Profile, { chrome: { ...CHROME, ...look }, tab: null, back: "/system" }),
+    );
+
+  it("offers Planet textures and Animations, both on until the player says otherwise", () => {
+    const html = profile({});
+    expect(html).toContain("Planet textures");
+    expect(html).toContain("Animations");
+    expect(html).toContain('data-relief="on"');
+    expect(html).not.toContain("data-motion");
+  });
+
+  it("tells the page what was chosen", () => {
+    expect(profile({ motion: "off" })).toContain('data-motion="off"');
+  });
+});
+
 describe("the tab bar (spec 04)", () => {
-  it("holds Star Chart, Catch up and Plan, in that order, on their routes", () => {
+  it("holds Star Chart, Catch up and Search, in that order, on their routes", () => {
     expect(tabItems(null).map(({ label, icon, href }) => [label, icon, href])).toEqual([
       ["Star Chart", "explore", "/system"],
       ["Catch up", "hourglass", "/catch-up"],
-      ["Plan", "flag", "/goals"],
+      ["Search", "search", "/goals"],
     ]);
   });
 

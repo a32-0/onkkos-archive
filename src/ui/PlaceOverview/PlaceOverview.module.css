@@ -9,12 +9,39 @@
 .ring {
   --place-ring-size: 172px;
   --place-ring-stroke: 5px;
+  --planet-color: var(--fill-strong);
   position: relative;
   width: var(--place-ring-size);
   height: var(--place-ring-size);
 }
 
+.halo {
+  --halo-reach: -34px;
+  --halo-core: 45%;
+  --halo-edge: 70%;
+  --halo-rest: 0.08;
+  --halo-full: 0.34;
+  position: absolute;
+  inset: var(--halo-reach);
+  border-radius: var(--radius-full);
+  background: radial-gradient(
+    circle,
+    var(--planet-color) var(--halo-core),
+    transparent var(--halo-edge)
+  );
+  opacity: var(--halo-rest);
+  animation: breathe var(--motion-breath) var(--motion-ease) infinite;
+  pointer-events: none;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: var(--halo-full);
+  }
+}
+
 .arcs {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;

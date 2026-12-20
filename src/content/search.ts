@@ -31,6 +31,8 @@ export const ADVANCED = {
   reach: "In my reach",
   vaulted: "Hide vaulted",
   count: (count: number) => (count === 1 ? "1 result" : `${count.toLocaleString("en-US")} results`),
+  show: (count: number) =>
+    count === 1 ? "Show 1 result" : `Show ${count.toLocaleString("en-US")} results`,
   results: "Results",
   more: "Show more",
   empty: {

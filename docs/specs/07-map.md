@@ -45,7 +45,7 @@ or where they should start.
 
 ## Rules
 
-- [BR-05](../business-rules.md#br-05--plan-runs-on-frontier-and-focus)
+- [BR-05](../business-rules.md#br-05--search-runs-on-frontier-and-focus)
   and [BR-44](../business-rules.md#br-44--start-here-marks-the-frontier-or-the-focus):
   the frontier, the focus and Start here.
 - [BR-11](../business-rules.md#br-11--say-plainly-where-the-game-stands-now)
@@ -239,8 +239,9 @@ system returns to the place list, now listing that system's places.
   (`src/domain/place/`), with node names from `warframe-worldstate-data`.
   `systems.yaml`'s `hubs` maps a hub to its place, for what a hub hands out
   (`src/domain/place/hubs.ts`).
-- A system's symbol: its first place's sphere, its second place's as the
-  satellite, the neutral sphere without one.
+- A system's symbol: its own colour from `systems.yaml`, or its first place's
+  without one; its second place's as the satellite; the neutral sphere where
+  there is neither.
 - What a place holds and each row's reading: the place index's tiles
   (`src/domain/place/tile.ts`) over DE's drop tables and the wiki's modules.
 - Item state: `src/domain/place/state.ts` (`done | ranked | absent | unknown`),

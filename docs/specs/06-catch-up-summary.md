@@ -3,15 +3,15 @@
 The answer to "what did I miss?": everything added to the arsenal and the
 collection from the update the player picked on, that one included. What's new
 is a menu of categories, each counting what is new; a category opens its own page, and
-each thing on it opens its item page. Skip goes to the map.
+each thing on it opens its item page. In onboarding, Skip goes to the map.
 
 ## Frames
 
 - [`662:4885` What's new](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-4885): the menu, from the Catch up tab.
 - [`679:4789` What's new — From Where to start](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=679-4789): the onboarding entrance, with
   Skip and no tab bar (BR-41).
-- [`675:5527` What's new — Nothing new](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-5527): the card, then the empty state,
-  Onkko's line and Skip.
+- [`675:5527` What's new — Nothing new](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-5527): the card, then the empty state
+  and Onkko's line.
 - [`662:6072` What's new>Updates](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-6072): the update list the chosen-update card
   opens.
 - [`662:5040` What's new>Warframes](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-5040): a category's page.
@@ -70,7 +70,8 @@ draws it:
    Vehicles (BR-16).
 6. The **Collection** divider and its categories: Resources, Relics, Mods,
    Arcanes, Incarnons, Ephemera, Honoria.
-7. **Skip**, a secondary button (BR-40).
+7. From Where to start, **Skip**, a secondary button (BR-40). From the Catch up
+   tab there is none.
 
 ### A category row
 
@@ -138,18 +139,19 @@ state, titled "{n} new {kind} out of reach".
 ### Skip
 
 Opens the map on the frontier, or on the focus when there is no frontier
-(BR-36). It is the only way on besides a category.
+(BR-36). It shows only from Where to start, where it is the only way on besides
+a category; the tab bar does that work from the tab.
 
 ## States
 
-| State                      | Frame                                                                         |
-| -------------------------- | ----------------------------------------------------------------------------- |
-| The menu                   | `662:4885`; from Where to start, `679:4789`                                   |
-| A category's page          | `662:5040`                                                                    |
-| Something new beyond reach | The page ends in the empty state (`675:5570`, BR-61)                          |
-| An Arsenal category's View | `1072:7647`, `1072:7703`; nothing in it, `1072:7759`                          |
-| Updates open               | `662:6072`                                                                    |
-| Nothing from the month on  | The card, the empty state, Onkko's line and Skip; no lead, no divider, no row |
+| State                      | Frame                                                                   |
+| -------------------------- | ----------------------------------------------------------------------- |
+| The menu                   | `662:4885`; from Where to start, `679:4789`                             |
+| A category's page          | `662:5040`                                                              |
+| Something new beyond reach | The page ends in the empty state (`675:5570`, BR-61)                    |
+| An Arsenal category's View | `1072:7647`, `1072:7703`; nothing in it, `1072:7759`                    |
+| Updates open               | `662:6072`                                                              |
+| Nothing from the month on  | The card, the empty state and Onkko's line; no lead, no divider, no row |
 
 Nothing from the month on happens when the catalog dates nothing from then on:
 an update that added no item, or one so new that the catalog does not carry it
@@ -194,7 +196,8 @@ text for "Show more"), each with its stories.
 3. Only categories with something new render, and only the dividers above
    them.
 4. A category opens its page; a row opens its item with the Catch up tab lit;
-   Skip opens the map on the frontier or the focus.
+   from Where to start, Skip opens the map on the frontier or the focus, and from
+   the tab there is no Skip.
 5. Choosing an update in Updates re-measures from its month, that month
    included: the newest update shows what it brought.
 6. No quests, no Nightwave, no suggested goal anywhere on the screen.

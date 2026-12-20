@@ -130,7 +130,7 @@ describe("goalsWaiting (BR-86)", () => {
     expect(after).toContain("hunt_kuva_lich");
   });
 
-  it("offers Tau after The Hex and The Old Peace, and no more once Perita shows it done (BR-86)", () => {
+  it("offers Tau after The Hex and The Old Peace, and no more once its Honoria or Perita shows it done (BR-86)", () => {
     const hex: RawProfile = { PlayerLevel: 20, Affiliations: [{ Tag: "HexSyndicate", Title: 1 }] };
     const peace: RawProfile = {
       ...hex,
@@ -141,6 +141,15 @@ describe("goalsWaiting (BR-86)", () => {
     const perita: RawProfile = { ...peace, Missions: [{ Tag: "PeritaHub", Completes: 1 }] };
     expect(offered(perita)).not.toContain("play_tau");
     expect(proven(perita).has("play_tau")).toBe(true);
+    const honoria: RawProfile = {
+      ...hex,
+      ChallengeProgress: [
+        { Name: "OldPeaceTitleChallenge", Progress: 1 },
+        { Name: "CompleteTauQuestTitleChallenge", Progress: 1 },
+      ],
+    };
+    expect(offered(honoria)).not.toContain("play_tau");
+    expect(proven(honoria).has("play_tau")).toBe(true);
   });
 
   it("offers a wall only once the one before it is done", () => {

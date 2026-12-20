@@ -1,4 +1,5 @@
 .chip {
+  composes: press from "../motion.module.css";
   composes: label from "../type.module.css";
   display: flex;
   align-items: center;

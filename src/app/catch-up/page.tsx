@@ -18,13 +18,14 @@ export default async function CatchUpPage({ searchParams }: { searchParams: Sear
   const screen = await requireScreen();
   const step = readParam(await searchParams, "step");
   const onboarding = step === "resume" || step === "summary";
+  const skip = onboarding ? startHereOf(screen) : null;
   const since = await readSince();
   if (since && step !== "resume") {
     return (
       <Summary
         chrome={await chromeOf(screen)}
         onboarding={onboarding}
-        skip={startHereOf(screen)}
+        skip={skip}
         {...await summaryOf(screen, since)}
       />
     );
@@ -48,7 +49,7 @@ export default async function CatchUpPage({ searchParams }: { searchParams: Sear
       onboarding={onboarding}
       updates={updates}
       choose={resume}
-      skip={startHereOf(screen)}
+      skip={skip}
     />
   );
 }

@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 
 import { MAP } from "@/content/system";
 import { VOICE } from "@/content/voice";
+import { systemOpened, takeOff } from "@/screens/shell/journey";
 import { Link } from "@/screens/shell/Link";
 import { EmptyState } from "@/ui/EmptyState/EmptyState";
 import { fit } from "@/ui/fit";
 import { Icon } from "@/ui/Icon/Icon";
+import { animate } from "@/ui/motion";
 import { List, ListEntry } from "@/ui/List/List";
 import { OnkkoLine } from "@/ui/OnkkoLine/OnkkoLine";
 import { Orb } from "@/ui/Orb/Orb";
@@ -16,6 +18,8 @@ import { SearchField } from "@/ui/SearchField/SearchField";
 
 import styles from "./Map.module.css";
 import type { PlaceListSystem } from "./state";
+
+const ORB_MS = 320;
 
 export function PlaceList({
   system,
@@ -31,6 +35,21 @@ export function PlaceList({
   const rows = typed
     ? system.rows.filter((row) => row.name.toLowerCase().includes(typed))
     : system.rows.filter((row) => row.listed);
+
+  const places = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!systemOpened()) return;
+    for (const orb of places.current?.querySelectorAll("[data-orb]") ?? []) {
+      animate(orb, [{ transform: "scale(0.7)" }, { transform: "none" }], ORB_MS);
+    }
+  }, []);
+
+  const leave = (event: MouseEvent) => {
+    const link = (event.target as Element).closest("a");
+    const orb = link?.querySelector("[data-orb]");
+    const row = rows.find((one) => one.href === link?.getAttribute("href"));
+    if (row && orb) takeOff(event, row.name, orb);
+  };
 
   return (
     <div className={styles.list}>
@@ -64,24 +83,26 @@ export function PlaceList({
           line={MAP.noPlaceLine(system.name, query.trim())}
         />
       ) : (
-        <List label={system.name}>
-          {rows.map((row) => (
-            <ListEntry key={row.name}>
-              <PlaceRow
-                href={row.href}
-                name={row.name}
-                orb={row.orb}
-                count={row.count}
-                mastered={row.mastered}
-                startHere={row.startHere}
-                isNew={row.isNew}
-                gap={row.gap}
-                onView={row.onView}
-                link={Link}
-              />
-            </ListEntry>
-          ))}
-        </List>
+        <div ref={places} onClickCapture={leave}>
+          <List label={system.name}>
+            {rows.map((row) => (
+              <ListEntry key={row.name}>
+                <PlaceRow
+                  href={row.href}
+                  name={row.name}
+                  orb={row.orb}
+                  count={row.count}
+                  mastered={row.mastered}
+                  startHere={row.startHere}
+                  isNew={row.isNew}
+                  gap={row.gap}
+                  onView={row.onView}
+                  link={Link}
+                />
+              </ListEntry>
+            ))}
+          </List>
+        </div>
       )}
       {!typed && system.more && (
         <EmptyState icon="auto-stories" title={system.more.title} line={system.more.line} />

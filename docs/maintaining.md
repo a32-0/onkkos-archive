@@ -232,8 +232,8 @@ merge, never on `dev`.
 
 1. On `dev`, raise `version` in `desktop/package.json` and write what the app
    tells the player after updating in `src/content/app-news.ts`: the same
-   version, its one to three biggest changes, and `hasMore` when there are
-   others (BR-93). `pnpm check` fails if the two versions differ. Commit it
+   version, its one to three biggest changes, each a `title` and a `line`, and
+   `hasMore` when there are others (BR-93). `pnpm check` fails if the two versions differ. Commit it
    with the version as the message (`Desktop 1.2.1`) and push `dev`.
 2. Open the pull request from `dev` to `main`, wait for the checks, and merge
    it.

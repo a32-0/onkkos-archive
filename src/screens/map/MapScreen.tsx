@@ -14,6 +14,7 @@ import { Link } from "../shell/Link";
 import { Shell } from "../shell/Shell";
 import type { ShellChrome } from "../shell/voice";
 import type { SummaryCardView } from "../summary/state";
+import { Landing } from "./Landing";
 import styles from "./Map.module.css";
 import type { MapView } from "./state";
 
@@ -30,7 +31,7 @@ export function MapScreen({
   return (
     <Shell chrome={chrome} tab="navigation" tabs>
       <div className={styles.page}>
-        <div className={styles.main}>
+        <Landing place={view.place}>
           <h1 className={styles.heading}>{PAGE_TITLES.map}</h1>
           {voice && <OnkkoLine place="top" line={VOICE.place} />}
           <div className={styles.cards}>
@@ -64,7 +65,7 @@ export function MapScreen({
               </List>
             </section>
           ))}
-        </div>
+        </Landing>
       </div>
     </Shell>
   );

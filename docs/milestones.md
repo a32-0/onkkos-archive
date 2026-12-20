@@ -1,8 +1,8 @@
 # Milestones
 
-The cards Plan offers under its "Milestones" divider: what they are, where they
+The cards Search offers under its "Milestones" divider: what they are, where they
 came from, and how to judge a new one. What each card waits for, opens and
-shows is in [BR-86](business-rules.md#br-86--plan-suggests-the-progression-walls-one-step-at-a-time); how Plan
+shows is in [BR-86](business-rules.md#br-86--search-suggests-the-progression-walls-one-step-at-a-time); how Search
 draws them is in [spec 08](specs/08-goals.md).
 
 ## Where they come from
@@ -25,7 +25,7 @@ Settled on 2026-12-17. All three hold:
 2. It counts the first time alone, even when the game lets it be repeated.
 3. The profile can prove it done.
 
-Passing makes it a candidate, not a card. The owner picks, so Plan stays short.
+Passing makes it a candidate, not a card. The owner picks, so Search stays short.
 A new card is drawn in Figma first and implemented once the owner approves it.
 
 Not a milestone: an item of its own, a quest that only tells the story with
@@ -65,10 +65,15 @@ stay: the owner chose them, and nothing found argues against them.
 ### Play Tau
 
 Approved by the owner on 2026-12-17, on the frame
-[`1382:7860` Plan — Milestones — After The Hex](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1382-7860).
+[`1382:7860` Search — Milestones — After The Hex](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1382-7860).
 It waits for The Hex and The Old Peace, what Prologue to Tau asks for, and not
-for Prologue to Tau itself: `PeritaHub` proves both, so the card would appear
-only once it was done.
+for Prologue to Tau itself: what proves one proves both, so the card would
+appear only once it was done.
+
+It is done when the profile lists `CompleteTauQuestTitleChallenge`, behind the
+Hey Kiddo Honoria the quest awards, or `PeritaHub`. The hub alone came first
+and was too narrow: it opens after the quest and after Olivine, so a player
+who had just finished Tau still saw the card (owner, 2026-12-19).
 
 ### Why Rising Tide cannot be proven
 

@@ -29,19 +29,19 @@ how much a screen shows.
 | `/`                                       | The splash, outside the shell                                                                                                                | 01     | `661:4307` Start                                                             |
 | `/connect`                                | The id form; it reads the profile before keeping the id, then goes where BR-03 says; on the demo, the two demos and the card to the download | 02     | `661:4354` Onboarding, `675:5392` Loading, `662:6943` Error, `764:4753` Demo |
 | `/connect/find-your-id`                   | Where the gid cookie is, per browser, with a screenshot of each; More help on `/connect` opens it                                            | 02     | `895:5723` Find your ID                                                      |
-| `/features`                               | Where to start: Catch up or Plan                                                                                                             | 03     | `661:4591` Where to start                                                    |
+| `/features`                               | Where to start: Catch up or Search                                                                                                           | 03     | `661:4591` Where to start                                                    |
 | `/catch-up`                               | Catch up, the update picker, with no month kept; What's new once `wf_since` holds one                                                        | 05, 06 | `662:4709` Catch up, `662:4885` What's new and their states                  |
 | `/catch-up/{category}`                    | What a category brought from the month on, under the top bar                                                                                 | 06     | `662:5040` What's new>Warframes                                              |
 | `/catch-up/updates`                       | Every update, with Catch up's search; opened from What's new or from the map                                                                 | 06     | `662:6072` What's new>Updates                                                |
 | `/system?system=&place=`                  | The Star Chart: a place, what it holds for this player, its mastery and the update card                                                      | 07     | `662:5177` Star Chart, `662:6188` Star Chart — Viewport                      |
 | `/system/{category}?system=&place=&view=` | What a category holds at the place, by lens (To get, Mastered, New)                                                                          | 07     | `662:6837` Star Chart>Warframes and its states                               |
 | `/system/places`, `/system/systems`       | The place list and the system list                                                                                                           | 07     | `662:6528` Locations, `662:6556` Systems                                     |
-| `/goals`                                  | Plan: the search and the goals offered                                                                                                       | 08     | `662:4811` Plan and its states                                               |
-| `/search?q=&type=&state=&reach=&vaulted=` | The advanced search: a term and filters over the whole catalog                                                                               | 12     | `753:4593` Search, `753:5217` Filtered, `753:5317` No match                  |
+| `/goals`                                  | Search: the search and the goals offered                                                                                                     | 08     | `662:4811` Search and its states                                             |
+| `/search?q=&type=&state=&reach=&vaulted=` | The advanced search: a term and filters over the whole catalog                                                                               | 12     | `1404:8281` Search, `753:5217` Filtered, `753:5317` No match                 |
 | `/item?name=&from=&view=`                 | The one item page, Overview or Step by step (`view=steps`), for anything the catalog holds                                                   | 09, 10 | `662:5503` Item>Overview, `677:7827` Item>Step by step and their states      |
-| `/profile?from=`                          | Who is connected, the settings, Disconnect and its dialog                                                                                    | 04     | `662:4642` Profile, `838:4762` Profile — Disconnect                          |
+| `/profile?from=`                          | Who is connected, the settings, Disconnect and its sheet                                                                                     | 04     | `662:4642` Profile, `1404:8096` Profile — Disconnect                         |
 | `/api/profile/[accountId]`                | The proxy: the profile's display and the raw payload, as JSON                                                                                | 11     |                                                                              |
-| `/api/search?q=`                          | Plan's eight suggestions                                                                                                                     | 08     |                                                                              |
+| `/api/search?q=`                          | Search's eight suggestions                                                                                                                   | 08     |                                                                              |
 
 `/`, `/connect`, `/connect/find-your-id` and `/features` render outside the shell. Every other screen
 sits inside it: the header with the player chip on a tab's root, the top bar
@@ -49,7 +49,7 @@ on every page under a tab, and the three tabs (spec 04). A profile that cannot
 be read sends the player to `/connect` with the band for its reason
 ([BR-38](business-rules.md#br-38--loading-and-errors-happen-on-the-id-form)).
 The first time the shell opens, the first tour points at the three tabs and
-the player chip, from `844:4776` to `844:5643` (spec 04).
+the player chip, from `1426:401` to `1426:653` (spec 04).
 
 The routes are the same in the app on a player's machine (spec 13), which
 adds only **Desktop — Starting** (`886:5808`) and **Desktop — Can't start**
@@ -63,7 +63,7 @@ is the browser's back and returns to the screen the player came from, where
 they were on it. When nothing in the app came before the page, Back goes to
 the screen above it: a category to its menu, Updates to where it was opened,
 the lists to the map, Profile and an item to the root of their tab, the
-advanced search to Plan (spec 04).
+advanced search to Search (spec 04).
 
 ## Where a link goes
 
@@ -95,14 +95,16 @@ advanced search to Plan (spec 04).
 
 The app asks only what it cannot read.
 
-| Answer                              | Kept in                                         | Read by    |
-| ----------------------------------- | ----------------------------------------------- | ---------- |
-| The account id                      | the `wf_account` cookie, a year, out of scripts | the server |
-| The month the player counts from    | the `wf_since` cookie, as `YYYY-MM`             | the server |
-| The last place opened               | the `wf_place` cookie, as `{system}/{place}`    | the server |
-| Whether Onkko speaks                | the `wf_onkko` cookie, a year (BR-64)           | the server |
-| The version whose notice was closed | the `wf_news` cookie, a year (BR-93)            | the server |
-| The first tour was seen             | the `wf_tour` cookie, a year (T-45)             | the server |
+| Answer                              | Kept in                                         | Read by                                                 |
+| ----------------------------------- | ----------------------------------------------- | ------------------------------------------------------- |
+| The account id                      | the `wf_account` cookie, a year, out of scripts | the server                                              |
+| The month the player counts from    | the `wf_since` cookie, as `YYYY-MM`             | the server                                              |
+| The last place opened               | the `wf_place` cookie, as `{system}/{place}`    | the server, and `proxy.ts`, which opens `/system` at it |
+| Whether Onkko speaks                | the `wf_onkko` cookie, a year (BR-64)           | the server                                              |
+| Whether spheres show their relief   | the `wf_relief` cookie, a year (BR-95)          | the server                                              |
+| Whether things move                 | the `wf_motion` cookie, a year (BR-95)          | the server                                              |
+| The version whose notice was closed | the `wf_news` cookie, a year (BR-93)            | the server                                              |
+| The first tour was seen             | the `wf_tour` cookie, a year (T-45)             | the server                                              |
 
 `since` is a cookie because the server needs it while it renders
 Catch up, What's new and the map's update card.
@@ -153,10 +155,41 @@ Rank, Mastered, Not obtained and Not obtained Prime, or none when the profile
 carries no `XPInfo`. [`system.md`](system.md) has the states of a place and a
 quest.
 
+## What moves
+
+Under [BR-95](business-rules.md#br-95--motion-says-what-changed-and-stops-when-asked).
+A screen opened by its address, or the first one after a start, does not
+animate its entrance.
+
+| What                    | How it moves                                                                                                                    | How long                  | Where in code                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------- |
+| Choosing a place        | Its sphere leaves the row and grows into the Star Chart's; the list fades and the screen's parts rise one after the other       | 520 ms, the list 200 ms   | `screens/map/Landing.tsx`           |
+| Choosing a system       | Its satellite goes round it once, behind and in front; then Locations opens                                                     | 760 ms                    | `screens/map/SystemList.tsx`        |
+| The planet              | Its surface turns and its glow breathes; its light stays still                                                                  | 48 s a turn, 6 s a breath | `ui/Orb`, `ui/PlaceOverview`        |
+| The ring and its count  | The ring draws itself and the number counts with it                                                                             | 700 ms                    | `ui/motion.ts`                      |
+| Mastery Rank's square   | The same, in Profile and in the Mastery Rank goal                                                                               | 800 ms                    | `screens/shell/Drawn.tsx`           |
+| A screen                | It rises 6 px as it appears                                                                                                     | 220 ms                    | `screens/shell/Main.tsx`            |
+| The tab bar             | The red rule slides to the tab as it is pressed, without waiting for the screen; the next screen's bar goes on from where it is | 260 ms                    | `ui/TabBar`                         |
+| The first tour          | Its light, its card and the card's pointer slide to what the next step names                                                    | 320 ms                    | `screens/shell/Tour.tsx`            |
+| A bottom sheet          | It comes up, goes down, or returns after a short drag; the scrim follows it                                                     | 460 ms, 280 ms, 320 ms    | `ui/Sheet`                          |
+| A button, a card, a row | It gives a little under the finger                                                                                              | 120 ms down, 160 ms back  | `ui/motion.module.css`, `ui/Button` |
+| The notice of an update | As an unlock: its icon, its ring, its glow, its words                                                                           | 1.9 s in all              | `ui/AppUpdated`, `ui/Unlock`        |
+| An unlock               | Its icon lights up, its ring closes, its glow rises and its words follow, once                                                  | 1.9 s in all              | `ui/Unlock`                         |
+| A checkbox              | Its tick draws itself                                                                                                           | 240 ms                    | `ui/Checkbox`                       |
+
+The sphere's journey is a copy of it over the new screen: `journey.ts` keeps
+the row's sphere and a picture of the list when the player presses, and
+`Landing` uses them when the Star Chart appears. Choosing a system waits for
+the orbit to end before it asks for the next page.
+
+Every `Orb` wears the same relief, unless Planet textures is off, `src/ui/Orb/relief.webp`: 512 × 256 px of
+noise in black and white with transparency, which repeats from left to right
+so it can turn with no seam. Its colour stays the system's or the place's.
+
 ## One item page
 
 `/item` renders every item and collectible, wherever it is reached from, so
-an item's answer is the same from the map, What's new, Plan or the advanced
+an item's answer is the same from the map, What's new, Search or the advanced
 search. The Overview is Step by step in short form (`briefOf()`), so the two
 never disagree. [`step-by-step.md`](step-by-step.md) and
 [`scenario-guidelines.md`](scenario-guidelines.md) have the detail.

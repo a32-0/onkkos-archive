@@ -5,12 +5,46 @@
   --orb-reach: 73%;
   display: block;
   flex: none;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   border-radius: var(--radius-full);
+  background: var(--orb-color);
+}
+
+.orb::before {
+  --orb-relief-width: 400%;
+  --orb-relief-tile: 50% 100%;
+  --orb-relief-strength: 0.75;
+  --orb-turn: -50%;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--orb-relief-width);
+  background-image: url("./relief.webp");
+  background-size: var(--orb-relief-tile);
+  opacity: var(--orb-relief-strength);
+  content: "";
+}
+
+.orb::after {
+  position: absolute;
+  inset: 0;
   background: radial-gradient(
     circle at var(--orb-light-x) var(--orb-light-y),
-    var(--orb-color),
+    transparent,
     var(--orb-shade) var(--orb-reach)
   );
+  content: "";
+}
+
+.live::before {
+  animation: turn var(--motion-turn) var(--motion-turn-ease) infinite;
+}
+
+@keyframes turn {
+  to {
+    transform: translateX(var(--orb-turn));
+  }
 }
 
 .xs {
@@ -39,4 +73,22 @@
   composes: orb;
   width: var(--orb-size);
   height: var(--orb-size);
+}
+
+.row {
+  --orb-size: 40px;
+  composes: orb;
+  width: var(--orb-size);
+  height: var(--orb-size);
+}
+
+.hero {
+  --orb-size: 72px;
+  composes: orb;
+  width: var(--orb-size);
+  height: var(--orb-size);
+}
+
+:root:has([data-relief="off"]) .orb::before {
+  display: none;
 }

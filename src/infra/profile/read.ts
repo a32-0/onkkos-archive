@@ -12,10 +12,13 @@ import { storeKeys, type Store } from "@/infra/store/store";
 import { spendLookup } from "./budget";
 import {
   decodeProfile,
+  forgetPrevious,
   forgetProfile,
   keepNotFound,
   keepProfile,
+  keepReading,
   nextTryAt,
+  previousProfile,
   releaseLock,
   takeLock,
   type StoredProfile,
@@ -47,7 +50,14 @@ interface Snapshot {
   circuit: string | null;
 }
 
-const inFlight = new Map<string, Promise<ProfileResult>>();
+const server = globalThis as typeof globalThis & {
+  wfProfileReads?: Map<string, Promise<ProfileResult>>;
+};
+
+function readsInFlight(): Map<string, Promise<ProfileResult>> {
+  server.wfProfileReads ??= new Map();
+  return server.wfProfileReads;
+}
 
 export const readProfile = cache(async (accountId: string): Promise<ProfileResult> =>
   fetchProfile(accountId, await visitorKey()),
@@ -65,6 +75,7 @@ export async function fetchProfile(rawAccountId: string, visitor: string): Promi
   }
 
   const key = `${accountId}|${visitor}`;
+  const inFlight = readsInFlight();
   const existing = inFlight.get(key);
   if (existing) return existing;
   const read = readLive(accountId, visitor)
@@ -77,6 +88,26 @@ export async function fetchProfile(rawAccountId: string, visitor: string): Promi
     .finally(() => inFlight.delete(key));
   inFlight.set(key, read);
   return read;
+}
+
+export async function readPrevious(accountId: string): Promise<RawProfile | null> {
+  if (!liveSource() || isDemoAccountId(accountId)) return null;
+  try {
+    return await previousProfile(store(), accountId);
+  } catch {
+    return null;
+  }
+}
+
+export async function forgetPreviousRead(accountId: string): Promise<void> {
+  if (!liveSource() || isDemoAccountId(accountId)) return;
+  try {
+    await forgetPrevious(store(), accountId);
+  } catch (error: unknown) {
+    console.warn(
+      `The store failed to forget a reading: ${error instanceof Error ? error.message : "unknown"}`,
+    );
+  }
 }
 
 export async function forgetStoredProfile(accountId: string): Promise<void> {
@@ -168,8 +199,7 @@ async function readUnderLock(
   const reading = await requestProfile(accountId);
   switch (reading.kind) {
     case "profile": {
-      const stored = { profile: trimProfile(reading.profile), readAt: Date.now() };
-      await keepProfile(shared, accountId, stored);
+      const stored = await keepReading(shared, accountId, trimProfile(reading.profile));
       if (refused) await recordSuccess(shared);
       return { ok: true, profile: stored.profile, cached: false, fetchedAt: stored.readAt };
     }

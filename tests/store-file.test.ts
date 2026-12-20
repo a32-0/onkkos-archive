@@ -24,12 +24,23 @@ function otherId(i: number) {
   return `${"e".repeat(23)}${i.toString(16)}`;
 }
 
-async function restartedApp() {
+async function anotherBundle() {
   vi.resetModules();
   return import("@/infra/profile/read");
 }
 
+function closeApp() {
+  Reflect.deleteProperty(globalThis, "wfFileStores");
+  Reflect.deleteProperty(globalThis, "wfProfileReads");
+}
+
+async function restartedApp() {
+  closeApp();
+  return anotherBundle();
+}
+
 beforeEach(() => {
+  closeApp();
   folder = mkdtempSync(path.join(tmpdir(), "wf-store-"));
   file = path.join(folder, "store.json");
   network.mockReset();
@@ -100,6 +111,33 @@ describe("spec 11's locks on the store file", () => {
     const second = await restartedApp();
     const again = await second.fetchProfile(ACCOUNT_ID, "local");
     expect(again.ok && again.cached).toBe(true);
+    expect(network).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads once when the twelve hours end with the app open, whichever route asks", async () => {
+    vi.useFakeTimers();
+    network.mockImplementation(() => Promise.resolve(profileResponse()));
+    const pages = await restartedApp();
+    await pages.fetchProfile(ACCOUNT_ID, "local");
+    const search = await anotherBundle();
+    expect((await search.fetchProfile(ACCOUNT_ID, "local")).ok).toBe(true);
+    expect(network).toHaveBeenCalledTimes(1);
+
+    vi.advanceTimersByTime(12 * 60 * MINUTE);
+    await pages.fetchProfile(ACCOUNT_ID, "local");
+    const after = await search.fetchProfile(ACCOUNT_ID, "local");
+    expect(after.ok && after.cached).toBe(true);
+    expect(network).toHaveBeenCalledTimes(2);
+  });
+
+  it("shares a read in progress between routes", async () => {
+    network.mockImplementation(() => Promise.resolve(profileResponse()));
+    const pages = await restartedApp();
+    const search = await anotherBundle();
+    await Promise.all([
+      pages.fetchProfile(ACCOUNT_ID, "local"),
+      search.fetchProfile(ACCOUNT_ID, "local"),
+    ]);
     expect(network).toHaveBeenCalledTimes(1);
   });
 

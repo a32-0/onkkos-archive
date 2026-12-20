@@ -28,7 +28,7 @@ export function Summary({
   card: SummaryCardView;
   sections: readonly SummarySection[];
   month: string;
-  skip: string;
+  skip: string | null;
 }) {
   const empty = sections.length === 0;
   const step = onboarding ? "summary" : null;
@@ -68,9 +68,11 @@ export function Summary({
             </section>
           ))
         )}
-        <Button variant="secondary" href={skip} link={Link}>
-          {SUMMARY.skip}
-        </Button>
+        {skip && (
+          <Button variant="secondary" href={skip} link={Link}>
+            {SUMMARY.skip}
+          </Button>
+        )}
       </div>
     </Shell>
   );

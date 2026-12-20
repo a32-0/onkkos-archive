@@ -47,7 +47,7 @@ profile will be read again, and lets them disconnect.
 | `/`, `/connect`, `/features`                                | Wordmark only | No      |
 | Catch up and its What's new, from Where to start (`?step=`) | With the chip | No      |
 | Catch up and its What's new, from the Catch up tab          | With the chip | Yes     |
-| The map, Plan                                               | With the chip | Yes     |
+| The map, Search                                             | With the chip | Yes     |
 | A page under a tab: a category, an item, a place            | Top bar       | No      |
 | The Mastery Rank goal (`/goals/rank`)                       | Top bar       | No      |
 | Profile                                                     | Top bar       | No      |
@@ -79,12 +79,12 @@ root of the tab they were opened from (T-27b).
 ### Tab bar
 
 Three tabs, in this order: **Star Chart** (the map), **Catch up** (the update
-picker), **Plan** (`/goals`). Each is an icon over its label. The active tab
+picker), **Search** (`/goals`). Each is an icon over its label. The active tab
 is raised on a lighter surface with a red rule along its top. The content
 above it runs up to it, with no gap. It shows on a tab's
 root only: a page with a back button has no tab bar, since Back is its way
 out. A tab, its page's title, its window title and its step in the tour carry
-one name: **Star Chart**, **Catch up**, **Plan**. Under Catch up, the update
+one name: **Star Chart**, **Catch up**, **Search**. Under Catch up, the update
 picker is titled Catch up and the list of what came out is titled What's
 new, since they are two pages; the item's view is **Overview** and **Step
 by step**. The words of each are in the glossary of the
@@ -96,8 +96,8 @@ Which tab is active:
 | ------------------------------ | ------------------------------------ |
 | The map                        | Star Chart                           |
 | `/catch-up` and its What's new | Catch up                             |
-| `/goals`                       | Plan                                 |
-| `/goals/rank`                  | Plan                                 |
+| `/goals`                       | Search                               |
+| `/goals/rank`                  | Search                               |
 | `/item`, a category, Profile   | The tab of the screen that opened it |
 
 A page under a tab learns where it was opened from through its link, so the
@@ -106,7 +106,8 @@ tab the player came from stays lit while they read it.
 ### The tab bar's icons
 
 Material Symbols Rounded, the interface's icon set, drawn in the frames on
-2026-10-06: **Star Chart** `explore`, **Catch up** `hourglass`, **Plan** `flag`.
+2026-10-06: **Star Chart** `explore`, **Catch up** `hourglass`, **Search** `search` (a flag and the name
+Plan until 2026-12-19).
 The Design System page holds them as `Icon` components.
 
 ### Profile
@@ -122,15 +123,16 @@ replaced the player menu, a full-screen sheet:
    which together open the goal (`/goals/rank`). Its line, in `--link`, is
    the call: "See the way", or "See the test" with a full
    bar. No chips and no empty state: what to rank, and the test, are the
-   goal's and Plan's. The highest rank reads
+   goal's and Search's. The highest rank reads
    "The highest rank there is", opens nothing and has no empty state. A profile with no `XPInfo` keeps the avatar square, the name
    and the rank as `662:4642` draws them.
 2. **Settings**: a divider, then the settings as a grouped list, one row
-   each: **Language** (English, Español), **Zoom** (100%, 115%, 130%; the app
-   alone, BR-92), **Onkko's Phrases** (On, Off) and
+   each: **Zoom** (100%, 115%, 130%; the app
+   alone, BR-92), **Planet textures** and **Animations** (On, Off; BR-95),
+   **Onkko's Phrases** (On, Off) and
    **Tutorial** (Reset, a button 200 px wide). Onkko's Phrases shows once the
-   player has reached Cetus (BR-64). Language shows disabled; it waits for a later
-   version. Tutorial's Reset shows the first tour again: it forgets `wf_tour` and
+   player has reached Cetus (BR-64). A Language row was shown disabled until
+   2026-12-19; it is hidden until the app has a second language. Tutorial's Reset shows the first tour again: it forgets `wf_tour` and
    opens the map, where the tour starts (T-45).
 3. **About**, in the app alone (`819:48` Profile — App, `913:5958` — Installs on restart): a divider, then two
    rows: **Version**, the app's version in `--ink-muted`, and **Updates**, a
@@ -138,12 +140,12 @@ replaced the player menu, a full-screen sheet:
    "Updates"). The demo site shows neither. The version comes from the main
    process (`WF_APP_VERSION`, `appVersion()`). Check's states are spec 13's
    "Updates".
-4. **Disconnect**, a red button across the width. It asks first, in a dialog
-   over a scrim ([`838:4762` Profile —
-   Disconnect](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=838-4762)):
+4. **Disconnect**, a red button across the width. It asks first, in a
+   bottom sheet (BR-94, [`1404:8096` Profile — Disconnect — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8096)):
    "Disconnect?", "This device will forget your ID. Next time you'll need to paste
    it again. Your Warframe account isn't touched.", a red **Disconnect** and
-   **Cancel**, which has the focus. Cancel and Escape close the dialog. Its
+   **Cancel**, which has the focus. Cancel and every way out of a
+   sheet close it. Its
    Disconnect forgets `wf_account`, `wf_since` and `wf_onkko` and opens `/connect`
    with an empty field.
 5. Under it, the read cycle in Inter, `Body/Default`: "Data is read every **12 hours**. The last
@@ -196,7 +198,7 @@ Every link and every form that sends the player on shows the loading screen
 (`LoadingCard`, spec 02's Loading) once the wait passes 400 ms (BR-71). The
 page stays as it was underneath. Links go through the shell's `Link`, which
 watches Next's `useLinkStatus`; forms hold a `FormWait`, which watches
-`useFormStatus`; Plan's search, which jumps to a result on Enter, wraps the
+`useFormStatus`; the search field on Search, which jumps to a result on Enter, wraps the
 jump in a transition and shows the same `Wait` while it is pending.
 
 The avatar is the player's active glyph : the profile's `ActiveAvatarImageType`, drawn with the glyph's art from `@wfcd/items` (`avatarOf()` in `domain/profile/avatar.ts`), as the chip's and Profile's squares. A profile that names no glyph, or one the catalog lacks, keeps the square the frame draws. The demos wear Cephalon Cy's glyph and Conquera Ordis's, set by the fixture source. A live response read on 2026-10-23 carries no glyph anywhere: its only image-like fields are `LoadOutPreset.PresetIcon`, empty, and `GuildEmblem`, a flag. A live player therefore wears the game's default glyph, Lotus Symbol (`AvatarImageDefault`, the one every account starts with), until the player can choose one; the square stays only if the catalog lacks it.
@@ -206,25 +208,31 @@ The avatar is the player's active glyph : the profile's `ActiveAvatarImageType`,
 Built by T-45. The first time a player reaches a screen
 with both the header's chip and the tab bar, four hotspots walk them through
 the shell, one at a time, each drawn by its frame. Each says what the
-section holds and what the player can do there, in two to four short
-sentences :
+section holds and what the player can do there, in one or two
+short sentences:
 
-| Step | Points at        | Frame                          | Words                                                                                                                                                                                                                                        |
-| ---- | ---------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Star Chart's tab | `844:4776` Tour — 1 Star Chart | "The star chart, one place at a time. Change location to jump to another planet or system. The ring shows how much gear here you've mastered, ranked to the max. Only what you can master or collect is listed, not every item in the game." |
-| 2    | Catch up's tab   | `844:5065` Tour — 2 Catch up   | "Everything the game added from the update you pick on, grouped by category. The one you pick counts too. Open a category to see each new thing and how to get it."                                                                          |
-| 3    | Plan's tab       | `844:5354` Tour — 3 Plan       | "Pick one thing to chase: take a suggestion or search for it. You get the steps in order: what it needs, where each part drops and what to unlock first."                                                                                    |
-| 4    | The player chip  | `844:5643` Tour — 4 Profile    | "Your account, and when it's read again, every 12 hours. Change your settings or disconnect here. Tutorial plays this tour again."                                                                                                           |
+| Step | Points at        | Frame                          | Words                                                                                           |
+| ---- | ---------------- | ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| 1    | Star Chart's tab | `1426:401` Tour — 1 Star Chart | "What each place has to master or collect. The ring shows how much gear you've mastered there." |
+| 2    | Catch up's tab   | `1426:485` Tour — 2 Catch up   | "Everything new from the update you pick on, and how to get it."                                |
+| 3    | Search's tab     | `1426:569` Tour — 3 Search     | "Look up anything you want, or take a milestone. You get every step, in order."                 |
+| 4    | The player chip  | `1426:653` Tour — 4 Profile    | "Your account and your settings. Tutorial, in Settings, plays this tour again."                 |
 
-- A scrim covers the screen but the hotspot, which a 2 px `--brand` ring
-  outlines. The coach mark, on `--surface-raised`, says "{n} of 4", the
-  step's name and its words, with **Skip** and **Next** sharing the row
-  (**Done** alone on the last, 120 px at the right), 12 px between its parts. It sits above a tab and below the chip, 16 px from the window's
-  edges.
+- A scrim covers the screen but the hotspot, lit at its exact size and corners,
+  with no border (owner, 2026-12-19; a red ring until then). A pointer on the
+  card, 24 by 12 px, reaches for its centre. The coach mark, on `--surface-raised`, says "{n} of 4" with
+  **Skip** at its right, the step's name in Heading and its words, 12 px apart;
+  16 px under them, **Back** (secondary) and **Next** share the row. The first
+  step has no Back and keeps Next in its half; the last has no Skip, and
+  **Done** in place of Next. It sits above a tab and below the chip, 12 px from it and 16 px from the
+  window's edges.
+- Next and Back slide the light, the card and its pointer to the other hotspot
+  (BR-95). The focus stays on the button that moved it, or on Next where there
+  is no Back.
 - It is a modal dialog: the focus starts on Next, Escape skips. Skip, Done
   or Escape end the tour and keep `wf_tour` for a year, so it never shows
   again on this device. Disconnect leaves it: the tour belongs to the
-  device, not the account.
+  device, not the account. So do `wf_relief` and `wf_motion`.
 - The server leaves the tour out of the page once `wf_tour` is set, so it
   never flashes in.
 
@@ -232,18 +240,19 @@ sentences :
 
 Built by [BR-93](../business-rules.md#br-93--after-an-update-the-app-says-what-changed-once).
 In the app alone, the first screen with the tab bar on a new version opens a
-dialog over it ([`1358:7602` Star Chart — App updated](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7602),
-[`1358:7801` One note](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7801)): "Version {version}", "App updated", one to three
-notes, "And more…" when the version brings others, then **Release notes ↗**
-and **Got it** (120 px) in one row.
+bottom sheet over it ([`1415:11040` Star Chart — Archive updated — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1415-11040),
+[`1358:7801` One note](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7801)): the icon
+`history-edu` in a gold ring, "Version {version}", "Archive updated", one to
+three notes, each a title and a line, "And more…" when the version brings
+others, then **Notes ↗** and **Got it**, each half of one row.
 
 - The words are in `src/content/app-news.ts`, for one version: the one in
   `desktop/package.json`. A test fails when the two differ, so a version
   cannot ship without its notes. They travel inside the app and need no
   network.
-- It is a modal dialog: the focus starts on Got it, and Escape closes it.
-  Either keeps the version in `wf_news`, and it does not show again. Release
-  notes opens the browser and leaves the dialog open.
+- It is a bottom sheet (BR-94): the focus starts on Got it. Closing it, in any
+  way, keeps the version in `wf_news`, and it does not show again. Notes
+  opens the browser and leaves the sheet open.
 - It shows when `wf_news` is not the running version. Connect writes the
   running version when the device has none, so a first install sees nothing.
   A player who comes from a version without this notice has an account and no
@@ -252,6 +261,27 @@ and **Got it** (120 px) in one row.
 - It waits for the first tour to end. Disconnect leaves `wf_news`, as it does
   `wf_tour`.
 - On a window too short for it, it scrolls inside itself.
+
+## What was unlocked
+
+Built by [BR-96](../business-rules.md#br-96--what-a-new-reading-unlocked-is-told-once).
+The first screen with the tab bar after a new reading opens a bottom sheet
+with what that reading unlocked.
+
+| What         | What changed          | What comes next                                                    | Its button                        |
+| ------------ | --------------------- | ------------------------------------------------------------------ | --------------------------------- |
+| Mastery Rank | New rank              | The rank after it                                                  | See the way to it (`/goals/rank`) |
+| Milestone    | Milestone reached     | The place it opens, when it opens one; else, to see what is next   | Go to the place, or to Search     |
+| Planet       | New on the Star Chart | How many things are there to master                                | Go to the planet                  |
+| Item         | Mastered              | How many of its category are left where it comes from, within rank | See them, or go to the place      |
+
+- `src/app/unlocks.ts` compares the two readings and words each one;
+  `src/domain/profile/unlocks.ts` decides what counts.
+- Closing the sheet, in any way, or following its button forgets the older
+  reading (spec 11), so the notice does not come back.
+- The icon lights up once as the sheet comes up: it grows, its ring closes and
+  its glow rises. The list of several has no lights.
+- It waits for the first tour and for Archive updated.
 
 ## Data and sources
 

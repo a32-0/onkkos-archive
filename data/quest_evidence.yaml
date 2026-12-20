@@ -1,5 +1,5 @@
 version: 1
-last_verified: "2026-11-08"
+last_verified: "2026-12-19"
 
 rules:
   - quest: "Tau"
@@ -319,3 +319,13 @@ title_rules:
     evidence: { kind: challenge, name: TheHexCompleteTitleChallenge }
     source: "https://wiki.warframe.com/w/Honoria"
     note: "The challenge behind a Honoria The Hex awards on completion; read on a real profile on 2026-11-10."
+
+  - quest: "Tau"
+    evidence: { kind: challenge, name: CompleteTauQuestTitleChallenge }
+    source: "https://wiki.warframe.com/w/Honoria"
+    note: "The challenge that awards the Hey Kiddo Honoria, given for completing the quest; read on a real profile on 2026-12-19."
+
+  - quest: "Prologue to Tau"
+    evidence: { kind: challenge, name: CompleteTauQuestTitleChallenge }
+    source: "https://wiki.warframe.com/w/Tau_(Quest)"
+    note: "Tau requires Prologue to Tau, so its Honoria proves both."

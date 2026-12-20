@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { chromeOf } from "@/app/chrome";
 import { goalState } from "@/app/goals/goals";
 import { rankOf } from "@/app/rank";
-import { requireScreen, startHereOf } from "@/app/screen";
+import { requireScreen } from "@/app/screen";
 import { PAGE_TITLES } from "@/content/app";
 import { ROUTES } from "@/routes";
 import { Goals } from "@/screens/goals/Goals";
@@ -21,7 +21,6 @@ export default async function GoalsPage() {
       cards={goalCards(open)}
       rank={rankCard(rankOf(screen), ROUTES.rank)}
       reached={done.length > 0 ? { href: ROUTES.milestones, count: done.length } : null}
-      skip={startHereOf(screen)}
     />
   );
 }

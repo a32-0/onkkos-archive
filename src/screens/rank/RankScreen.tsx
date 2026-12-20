@@ -7,6 +7,7 @@ import { OnkkoLine } from "@/ui/OnkkoLine/OnkkoLine";
 import { RankOverview } from "@/ui/RankOverview/RankOverview";
 
 import { Steps } from "../item/steps/Steps";
+import { Drawn } from "../shell/Drawn";
 import { Link } from "../shell/Link";
 import { Shell } from "../shell/Shell";
 import type { ShellChrome } from "../shell/voice";
@@ -28,7 +29,9 @@ export function RankScreen({ chrome, page }: { chrome: ShellChrome; page: RankPa
             <p className={styles.kicker}>{page.kicker}</p>
             <h1 className={styles.name}>{page.name}</h1>
           </div>
-          <RankOverview {...page.overview} link={Link} />
+          <Drawn>
+            <RankOverview {...page.overview} link={Link} />
+          </Drawn>
         </div>
         <Steps view={page.steps} />
       </div>

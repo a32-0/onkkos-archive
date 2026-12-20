@@ -135,12 +135,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pen,
-  .quill {
-    animation: none;
-  }
-
-  .stroke {
+  :root:not(:has([data-motion="on"])) .stroke {
     display: none;
   }
 }
@@ -155,4 +150,8 @@
   overflow: hidden;
   clip-path: var(--line-clip);
   white-space: nowrap;
+}
+
+:root:has([data-motion="off"]) .stroke {
+  display: none;
 }

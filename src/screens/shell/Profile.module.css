@@ -97,35 +97,6 @@
   flex: 1 0 auto;
 }
 
-.confirm {
-  --confirm-width: 358px;
-  box-sizing: border-box;
-  width: calc(100% - 2 * var(--gutter));
-  max-width: var(--confirm-width);
-  margin: auto;
-  padding: var(--space-6);
-  border: 0;
-  border-radius: var(--radius-l);
-  background: var(--surface-raised);
-  color: var(--ink);
-}
-
-.confirm[open] {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-.confirm:modal {
-  overscroll-behavior: contain;
-}
-
-.confirm::backdrop {
-  overflow: hidden;
-  overscroll-behavior: contain;
-  background: var(--scrim);
-}
-
 .confirmTitle {
   composes: heading from "../../ui/type.module.css";
   margin: 0;
@@ -140,7 +111,7 @@
 .confirmActions {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-6);
 }
 
 .cycle {

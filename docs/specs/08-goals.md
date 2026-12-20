@@ -1,4 +1,4 @@
-# 08 · Plan
+# 08 · Search
 
 Where a player picks one thing to chase. They can take one of the suggested
 goals, or search by name for anything the app knows how to get, and the app
@@ -6,28 +6,28 @@ opens the steps to it.
 
 ## Frames
 
-- [`662:4811` Plan](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-4811).
+- [`662:4811` Search](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-4811).
 
 Their texts are sample values; on 2026-11-08 every frame gained the Milestones
 divider, the Mastery Rank card and Advanced search, with the cards the app shows
 for the demo player Cy (Next planet: Ordis):
 
-- [`675:5962` Plan — Results](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-5962): typing, the suggestion list under the field.
-- [`675:5989` Plan — No match](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-5989): typing, "Nothing by that name."
-- [`675:6049` Plan — Every goal done](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-6049): the search card, then the empty state (flag, "Nothing left to suggest", "You've done every suggestion. Search above for anything else.") where the goal cards would be.
-- [`675:6022` Plan — Beyond reach](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-6022): the last match beyond reach, after those in reach, with its gap.
-- [`1001:7542` Plan — Mastery Rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1001-7542), [`1009:7199` — Test ready](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7199) and
+- [`675:5962` Search — Results](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-5962): typing, the suggestion list under the field.
+- [`675:5989` Search — No match](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-5989): typing, "Nothing by that name."
+- [`675:6049` Search — Every goal done](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-6049): the search card, then the empty state (flag, "Nothing left to suggest", "You've done every suggestion. Search above for anything else.") where the goal cards would be.
+- [`675:6022` Search — Beyond reach](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-6022): the last match beyond reach, after those in reach, with its gap.
+- [`1001:7542` Search — Mastery Rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1001-7542), [`1009:7199` — Test ready](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7199) and
   [`1009:7275` — Highest rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7275): the Mastery Rank card first among the
   suggestions, and gone at the highest rank (BR-78).
-- [`1142:7324` Plan — Milestones](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7324), [`1142:7408` — After The New War](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7408) and
+- [`1142:7324` Search — Milestones](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7324), [`1142:7408` — After The New War](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7408) and
   [`1142:7500` — After Jade Shadows](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7500): a Mastery Rank 9 player before The New War, then
   after it, then after Jade Shadows; each wall waits for the one before it (BR-86).
-- [`1165:8337` Plan>Milestones reached](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1165-8337): the milestones the profile proves done, on a page of their own (`/goals/milestones`), opened from a `List item` under the cards (BR-86).
-- [`675:6088` Plan — Next planet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-6088): a player with a frontier, "Unlock the next planet" first with its flag and the junction it needs.
+- [`1165:8337` Search>Milestones reached](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1165-8337): the milestones the profile proves done, on a page of their own (`/goals/milestones`), opened from a `List item` under the cards (BR-86).
+- [`675:6088` Search — Next planet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-6088): a player with a frontier, "Unlock the next planet" first with its flag and the junction it needs.
 
 ## Rules
 
-- [BR-05](../business-rules.md#br-05--plan-runs-on-frontier-and-focus):
+- [BR-05](../business-rules.md#br-05--search-runs-on-frontier-and-focus):
   the goals offered follow the frontier and the focus.
 - [BR-37](../business-rules.md#br-37--a-goal-opens-the-steps-of-what-it-names):
   a goal opens the Step by step of what it names, a quest's and a game mode's
@@ -47,21 +47,21 @@ for the demo player Cy (Next planet: Ordis):
 
 ## What the screen does
 
-Route `/goals`, inside the shell, the Plan tab lit. A new player lands here
+Route `/goals`, inside the shell, the Search tab lit. A new player lands here
 from `/connect` (BR-03). From the top, as `662:4811` draws it:
 
 1. Onkko's line, "Every choice closes off an infinite number of possible
    futures."
-2. **Plan**, and "Search for anything you want, or take a suggestion. Onkko
-   lays out the steps in order."
+2. **Search**, and "Look up anything you want, or take a milestone. Onkko lays
+   out the steps in order."
 3. **Search for anything**: "Warframes, weapons, companions, mods, arcanes,
    relics, resources, quests and places.", which names what the search reaches now
    that the catalog holds every sourced resource ; the field, "A warframe, a
    weapon, or planet"; **Continue**; and **Advanced search**, in the text style,
    which opens spec 12's page with the term typed (`752:4545`).
 4. The goal cards, each a link with its icon, title and one line.
-5. **Skip**, in the secondary style, which opens the map on Start here
-   (BR-40), as `662:4811` draws it since 2026-10-16.
+
+There is no Skip: the tab bar shows (BR-40, since 2026-12-19).
 
 ### The search (BR-53)
 
@@ -83,7 +83,7 @@ from `/connect` (BR-03). From the top, as `662:4811` draws it:
   Mastery Rank 8, you are 5", "Place · Clear the Venus Junction, on Earth" or
   "Place · Join a clan" (BR-62).
 - Choosing a row opens it: a place opens the map on it (BR-37), anything else
-  its item page with Plan as its origin (spec 04). An item beyond reach opens
+  its item page with Search as its origin (spec 04). An item beyond reach opens
   with Step by step chosen (BR-62). **Continue** opens the first
   row. With no match, the list shows one line, "Nothing by that name.", and
   Continue does nothing.
@@ -160,7 +160,7 @@ What each waits for, what proves it done and its icon are BR-86.
   never ships the whole index.
 - Goals: `data/grafo.yaml` through `suggestedGoals()`; the frontier and the
   focus as in spec 07. What is offered and what is done are worked out once,
-  in `goalState()` (`src/app/goals/goals.ts`), for Plan and for
+  in `goalState()` (`src/app/goals/goals.ts`), for Search and for
   `/goals/milestones` alike.
 - Necramechs: the catalog's Necramech category against `XPInfo`
   (`lackingNecramechs()` in `src/domain/catalog/necramechs.ts`).

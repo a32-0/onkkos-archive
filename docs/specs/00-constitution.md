@@ -55,9 +55,9 @@ moves, then the frame in Figma, then the spec, then the code, with its tests.
 - **Catch up**: what came out in the arsenal and the collection from the
   update the player picks on, that one included, as the What's new frame draws
   it (BR-35).
-- **Plan**: the Step by step of an item or a quest, reached from a
-  suggestion or from anything with a known source found through the search on
-  Plan (BR-37), and the way to the player's next Mastery Rank (BR-76).
+- **Search**: the Step by step of an item or a quest, reached from a
+  milestone or from anything with a known source found by its name
+  (BR-37), and the way to the player's next Mastery Rank (BR-76).
 
 Both end on the Star Chart, at one place (BR-36). The flow between screens is
 the one the Figma section `421:614` draws (BR-34).
@@ -68,21 +68,21 @@ One name per thing, the same in the app, its tabs and window titles, the
 tour, the README, the Store listing, the specs and Figma.
 A title says what the page is for; its lead says what to do there.
 
-| Name                   | What it is                                                                    | Was                |
-| ---------------------- | ----------------------------------------------------------------------------- | ------------------ |
-| **Where to start**     | The screen after Connect: pick Catch up or Plan                               | Two ways in        |
-| **Star Chart**         | The tab and page that show one place and what is left on it                   | Navigation, Map    |
-| **Catch up**           | The tab, and its first page: pick the update to count from                    | Resume             |
-| **What's new**         | Catch up's second page: what came out from that update on, by category        | Summary            |
-| **Plan**               | The tab and page: search for anything, or take a suggestion, to get its steps | Goal, Reach a goal |
-| **Overview**           | An item's short view: what it needs and where it comes from                   | the item's Summary |
-| **Step by step**       | An item's long view: every step in the order played                           |                    |
-| **Advanced search**    | Plan's search with filters                                                    |                    |
-| **Milestones**         | Plan's cards: the next steps of the game, each when its turn comes            | Suggestions        |
-| **Milestones reached** | The page that lists the milestones the profile proves done                    |                    |
+| Name                   | What it is                                                                | Was                      |
+| ---------------------- | ------------------------------------------------------------------------- | ------------------------ |
+| **Where to start**     | The screen after Connect: pick Catch up or Search                         | Two ways in              |
+| **Star Chart**         | The tab and page that show one place and what is left on it               | Navigation, Map          |
+| **Catch up**           | The tab, and its first page: pick the update to count from                | Resume                   |
+| **What's new**         | Catch up's second page: what came out from that update on, by category    | Summary                  |
+| **Search**             | The tab and page: look up anything, or take a milestone, to get its steps | Plan, Goal, Reach a goal |
+| **Overview**           | An item's short view: what it needs and where it comes from               | the item's Summary       |
+| **Step by step**       | An item's long view: every step in the order played                       |                          |
+| **Advanced search**    | Search with filters                                                       |                          |
+| **Milestones**         | Search's cards: the next steps of the game, each when its turn comes      | Suggestions              |
+| **Milestones reached** | The page that lists the milestones the profile proves done                |                          |
 
 A goal, in lower case, stays the word for the one thing a player chases on
-Plan.
+Search.
 
 The shell both features live in, and whatever either depends on, are built
 with them. Anything else is filler by definition, however well it works.
@@ -147,7 +147,7 @@ they govern every screen:
 - **Filter and curate; never mirror.** The wiki gathers everything about a
   thing. The app answers one question about it: where it comes from, in what
   order, for this player. For the rest it links to the wiki. A screen that only
-  restates another source does not exist. The search on Plan reaches anything
+  restates another source does not exist. Search reaches anything
   with a known source, and what it opens is that curated answer: best odds
   first, places the player already reaches ahead of the rest.
 - **Name a thing, show its icon.** Wherever an item, a part, a resource or a
@@ -215,7 +215,9 @@ the code and no setting turns one off or shortens it. Hence:
   machine until a newer read replaces it, so a read DE fails never takes the
   player's screens away. After the player disconnects it
   stays only until its twelve hours end, so connecting again inside them
-  never reads DE twice. Nothing
+  never reads DE twice. The reading before it stays too, only to tell the
+  player what they unlocked, and goes once they have seen it or when they
+  disconnect (owner, 2026-12-19; BR-96). Nothing
   else about a player is persisted, and nothing leaves their machine but the
   read itself.
 - **Only the app reaches DE, and only for the player at its window.** The

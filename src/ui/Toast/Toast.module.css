@@ -40,9 +40,3 @@
     left: anchor(left);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .toast {
-    animation: none;
-  }
-}

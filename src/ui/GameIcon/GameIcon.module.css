@@ -1,5 +1,4 @@
 .icon {
-  --game-icon-size: 18px;
   display: inline-block;
   flex: none;
   width: var(--game-icon-size);
@@ -8,6 +7,18 @@
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;
+}
+
+.s18 {
+  --game-icon-size: 18px;
+}
+
+.s24 {
+  --game-icon-size: 24px;
+}
+
+.s40 {
+  --game-icon-size: 40px;
 }
 
 @media (forced-colors: active) {

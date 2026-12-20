@@ -57,11 +57,11 @@ one arbitrary member of it.
 
 ### `goals`
 
-The goals Plan suggests, each naming an item, a quest or a place (BR-37): the
+The goals Search suggests, each naming an item, a quest or a place (BR-37): the
 first version's three and the progression walls (BR-86). The goals that named
 none of those are in `deferred.md`. Fields:
 
-- `label`: the goal's name in the file. The card's title is Plan's own copy.
+- `label`: the goal's name in the file. The card's title is Search's own copy.
 - `audience` (`new` / `mid` / `veteran` / `both`): ordering only.
 - `pathway`: one of the four paths DE's new-player guide sorts the game into
   (`star_chart`, `collect`, `grow`, `explore`).
@@ -73,7 +73,7 @@ none of those are in `deferred.md`. Fields:
 - `manual_checklist_if_missing`: quest names, spelled exactly as
   `narrative_spine.yaml` does. The engine marks one done when
   `quest_evidence.yaml` proves it and asks about the rest.
-- What a goal waits for before Plan offers it (BR-86): `after` (another
+- What a goal waits for before Search offers it (BR-86): `after` (another
   goal, done), `after_quests` (quests the evidence confirms), `after_nodes`
   (node ids whose checks pass) and `mastery_rank`.
 - `proven_by`: evidence entries, as in `quest_evidence.yaml`, each with its
@@ -196,7 +196,7 @@ Per-quest fields:
 - `art`: the image of the quest's or the mode's page, for the ones whose
   wiki lead image does not show it. It wins over `update-art.json`.
 
-A top-level `modes` list holds the game modes Plan's milestones open (The
+A top-level `modes` list holds the game modes Search's milestones open (The
 Steel Path, the Archon Hunt) in the same shape, with `kind: mode`. They sit
 outside the arcs, so the search, Catch up and the timeline never see them.
 `star_chart: true` adds "Clear every node of the Star Chart" to the mode's

@@ -12,6 +12,7 @@
 }
 
 .link {
+  composes: press from "../motion.module.css";
   composes: row;
 }
 

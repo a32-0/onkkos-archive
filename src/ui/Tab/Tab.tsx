@@ -10,6 +10,7 @@ export function Tab({
   icon,
   label,
   active,
+  chosen = active,
   placement,
   link,
 }: {
@@ -17,6 +18,7 @@ export function Tab({
   icon: IconName;
   label: string;
   active: boolean;
+  chosen?: boolean;
   placement: TabPlacement;
   link?: LinkComponent;
 }) {
@@ -24,9 +26,10 @@ export function Tab({
   return (
     <Link
       href={href}
-      className={`${styles[placement]} ${active ? styles.active : styles.inactive}`}
+      className={`${styles[placement]} ${chosen ? styles.active : styles.inactive}`}
       aria-current={active ? "page" : undefined}
     >
+      {chosen && <span className={styles.rule} data-rule aria-hidden />}
       <Icon name={icon} />
       <span>{label}</span>
     </Link>

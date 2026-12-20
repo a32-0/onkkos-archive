@@ -48,7 +48,7 @@ export function TwoWaysIn({
           <ChoiceCard
             use="two-ways-in"
             href={ROUTES.goals}
-            icon="flag"
+            icon="search"
             title={FEATURES.goals.title}
             line={FEATURES.goals.line}
             link={Link}

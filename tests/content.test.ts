@@ -51,6 +51,9 @@ describe("the notice after an update (BR-93)", () => {
   it("holds one to three notes, none of them empty", () => {
     expect(APP_NEWS.notes.length).toBeGreaterThanOrEqual(1);
     expect(APP_NEWS.notes.length).toBeLessThanOrEqual(3);
-    for (const note of APP_NEWS.notes) expect(note.trim()).not.toBe("");
+    for (const { title, line } of APP_NEWS.notes) {
+      expect(title.trim()).not.toBe("");
+      expect(line.trim()).not.toBe("");
+    }
   });
 });

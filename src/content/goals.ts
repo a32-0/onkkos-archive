@@ -1,8 +1,8 @@
 import { ENGINE } from "./engine";
 
 export const GOALS = {
-  title: "Plan",
-  lead: "Search for anything you want, or take a suggestion. Onkko lays out the steps in order.",
+  title: "Search",
+  lead: "Look up anything you want, or take a milestone. Onkko lays out the steps in order.",
   search: {
     title: "Search for anything",
     line: "Warframes, weapons, companions, mods, arcanes, relics, resources, quests and places.",
@@ -69,7 +69,6 @@ export const GOALS = {
     title: "Nothing left to suggest",
     line: "You've done every suggestion. Search above for anything else.",
   },
-  skip: "Skip",
 } as const;
 
 export const CATALOGUES = {

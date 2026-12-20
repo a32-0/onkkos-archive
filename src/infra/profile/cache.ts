@@ -2,6 +2,13 @@ import "server-only";
 
 import { gunzipSync, gzipSync } from "node:zlib";
 
+import {
+  INVENTORY_FIELDS,
+  KEPT_ABILITY_PREFIXES,
+  PRESENCE_FIELDS,
+  PROFILE_FIELDS,
+  TITLE_CHALLENGE_SUFFIX,
+} from "@/domain/profile/fields";
 import type { RawProfile } from "@/domain/types/profile";
 import { storeKeys, type Store } from "@/infra/store/store";
 
@@ -13,8 +20,17 @@ const DEFAULT_TTL_MS = 600_000;
 const MAX_TTL_MS = 24 * 60 * 60 * 1000;
 const LOCK_TTL_MS = 20_000;
 
+const SHAPE = [
+  ...PROFILE_FIELDS,
+  ...INVENTORY_FIELDS,
+  ...PRESENCE_FIELDS,
+  TITLE_CHALLENGE_SUFFIX,
+  ...KEPT_ABILITY_PREFIXES,
+].join("|");
+
 export interface StoredProfile {
   profile: RawProfile;
+  shape?: string;
   readAt: number;
   triedAt?: number;
 }
@@ -41,12 +57,33 @@ export function decodeProfile(value: string | null | undefined): StoredProfile |
   }
 }
 
+export async function keepReading(store: Store, accountId: string, profile: RawProfile) {
+  const [before] = await store.getMany([storeKeys.profile(accountId)]);
+  if (before && decodeProfile(before)?.shape === SHAPE) {
+    await store.setIfAbsent(storeKeys.previous(accountId), before, PROFILE_KEEP_MS);
+  }
+  const stored: StoredProfile = { profile, shape: SHAPE, readAt: Date.now() };
+  await keepProfile(store, accountId, stored);
+  return stored;
+}
+
+export async function previousProfile(store: Store, accountId: string): Promise<RawProfile | null> {
+  const [value] = await store.getMany([storeKeys.previous(accountId)]);
+  const before = decodeProfile(value);
+  return before?.shape === SHAPE ? before.profile : null;
+}
+
+export async function forgetPrevious(store: Store, accountId: string) {
+  await store.remove(storeKeys.previous(accountId));
+}
+
 export async function keepProfile(store: Store, accountId: string, stored: StoredProfile) {
   const value = gzipSync(JSON.stringify(stored)).toString("base64");
   await store.set(storeKeys.profile(accountId), value, PROFILE_KEEP_MS);
 }
 
 export async function forgetProfile(store: Store, accountId: string) {
+  await forgetPrevious(store, accountId);
   const key = storeKeys.profile(accountId);
   const [value] = await store.getMany([key]);
   const stored = decodeProfile(value);

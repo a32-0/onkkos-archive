@@ -1,4 +1,5 @@
 .card {
+  composes: press from "../motion.module.css";
   display: flex;
   align-items: center;
   gap: var(--space-4);

@@ -1,31 +1,25 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useId, useState } from "react";
 
 import { APP_NEWS, APP_UPDATED } from "@/content/app-news";
 import { releaseNotes } from "@/routes";
 import { AppUpdated } from "@/ui/AppUpdated/AppUpdated";
-
-import styles from "./News.module.css";
+import { Sheet } from "@/ui/Sheet/Sheet";
 
 export function News({ end }: { end: () => Promise<void> }) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const id = useId();
-
-  useEffect(() => {
-    const open = dialog.current;
-    if (!open || open.open) return;
-    open.showModal();
-    open.querySelector("button")?.focus();
-  }, []);
+  const [open, setOpen] = useState(true);
 
   return (
-    <dialog
-      ref={dialog}
-      className={styles.news}
-      aria-labelledby={`${id}-title`}
-      aria-describedby={`${id}-notes`}
-      onClose={() => void end()}
+    <Sheet
+      open={open}
+      onClose={() => {
+        setOpen(false);
+        void end();
+      }}
+      labelledBy={`${id}-title`}
+      describedBy={`${id}-notes`}
     >
       <AppUpdated
         id={id}
@@ -35,8 +29,8 @@ export function News({ end }: { end: () => Promise<void> }) {
         more={APP_NEWS.hasMore ? APP_UPDATED.more : null}
         link={{ label: APP_UPDATED.releaseNotes, href: releaseNotes(APP_NEWS.version) }}
         close={APP_UPDATED.close}
-        onClose={() => dialog.current?.close()}
+        onClose={() => setOpen(false)}
       />
-    </dialog>
+    </Sheet>
   );
 }
