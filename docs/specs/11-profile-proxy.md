@@ -109,7 +109,11 @@ store, which keeps the same locks until the process stops.
   out, so nothing unlocked in between is lost. It goes when the player closes
   the notice, at once when nothing was unlocked, and on Disconnect. A reading
   that kept other fields than today's is never compared, so a new field is
-  never news.
+  never news. Each reading carries a mark of its fields since 2.5.0. One with
+  no mark is compared when it holds `ChallengeProgress` or `Stats`, kept only
+  since 2.0.0 with the fields 2.5.0 marks, so updating to 2.5.0 loses no
+  unlock. Without either it may come from 1.x, where a milestone left no proof,
+  and it is not compared.
 - Nothing else about a player.
 - On the device: `wf_account` (one year) and `wf_since` (the month), both
   cookies; `wf_place` (BR-46).

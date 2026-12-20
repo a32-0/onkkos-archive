@@ -56,7 +56,7 @@ export const GOALS = {
     },
     hunt_kuva_lich: {
       title: "Hunt a Kuva Lich",
-      line: "A Kuva weapon, a stronger version of a Grineer one, with an element of its own.",
+      line: "A Kuva weapon, a stronger version of a Grineer one, with bonus damage of one type.",
     },
   },
   suggestions: "Milestones",

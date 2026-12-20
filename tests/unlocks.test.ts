@@ -1,16 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { unlocksOf } from "@/app/unlocks";
+import { UNLOCKS } from "@/content/unlocks";
 import { confirmedQuests } from "@/domain/narrative/evidence";
 import { toDisplayProfile } from "@/domain/profile/display";
 import { unlocksBetween } from "@/domain/profile/unlocks";
 import type { RawProfile } from "@/domain/types/profile";
 import { loadEvidenceRules } from "@/infra/narrative/evidence-load";
-import { placeCatalog } from "@/infra/place/load";
+import { loadSystems, placeCatalog } from "@/infra/place/load";
 import { forgetPreviousRead, forgetStoredProfile, readPrevious } from "@/infra/profile/read";
 import type { Screen } from "@/infra/screen";
 import { flush, memoryStore } from "@/infra/store/memory";
-import { keepReading } from "@/infra/profile/cache";
+import { keepProfile, keepReading } from "@/infra/profile/cache";
 
 import { testGraph } from "./helpers";
 
@@ -20,6 +21,11 @@ const ember = entries.get("Ember")!;
 const FULL = 900_000;
 const VENUS = { Tag: "EarthToVenusJunction", Completes: 1 };
 const TAU = { Name: "CompleteTauQuestTitleChallenge", Progress: 1 };
+
+const RANKED = { Name: "MR7TitleChallenge", Progress: 1 };
+const HELMINTH = {
+  Abilities: [{ type: "/Lotus/Powersuits/PowersuitAbilities/HelminthStrengthAbility", used: 1 }],
+};
 
 const START: RawProfile = {
   PlayerLevel: 8,
@@ -103,11 +109,31 @@ describe("what a new reading unlocked (BR-96)", () => {
     expect(tau).toMatchObject({
       mark: { kind: "icon", icon: "rocket-launch" },
       state: "Milestone reached",
-      name: "Play Tau",
+      name: "Tau completed",
       next: "Fornax and Perita are open to you.",
       action: "Go to Fornax",
     });
     expect(tau?.href).toContain("place=Fornax");
+  });
+
+  it("names the Helminth once one of its abilities was used", async () => {
+    const view = await after({ Stats: HELMINTH });
+    expect(view?.shown).toHaveLength(1);
+    expect(view?.shown[0]).toMatchObject({
+      mark: { kind: "icon", icon: "biotech" },
+      state: "Milestone reached",
+      name: "Helminth built",
+      next: "You can now swap one ability of any Warframe.",
+      href: "/goals",
+    });
+  });
+
+  it("has words for every milestone, and a place that exists for each button", () => {
+    expect(Object.keys(UNLOCKS.milestones).sort()).toEqual(Object.keys(testGraph().goals).sort());
+    const places = loadSystems().systems.flatMap((one) => (one.released ? one.places : []));
+    for (const { place } of Object.values(UNLOCKS.milestones)) {
+      if (place) expect(places).toContain(place);
+    }
   });
 
   it("names an item when it reaches its last rank, never when it is only obtained", async () => {
@@ -174,9 +200,28 @@ describe("the reading kept to compare (spec 11)", () => {
   });
 
   it("never compares with a reading that kept other fields", async () => {
-    const { keepProfile } = await import("@/infra/profile/cache");
-    await keepProfile(memoryStore, ACCOUNT_ID, { profile: START, readAt: Date.now() });
+    await keepProfile(memoryStore, ACCOUNT_ID, {
+      profile: { ...START, ChallengeProgress: [RANKED] },
+      shape: "DisplayName",
+      readAt: Date.now(),
+    });
     await keepReading(memoryStore, ACCOUNT_ID, { ...START, PlayerLevel: 9 });
     expect(await readPrevious(ACCOUNT_ID)).toBeNull();
+  });
+
+  it("compares with a reading versions 2.0.0 to 2.4.0 kept, which carried no mark", async () => {
+    const before = { ...START, ChallengeProgress: [RANKED] };
+    const now = { ...before, Stats: HELMINTH };
+    await keepProfile(memoryStore, ACCOUNT_ID, { profile: before, readAt: Date.now() });
+    await keepReading(memoryStore, ACCOUNT_ID, now);
+    const view = await unlocksOf(screenOf(now));
+    expect(view?.shown.map((one) => one.key)).toEqual(["milestone:build_helminth"]);
+  });
+
+  it("never compares with a reading from before 2.0.0, which kept no proof of a milestone", async () => {
+    const now = { ...START, ChallengeProgress: [TAU], Stats: HELMINTH };
+    await keepProfile(memoryStore, ACCOUNT_ID, { profile: START, readAt: Date.now() });
+    await keepReading(memoryStore, ACCOUNT_ID, now);
+    expect(await unlocksOf(screenOf(now))).toBeNull();
   });
 });

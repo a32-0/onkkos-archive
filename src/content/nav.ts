@@ -85,7 +85,7 @@ export const SHELL = {
   },
   wait: "Onkko is turning the page...",
   connected: (name: string) => `Welcome, ${name}. Your profile is loaded.`,
-  updated: "Your profile is up to date. Onkko read it from Warframe just now.",
+  updated: (name: string) => `Welcome back, ${name}. Your profile is up to date.`,
   stale: (age: string, local: string) =>
     `Warframe didn’t answer. You’re seeing your data from ${age}. We’ll try again at ${local}.`,
   readCycle: (age: string, local: string) => [

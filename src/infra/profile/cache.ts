@@ -28,6 +28,9 @@ const SHAPE = [
   ...KEPT_ABILITY_PREFIXES,
 ].join("|");
 
+const UNMARKED_SHAPE =
+  "DisplayName|PlayerLevel|Created|Missions|Affiliations|LoadOutInventory|PlayerSkills|UnlockedOperator|GuildId|ActiveAvatarImageType|XPInfo|GuildId|TitleChallenge|/Lotus/Powersuits/PowersuitAbilities/Helminth";
+
 export interface StoredProfile {
   profile: RawProfile;
   shape?: string;
@@ -57,9 +60,18 @@ export function decodeProfile(value: string | null | undefined): StoredProfile |
   }
 }
 
+function shapeOf({ shape, profile }: StoredProfile): string | null {
+  if (shape !== undefined) return shape;
+  return profile.ChallengeProgress || profile.Stats ? UNMARKED_SHAPE : null;
+}
+
+function comparable(stored: StoredProfile | null): stored is StoredProfile {
+  return stored !== null && shapeOf(stored) === SHAPE;
+}
+
 export async function keepReading(store: Store, accountId: string, profile: RawProfile) {
   const [before] = await store.getMany([storeKeys.profile(accountId)]);
-  if (before && decodeProfile(before)?.shape === SHAPE) {
+  if (before && comparable(decodeProfile(before))) {
     await store.setIfAbsent(storeKeys.previous(accountId), before, PROFILE_KEEP_MS);
   }
   const stored: StoredProfile = { profile, shape: SHAPE, readAt: Date.now() };
@@ -70,7 +82,7 @@ export async function keepReading(store: Store, accountId: string, profile: RawP
 export async function previousProfile(store: Store, accountId: string): Promise<RawProfile | null> {
   const [value] = await store.getMany([storeKeys.previous(accountId)]);
   const before = decodeProfile(value);
-  return before?.shape === SHAPE ? before.profile : null;
+  return comparable(before) ? before.profile : null;
 }
 
 export async function forgetPrevious(store: Store, accountId: string) {

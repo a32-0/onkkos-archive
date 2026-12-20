@@ -18,7 +18,7 @@ const meta = {
     id: "unlock",
     mark: { kind: "icon", icon: "rocket-launch", tone: "gold" },
     state: "Milestone reached",
-    name: "Play Tau",
+    name: "Tau completed",
     next: "Fornax and Perita are open to you.",
   },
   decorators: [

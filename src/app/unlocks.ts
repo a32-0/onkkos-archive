@@ -44,21 +44,21 @@ function rankView(rank: number): UnlockView {
 
 function milestoneView(screen: Screen, id: string): UnlockView | null {
   const row = milestoneRows(goalState(screen).done).find((one) => one.id === id);
-  if (!row) return null;
-  const opening = UNLOCKS.openings[id];
-  const system = opening ? systemOf(opening.place) : null;
+  const words = UNLOCKS.milestones[id];
+  if (!row || !words) return null;
+  const system = words.place ? systemOf(words.place) : null;
   return {
     key: `milestone:${id}`,
     mark: { kind: "icon", icon: row.icon, tone: "gold" },
     state: UNLOCKS.states.milestone,
-    name: row.title,
-    ...(opening && system
+    name: words.name,
+    next: words.line,
+    ...(words.place && system
       ? {
-          next: opening.line,
-          action: UNLOCKS.goTo(opening.place),
-          href: placeRoute(system, opening.place),
+          action: UNLOCKS.goTo(words.place),
+          href: placeRoute(system, words.place),
         }
-      : { next: UNLOCKS.nextMilestone, action: UNLOCKS.search, href: ROUTES.goals }),
+      : { action: UNLOCKS.search, href: ROUTES.goals }),
   };
 }
 

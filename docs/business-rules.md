@@ -1212,14 +1212,17 @@ opened the wiki while Nano Spores opened its own page.
 - Rule: a toast floats 12 px under the header or the top bar, across the
   column, on any screen of the shell. It leaves on its own after six seconds,
   held while the pointer or the focus is on it, or when tapped, and it shows once
-  for each read, never again on a refresh or on going back.
+  for each read, never again on a refresh or on going back. It stays behind an
+  open sheet or the tour, whichever of the two came first (owner, 2026-12-20).
 - **Connected**, after Connect worked: "Welcome, {name}. Your profile is
   loaded." Not "Welcome back": the player has just given their id, and the
   app had nothing of theirs before.
-- **Updated**, after the twelve-hour read worked: "Your profile is up to
-  date. Onkko read it from Warframe just now." It shows on opening the app as
-  well: any screen within a minute of that read shows it, since the screen that
-  read DE may only have redirected.
+- **Updated**, after the twelve-hour read worked: "Welcome back, {name}. Your
+  profile is up to date." It does not name the read, which sounded like one on
+  every opening; when it was is in Profile (owner, 2026-12-20). It shows on
+  opening the app as well: any screen within a minute of that read shows it,
+  since the screen that read DE may only have redirected. Reopening the app
+  within that minute does not repeat it.
 - A failed read has no toast: BR-69's band in Profile says it. The demo never
   shows a toast, since it reads no account.
 
@@ -1761,6 +1764,10 @@ The other proposals went to the Archive page.
 - Rule: when a new reading of the profile shows something the one before did
   not, the first screen with the tab bar says so in a bottom sheet (BR-94). It
   comes with the reading, every twelve hours at most (BR-07), never live.
+- A milestone is named as done ("Helminth built", not "Build the Helminth") with
+  what it gave, in `UNLOCKS.milestones`; Search keeps its own titles (owner,
+  2026-12-20). "Hunt an Archon" is proven by Veilbreaker, so it reads
+  "Veilbreaker completed".
 - Four things count: a higher Mastery Rank, a milestone reached (BR-86), a
   planet whose junction was cleared, and an item that got to its last rank. An
   item only obtained does not: its Mastery is what the app follows.

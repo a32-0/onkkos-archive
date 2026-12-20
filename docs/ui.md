@@ -95,16 +95,17 @@ advanced search to Search (spec 04).
 
 The app asks only what it cannot read.
 
-| Answer                              | Kept in                                         | Read by                                                 |
-| ----------------------------------- | ----------------------------------------------- | ------------------------------------------------------- |
-| The account id                      | the `wf_account` cookie, a year, out of scripts | the server                                              |
-| The month the player counts from    | the `wf_since` cookie, as `YYYY-MM`             | the server                                              |
-| The last place opened               | the `wf_place` cookie, as `{system}/{place}`    | the server, and `proxy.ts`, which opens `/system` at it |
-| Whether Onkko speaks                | the `wf_onkko` cookie, a year (BR-64)           | the server                                              |
-| Whether spheres show their relief   | the `wf_relief` cookie, a year (BR-95)          | the server                                              |
-| Whether things move                 | the `wf_motion` cookie, a year (BR-95)          | the server                                              |
-| The version whose notice was closed | the `wf_news` cookie, a year (BR-93)            | the server                                              |
-| The first tour was seen             | the `wf_tour` cookie, a year (T-45)             | the server                                              |
+| Answer                                      | Kept in                                         | Read by                                                 |
+| ------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------- |
+| The account id                              | the `wf_account` cookie, a year, out of scripts | the server                                              |
+| The month the player counts from            | the `wf_since` cookie, as `YYYY-MM`             | the server                                              |
+| The last place opened                       | the `wf_place` cookie, as `{system}/{place}`    | the server, and `proxy.ts`, which opens `/system` at it |
+| Whether Onkko speaks                        | the `wf_onkko` cookie, a year (BR-64)           | the server                                              |
+| Whether spheres show their relief           | the `wf_relief` cookie, a year (BR-95)          | the server                                              |
+| Whether things move                         | the `wf_motion` cookie, a year (BR-95)          | the server                                              |
+| The version whose notice was closed         | the `wf_news` cookie, a year (BR-93)            | the server                                              |
+| The last twenty reads whose toast was shown | `wf_toasts` in `localStorage` (BR-70)           | the browser                                             |
+| The first tour was seen                     | the `wf_tour` cookie, a year (T-45)             | the server                                              |
 
 `since` is a cookie because the server needs it while it renders
 Catch up, What's new and the map's update card.

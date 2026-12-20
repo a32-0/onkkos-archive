@@ -169,9 +169,11 @@ happens on a screen that only redirects: the desktop app opens `/system`, which
 reads and sends the player on to their place, so the screen they see finds the
 read already stored. It is a polite status for screen readers, leaves after six
 seconds (held while the pointer or the focus is on it) or on a tap, and each
-read shows it once: the browser remembers the reads it has shown for the
-session. Connect leaves a one-minute `wf_toast` cookie that the screen reads and
-the toast clears.
+read shows it once, reopening the app included: the browser keeps the last
+twenty it has shown (`wf_toasts`), and **Connected** counts for its read too. Connect leaves a one-minute `wf_toast` cookie that the screen reads and
+the toast clears. It is a popover, over everything on the screen, except when it
+arrives with a sheet or the tour open: then it is drawn in the page, so their
+shade covers it.
 
 ### Alert
 
@@ -271,7 +273,7 @@ with what that reading unlocked.
 | What         | What changed          | What comes next                                                    | Its button                        |
 | ------------ | --------------------- | ------------------------------------------------------------------ | --------------------------------- |
 | Mastery Rank | New rank              | The rank after it                                                  | See the way to it (`/goals/rank`) |
-| Milestone    | Milestone reached     | The place it opens, when it opens one; else, to see what is next   | Go to the place, or to Search     |
+| Milestone    | Milestone reached     | What it gave or opens                                              | Go to the place, or to Search     |
 | Planet       | New on the Star Chart | How many things are there to master                                | Go to the planet                  |
 | Item         | Mastered              | How many of its category are left where it comes from, within rank | See them, or go to the place      |
 

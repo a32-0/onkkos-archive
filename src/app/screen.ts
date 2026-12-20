@@ -36,6 +36,7 @@ export function playerOf(screen: Screen, now: number = Date.now()): ShellPlayer 
     toast: screen.toast && {
       kind: screen.toast,
       key: `${screen.toast}:${screen.toast === "connected" ? now : screen.fetchedAt}`,
+      read: `updated:${screen.fetchedAt}`,
     },
   };
 }
