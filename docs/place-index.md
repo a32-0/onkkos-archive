@@ -135,9 +135,14 @@ system field. `data/systems.yaml` is therefore hand-written:
 Incarnons, Honoria and Ephemera are not dropped either. The wiki's tables say
 who hands them out: The Circuit gives the Incarnon Genesis, an Honoria's tag
 names the vendor and the hub that sell it, and a vendor's offers list the
-Ephemera it sells. None of those hubs is a place of the map, so
-`data/systems.yaml` maps each one to the place a player goes through to reach
-it :
+Ephemera it sells. An Honoria with no such tag is placed by the vendor its
+description names ("Purchased from Vyathan at Rank 5…"), or by the vendor that
+offers it.
+
+A vendor read from its own wiki page carries its place already: Takkatamma,
+Vyathan and Helamek are in Fornax, Catulast in Perita. The other hubs are not a
+place of the map, so `data/systems.yaml` maps each one to the place a player
+goes through to reach it:
 
 | Hub           | Place          | Why                                         |
 | ------------- | -------------- | ------------------------------------------- |
@@ -145,11 +150,13 @@ it :
 | La Cathédrale | Deimos         | Its portal is in the Sanctum Anatomica      |
 | Pontis Tower  | Uranus Proxima | It sits in the Proxima, reached from Uranus |
 | Nightcap      | Venus          | He trades in Fortuna                        |
+| Chief Neressh | Perita         | She is in the World-Seeder Oasis            |
 
 `hubAcquisition()` (`src/domain/place/hubs.ts`) turns those into rows like the
 curated file's: the verb `drop` for The Circuit and `vendor` for the rest.
 Measured on 2026-10-16: 45 Incarnon Genesis at Duviri, 60 Honoria at Deimos
-and 8 at Uranus Proxima, and one Ephemera at Venus. The rest come from events,
+and 8 at Uranus Proxima, and one Ephemera at Venus. Since 2026-12-20, also four
+Honoria at Fornax, and one Honoria and one Ephemera at Perita. The rest come from events,
 the Market, Nightwave or hubs with no place (Kahl's Garrison, the relays), and
 stay off the map.
 

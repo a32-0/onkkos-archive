@@ -861,7 +861,9 @@ These are the axes in [`acquisition-scenarios.md`](acquisition-scenarios.md).
   type's Mechanics section, how it plays (Dante's "Play Armatus"); for an item
   whose route only prose names, its Acquisition section; for anything else
   (a boss, a lab, a vendor), the lead of its page. A mission type's page with
-  no Mechanics section gives its lead. The data detail ("It drops at
+  no Mechanics section gives its lead. A lead that only names the place ("a
+  resource found on Fornax"), or that has no whole sentence, gives way to the
+  page's Acquisition section when it has one. The data detail ("It drops at
   rotation C, 7.5% a run, so about 1 in 13 runs.") stays its own
   first line, and "Read on the wiki ↗" closes the passage.
 - This replaces the rule "one sentence per row and never more" in
@@ -1515,14 +1517,47 @@ The other proposals went to the Archive page.
 - No frame of its own: it changes what the search finds, not how a result
   looks.
 - Type: content.
-- Rule: an entry of the catalog is searchable when any source says how to get
-  it: a drop, a vendor, Baro, a recipe or `sources.yaml`. That brings in Primed
-  mods, Archon Shards, Legendary Core, companion weapons, companion and Zaw
-  parts, and Railjack weapons, whose drops name their house ("Zetki Apoc Mk I").
+- Rule: four questions, in this order, decide whether a thing is in the app
+  (owner, 2026-12-20). The first one that answers "out" settles it.
+  1. **Is it an item of its own?** The player gets it and holds it by itself. A
+     part, a node or a quest is told on its own page. An ability's weapon, a
+     landing craft's ability, a Nightwave challenge, a mod set's bonus, a Focus
+     node, an object built inside a quest and an internal name are out.
+  2. **What is it for?** It gives mastery, or the player plays with it: equips
+     it, spends it, builds with it or uses it in a mission. What only turns
+     into Standing is out: the faction syndicates' medallions and Conservation
+     Tags. The Fornax Alliance cards, the voidplumes and the Hex treasures are
+     in, because ranking up asks for them. What only changes
+     how something looks or sounds is out, whoever sells it: skins, syandanas,
+     armour, ship and Orbiter decorations, sigils, glyphs, emotes, colour
+     palettes, fur patterns, arcade minigames, Captura scenes, simulacrum
+     arenas, Somachord songs and fireworks. Honoria and Ephemera are the one
+     exception: they only show, and they are in because players collect them.
+  3. **Can it be had outside a live event?** The app does not move at an
+     event's pace, so an event's resources, and the gear made from them, are
+     out, even when the event comes back. So is what the wiki lists as
+     currently unavailable. Mods are in whoever gives them, an event or
+     Nightwave included: once owned, a mod serves for good. What gives mastery, Honoria and Ephemera stay either way, and their
+     page says "No longer obtainable" when nothing gives them.
+  4. **Does a source say how?** A drop, a vendor, Baro, a recipe, the wiki's
+     location or `sources.yaml`. With none it waits in
+     [`catalog.md`](catalog.md) until one does; nothing is guessed.
+- The items are those of `@wfcd/items`, plus the ones it lacks and the wiki has
+  (`wiki-items.json`): a few mods, the Tektolyst Artifacts and their arcanes,
+  the mission keys and the Railjack's ordnance. The Honoria the package calls
+  only "Honoria" take their name from the wiki too. All of them answer the same
+  four questions.
+- So Primed mods, Archon Shards, Legendary Core, companion weapons, companion
+  and Zaw parts, Orbiter segments and Railjack weapons, whose drops name their
+  house ("Zetki Apoc Mk I"), are in. The Arcane helmets are in too:
+  `@wfcd/items` files them as skins, but they change stats.
 - The Drift mods come from the Halls of Ascension on Lua ("Pass the Cunning
   Test", Lua).
-- Captura scenes, Conservation Tags, Ship Segments and the Operator's Focus
-  nodes, which `@wfcd/items` files as mods, stay out.
+- `leftOutBy()` in `src/domain/catalog/collectibles.ts` answers the first
+  three questions, and the catalog builder the fourth. A live event's thing is
+  one the wiki types as "Event", one whose path in the game's files ends in an
+  event's name, one made from either, or gear only an event's vendor sells. [`catalog.md`](catalog.md)
+  counts every kind in the app and every kind left out, with the reason.
 
 ### BR-85 · In Step by step, only Blueprints and Components carry art
 

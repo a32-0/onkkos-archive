@@ -31,6 +31,90 @@ stores:
     cite: Scuttler Husk
 
 items:
+  - item: Combat Reload
+    cite: Combat Reload
+    routes:
+      - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 20 }] }
+      - { type: nightwave, ranks: [{ season: "Nora's Mix Volume 1", rank: 23 }] }
+
+  - item: Eximus Advantage
+    cite: Eximus Advantage
+    routes:
+      - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 20 }] }
+      - { type: nightwave, ranks: [{ season: "Nora's Mix Volume 3", rank: 13 }] }
+
+  - item: Metamorphic Magazine
+    cite: Metamorphic Magazine
+    routes:
+      - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 20 }] }
+      - { type: nightwave, ranks: [{ season: "Nora's Mix Volume 3", rank: 23 }] }
+
+  - item: Range Advantage
+    cite: Range Advantage
+    routes:
+      - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 20 }] }
+      - { type: nightwave, ranks: [{ season: "Nora's Mix Volume 1", rank: 20 }] }
+
+  - item: Enter Nihil's Oubliette
+    cite: Enter Nihil's Oubliette
+    routes:
+      - { type: vendor, vendor: Nightwave, costs: [{ currency: Nightwave Cred, amount: 60 }] }
+
+  - item: Lorak
+    cite: Tektolyst Artifact
+    routes:
+      - type: vendor
+        vendor: Marie
+        quest: The Old Peace
+        costs:
+          - { currency: Lyroic Bridge, amount: 150 }
+          - { currency: Ren Hypercore, amount: 150 }
+          - { currency: Ascaris Prime, amount: 150 }
+
+  - item: Vexoric
+    cite: Tektolyst Artifact
+    routes:
+      - type: vendor
+        vendor: Marie
+        quest: The Old Peace
+        costs:
+          - { currency: Lyroic Bridge, amount: 150 }
+          - { currency: Ren Hypercore, amount: 150 }
+          - { currency: Ascaris Prime, amount: 150 }
+
+  - item: Thara
+    cite: Tektolyst Artifact
+    routes:
+      - type: vendor
+        vendor: Marie
+        quest: The Old Peace
+        costs:
+          - { currency: Lyroic Bridge, amount: 150 }
+          - { currency: Ren Hypercore, amount: 150 }
+          - { currency: Ascaris Prime, amount: 150 }
+
+  - item: Cogron
+    cite: Tektolyst Artifact
+    routes:
+      - type: vendor
+        vendor: Marie
+        quest: The Old Peace
+        costs:
+          - { currency: Lyroic Bridge, amount: 150 }
+          - { currency: Ren Hypercore, amount: 150 }
+          - { currency: Ascaris Prime, amount: 150 }
+
+  - item: Nidri
+    cite: Tektolyst Artifact
+    routes:
+      - type: vendor
+        vendor: Marie
+        quest: The Old Peace
+        costs:
+          - { currency: Lyroic Bridge, amount: 150 }
+          - { currency: Ren Hypercore, amount: 150 }
+          - { currency: Ascaris Prime, amount: 150 }
+
   - item: Voidrig
     cite: Voidrig
     routes:
@@ -50,20 +134,6 @@ items:
     cite: Kinbound Hornet Strike
     routes:
       - { type: quest, quest: "Jade Shadows: Constellations" }
-
-  - item: Helios Simaris Skin
-    cite: Cephalon Simaris
-    routes:
-      - type: vendor
-        vendor: Cephalon Simaris
-        costs: [{ currency: Standing, amount: 100000 }]
-
-  - item: Orokin Derelict Plaza Scene
-    cite: Cephalon Simaris
-    routes:
-      - type: vendor
-        vendor: Cephalon Simaris
-        costs: [{ currency: Standing, amount: 100000 }]
 
   - item: Argo & Vel
     cite: Argo & Vel
@@ -1875,11 +1945,217 @@ items:
       - type: bundled
         with: [Hound with the Bhaira Model]
 
+  - item: "Mentor's Legacy"
+    cite: "Mentor's Legacy"
+    routes:
+      - { type: quest, quest: "Whispers in the Walls" }
+
+  - item: "Magnetic Might"
+    cite: "Magnetic Might"
+    routes:
+      - { type: quest, quest: "The Hex" }
+
+  - item: "Archwing Launcher"
+    cite: "Archwing Launcher"
+    routes:
+      - { type: quest, quest: "The Archwing" }
+
+  - item: "Atomicycle Summon"
+    cite: "Atomicycle Summon"
+    routes:
+      - { type: quest, quest: "The Hex" }
+
+  - item: "K-Drive Launcher"
+    cite: "K-Drive Launcher"
+    routes:
+      - { type: quest, quest: "Vox Solaris" }
+
+  - item: "Arsenal Segment"
+    cite: "Orbiter Segments"
+    routes:
+      - { type: quest, quest: "Vor's Prize" }
+
+  - item: "Comms Segment"
+    cite: "Orbiter Segments"
+    routes:
+      - { type: quest, quest: "Vor's Prize" }
+
+  - item: "Foundry Segment"
+    cite: "Orbiter Segments"
+    routes:
+      - { type: quest, quest: "Vor's Prize" }
+
+  - item: "Mod Segment"
+    cite: "Orbiter Segments"
+    routes:
+      - { type: quest, quest: "The Teacher" }
+
+  - item: "Incubator Segment"
+    cite: "Orbiter Segments"
+    routes:
+      - { type: quest, quest: "Howl of the Kubrow" }
+
+  - item: "Melee Upgrade Segment"
+    cite: "Orbiter Segments"
+    routes:
+      - { type: quest, quest: "Whispers in the Walls" }
+
+  - item: "Void Relic Segment"
+    cite: "Orbiter Segments"
+    routes:
+      - { type: junction, junction: Mars Junction }
+
+  - item: "Neutralize"
+    cite: "Neutralize (Mod)"
+    routes:
+      - { type: bundled, with: ["Chesa Kubrow"] }
+
+  - item: "Enigma Sense"
+    cite: "Enigma Sense"
+    routes:
+      - {
+          type: vendor,
+          vendor: Acrithis,
+          place: the Dormizone,
+          costs: [{ currency: Pathos Clamp, amount: 10 }, { currency: Enigma Gyrum, amount: 5 }],
+          quest: The Duviri Paradox,
+        }
+
+  - item: "Chromatic Atramentum"
+    cite: "Chromatic Atramentum"
+    routes:
+      - {
+          type: vendor,
+          vendor: Aspirant Zorba,
+          costs: [{ currency: Atramentum, amount: 360 }],
+          quest: Chains of Harrow,
+        }
+
+  - item: "Codex Scanner"
+    cite: "Codex Scanner"
+    routes:
+      - { type: market, credits: 500 }
+
+  - item: "Remote Observer"
+    cite: "Remote Observer"
+    routes:
+      - { type: market, credits: 10 }
+
 tribute:
   - { item: Primed Fury, days: [200, 400, 600, 900], cite: Primed Fury }
   - { item: Primed Shred, days: [200, 400, 600, 900], cite: Primed Shred }
   - { item: Primed Sure Footed, days: [400, 600, 900], cite: Primed Sure Footed }
   - { item: Primed Vigor, days: [200, 400, 600, 900], cite: Primed Vigor }
+
+ways:
+  - item: "Galvarc Mk I"
+    how: "The research computer in your clan dojo's Dry Dock sells its blueprint."
+    cite: "Galvarc"
+
+  - item: "Galvarc Mk II"
+    how: "The research computer in your clan dojo's Dry Dock sells its blueprint."
+    cite: "Galvarc"
+
+  - item: "Galvarc Mk III"
+    how: "The research computer in your clan dojo's Dry Dock sells its blueprint."
+    cite: "Galvarc"
+
+  - item: "Milati Mk I"
+    how: "The research computer in your clan dojo's Dry Dock sells its blueprint."
+    cite: "Milati"
+
+  - item: "Milati Mk II"
+    how: "The research computer in your clan dojo's Dry Dock sells its blueprint."
+    cite: "Milati"
+
+  - item: "Milati Mk III"
+    how: "The research computer in your clan dojo's Dry Dock sells its blueprint."
+    cite: "Milati"
+
+  - item: "Tycho Seeker Mk I"
+    how: "The research computer in your clan dojo's Dry Dock sells its blueprint."
+    cite: "Tycho Seeker"
+
+  - item: "Tycho Seeker Mk II"
+    how: "The research computer in your clan dojo's Dry Dock sells its blueprint."
+    cite: "Tycho Seeker"
+
+  - item: "Tycho Seeker Mk III"
+    how: "The research computer in your clan dojo's Dry Dock sells its blueprint."
+    cite: "Tycho Seeker"
+
+  - item: "Baro Void-Signal"
+    how: "Baro Ki'Teer sells it for 100 Ducats and 25,000 Credits, only to a player with Inaros Prime equipped."
+    cite: "Baro Void-Signal"
+
+  - item: "Afterburner"
+    how: "Eximus units drop it in Archwing missions."
+    cite: "Afterburner"
+
+  - item: "Cold Snap"
+    how: "Eximus units drop it in Archwing missions."
+    cite: "Cold Snap"
+
+  - item: "Repair Kit"
+    how: "Domestik Drones drop it, in Corpus Gas City and Corpus Ship missions."
+    cite: "Repair Kit"
+
+  - item: "Oull"
+    how: "A Kuva Lich or a Sister of Parvos has a 25% chance to drop it when it flees after the right Requiem sequence."
+    cite: "Requiem Mods"
+
+  - item: "Javlok Capacitor"
+    how: "Every Prosecutor drops one, in Grineer Shipyard missions."
+    place: Ceres
+    cite: "Javlok Capacitor"
+
+  - item: "Belric Crystal Fragment"
+    how: "Each full rotation of Mirror Defense at Tyana Pass gives 10."
+    place: Mars
+    quest: "Heart of Deimos"
+    cite: "Crystal Fragment"
+
+  - item: "Rania Crystal Fragment"
+    how: "Each full rotation of Mirror Defense at Tyana Pass gives 10."
+    place: Mars
+    quest: "Heart of Deimos"
+    cite: "Crystal Fragment"
+
+  - item: "Riven Splicer"
+    how: "Each completed mission of The Icebind gives one, up to three a week. Cephalon Melica starts it at Yuvan Peak."
+    place: Earth
+    quest: "Whispers in the Walls"
+    cite: "Riven Splicer"
+
+  - item: "Stock"
+    how: "The bonus challenges of Break Narmer give it, 105 a week in all."
+    quest: "Veilbreaker"
+    cite: "Stock"
+
+  - item: "Crewman's Boot"
+    how: "A rare catch while fishing in the Orb Vallis, on a near miss or a throw that hits the floor."
+    place: Venus
+    cite: "Crewman's Boot"
+
+  - item: "Archgun Deployer"
+    how: "It arrives in your inbox after the third phase of the Profit-Taker heist."
+    place: Venus
+    cite: "Archgun Deployer"
+
+  - item: "Kaithe Summon"
+    how: "You get it at rank 9 of the Drifter's Riding intrinsic."
+    quest: "The Duviri Paradox"
+    cite: "Kaithe Summon"
+
+  - item: "Necramech Summon"
+    how: "You get it when you build your first Necramech."
+    quest: "Heart of Deimos"
+    cite: "Necramech Summon"
+
+  - item: "On Call Crew"
+    how: "You get it at rank 9 of the Command intrinsic."
+    quest: "Rising Tide"
+    cite: "On Call Crew"
 
 art:
   Kuva Larvling: https://wiki.warframe.com/images/Male_Kuva_Larvling.png

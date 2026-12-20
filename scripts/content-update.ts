@@ -5,6 +5,7 @@ import path from "node:path";
 import { REVIEW } from "@/content/review";
 import {
   datedOf,
+  reviewId,
   reviewOf,
   rowChanges,
   type Dated,
@@ -12,10 +13,12 @@ import {
   type ReviewNode,
 } from "@/domain/catalog/review";
 import { compareVersions, gameUpdates } from "@/domain/catalog/updates";
+import type { RawEntry } from "@/domain/catalog/collectibles";
 import { catalogData, updateSources } from "@/infra/catalog/data";
 import { readItems } from "@/infra/catalog/items";
 import { loadGraph } from "@/infra/graph/load";
 import { loadSystems } from "@/infra/place/load";
+import { escaped, uncatalogued } from "./catalog-inventory";
 import { writeManifest } from "./data-manifest";
 import { isEmpty, renderReport } from "./review-report";
 
@@ -26,7 +29,9 @@ const VENDOR = path.join(ROOT, "data", "vendor");
 const MARK = path.join(ROOT, "data", "reviewed-update.json");
 const MANIFEST = path.join(ROOT, "data", "manifest.json");
 const REPORTS = path.join(ROOT, "docs", "updates");
+const INVENTORY = path.join(ROOT, "docs", "catalog.md");
 const PACKAGE_FILES = ["package.json", "pnpm-lock.yaml"];
+const WIKI_ITEMS = "wiki-items.json";
 const WIKI_FILE = /^wiki-(.+)\.json$/;
 
 const STEPS: { source: keyof typeof REVIEW.sources; args: string[] }[] = [
@@ -76,6 +81,7 @@ function backUp(): Map<string, string | null> {
   for (const file of readdirSync(VENDOR)) {
     files.set(path.join(VENDOR, file), readFileSync(path.join(VENDOR, file), "utf8"));
   }
+  files.set(INVENTORY, readFileSync(INVENTORY, "utf8"));
   files.set(MARK, existsSync(MARK) ? readFileSync(MARK, "utf8") : null);
   files.set(MANIFEST, existsSync(MANIFEST) ? readFileSync(MANIFEST, "utf8") : null);
   return files;
@@ -93,14 +99,18 @@ function restore(files: ReadonlyMap<string, string | null>): void {
   pnpm(["install", "--frozen-lockfile"]);
 }
 
-function snapshotDates(text: string): { version: string; dates: Map<string, Dated> } {
+function snapshotDates(text: string, wiki: string): { version: string; dates: Map<string, Dated> } {
   const snapshot = JSON.parse(text) as {
     version: string;
     categories: Record<string, ReviewEntry[]>;
   };
   const dates = new Map<string, Dated>();
-  for (const items of Object.values(snapshot.categories)) {
-    for (const item of items) if (item.uniqueName) dates.set(item.uniqueName, datedOf(item));
+  const { items: added } = JSON.parse(wiki) as { items: Record<string, ReviewEntry[]> };
+  for (const items of [...Object.values(snapshot.categories), ...Object.values(added)]) {
+    for (const item of items) {
+      const id = reviewId(item);
+      if (id) dates.set(id, datedOf(item));
+    }
   }
   return { version: snapshot.version, dates };
 }
@@ -160,7 +170,10 @@ function main(): number {
   const { dryRun, since } = options(process.argv.slice(2));
   const files = backUp();
   const mark = existsSync(MARK) ? readJson<Mark>(MARK) : null;
-  const before = snapshotDates(files.get(path.join(VENDOR, "items.json")) ?? "");
+  const before = snapshotDates(
+    files.get(path.join(VENDOR, "items.json")) ?? "",
+    files.get(path.join(VENDOR, WIKI_ITEMS)) ?? "",
+  );
   const nodesBefore = new Set(
     nodesOf(files.get(path.join(VENDOR, "wiki-nodes.json")) ?? "").map((node) => node.name),
   );
@@ -192,16 +205,21 @@ function main(): number {
       { after: mark?.version ?? null, from: since },
     );
 
-    if (isEmpty(review)) {
+    const page = files.get(INVENTORY) ?? "";
+    const unlisted = [...uncatalogued(data, readItems<RawEntry>()).values()]
+      .flat()
+      .filter((name) => !page.includes(escaped(name)));
+
+    if (isEmpty(review) && unlisted.length === 0) {
       restore(files);
       say(REVIEW.nothingLine);
       return 0;
     }
 
     writeManifest(path.join(ROOT, "data"));
-    const passed = pnpm(["check"]);
+    const passed = pnpm(["data:catalog"]) && pnpm(["check"]);
     const today = new Date().toISOString().slice(0, 10);
-    const catalogTo = snapshotDates(after).version;
+    const catalogTo = (JSON.parse(after) as { version: string }).version;
     const report = renderReport(review, {
       date: today,
       catalogFrom: before.version,
@@ -212,6 +230,7 @@ function main(): number {
         dropRows(readFileSync(path.join(VENDOR, "place-rewards.json"), "utf8")),
       ),
       modules: changedWiki(files),
+      unlisted,
     });
 
     const newest = review.updates[0]?.version ?? today;

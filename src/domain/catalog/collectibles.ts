@@ -53,6 +53,7 @@ export interface RawEntry {
   type?: string;
   category?: string;
   imageName?: string;
+  wikiImage?: string;
   wikiaUrl?: string;
   releaseDate?: string;
   drops?: { location?: string; type?: string; chance?: number; rarity?: string }[];
@@ -70,9 +71,7 @@ const CATEGORIES: Record<string, CollectibleGroup> = {
   Misc: "other",
   Gear: "other",
   Fish: "other",
-  Sigils: "other",
   Skins: "other",
-  Glyphs: "other",
   Railjack: "other",
   Honoria: "other",
 };
@@ -88,14 +87,32 @@ const RESOURCE_TYPES = new Set(["Resource", "Gem", "Plant"]);
 const RESOURCE_PATH = /\/Types\/Items\/MiscItems\//;
 const RESOURCE_KIND = "Resource";
 const TAG = /^<[^>]+>\s*/;
-const INNER_NAMES: Readonly<Record<string, string>> = { Legendarymodfuser: "Legendary Core" };
+const INNER_NAMES: Readonly<Record<string, string>> = {
+  Legendarymodfuser: "Legendary Core",
+  "VOID RELIC SEGMENT": "Void Relic Segment",
+};
 const INNER_ART: Readonly<Record<string, string>> = { "Legendary Core": "LegendaryCore.png" };
+const SYSTEM_REGION = /^\w+ \(([^()]+)\)$/;
 const INCARNON = / Incarnon Genesis$/;
 const FAMILIES: { pattern: RegExp; family: CollectibleFamily }[] = [
   { pattern: / Honoria$/, family: "honoria" },
   { pattern: INCARNON, family: "incarnon" },
   { pattern: / Ephemera$/, family: "ephemera" },
 ];
+const COSMETIC_CATEGORIES = new Set(["Skins", "Sigils", "Glyphs"]);
+const COSMETIC_TYPES = new Set(["Captura", "Simulacrum"]);
+const COSMETIC_PATH = /\/Types\/Items\/SongItems\//;
+const COSMETIC_NAME = / Skin$/;
+const MODS = "Mods";
+const FOCUS_NODE = "Focus Way";
+const STANDING_ONLY = new Set(["Medallion", "Conservation Tag"]);
+const GEAR = "Gear";
+const PLAYED_CATEGORIES = new Set(["Resources", "Misc", GEAR]);
+const QUEST_PATH = /Quest\//;
+const QUEST_TYPES = new Set(["Key", "Misc"]);
+const TEST_NAME = /^Test /;
+const EVENT_PATH = /[a-z]Event[^/]*$/;
+const STAT_HELMET = /^Arcane .+ Helmet$/;
 const PLATINUM = "Platinum";
 const EVENT = "Event";
 
@@ -108,6 +125,73 @@ export interface CollectibleSources {
   curated: { has(name: string): boolean };
 }
 
+export type LeftOut = "cosmetic" | "part" | "standing" | "event" | "gone";
+
+export function leftOutBy(
+  entry: Pick<RawEntry, "uniqueName" | "name" | "type" | "category" | "components" | "drops">,
+  wiki: Wiki,
+): LeftOut | null {
+  if (isCosmetic(entry)) return "cosmetic";
+  if (isPartOfOther(entry, wiki)) return "part";
+  if (STANDING_ONLY.has(entry.type ?? "")) return "standing";
+  if (!PLAYED_CATEGORIES.has(entry.category ?? "")) return null;
+  if (wiki.unavailable.has(displayName(entry.name) ?? "")) return "gone";
+  return isOfEvent(entry, wiki) ? "event" : null;
+}
+
+function isPartOfOther(
+  entry: Pick<RawEntry, "uniqueName" | "name" | "type" | "components">,
+  wiki: Wiki,
+): boolean {
+  const questMade = QUEST_PATH.test(entry.uniqueName ?? "") && QUEST_TYPES.has(entry.type ?? "");
+  return (
+    entry.type === FOCUS_NODE ||
+    TEST_NAME.test(entry.name ?? "") ||
+    (questMade &&
+      (entry.components ?? []).length > 0 &&
+      !eventOffers(wiki).has(displayName(entry.name) ?? ""))
+  );
+}
+
+const soldOnlyInEvents = new WeakMap<Wiki, NameMap<boolean>>();
+
+function eventOffers(wiki: Wiki): NameMap<boolean> {
+  const cached = soldOnlyInEvents.get(wiki);
+  if (cached) return cached;
+  const out = new NameMap<boolean>();
+  for (const [name, offers] of vendorIndex(wiki))
+    out.set(
+      name,
+      offers.every((one) => one.event),
+    );
+  soldOnlyInEvents.set(wiki, out);
+  return out;
+}
+
+function isOfEvent(
+  entry: Pick<RawEntry, "uniqueName" | "name" | "category" | "components" | "drops">,
+  wiki: Wiki,
+): boolean {
+  const name = displayName(entry.name) ?? "";
+  if (entry.category === GEAR && !entry.drops?.length && eventOffers(wiki).get(name)) return true;
+  const named = [entry.name, ...(entry.components ?? []).map((one) => one.name)];
+  return (
+    EVENT_PATH.test(entry.uniqueName ?? "") ||
+    named.some((name) => wiki.resources.get(displayName(name) ?? "")?.type === EVENT)
+  );
+}
+
+function isCosmetic(entry: Pick<RawEntry, "uniqueName" | "name" | "type" | "category">): boolean {
+  const name = displayName(entry.name) ?? "";
+  if (STAT_HELMET.test(name) || FAMILIES.some((one) => one.pattern.test(name))) return false;
+  return (
+    COSMETIC_CATEGORIES.has(entry.category ?? "") ||
+    COSMETIC_TYPES.has(entry.type ?? "") ||
+    COSMETIC_PATH.test(entry.uniqueName ?? "") ||
+    (entry.category !== MODS && COSMETIC_NAME.test(name))
+  );
+}
+
 export function buildCollectibleCatalog(sources: CollectibleSources): Map<string, Collectible> {
   const arsenal = new Set(sources.arsenal.map((item) => item.name));
   const regions = resourceRegions(sources.regions);
@@ -118,18 +202,18 @@ export function buildCollectibleCatalog(sources: CollectibleSources): Map<string
   for (const entry of sources.raw) {
     const name = displayName(entry.name);
     const category = entry.category;
-    if (!name || !category || arsenal.has(name)) continue;
+    if (!name || !category || arsenal.has(name) || leftOutBy(entry, sources.wiki)) continue;
     const family = FAMILIES.find((one) => one.pattern.test(name)) ?? null;
     const group = family ? "other" : groupOf(category, entry.type, entry.uniqueName ?? "");
     if (!group) continue;
 
-    const found = regions.get(name) ?? [];
+    const fact = sources.wiki.resources.get(name);
+    const source = fact?.location ?? null;
+    const found = regions.get(name) ?? namedRegion(source, sources.regions);
     const drops = ownDrops(entry, name, found.length === 0);
     const sold = offers.get(name) ?? [];
     const honoria = honorias.get(name) ?? null;
     const incarnon = INCARNON.test(name);
-    const fact = sources.wiki.resources.get(name);
-    const source = fact?.location ?? null;
     const recipe = recipeOf(entry);
     const made = (recipe?.ingredients.length ?? 0) > 0;
     const known =
@@ -143,7 +227,10 @@ export function buildCollectibleCatalog(sources: CollectibleSources): Map<string
     const documented = family !== null && (told(honoria) || incarnon);
     if (!known && !documented) continue;
 
-    const imageUrl = artOf(entry.imageName, fact?.image ?? INNER_ART[name] ?? null);
+    const imageUrl = artOf(
+      entry.imageName,
+      fact?.image ?? entry.wikiImage ?? INNER_ART[name] ?? null,
+    );
     const existing = out.get(name);
     if (existing && existing.drops.length >= drops.length) {
       if (existing.imageUrl === null && imageUrl !== null) {
@@ -300,6 +387,11 @@ function vendorIndex(wiki: Wiki): NameMap<CollectibleOffer[]> {
     );
   }
   return out;
+}
+
+function namedRegion(location: string | null, regions: RegionResources): string[] {
+  const region = SYSTEM_REGION.exec(location ?? "")?.[1];
+  return region !== undefined && region in regions ? [region] : [];
 }
 
 function resourceRegions(regions: RegionResources): Map<string, string[]> {

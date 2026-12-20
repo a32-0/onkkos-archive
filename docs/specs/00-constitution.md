@@ -56,7 +56,8 @@ moves, then the frame in Figma, then the spec, then the code, with its tests.
   update the player picks on, that one included, as the What's new frame draws
   it (BR-35).
 - **Search**: the Step by step of an item or a quest, reached from a
-  milestone or from anything with a known source found by its name
+  milestone or from anything with a known source found by its name, cosmetics
+  aside (BR-84)
   (BR-37), and the way to the player's next Mastery Rank (BR-76).
 
 Both end on the Star Chart, at one place (BR-36). The flow between screens is
@@ -148,7 +149,7 @@ they govern every screen:
   thing. The app answers one question about it: where it comes from, in what
   order, for this player. For the rest it links to the wiki. A screen that only
   restates another source does not exist. Search reaches anything
-  with a known source, and what it opens is that curated answer: best odds
+  with a known source, cosmetics aside (BR-84), and what it opens is that curated answer: best odds
   first, places the player already reaches ahead of the rest.
 - **Name a thing, show its icon.** Wherever an item, a part, a resource or a
   place is named as a fact, its art rides with it: the catalog's for items, the

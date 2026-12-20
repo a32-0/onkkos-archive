@@ -137,6 +137,15 @@ export function sameName(a: string, b: string): boolean {
   return a.toLowerCase() === b.toLowerCase();
 }
 
+const SOLD_AT_RANK = /^Purchased from (?:the )?(.+?) at (Rank \d+)\b/;
+
+export function honoriaSeller(
+  honoria: WikiHonoria | null | undefined,
+): { vendor: string; rank: string } | null {
+  const [, vendor, rank] = SOLD_AT_RANK.exec(honoria?.description ?? "") ?? [];
+  return vendor && rank ? { vendor, rank } : null;
+}
+
 export const WIKI_FILES = {
   blueprints: "wiki-blueprints.json",
   nodes: "wiki-nodes.json",
@@ -161,6 +170,7 @@ export interface Wiki {
   blueprints: NameMap<WikiBlueprint>;
   nodes: WikiNode[];
   resources: NameMap<WikiResource>;
+  unavailable: NameMap<true>;
   research: NameMap<ResearchEntry>;
   vendors: WikiVendor[];
   traits: NameMap<string[]>;
@@ -194,6 +204,12 @@ export function normalizeWiki(raw: Readonly<Record<WikiFile, unknown>>, research
     blueprints: keyed("blueprints", blueprint, raw.blueprints),
     nodes: z.object({ nodes: z.array(node) }).parse(raw.nodes).nodes,
     resources: keyed("resources", resource, raw.resources),
+    unavailable: new NameMap(
+      z
+        .object({ unavailable: z.array(z.string()).default([]) })
+        .parse(raw.resources)
+        .unavailable.map((name) => [name, true]),
+    ),
     research: named(research),
     vendors: z.object({ vendors: z.array(vendor) }).parse(raw.vendors).vendors,
     traits: keyed("traits", z.array(z.string()), raw.traits),

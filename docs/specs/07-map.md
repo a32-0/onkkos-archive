@@ -124,7 +124,8 @@ the top, as `662:5177` draws it:
    Arcanes, Incarnons, Ephemera, Honoria. What a hub hands out is filed under
    the hub's place : the Incarnon Genesis of The Circuit at
    Duviri, Honoria at Deimos (La Cathédrale) and Uranus Proxima (Pontis
-   Tower), Nightcap's Ephemera at Venus. What only events, the Market or a hub
+   Tower), Nightcap's Ephemera at Venus, and what Fornax's and Perita's vendors
+   sell at each. What only events, the Market or a hub
    off the map hand out has no place here.
 
 Viewing a place writes it to `wf_place` (BR-46).

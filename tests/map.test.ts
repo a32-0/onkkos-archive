@@ -246,11 +246,21 @@ describe("the Collection groups with a place (owner, 2026-10-16)", () => {
     expect(groups("Duviri").has("incarnons")).toBe(true);
     expect(groups("Deimos").has("honoria")).toBe(true);
     expect(groups("Uranus Proxima").has("honoria")).toBe(true);
+    expect(groups("Fornax").has("honoria")).toBe(true);
+    expect(groups("Perita").has("honoria")).toBe(true);
+    expect(groups("Perita").has("ephemera")).toBe(true);
   });
 
   it("gives each hub tile its hub, and a reading where the source has one", () => {
     const cy = fixture("profile-cy");
-    const unpriced = new Set(["The Power Of Harrow Compels Thee"]);
+    const unpriced = new Set([
+      "The Power Of Harrow Compels Thee",
+      "Mountain Soul",
+      "Scholar of Secrets",
+      "Staffbearer",
+      "Storm Archer",
+      "Swordmaster",
+    ]);
     for (const [system, place, group] of [
       ["duviri", "Duviri", "map-incarnons"],
       ["empyrean", "Uranus Proxima", "map-honoria"],
@@ -274,15 +284,23 @@ describe("the Collection groups with a place (owner, 2026-10-16)", () => {
     const entries = new Map([
       ["Braton Incarnon Genesis", entry("Braton Incarnon Genesis", "incarnons")],
       ["Hunhow Honoria", entry("Hunhow Honoria", "honoria")],
+      ["Priced Honoria", entry("Priced Honoria", "honoria")],
+      ["Told Honoria", entry("Told Honoria", "honoria")],
       ["Event Ephemera", entry("Event Ephemera", "ephemera")],
       ["Rizoma Ephemera", entry("Rizoma Ephemera", "ephemera")],
     ]);
     const wiki = {
       incarnons: new NameMap([["Braton Incarnon Genesis", {}]]),
-      honorias: new NameMap([["Hunhow Honoria", { tags: ["Hunhow"] }]]),
+      honorias: new NameMap([
+        ["Hunhow Honoria", { tags: ["Hunhow"], description: null }],
+        ["Priced Honoria", { tags: [], description: null }],
+        ["Told Honoria", { tags: [], description: "Purchased from Vyathan at Rank 5 for 5000." }],
+      ]),
       honoriaTags: new NameMap([["Hunhow", { place: "Pontis Tower" }]]),
       vendors: [
         { name: "Nightcap", offers: [{ item: "Rizoma Ephemera" }] },
+        { name: "Helamek", place: "Fornax", offers: [{ item: "Priced Honoria" }] },
+        { name: "Vyathan", place: "Fornax", offers: [] },
         { name: "Star Days", offers: [{ item: "Event Ephemera" }] },
       ],
     } as unknown as Pick<Wiki, "incarnons" | "honorias" | "honoriaTags" | "vendors">;
@@ -294,6 +312,8 @@ describe("the Collection groups with a place (owner, 2026-10-16)", () => {
     expect(rows.map((row) => [row.item, row.place])).toEqual([
       ["Braton Incarnon Genesis", "Duviri"],
       ["Hunhow Honoria", "Uranus Proxima"],
+      ["Priced Honoria", "Fornax"],
+      ["Told Honoria", "Fornax"],
       ["Rizoma Ephemera", "Venus"],
     ]);
   });

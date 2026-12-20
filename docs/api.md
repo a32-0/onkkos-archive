@@ -166,7 +166,8 @@ MediaWiki API, for two things:
   page and source, and cuts the passage the plan names: a mission type's
   Mechanics section with its subsections, or the page's lead when it has
   none; an item's Acquisition section without the drop tables' boilerplate;
-  otherwise the page's lead, without an opening quote or a hatnote, and
+  otherwise the page's lead, without an opening quote or a hatnote (its
+  Acquisition section when the lead only names the place), and
   nothing for a disambiguation page. An Acquisition title that names a
   section, as the Hounds' `Model#Bhaira` does, reads that section instead. Every paragraph is kept. A title goes
   through the vendored `wiki-titles.json` first, so a row asks for the page

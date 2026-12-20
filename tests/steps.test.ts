@@ -416,6 +416,21 @@ describe("a collection item reads like an item (spec 10, BR-72)", () => {
     expect(how.slice(1).every((row) => row.alternative)).toBe(true);
   });
 
+  it("gives a Fornax Alliance card its region and the vendor who trades it", () => {
+    const how = rowsIn(collectiblePlanOf("Fornax Alliance Joker Card"), "how");
+    expect(how.map((row) => row.title)).toEqual([
+      { say: "anyMissionTitle", place: "Fornax" },
+      { say: "vendorTitle", vendor: "Garvon" },
+    ]);
+    expect(how[0]?.detail).toEqual([]);
+    expect(rowsIn(collectiblePlanOf("Chips"), "how")[0]?.detail).toHaveLength(1);
+  });
+
+  it("keeps a resource whose location names an activity to its own ways", () => {
+    const how = rowsIn(collectiblePlanOf("Atmo Systems"), "how");
+    expect(how.some((row) => row.title.say === "anyMissionTitle")).toBe(false);
+  });
+
   it("says where a built resource's blueprint comes from before the foundry", () => {
     const plan = collectiblePlanOf("Fieldron");
     const says = rowsIn(plan, "how").map((row) => row.title.say);

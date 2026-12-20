@@ -457,8 +457,10 @@ has never documented (six Honorias and Eskhatos Infinitas Ephemera when
 `@wfcd/items` 1.1276.21 arrived); they stay out until it does, and the next
 refresh brings them in. That version also moved the
 Honorias out of `Misc` into a category of their own, `Honoria`, which
-`COLLECTIBLE_SOURCES` reads.
+`COLLECTIBLE_SOURCES` reads. It names 104 of them only "Honoria"; the wiki's
+module gives 96 their name, by their path in the game's files
+(`wiki-items.json`), and the other eight stay out.
 
 Any other collectible with a vendor offer in `Module:Vendors/data` is admitted
-too (51 mods among them). Event vendors (Nights of Naberus, Scarlet Spear…) sort
+too (51 mods among them), unless it is a cosmetic (BR-84). Event vendors (Nights of Naberus, Scarlet Spear…) sort
 after standing vendors, and a collectible lists at most four ways to get it.

@@ -1094,7 +1094,7 @@ describe("the advanced search (spec 12, BR-68)", () => {
     expect(html).toContain('value="ash"');
     expect(html).toContain('aria-haspopup="dialog"');
     expect(html).not.toContain("<dialog open");
-    expect(html).toContain(">Show 33 results<");
+    expect(html).toContain(">Show 28 results<");
     expect(names(html)[0]?.[0]).toBe("Ash");
   });
 

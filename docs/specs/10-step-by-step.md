@@ -279,7 +279,8 @@ rank, has no goal, and the route returns to Search.
 - Links: `wiki-pages.json`, from `pnpm data:wiki-pages` (BR-73).
 - Prose: for a mission its type's Mechanics section, or its lead when it has
   none ; for a prose-only route the item's Acquisition
-  section; otherwise the page's lead (BR-48). Cached a day, its paragraphs
+  section; otherwise the page's lead, or its Acquisition section when the lead
+  only names the place (BR-48). Cached a day, its paragraphs
   kept (BR-48).
 - Varzia's stock, live and cached ten minutes, only for a vaulted Prime on
   screen (BR-29).

@@ -75,7 +75,8 @@ The detail is one line of data ("It drops at rotation C, 7.5% a run, so about
 1 in 13 runs."). The prose under it is the wiki's passage in
 its paragraphs (BR-48): a mission type's Mechanics section up to its first
 subsection, an item's Acquisition section for a route only prose names, and
-the page's lead otherwise. `brief()` in `src/infra/wiki/client.ts` trims it
+the page's lead otherwise, or its Acquisition section when the lead only names
+the place. `brief()` in `src/infra/wiki/client.ts` trims it
 with no hand-written text: a line that is not a sentence is dropped (a
 list's lead ending in a colon, an audio caption), a footnote's number is
 taken off, and the passage stops at three sentences. "Read on the wiki ↗" closes the passage; a thing the app has its own page for
@@ -90,8 +91,11 @@ its own), relic rewards, enemy drops and a vendor's rank. The plan joins
 them as it does an item's: one row a node, rotations merged, one row a bounty level,
 and the best odds first, a Conclave drop last. The art has
 no ground behind it. A resource that any mission
-on a planet drops (`region-resources.json`) leads with up to three "Play any
-mission on {planet}" rows, and the rest fills the four ways. A recipe adds
+on a planet drops (`region-resources.json`, or a wiki location that is only a
+system and its region, as the Fornax Alliance cards' "Tau (Fornax)") leads with up to three "Play any
+mission on {planet}" rows, and the rest fills the four ways. Only
+the region list says enemies and containers drop it; a thing placed by its
+location alone is a pickup, and its wiki passage tells how. A recipe adds
 where its blueprint comes from (`blueprintRoutes()`: a drop of the
 blueprint, the dojo's research or the Market) before "Build it in your
 foundry". A vaulted relic's only ways are trading and Baro.

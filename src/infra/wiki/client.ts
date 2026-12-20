@@ -20,6 +20,7 @@ const FOOTNOTE = /(?<=[A-Za-z)][.!?,;:])\d+(?=\s|$)/g;
 const NBSP = / /g;
 const MECHANICS = ["Mechanics"] as const;
 const ACQUISITION = ["Acquisition"] as const;
+const ONLY_PLACE = /^[^.,]+ is an? (?:\w+ )?resource found on [^.,]+\.$/;
 
 interface ExtractResponse {
   query?: { pages?: { title?: string; missing?: boolean; extract?: string }[] };
@@ -168,6 +169,13 @@ function fragmentOf(title: string): string | null {
   return hash < 0 ? null : title.slice(hash + 1).replace(/_/g, " ");
 }
 
+function told(intro: string[], extract: string): string[] {
+  const bare = intro.length === 0 || (intro.length === 1 && ONLY_PLACE.test(intro[0] ?? ""));
+  if (!bare) return intro;
+  const found = acquisitionParagraphs(sectionOf(extract, ACQUISITION) ?? "");
+  return found.length > 0 ? found : intro;
+}
+
 function passageOf(extract: string, source: ProseSource, fragment: string | null): string[] {
   switch (source) {
     case "mechanics": {
@@ -181,7 +189,7 @@ function passageOf(extract: string, source: ProseSource, fragment: string | null
       return body === null ? [] : acquisitionParagraphs(body);
     }
     case "lead":
-      return lead(extract);
+      return told(lead(extract), extract);
   }
 }
 

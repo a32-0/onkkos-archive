@@ -3,17 +3,27 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { parseLuaLocal, parseLuaModule, parseLuaTable } from "./lua.mjs";
+import { buildWikiItems } from "./wiki-items.mjs";
 
 const say = (line) => process.stdout.write(`${line}\n`);
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "data", "vendor");
 const WIKI = "https://wiki.warframe.com/index.php";
+const API = "https://wiki.warframe.com/api.php";
+const DROPS =
+  "https://raw.githubusercontent.com/WFCD/warframe-drop-data/gh-pages/data/all.slim.json";
 
 async function source(name) {
   const response = await fetch(`${WIKI}?title=Module:${encodeURIComponent(name)}/data&action=raw`);
   if (!response.ok) throw new Error(`${response.status} Module:${name}/data`);
   return response.text();
+}
+
+async function dropRows() {
+  const response = await fetch(DROPS);
+  if (!response.ok) throw new Error(`${response.status} ${DROPS}`);
+  return response.json();
 }
 
 async function module(name) {
@@ -23,6 +33,7 @@ async function module(name) {
 function plain(text) {
   if (typeof text !== "string") return null;
   const out = text
+    .replace(/\[https?:\S+ ([^\]]+)\]/g, "$1")
     .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1")
     .replace(/\{\{[^}|]*\|([^}|]*)[^}]*\}\}/g, "$1")
     .replace(/'''?/g, "")
@@ -176,12 +187,17 @@ function buildVendors(raw) {
   });
 }
 
-const VENDOR_PAGES = ["Catulast", "Helamek", "Takkatamma"];
+const WITHDRAWN = "Category:Currently unavailable";
+const VENDOR_PAGES = ["Catulast", "Garvon", "Helamek", "Takkatamma", "Vyathan"];
+const EVENT = "Event";
+const CLOSED_EVENT = /\{\{EventOver\}\}[\s\S]*\bwas a limited-time \[*event\b/i;
 const STANDING = "Standing";
 const HUB = "Hub";
 const STANDING_OFFER =
   /\{\{SynOfferBox\|[^|}]*\|([^|}]*)\|([^|}]*)\|([\d,]+)\|?(?:Rank \d+: )?([^}]*)\}\}/g;
 const GALLERY_OFFER = /\|\[\[(?:([^\]|]*)\|)?([^\]]+)\]\]<br>\{\{sc\|([\d,]+)\}\}/gi;
+const GALLERY_TRADE =
+  /\|\[\[(?:([^\]|]*)\|)?([^\]]+ (?:Honoria|Ephemera))\]\]<br>'''\{\{Resource\|([^|}]+)\|([\d,]+)\}\}/g;
 const TRADE_OFFER =
   /\{\{OfferingsBox\|[^|}]*\|([^|}]*)\|(?:(\d+) )?([^|}]*)\|([^|}]*)\|([\d,]+)\}\}/g;
 const WIKI_LINK = /\[\[([^\]|#]+)/g;
@@ -209,14 +225,57 @@ function pageOffers(wikitext) {
   const trades = [...wikitext.matchAll(TRADE_OFFER)].map(
     ([, link, count, item, currency, cost]) => ({
       link,
-      item,
+      item: link.endsWith(` ${item}`) ? link : item,
       cost: amount(cost),
       rank: null,
       currency,
       count: Number(count ?? 1),
     }),
   );
-  return [...standing, ...trades];
+  const shown = [...wikitext.matchAll(GALLERY_TRADE)].map(([, link, item, currency, cost]) => ({
+    link: link ?? item,
+    item,
+    cost: amount(cost),
+    rank: null,
+    currency,
+    count: 1,
+  }));
+  return [...standing, ...trades, ...shown];
+}
+
+async function withdrawn() {
+  const out = [];
+  let more = {};
+  while (more) {
+    const query = new URLSearchParams({
+      action: "query",
+      list: "categorymembers",
+      cmtitle: WITHDRAWN,
+      cmlimit: "500",
+      format: "json",
+      formatversion: "2",
+      ...more,
+    });
+    const response = await fetch(`${API}?${query}`);
+    if (!response.ok) throw new Error(`${response.status} ${WITHDRAWN}`);
+    const json = await response.json();
+    out.push(...json.query.categorymembers.map((one) => one.title));
+    more = json.continue;
+  }
+  if (out.length === 0) throw new Error(`${WITHDRAWN} lists nothing`);
+  return out.sort();
+}
+
+async function openVendors(vendors) {
+  const open = [];
+  for (const vendor of vendors) {
+    if (vendor.kind === EVENT && CLOSED_EVENT.test(await page(vendor.link))) {
+      say(`${vendor.name} is closed for good; its offers are left out`);
+      continue;
+    }
+    open.push(vendor);
+  }
+  return open;
 }
 
 async function salePage(title) {
@@ -436,7 +495,8 @@ function buildCompanions(raw) {
 
 const PRICE_CODES = { cc: "Credits", sc: "Standing" };
 
-function buildHonorias(raw) {
+function buildHonorias(raw, items) {
+  const shown = new Map(items.map((item) => [item.uniqueName, item.name]));
   const out = {};
   for (const [key, entry] of Object.entries(raw)) {
     if (!entry || typeof entry !== "object") continue;
@@ -444,7 +504,9 @@ function buildHonorias(raw) {
       currency: PRICE_CODES[currency] ?? currency,
       amount: typeof amount === "number" ? amount : Number(String(amount).replace(/,/g, "")),
     }));
-    out[`${entry.Name ?? key} Honoria`] = {
+    const name = `${entry.Name ?? key} Honoria`;
+    const listed = shown.get(entry.InternalName);
+    out[listed === undefined || listed === HONORIA_PAGE ? name : listed] = {
       description: sentence(entry.Description ?? ""),
       tags: list(entry.Tags).map(String),
       price: price.filter((one) => Number.isFinite(one.amount)),
@@ -538,9 +600,11 @@ async function main() {
 
   const blueprints = buildBlueprints(await module("Blueprints"));
   const nodes = buildNodes(await module("Missions"));
-  const resources = buildResources(parseLuaLocal(await source("Resources"), "ResourceData"));
+  const resourceTable = parseLuaLocal(await source("Resources"), "ResourceData");
+  const resources = buildResources(resourceTable);
+  const unavailable = await withdrawn();
   const research = buildResearch(await module("Research"));
-  const vendors = buildVendors(await module("Vendors"));
+  const vendors = await openVendors(buildVendors(await module("Vendors")));
   for (const name of VENDOR_PAGES) {
     if (vendors.some((vendor) => vendor.name === name)) continue;
     vendors.push(...(await pageVendors(name, nodes)));
@@ -556,11 +620,25 @@ async function main() {
   const companionTable = await module("Companions");
   const companions = buildCompanions(companionTable);
   const honoriaTable = await module("Honorias");
-  const honorias = buildHonorias(honoriaTable);
+  const { categories } = JSON.parse(readFileSync(path.join(OUT, "items.json"), "utf8"));
+  const honorias = buildHonorias(honoriaTable, categories.Honoria);
   addTitles(titles, companionTable.Companions);
   addTitles(titles, honoriaTable, " Honoria", HONORIA_PAGE);
   addTitles(titles, parseLuaModule(await page("Module:Cosmetics/data/ephemera")));
 
+  const added = buildWikiItems({
+    categories,
+    mods: (await module("Mods")).Mods,
+    arcanes: (await module("Arcane")).Arcanes,
+    honorias: honoriaTable,
+    resources: resourceTable,
+    ordnance: parseLuaModule(await page("Module:Weapons/data/railjack")),
+    blueprints,
+    artifacts: await page("Tektolyst Artifact"),
+    drops: await dropRows(),
+  });
+
+  write("wiki-items.json", added);
   write("wiki-companions.json", { companions });
   write("wiki-honorias.json", { honorias });
   write("wiki-titles.json", { titles });
@@ -570,7 +648,7 @@ async function main() {
   write("wiki-honoria-tags.json", { tags: honoriaTags });
   write("wiki-blueprints.json", { blueprints });
   write("wiki-nodes.json", { nodes });
-  write("wiki-resources.json", { resources });
+  write("wiki-resources.json", { resources, unavailable });
   write("wiki-research.json", { research });
   write("wiki-vendors.json", { vendors });
   write("wiki-traits.json", { traits });
@@ -600,6 +678,9 @@ async function main() {
 
   say(`${Object.keys(blueprints).length} blueprints, ${nodes.length} nodes`);
   say(`${Object.keys(resources).length} resources, ${Object.keys(research).length} research`);
+  say(
+    `${Object.values(added.items).flat().length} items and ${Object.keys(added.names).length} names @wfcd/items lacks`,
+  );
   say(`${vendors.length} vendors carrying ${offers} offers`);
 }
 

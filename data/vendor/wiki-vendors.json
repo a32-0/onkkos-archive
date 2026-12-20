@@ -2201,7 +2201,7 @@
    "offers": [
     {
      "item": "Aspirus Ephemera",
-     "type": "Cosmetic",
+     "type": "Ephemera",
      "cost": 40,
      "costs": null,
      "rank": null,
@@ -2209,7 +2209,7 @@
     },
     {
      "item": "Aspirus Emergent Ephemera",
-     "type": "Cosmetic",
+     "type": "Ephemera",
      "cost": 40,
      "costs": null,
      "rank": null,
@@ -2217,7 +2217,7 @@
     },
     {
      "item": "Aspirus Apex Ephemera",
-     "type": "Cosmetic",
+     "type": "Ephemera",
      "cost": 40,
      "costs": null,
      "rank": null,
@@ -2232,8 +2232,56 @@
      "quest": null
     },
     {
+     "item": "Deathmark Shoulder Armor",
+     "type": "Cosmetic",
+     "cost": 40,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Reckoning Earpiece",
+     "type": "Cosmetic",
+     "cost": 40,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Reckoning Mask",
+     "type": "Cosmetic",
+     "cost": 40,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Reckoning Oculus",
+     "type": "Cosmetic",
+     "cost": 40,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
      "item": "Belly Of The Beast Sigil",
      "type": "Sigil",
+     "cost": 15,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Stalker Smoke Screen Sigil",
+     "type": "Sigil",
+     "cost": 15,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Stalker In Action Glyph",
+     "type": "Glyph",
      "cost": 15,
      "costs": null,
      "rank": null,
@@ -2291,6 +2339,86 @@
      "item": "The Ballroom Simulacrum",
      "type": "Key",
      "cost": 15,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Stalker's Mark Sumdali",
+     "type": "Cosmetic",
+     "cost": 15,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Stalker Specter Blueprint",
+     "type": "Blueprint",
+     "cost": 40,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Burning Hate",
+     "type": "Mod",
+     "cost": 25,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Unseen Dread",
+     "type": "Mod",
+     "cost": 25,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Volatile Mote Honoria",
+     "type": "Honoria",
+     "cost": 100,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Jade's Promise Decoration",
+     "type": "Decoration",
+     "cost": 40,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Lacera Scorn Skin",
+     "type": "Cosmetic",
+     "cost": 30,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Amber Archon Shard",
+     "type": "Resource",
+     "cost": 100,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Azure Archon Shard",
+     "type": "Resource",
+     "cost": 100,
+     "costs": null,
+     "rank": null,
+     "quest": null
+    },
+    {
+     "item": "Crimson Archon Shard",
+     "type": "Resource",
+     "cost": 100,
      "costs": null,
      "rank": null,
      "quest": null
@@ -5114,7 +5242,7 @@
     },
     {
      "item": "Verdant Ephemera",
-     "type": "Cosmetic",
+     "type": "Ephemera",
      "cost": 75000,
      "costs": null,
      "rank": "Glaive-Friend",
@@ -6749,7 +6877,7 @@
     },
     {
      "item": "Dog Days Ephemera",
-     "type": "Cosmetic",
+     "type": "Ephemera",
      "cost": 1,
      "costs": null,
      "rank": null,
@@ -13472,7 +13600,7 @@
     },
     {
      "item": "Rizoma Ephemera",
-     "type": "Cosmetic",
+     "type": "Ephemera",
      "cost": 150,
      "costs": null,
      "rank": "Steward",
@@ -23928,319 +24056,6 @@
    ]
   },
   {
-   "name": "Eight Claw",
-   "key": "Eight Claw",
-   "link": "Operation: Eight Claw",
-   "currency": "Dominus Aureus",
-   "kind": "Event",
-   "offers": [
-    {
-     "item": "Pathos Clamp",
-     "type": "Resource",
-     "cost": 18,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Phelonyx Parazon Skin",
-     "type": "Cosmetic",
-     "cost": 56,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Invictus Signa",
-     "type": "Cosmetic",
-     "cost": 23,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Invictus Emergent Signa",
-     "type": "Cosmetic",
-     "cost": 23,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Invictus Apex Signa",
-     "type": "Cosmetic",
-     "cost": 23,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Eight Claw Emblem",
-     "type": "Cosmetic",
-     "cost": 25,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Eight Claw Sigil",
-     "type": "Sigil",
-     "cost": 9,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Gilded Clan Sigil",
-     "type": "Sigil",
-     "cost": 9,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Glyphed Clan Sigil",
-     "type": "Sigil",
-     "cost": 9,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Phased Clan Sigil",
-     "type": "Sigil",
-     "cost": 9,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Krios Signa",
-     "type": "Cosmetic",
-     "cost": 9,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Prominence Wisp Totem",
-     "type": "Decoration",
-     "cost": 9,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Fluctus Rahk Skin",
-     "type": "Cosmetic",
-     "cost": 17,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Ceti Lacera Blueprint",
-     "type": "Blueprint",
-     "cost": 9,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Basmu Blueprint",
-     "type": "Blueprint",
-     "cost": 9,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Stance Forma Blueprint",
-     "type": "Blueprint",
-     "cost": 9,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "The Ballroom Simulacrum",
-     "type": "Key",
-     "cost": 9,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Victory",
-     "type": "Arcane",
-     "cost": 2,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Strike",
-     "type": "Arcane",
-     "cost": 2,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Awakening",
-     "type": "Arcane",
-     "cost": 2,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Guardian",
-     "type": "Arcane",
-     "cost": 2,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Phantasm",
-     "type": "Arcane",
-     "cost": 2,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Eruption",
-     "type": "Arcane",
-     "cost": 2,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Agility",
-     "type": "Arcane",
-     "cost": 2,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Acceleration",
-     "type": "Arcane",
-     "cost": 2,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Trickery",
-     "type": "Arcane",
-     "cost": 2,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Velocity",
-     "type": "Arcane",
-     "cost": 2,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Precision",
-     "type": "Arcane",
-     "cost": 4,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Pulse",
-     "type": "Arcane",
-     "cost": 4,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Ultimatum",
-     "type": "Arcane",
-     "cost": 4,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Aegis",
-     "type": "Arcane",
-     "cost": 4,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Arachne",
-     "type": "Arcane",
-     "cost": 4,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Rage",
-     "type": "Arcane",
-     "cost": 4,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Fury",
-     "type": "Arcane",
-     "cost": 4,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Avenger",
-     "type": "Arcane",
-     "cost": 4,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Energize",
-     "type": "Arcane",
-     "cost": 22,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Grace",
-     "type": "Arcane",
-     "cost": 22,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    },
-    {
-     "item": "Arcane Barrier",
-     "type": "Arcane",
-     "cost": 22,
-     "costs": null,
-     "rank": null,
-     "quest": null
-    }
-   ]
-  },
-  {
    "name": "Exchange Scuttler Husks",
    "key": "Exchange Scuttler Husks",
    "link": "Exchange Scuttler Husks",
@@ -24649,6 +24464,56 @@
    ]
   },
   {
+   "name": "Garvon",
+   "key": "Garvon, Chips",
+   "link": "Garvon",
+   "currency": "Chips",
+   "kind": "Page",
+   "place": "Fornax",
+   "offers": [
+    {
+     "item": "Fornax Alliance Ace Card",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    },
+    {
+     "item": "Fornax Alliance King Card",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    },
+    {
+     "item": "Fornax Alliance Queen Card",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    },
+    {
+     "item": "Fornax Alliance Jack Card",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    },
+    {
+     "item": "Fornax Alliance Joker Card",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    }
+   ]
+  },
+  {
    "name": "Helamek",
    "key": "Helamek",
    "link": "Helamek",
@@ -24684,6 +24549,24 @@
      "item": "Arcane Transposition",
      "type": "",
      "cost": 5000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    }
+   ]
+  },
+  {
+   "name": "Helamek",
+   "key": "Helamek, Chips",
+   "link": "Helamek",
+   "currency": "Chips",
+   "kind": "Page",
+   "place": "Fornax",
+   "offers": [
+    {
+     "item": "Amn-Orlin Honoria",
+     "type": "",
+     "cost": 100000,
      "costs": null,
      "rank": null,
      "quest": "Tau"
@@ -24740,6 +24623,104 @@
     },
     {
      "item": "The Last 'frame of Fornax Honoria",
+     "type": "",
+     "cost": 50000,
+     "costs": null,
+     "rank": "Blockbuster",
+     "quest": "Tau"
+    }
+   ]
+  },
+  {
+   "name": "Vyathan",
+   "key": "Vyathan",
+   "link": "Vyathan",
+   "currency": "Standing",
+   "kind": "Page",
+   "place": "Fornax",
+   "offers": [
+    {
+     "item": "Dabormu Blueprint",
+     "type": "",
+     "cost": 15000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    },
+    {
+     "item": "Dabormu Blade Blueprint",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    },
+    {
+     "item": "Dabormu Handle Blueprint",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": null,
+     "quest": "Tau"
+    },
+    {
+     "item": "Rain & Shine Blueprint",
+     "type": "",
+     "cost": 15000,
+     "costs": null,
+     "rank": "Headliner",
+     "quest": "Tau"
+    },
+    {
+     "item": "Rain & Shine Left Gauntlet Blueprint",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": "Headliner",
+     "quest": "Tau"
+    },
+    {
+     "item": "Rain & Shine Right Gauntlet Blueprint",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": "Headliner",
+     "quest": "Tau"
+    },
+    {
+     "item": "Vondar Blueprint",
+     "type": "",
+     "cost": 15000,
+     "costs": null,
+     "rank": "Celebrity",
+     "quest": "Tau"
+    },
+    {
+     "item": "Vondar Barrel Blueprint",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": "Celebrity",
+     "quest": "Tau"
+    },
+    {
+     "item": "Vondar Receiver Blueprint",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": "Celebrity",
+     "quest": "Tau"
+    },
+    {
+     "item": "Vondar Stock Blueprint",
+     "type": "",
+     "cost": 5000,
+     "costs": null,
+     "rank": "Celebrity",
+     "quest": "Tau"
+    },
+    {
+     "item": "Clocked In Honoria",
      "type": "",
      "cost": 50000,
      "costs": null,

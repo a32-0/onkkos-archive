@@ -1,0 +1,1090 @@
+{
+ "names": {
+  "/Lotus/Types/Items/Titles/AirHunterTitle": "Ack-Ack Honoria",
+  "/Lotus/Types/Items/Titles/AmirCampaignAnnoyTitle": "Legally Distinct Honoria",
+  "/Lotus/Types/Items/Titles/AmirCampaignButterfingersTitle": "Butterfingers Honoria",
+  "/Lotus/Types/Items/Titles/AmirCampaignCompleteTitle": "Forever Fablemaster Honoria",
+  "/Lotus/Types/Items/Titles/AmirCampaignLootTitle": "Busy Monologuing Honoria",
+  "/Lotus/Types/Items/Titles/AnimalLoverTitle": "Biz's Business Partner Honoria",
+  "/Lotus/Types/Items/Titles/ArcaneCollectorTitle": "The Arcanist Honoria",
+  "/Lotus/Types/Items/Titles/CitrinePrimeTitle": "Crystal Bastion Honoria",
+  "/Lotus/Types/Items/Titles/CleavingGlaiveRank5Title": "Blood in the Sand Honoria",
+  "/Lotus/Types/Items/Titles/ClemTitle": "Clem Honoria",
+  "/Lotus/Types/Items/Titles/CodaKillerTitle": "On-lyne Fan Honoria",
+  "/Lotus/Types/Items/Titles/CodaMasteryTitle": "On-lyne Superfan Honoria",
+  "/Lotus/Types/Items/Titles/CompleteDescendiaHardcoreTitle": "Facilis Descensus Averno Honoria",
+  "/Lotus/Types/Items/Titles/CompleteDescendiaHarrowTitle": "Harrow's Shadow Honoria",
+  "/Lotus/Types/Items/Titles/CompleteDescendiaUrielTitle": "Double Trouble Honoria",
+  "/Lotus/Types/Items/Titles/CompleteDescendiaWispTitle": "Pas de Deux Honoria",
+  "/Lotus/Types/Items/Titles/CompleteEDAMaxTitle": "Arcane Researcher Honoria",
+  "/Lotus/Types/Items/Titles/CompleteETAMaxTitle": "Temporal Investigator Honoria",
+  "/Lotus/Types/Items/Titles/CompleteJeldrinZoffFornaxAssassinateTitle": "This Towns Not Big Enough For Honoria",
+  "/Lotus/Types/Items/Titles/CompletePeritaThumperAssassinateTitle": "Demon of the Sump Honoria",
+  "/Lotus/Types/Items/Titles/DanteDescendiaTitle": "Divine Comedian Honoria",
+  "/Lotus/Types/Items/Titles/DateAmirTitle": "l33t h4XX0r Honoria",
+  "/Lotus/Types/Items/Titles/DateAoiTitle": "Paper Crane Honoria",
+  "/Lotus/Types/Items/Titles/DateArthurTitle": "Once and Future Honoria",
+  "/Lotus/Types/Items/Titles/DateEleanorTitle": "Silver Tongue Honoria",
+  "/Lotus/Types/Items/Titles/DateLettieTitle": "Pleasure and Pain Honoria",
+  "/Lotus/Types/Items/Titles/DateLyonTitle": "Soulmate Honoria",
+  "/Lotus/Types/Items/Titles/DateMarieTitle": "Cœur Enflammé Honoria",
+  "/Lotus/Types/Items/Titles/DateQuincyTitle": "Heart Shot Honoria",
+  "/Lotus/Types/Items/Titles/DateRoatheTitle": "Devil's Own Honoria",
+  "/Lotus/Types/Items/Titles/DefendLyonTitle": "Lyon's Savior Honoria",
+  "/Lotus/Types/Items/Titles/DefendMarieTitle": "Marie's Champion Honoria",
+  "/Lotus/Types/Items/Titles/DeveloperTitle": "Staff Honoria",
+  "/Lotus/Types/Items/Titles/DuviriKingQuestTitle": "King of Duviri Honoria",
+  "/Lotus/Types/Items/Titles/DuviriQueenQuestTitle": "Queen of Duviri Honoria",
+  "/Lotus/Types/Items/Titles/EidolonHunterTitle": "Giant Slayer Honoria",
+  "/Lotus/Types/Items/Titles/FisherTitle": "Hai-Luk's Wholesaler Honoria",
+  "/Lotus/Types/Items/Titles/FollieHuntCompleteTitle": "Arbiter of Ink Honoria",
+  "/Lotus/Types/Items/Titles/FollieHuntOneTitle": "Painted Free Honoria",
+  "/Lotus/Types/Items/Titles/FollieHuntTenTitle": "Shadowgrapher Honoria",
+  "/Lotus/Types/Items/Titles/FornaxRank5Title": "Front Page News Honoria",
+  "/Lotus/Types/Items/Titles/HardFragmentedTitle": "Fragmented Honoria",
+  "/Lotus/Types/Items/Titles/HardTankTitle": "The Mechanic Honoria",
+  "/Lotus/Types/Items/Titles/Help100RacketTitle": "The Charitable Honoria",
+  "/Lotus/Types/Items/Titles/HotwiredTitle": "Hotwired Honoria",
+  "/Lotus/Types/Items/Titles/HunhullsKillerTitle": "Under Friendly Fire Honoria",
+  "/Lotus/Types/Items/Titles/HunraEnforcersKillerTitle": "The Hunra's Most Wanted Honoria",
+  "/Lotus/Types/Items/Titles/JadeShadows2Title": "Like Father, Like Sons Honoria",
+  "/Lotus/Types/Items/Titles/JadeShadowsTitle": "The Great & Terrible Honoria",
+  "/Lotus/Types/Items/Titles/JammerTitle": "Jammer Honoria",
+  "/Lotus/Types/Items/Titles/KalymosTitle": "Kalymos's Best Friend Honoria",
+  "/Lotus/Types/Items/Titles/KuvaMasteryTitle": "Worm Queen Honoria",
+  "/Lotus/Types/Items/Titles/LichKillerTitle": "of the Old Blood Honoria",
+  "/Lotus/Types/Items/Titles/LotusEatersTitle": "Champion of the Lotus Honoria",
+  "/Lotus/Types/Items/Titles/LoverTitle": "The Lover Honoria",
+  "/Lotus/Types/Items/Titles/MaduraiBowTitle": "Storm Archer Honoria",
+  "/Lotus/Types/Items/Titles/MaxedRailjackTitle": "Legendary Captain Honoria",
+  "/Lotus/Types/Items/Titles/MayhemMillionDamageTitle": "Thorn in Hunra's Side Honoria",
+  "/Lotus/Types/Items/Titles/MinesweeperTitle": "Minesweeper Honoria",
+  "/Lotus/Types/Items/Titles/MinVelTogetherTitle": "Rusalka's Hope Honoria",
+  "/Lotus/Types/Items/Titles/MR10Title": "Seeker Honoria",
+  "/Lotus/Types/Items/Titles/MR13Title": "Hunter Honoria",
+  "/Lotus/Types/Items/Titles/MR16Title": "Eagle Honoria",
+  "/Lotus/Types/Items/Titles/MR19Title": "Tiger Honoria",
+  "/Lotus/Types/Items/Titles/MR1Title": "Initiate Honoria",
+  "/Lotus/Types/Items/Titles/MR22Title": "Dragon Honoria",
+  "/Lotus/Types/Items/Titles/MR25Title": "Sage Honoria",
+  "/Lotus/Types/Items/Titles/MR28Title": "Master Honoria",
+  "/Lotus/Types/Items/Titles/MR30Title": "True Master Honoria",
+  "/Lotus/Types/Items/Titles/MR4Title": "Novice Honoria",
+  "/Lotus/Types/Items/Titles/MR7Title": "Disciple Honoria",
+  "/Lotus/Types/Items/Titles/NaramonBladeTitle": "Swordmaster Honoria",
+  "/Lotus/Types/Items/Titles/OldPeaceTeaserTitle": "Chosen of Margulis Honoria",
+  "/Lotus/Types/Items/Titles/OldPeaceTitle": "Historian of Tau Honoria",
+  "/Lotus/Types/Items/Titles/OraxiaPreyTitle": "Oraxia's Prey Honoria",
+  "/Lotus/Types/Items/Titles/OrbHunterTitle": "Orb Liquidator Honoria",
+  "/Lotus/Types/Items/Titles/PeritaHardModeSoloTitle": "Savior of Perita Honoria",
+  "/Lotus/Types/Items/Titles/PeritaHardModeTitle": "My Light Goes With You Honoria",
+  "/Lotus/Types/Items/Titles/ReferAFriendTitle": "Dream Catcher Honoria",
+  "/Lotus/Types/Items/Titles/RomanceLaryndeTitle": "View from the Top Honoria",
+  "/Lotus/Types/Items/Titles/SecondDreamTitle": "Awoken Tenno Honoria",
+  "/Lotus/Types/Items/Titles/SentientFriendTitle": "Friend of Sentients Honoria",
+  "/Lotus/Types/Items/Titles/SisterKillerTitle": "Executive Overrider Honoria",
+  "/Lotus/Types/Items/Titles/StickerConquestTitle": "Sticker Master Honoria",
+  "/Lotus/Types/Items/Titles/TenetMasteryTitle": "Sleeping in the Cold Below Honoria",
+  "/Lotus/Types/Items/Titles/TheHexCompleteTitle": "Marty <NAME> McFlea Honoria",
+  "/Lotus/Types/Items/Titles/TheHexFinaleTitle": "Pizza Time for Honoria",
+  "/Lotus/Types/Items/Titles/TheNewWarTitle": "Drifter Honoria",
+  "/Lotus/Types/Items/Titles/TitleGaussPrime": "Messenger of Long Forgotten Gods Honoria",
+  "/Lotus/Types/Items/Titles/TitleGrendelPrime": "The Gallant Gourmand Honoria",
+  "/Lotus/Types/Items/Titles/UnairuHammerTitle": "Mountain Soul Honoria",
+  "/Lotus/Types/Items/Titles/UrielConfessionTitle": "The Devil's Confessor Honoria",
+  "/Lotus/Types/Items/Titles/UrielKillerTitle": "Exorcist Honoria",
+  "/Lotus/Types/Items/Titles/VazarinStaffTitle": "Staffbearer Honoria",
+  "/Lotus/Types/Items/Titles/VorHardModeTitle": "The Void Called to Me Honoria",
+  "/Lotus/Types/Items/Titles/ZenurikGrimoireTitle": "Scholar of Secrets Honoria"
+ },
+ "items": {
+  "Mods": [
+   {
+    "uniqueName": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/StaffCmbOneMeleeTree",
+    "name": "Clashing Forest",
+    "category": "Mods",
+    "type": "Stance Mod",
+    "polarity": "madurai",
+    "baseDrain": -2,
+    "fusionLimit": 3,
+    "rarity": "Uncommon",
+    "masterable": false,
+    "wikiImage": "ClashingForestMod.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Clashing_Forest",
+    "releaseDate": "2014-04-09",
+    "introduced": {
+     "name": "Update 13.0",
+     "url": "https://wiki.warframe.com/w/Update_13%23Update_13.0",
+     "date": "2014-04-09",
+     "parent": "13.0",
+     "aliases": [
+      "Update 13",
+      "13",
+      "13.0"
+     ]
+    },
+    "drops": [
+     {
+      "location": "Duviri/Endless: Tier 1 (Normal)",
+      "type": "Clashing Forest",
+      "chance": 0.67,
+      "rarity": "Legendary"
+     },
+     {
+      "location": "Duviri/Endless: Tier 3 (Normal)",
+      "type": "Clashing Forest",
+      "chance": 0.67,
+      "rarity": "Legendary"
+     },
+     {
+      "location": "Corrupted Ancient",
+      "type": "Clashing Forest",
+      "chance": 0.17,
+      "rarity": "Rare"
+     }
+    ]
+   },
+   {
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod",
+    "name": "Combat Reload",
+    "category": "Mods",
+    "type": "Primary Mod",
+    "polarity": "naramon",
+    "baseDrain": 4,
+    "fusionLimit": 5,
+    "rarity": "Rare",
+    "maxStats": [
+     "If 5 pellets are headshots, increase reload speed by +120% for 3s."
+    ],
+    "masterable": false,
+    "wikiImage": "CombatReloadMod.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Combat_Reload"
+   },
+   {
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod",
+    "name": "Eximus Advantage",
+    "category": "Mods",
+    "type": "Secondary Mod",
+    "polarity": "madurai",
+    "baseDrain": 2,
+    "fusionLimit": 5,
+    "rarity": "Rare",
+    "maxStats": [
+     "Headshots on Eximus enemies increase Secondary Damage by +600% for 10 secs."
+    ],
+    "masterable": false,
+    "wikiImage": "EximusAdvantageMod.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Eximus_Advantage",
+    "releaseDate": "2022-11-30",
+    "introduced": {
+     "name": "Update 32.2",
+     "url": "https://wiki.warframe.com/w/Update_32%23Update_32.2",
+     "date": "2022-11-30",
+     "parent": "32.0",
+     "aliases": [
+      "32.2"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod",
+    "name": "Metamorphic Magazine",
+    "category": "Mods",
+    "type": "Primary Mod",
+    "polarity": "naramon",
+    "baseDrain": 2,
+    "fusionLimit": 5,
+    "rarity": "Rare",
+    "maxStats": [
+     "+90% Magazine Capacity\r\n+90% Ammo Maximum\r\nInflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+    ],
+    "masterable": false,
+    "wikiImage": "MetamorphicMagazineMod.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Metamorphic_Magazine",
+    "releaseDate": "2022-11-30",
+    "introduced": {
+     "name": "Update 32.2",
+     "url": "https://wiki.warframe.com/w/Update_32%23Update_32.2",
+     "date": "2022-11-30",
+     "parent": "32.0",
+     "aliases": [
+      "32.2"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveAkjagaraAugmentMod",
+    "name": "Range Advantage",
+    "category": "Mods",
+    "type": "Secondary Mod",
+    "polarity": "madurai",
+    "baseDrain": 4,
+    "fusionLimit": 5,
+    "rarity": "Rare",
+    "maxStats": [
+     "+300% damage if no enemies are within 10m."
+    ],
+    "masterable": false,
+    "wikiImage": "RangeAdvantageMod.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Range_Advantage"
+   }
+  ],
+  "Arcanes": [
+   {
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/StatusChanceOnUltimateHit",
+    "name": "Zid-An Asheir",
+    "category": "Arcanes",
+    "type": "Tektolyst Artifact Arcane",
+    "rarity": "Rare",
+    "maxStats": [
+     "6% Status chance for all Warframe weapons for each enemy hit with Tauron Strike, up to 300%. Buff lasts for 30s",
+     "+18% Tauron Strike Initial Charge."
+    ],
+    "masterable": false,
+    "wikiImage": "Zid-AnAsheir.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Zid-An_Asheir",
+    "releaseDate": "2025-12-10",
+    "introduced": {
+     "name": "Update 41.0",
+     "url": "https://wiki.warframe.com/w/Update_41%23Update_41.0",
+     "date": "2025-12-10",
+     "parent": "41.0",
+     "aliases": [
+      "41",
+      "41.0",
+      "The Old Peace"
+     ]
+    },
+    "drops": [
+     {
+      "location": "Dark Refractory, Deimos/Recall: Hunhullus (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Asheir",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/Recall: Dactolyst (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Asheir",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/Recall: Vanguard (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Asheir",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/The Guilty (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Asheir",
+      "chance": 20,
+      "rarity": "Uncommon"
+     }
+    ]
+   },
+   {
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/AmmoEfficencyDuringUltimate",
+    "name": "Zid-An Haras",
+    "category": "Arcanes",
+    "type": "Tektolyst Artifact Arcane",
+    "rarity": "Rare",
+    "maxStats": [
+     "48% Warframe Ammo Efficiency for 30s after executing Tauron Strike",
+     "+18% Amp Ammo Efficiency"
+    ],
+    "masterable": false,
+    "wikiImage": "Zid-AnHaras.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Zid-An_Haras",
+    "releaseDate": "2025-12-10",
+    "introduced": {
+     "name": "Update 41.0",
+     "url": "https://wiki.warframe.com/w/Update_41%23Update_41.0",
+     "date": "2025-12-10",
+     "parent": "41.0",
+     "aliases": [
+      "41",
+      "41.0",
+      "The Old Peace"
+     ]
+    },
+    "drops": [
+     {
+      "location": "Dark Refractory, Deimos/Recall: Hunhullus (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Haras",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/Recall: Dactolyst (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Haras",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/Recall: Vanguard (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Haras",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/The Guilty (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Haras",
+      "chance": 20,
+      "rarity": "Uncommon"
+     }
+    ]
+   },
+   {
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/VoidSlingsOverguardStrip",
+    "name": "Zid-An Osbok",
+    "category": "Arcanes",
+    "type": "Tektolyst Artifact Arcane",
+    "rarity": "Rare",
+    "maxStats": [
+     "Void Sling strips 30% of enemy Overguard.",
+     "When Overguard is stripped: +3.0x Amp Critical Damage for 15s."
+    ],
+    "masterable": false,
+    "wikiImage": "Zid-AnOsbok.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Zid-An_Osbok",
+    "releaseDate": "2025-12-10",
+    "introduced": {
+     "name": "Update 41.0",
+     "url": "https://wiki.warframe.com/w/Update_41%23Update_41.0",
+     "date": "2025-12-10",
+     "parent": "41.0",
+     "aliases": [
+      "41",
+      "41.0",
+      "The Old Peace"
+     ]
+    },
+    "drops": [
+     {
+      "location": "Dark Refractory, Deimos/Recall: Hunhullus (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Osbok",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/Recall: Dactolyst (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Osbok",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/Recall: Vanguard (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Osbok",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/The Guilty (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Osbok",
+      "chance": 20,
+      "rarity": "Uncommon"
+     }
+    ]
+   },
+   {
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/UltimateInvisibilty",
+    "name": "Zid-An Sek-Eel",
+    "category": "Arcanes",
+    "type": "Tektolyst Artifact Arcane",
+    "rarity": "Rare",
+    "maxStats": [
+     "Gain invisiblity for 30s after activating Tauron Strike",
+     "+9% Tauron Strike Charge Rate"
+    ],
+    "masterable": false,
+    "wikiImage": "Zid-AnSek-Eel.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Zid-An_Sek-Eel",
+    "releaseDate": "2025-12-10",
+    "introduced": {
+     "name": "Update 41.0",
+     "url": "https://wiki.warframe.com/w/Update_41%23Update_41.0",
+     "date": "2025-12-10",
+     "parent": "41.0",
+     "aliases": [
+      "41",
+      "41.0",
+      "The Old Peace"
+     ]
+    },
+    "drops": [
+     {
+      "location": "Dark Refractory, Deimos/Recall: Hunhullus (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Sek-Eel",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/Recall: Dactolyst (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Sek-Eel",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/Recall: Vanguard (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Sek-Eel",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/The Guilty (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Sek-Eel",
+      "chance": 20,
+      "rarity": "Uncommon"
+     }
+    ]
+   },
+   {
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/HeatStatusProcOnUltimateKill",
+    "name": "Zid-An Uskos",
+    "category": "Arcanes",
+    "type": "Tektolyst Artifact Arcane",
+    "rarity": "Rare",
+    "maxStats": [
+     "On Operator and Tauron Strike Kill: 2.4% <DT_FIRE_COLOR>Heat Damage for Secondary Weapon for duration of mission, max 250%"
+    ],
+    "masterable": false,
+    "wikiImage": "Zid-AnUskos.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Zid-An_Uskos",
+    "releaseDate": "2025-12-10",
+    "introduced": {
+     "name": "Update 41.0",
+     "url": "https://wiki.warframe.com/w/Update_41%23Update_41.0",
+     "date": "2025-12-10",
+     "parent": "41.0",
+     "aliases": [
+      "41",
+      "41.0",
+      "The Old Peace"
+     ]
+    },
+    "drops": [
+     {
+      "location": "Dark Refractory, Deimos/Recall: Hunhullus (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Uskos",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/Recall: Dactolyst (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Uskos",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/Recall: Vanguard (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Uskos",
+      "chance": 20,
+      "rarity": "Uncommon"
+     },
+     {
+      "location": "Dark Refractory, Deimos/The Guilty (The Perita Rebellion), Rotation C",
+      "type": "Zid-An Uskos",
+      "chance": 20,
+      "rarity": "Uncommon"
+     }
+    ]
+   }
+  ],
+  "Misc": [
+   {
+    "uniqueName": "/Lotus/Types/Keys/GrendelKeyB",
+    "name": "Grendel Neuroptics Locator",
+    "category": "Misc",
+    "type": "Key",
+    "masterable": false,
+    "wikiImage": "GrendelNeuropticsLocator.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Grendel_Neuroptics_Locator",
+    "releaseDate": "2019-10-31",
+    "introduced": {
+     "name": "Update 26.0",
+     "url": "https://wiki.warframe.com/w/Update_26%23Update_26.0",
+     "date": "2019-10-31",
+     "parent": "26.0",
+     "aliases": [
+      "26",
+      "26.0",
+      "The Old Blood"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Types/Keys/GrendelKeyC",
+    "name": "Grendel Systems Locator",
+    "category": "Misc",
+    "type": "Key",
+    "masterable": false,
+    "wikiImage": "GrendelSystemsLocator.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Grendel_Systems_Locator",
+    "releaseDate": "2019-10-31",
+    "introduced": {
+     "name": "Update 26.0",
+     "url": "https://wiki.warframe.com/w/Update_26%23Update_26.0",
+     "date": "2019-10-31",
+     "parent": "26.0",
+     "aliases": [
+      "26",
+      "26.0",
+      "The Old Blood"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Types/Keys/GrendelKeyA",
+    "name": "Grendel Chassis Locator",
+    "category": "Misc",
+    "type": "Key",
+    "masterable": false,
+    "wikiImage": "GrendelChassisLocator.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Grendel_Chassis_Locator",
+    "releaseDate": "2019-10-31",
+    "introduced": {
+     "name": "Update 26.0",
+     "url": "https://wiki.warframe.com/w/Update_26%23Update_26.0",
+     "date": "2019-10-31",
+     "parent": "26.0",
+     "aliases": [
+      "26",
+      "26.0",
+      "The Old Blood"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Types/Keys/Nightwave/GlassmakerBossFightKey",
+    "name": "Enter Nihil's Oubliette",
+    "category": "Misc",
+    "type": "Key",
+    "masterable": false,
+    "wikiImage": "EnterNihil'sOubliette.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Enter_Nihil's_Oubliette"
+   },
+   {
+    "uniqueName": "/Lotus/StoreItems/Types/Keys/SyndicateCacheHuntBaseKeyItem",
+    "name": "Abyssal Beacon",
+    "category": "Misc",
+    "type": "Key",
+    "masterable": false,
+    "wikiImage": "AbyssalBeacon.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Abyssal_Beacon",
+    "releaseDate": "2023-10-18",
+    "introduced": {
+     "name": "Update 34.0",
+     "url": "https://wiki.warframe.com/w/Update_34%23Update_34.0",
+     "date": "2023-10-18",
+     "parent": "34.0",
+     "aliases": [
+      "34",
+      "34.0",
+      "Abyss of Dagath"
+     ]
+    },
+    "drops": [
+     {
+      "location": "Red Veil, Honored",
+      "type": "Abyssal Beacon",
+      "chance": 100,
+      "rarity": "Common"
+     }
+    ]
+   },
+   {
+    "uniqueName": "/Lotus/Types/Keys/WeeklyMissions/BaroWeeklyMission",
+    "name": "Baro Void-Signal",
+    "category": "Misc",
+    "type": "Key",
+    "masterable": false,
+    "wikiImage": "BaroVoid-Signal.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Baro_Void-Signal",
+    "releaseDate": "2020-07-14",
+    "introduced": {
+     "name": "Update 28.2",
+     "url": "https://wiki.warframe.com/w/Update_28%23Update_28.2",
+     "date": "2020-07-14",
+     "parent": "28.2",
+     "aliases": [
+      "28.2.0",
+      "28.2",
+      "Inaros Prime"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Types/Keys/TestKeyErisBoss",
+    "name": "Jordas Golem Assassinate",
+    "category": "Misc",
+    "type": "Key",
+    "masterable": false,
+    "wikiImage": "J3Golem.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Jordas_Golem",
+    "releaseDate": "2015-10-01",
+    "introduced": {
+     "name": "Update 17.5",
+     "url": "https://wiki.warframe.com/w/Update_17%23Update_17.5",
+     "date": "2015-10-01",
+     "parent": "17.5",
+     "aliases": [
+      "17.5.0",
+      "17.5"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Types/Keys/CorpusCaptureKey",
+    "name": "Corpus Void Key",
+    "category": "Misc",
+    "type": "Key",
+    "masterable": false,
+    "wikiImage": "CorpusVoidKey.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Corpus_Void_Key",
+    "releaseDate": "2013-07-13",
+    "introduced": {
+     "name": "Update 9.0",
+     "url": "https://wiki.warframe.com/w/Update_9%23Update_9.0",
+     "date": "2013-07-13",
+     "parent": "9.0",
+     "aliases": [
+      "Update 9",
+      "9",
+      "9.0"
+     ]
+    }
+   },
+   {
+    "uniqueName": "",
+    "name": "Lorak",
+    "category": "Misc",
+    "type": "Tektolyst Artifact",
+    "masterable": false,
+    "wikiImage": "Lorak.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Tektolyst_Artifact",
+    "releaseDate": "2025-12-10",
+    "introduced": {
+     "name": "Update 41.0",
+     "url": "https://wiki.warframe.com/w/Update_41%23Update_41.0",
+     "date": "2025-12-10",
+     "parent": "41.0",
+     "aliases": [
+      "41",
+      "41.0",
+      "The Old Peace"
+     ]
+    }
+   },
+   {
+    "uniqueName": "",
+    "name": "Vexoric",
+    "category": "Misc",
+    "type": "Tektolyst Artifact",
+    "masterable": false,
+    "wikiImage": "Vexoric.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Tektolyst_Artifact",
+    "releaseDate": "2025-12-10",
+    "introduced": {
+     "name": "Update 41.0",
+     "url": "https://wiki.warframe.com/w/Update_41%23Update_41.0",
+     "date": "2025-12-10",
+     "parent": "41.0",
+     "aliases": [
+      "41",
+      "41.0",
+      "The Old Peace"
+     ]
+    }
+   },
+   {
+    "uniqueName": "",
+    "name": "Thara",
+    "category": "Misc",
+    "type": "Tektolyst Artifact",
+    "masterable": false,
+    "wikiImage": "Thara.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Tektolyst_Artifact",
+    "releaseDate": "2025-12-10",
+    "introduced": {
+     "name": "Update 41.0",
+     "url": "https://wiki.warframe.com/w/Update_41%23Update_41.0",
+     "date": "2025-12-10",
+     "parent": "41.0",
+     "aliases": [
+      "41",
+      "41.0",
+      "The Old Peace"
+     ]
+    }
+   },
+   {
+    "uniqueName": "",
+    "name": "Cogron",
+    "category": "Misc",
+    "type": "Tektolyst Artifact",
+    "masterable": false,
+    "wikiImage": "Cogron.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Tektolyst_Artifact",
+    "releaseDate": "2025-12-10",
+    "introduced": {
+     "name": "Update 41.0",
+     "url": "https://wiki.warframe.com/w/Update_41%23Update_41.0",
+     "date": "2025-12-10",
+     "parent": "41.0",
+     "aliases": [
+      "41",
+      "41.0",
+      "The Old Peace"
+     ]
+    }
+   },
+   {
+    "uniqueName": "",
+    "name": "Nidri",
+    "category": "Misc",
+    "type": "Tektolyst Artifact",
+    "masterable": false,
+    "wikiImage": "Nidri.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Tektolyst_Artifact",
+    "releaseDate": "2025-12-10",
+    "introduced": {
+     "name": "Update 41.0",
+     "url": "https://wiki.warframe.com/w/Update_41%23Update_41.0",
+     "date": "2025-12-10",
+     "parent": "41.0",
+     "aliases": [
+      "41",
+      "41.0",
+      "The Old Peace"
+     ]
+    }
+   }
+  ],
+  "Railjack": [
+   {
+    "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeaponTierA",
+    "name": "Galvarc Mk I",
+    "category": "Railjack",
+    "type": "Railjack Ordnance",
+    "buildPrice": 10000,
+    "components": [
+     {
+      "name": "Isos",
+      "itemCount": 20
+     },
+     {
+      "name": "Titanium",
+      "itemCount": 1000
+     },
+     {
+      "name": "Carbides",
+      "itemCount": 300
+     }
+    ],
+    "masterable": false,
+    "wikiImage": "OrdnanceGalvarc.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Galvarc",
+    "releaseDate": "2019-12-13",
+    "introduced": {
+     "name": "Update 27.0",
+     "url": "https://wiki.warframe.com/w/Update_27%23Update_27.0",
+     "date": "2019-12-13",
+     "parent": "27.0",
+     "aliases": [
+      "27.0",
+      "27",
+      "Empyrean"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeaponTierB",
+    "name": "Galvarc Mk II",
+    "category": "Railjack",
+    "type": "Railjack Ordnance",
+    "buildPrice": 10000,
+    "components": [
+     {
+      "name": "Isos",
+      "itemCount": 30
+     },
+     {
+      "name": "Titanium",
+      "itemCount": 1500
+     },
+     {
+      "name": "Carbides",
+      "itemCount": 450
+     }
+    ],
+    "masterable": false,
+    "wikiImage": "OrdnanceGalvarc.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Galvarc",
+    "releaseDate": "2019-12-13",
+    "introduced": {
+     "name": "Update 27.0",
+     "url": "https://wiki.warframe.com/w/Update_27%23Update_27.0",
+     "date": "2019-12-13",
+     "parent": "27.0",
+     "aliases": [
+      "27.0",
+      "27",
+      "Empyrean"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeaponTierC",
+    "name": "Galvarc Mk III",
+    "category": "Railjack",
+    "type": "Railjack Ordnance",
+    "buildPrice": 10000,
+    "components": [
+     {
+      "name": "Isos",
+      "itemCount": 40
+     },
+     {
+      "name": "Titanium",
+      "itemCount": 2000
+     },
+     {
+      "name": "Carbides",
+      "itemCount": 600
+     }
+    ],
+    "masterable": false,
+    "wikiImage": "OrdnanceGalvarc.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Galvarc",
+    "releaseDate": "2019-12-13",
+    "introduced": {
+     "name": "Update 27.0",
+     "url": "https://wiki.warframe.com/w/Update_27%23Update_27.0",
+     "date": "2019-12-13",
+     "parent": "27.0",
+     "aliases": [
+      "27.0",
+      "27",
+      "Empyrean"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeaponTierA",
+    "name": "Milati Mk I",
+    "category": "Railjack",
+    "type": "Railjack Ordnance",
+    "buildPrice": 10000,
+    "components": [
+     {
+      "name": "Asterite",
+      "itemCount": 20
+     },
+     {
+      "name": "Cubic Diodes",
+      "itemCount": 1000
+     },
+     {
+      "name": "Carbides",
+      "itemCount": 300
+     }
+    ],
+    "masterable": false,
+    "wikiImage": "OrdnanceMilati.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Milati",
+    "releaseDate": "2019-12-13",
+    "introduced": {
+     "name": "Update 27.0",
+     "url": "https://wiki.warframe.com/w/Update_27%23Update_27.0",
+     "date": "2019-12-13",
+     "parent": "27.0",
+     "aliases": [
+      "27.0",
+      "27",
+      "Empyrean"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeaponTierB",
+    "name": "Milati Mk II",
+    "category": "Railjack",
+    "type": "Railjack Ordnance",
+    "buildPrice": 10000,
+    "components": [
+     {
+      "name": "Asterite",
+      "itemCount": 30
+     },
+     {
+      "name": "Cubic Diodes",
+      "itemCount": 1500
+     },
+     {
+      "name": "Carbides",
+      "itemCount": 450
+     }
+    ],
+    "masterable": false,
+    "wikiImage": "OrdnanceMilati.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Milati",
+    "releaseDate": "2019-12-13",
+    "introduced": {
+     "name": "Update 27.0",
+     "url": "https://wiki.warframe.com/w/Update_27%23Update_27.0",
+     "date": "2019-12-13",
+     "parent": "27.0",
+     "aliases": [
+      "27.0",
+      "27",
+      "Empyrean"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeaponTierC",
+    "name": "Milati Mk III",
+    "category": "Railjack",
+    "type": "Railjack Ordnance",
+    "buildPrice": 10000,
+    "components": [
+     {
+      "name": "Asterite",
+      "itemCount": 40
+     },
+     {
+      "name": "Cubic Diodes",
+      "itemCount": 2000
+     },
+     {
+      "name": "Carbides",
+      "itemCount": 600
+     }
+    ],
+    "masterable": false,
+    "wikiImage": "OrdnanceMilati.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Milati",
+    "releaseDate": "2019-12-13",
+    "introduced": {
+     "name": "Update 27.0",
+     "url": "https://wiki.warframe.com/w/Update_27%23Update_27.0",
+     "date": "2019-12-13",
+     "parent": "27.0",
+     "aliases": [
+      "27.0",
+      "27",
+      "Empyrean"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeaponTierA",
+    "name": "Tycho Seeker Mk I",
+    "category": "Railjack",
+    "type": "Railjack Ordnance",
+    "buildPrice": 10000,
+    "components": [
+     {
+      "name": "Asterite",
+      "itemCount": 20
+     },
+     {
+      "name": "Titanium",
+      "itemCount": 1000
+     },
+     {
+      "name": "Cubic Diodes",
+      "itemCount": 300
+     }
+    ],
+    "masterable": false,
+    "wikiImage": "OrdnanceTychoSeeker.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Tycho_Seeker",
+    "releaseDate": "2019-12-13",
+    "introduced": {
+     "name": "Update 27.0",
+     "url": "https://wiki.warframe.com/w/Update_27%23Update_27.0",
+     "date": "2019-12-13",
+     "parent": "27.0",
+     "aliases": [
+      "27.0",
+      "27",
+      "Empyrean"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeaponTierB",
+    "name": "Tycho Seeker Mk II",
+    "category": "Railjack",
+    "type": "Railjack Ordnance",
+    "buildPrice": 10000,
+    "components": [
+     {
+      "name": "Asterite",
+      "itemCount": 30
+     },
+     {
+      "name": "Titanium",
+      "itemCount": 1500
+     },
+     {
+      "name": "Cubic Diodes",
+      "itemCount": 450
+     }
+    ],
+    "masterable": false,
+    "wikiImage": "OrdnanceTychoSeeker.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Tycho_Seeker",
+    "releaseDate": "2019-12-13",
+    "introduced": {
+     "name": "Update 27.0",
+     "url": "https://wiki.warframe.com/w/Update_27%23Update_27.0",
+     "date": "2019-12-13",
+     "parent": "27.0",
+     "aliases": [
+      "27.0",
+      "27",
+      "Empyrean"
+     ]
+    }
+   },
+   {
+    "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeaponTierC",
+    "name": "Tycho Seeker Mk III",
+    "category": "Railjack",
+    "type": "Railjack Ordnance",
+    "buildPrice": 10000,
+    "components": [
+     {
+      "name": "Asterite",
+      "itemCount": 40
+     },
+     {
+      "name": "Titanium",
+      "itemCount": 2000
+     },
+     {
+      "name": "Cubic Diodes",
+      "itemCount": 600
+     }
+    ],
+    "masterable": false,
+    "wikiImage": "OrdnanceTychoSeeker.png",
+    "wikiaUrl": "https://wiki.warframe.com/w/Tycho_Seeker",
+    "releaseDate": "2019-12-13",
+    "introduced": {
+     "name": "Update 27.0",
+     "url": "https://wiki.warframe.com/w/Update_27%23Update_27.0",
+     "date": "2019-12-13",
+     "parent": "27.0",
+     "aliases": [
+      "27.0",
+      "27",
+      "Empyrean"
+     ]
+    }
+   }
+  ]
+ }
+}

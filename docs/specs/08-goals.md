@@ -73,7 +73,8 @@ There is no Skip: the tab bar shows (BR-40, since 2026-12-19).
 - It reaches only what has a known source: an arsenal item, a mod, arcane,
   resource or other entry with a drop, a region or a vendor, every relic,
   every quest of the narrative spine, with its art and "Quest" as its
-  catalogue, and every place. About 8,000 cosmetics with no source never appear.
+  catalogue, and every place. Cosmetics never appear, Honoria and Ephemera
+  aside (BR-84).
 - Among matches as close to the name, what is in the player's reach comes
   first; a closer name is never pushed down by reach, so "ash" finds Ash
   first. The closeness: the exact name, then a name

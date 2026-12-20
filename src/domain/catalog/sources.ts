@@ -89,6 +89,12 @@ const source = z.discriminatedUnion("type", [
   }),
   z.object({ type: z.literal("tribute"), days: z.array(z.number()) }),
   z.object({
+    type: z.literal("told"),
+    how: z.string(),
+    place: z.string().optional(),
+    quest: z.string().optional(),
+  }),
+  z.object({
     type: z.literal("circuit"),
     mode: z.enum(["normal", "steelPath"]),
     tier: z.number().optional(),
@@ -98,6 +104,13 @@ const source = z.discriminatedUnion("type", [
 
 const entry = z.object({ item: z.string(), cite: z.string(), routes: z.array(source).min(1) });
 const tribute = z.object({ item: z.string(), days: z.array(z.number()), cite: z.string() });
+const way = z.object({
+  item: z.string(),
+  how: z.string(),
+  place: z.string().optional(),
+  quest: z.string().optional(),
+  cite: z.string(),
+});
 const syndicate = z.object({
   syndicate: z.string(),
   tag: z.string(),
@@ -133,6 +146,7 @@ export function normalizeSources(input: unknown): Curated {
       stores: z.array(store).default([]),
       items: z.array(entry),
       tribute: z.array(tribute).default([]),
+      ways: z.array(way).default([]),
       art: z.record(z.string(), z.url()).default({}),
       syndicates: z.array(syndicate).default([]),
     })
@@ -143,7 +157,12 @@ export function normalizeSources(input: unknown): Curated {
     cite,
     routes: [{ type: "tribute" as const, days }],
   }));
-  for (const one of [...raw.items, ...milestones]) {
+  const ways = raw.ways.map(({ item, cite, ...told }) => ({
+    item,
+    cite,
+    routes: [{ type: "told" as const, ...told }],
+  }));
+  for (const one of [...raw.items, ...milestones, ...ways]) {
     if (items.has(one.item)) throw new Error(`duplicate source: ${one.item}`);
     items.set(one.item, one);
   }
