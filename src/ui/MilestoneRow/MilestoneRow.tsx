@@ -2,6 +2,7 @@ import type { IconName } from "../Icon/glyphs";
 import { Icon } from "../Icon/Icon";
 import type { LinkComponent } from "../link";
 import styles from "./MilestoneRow.module.css";
+import { ICONS } from "../Icon/language";
 
 export function MilestoneRow({
   href,
@@ -29,7 +30,7 @@ export function MilestoneRow({
         <span className={styles.line}>{line}</span>
       </span>
       <span className={styles.trailing}>
-        <Icon name="chevron-backward" />
+        <Icon name={ICONS.control.back} />
       </span>
     </Link>
   );

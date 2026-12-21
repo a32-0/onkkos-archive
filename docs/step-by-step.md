@@ -79,8 +79,8 @@ the page's lead otherwise, or its Acquisition section when the lead only names
 the place. `brief()` in `src/infra/wiki/client.ts` trims it
 with no hand-written text: a line that is not a sentence is dropped (a
 list's lead ending in a colon, an audio caption), a footnote's number is
-taken off, and the passage stops at three sentences. "Read on the wiki ↗" closes the passage; a thing the app has its own page for
-reads "How to get it →" and opens that page instead (BR-30).
+taken off, and the passage stops at three sentences. "Wiki ↗" closes the passage; a thing the app has its own page for
+reads "Archive →" and opens that page instead (BR-30).
 
 ## Collection takes the same rows (BR-72)
 

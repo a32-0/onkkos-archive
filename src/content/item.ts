@@ -9,6 +9,24 @@ export const ITEM = {
   mode: "Game mode",
   modes: "Milestones",
   modKicker: (category: string) => `Mod ${category}`,
+  types: {
+    "Pet Resource": "Companion part",
+    "Pet Parts": "Companion part",
+    "Companion Weapon": "Companion weapon",
+    "Zaw Component": "Zaw part",
+    "Kitgun Component": "Kitgun part",
+    "K-Drive Component": "K-Drive part",
+    "Fish Part": "Fish part",
+  } as Readonly<Record<string, string>>,
+  plainTypes: ["Misc", "Resource", "Skin", "Pets"] as readonly string[],
+  route: {
+    anyMission: "Any mission",
+    foundry: "Your Foundry",
+    fromBlueprint: "Build it from its blueprint",
+    bounties: "Bounties",
+    bounty: (low: string | null, high: string | null, tier: string) =>
+      low !== null && high !== null ? `Bounty, level ${low}–${high}` : tier,
+  },
   kicker: {
     warframes: "Warframe",
     primary: "Primary",

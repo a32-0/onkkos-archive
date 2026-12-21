@@ -15,6 +15,7 @@ import type { ShellChrome } from "../shell/voice";
 import styles from "./Goals.module.css";
 import { GoalSearch } from "./GoalSearch";
 import type { GoalCardView } from "./state";
+import { ICONS } from "@/ui/Icon/language";
 
 export function Goals({
   chrome,
@@ -40,7 +41,13 @@ export function Goals({
           <SearchCard title={GOALS.search.title} line={GOALS.search.line}>
             <GoalSearch />
           </SearchCard>
-          {!any && <EmptyState icon="flag" title={GOALS.empty.title} line={GOALS.empty.line} />}
+          {!any && (
+            <EmptyState
+              icon={ICONS.empty.allDone}
+              title={GOALS.empty.title}
+              line={GOALS.empty.line}
+            />
+          )}
         </div>
 
         {any && (

@@ -6,6 +6,7 @@ import type { RankOverviewChip } from "@/ui/RankOverview/RankOverview";
 
 import type { StepRowView, StepsView } from "../item/steps/state";
 import type { RankCardView, RankOverviewView } from "./state";
+import { ICONS } from "@/ui/Icon/language";
 
 type Progress = Extract<RankProgress, { state: "progress" }>;
 
@@ -74,7 +75,7 @@ export function rankOverview(
     return {
       ...base,
       empty: {
-        icon: "military-tech",
+        icon: ICONS.progress.masteryRank,
         title: RANK.testReady.title(progress.next),
         line: RANK.testReady.line,
       },
@@ -83,7 +84,7 @@ export function rankOverview(
   if (progress.shown.length === 0) {
     return {
       ...base,
-      empty: { icon: "military-tech", ...RANK.nothingToRank },
+      empty: { icon: ICONS.progress.masteryRank, ...RANK.nothingToRank },
     };
   }
   return { ...base, left: { caption: RANK.toRank, chips: chipsOf(progress, icons, from) } };

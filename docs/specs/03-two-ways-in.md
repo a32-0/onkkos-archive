@@ -70,7 +70,7 @@ renders. A read that fails here sends the player to `/connect` (BR-38).
 ## Acceptance
 
 1. At 390 px the screen matches `661:4591`: layout, type, colour, spacing and
-   copy, with its Material Symbols icons (hourglass, flag).
+   copy, with its Material Symbols icons (hourglass, search).
 2. At 360 and 600 nothing overlaps, nothing is cut and the page does not
    scroll sideways. Wider than 600 the page stays a centred 600 px column
    (BR-39).

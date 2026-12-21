@@ -2,6 +2,7 @@ import { Icon } from "../Icon/Icon";
 import { fit } from "../fit";
 import type { LinkComponent } from "../link";
 import styles from "./PlaceSwitcher.module.css";
+import { ICONS } from "../Icon/language";
 
 export function PlaceSwitcher({
   href,
@@ -24,7 +25,7 @@ export function PlaceSwitcher({
         </span>
       </span>
       <span className={styles.chevron}>
-        <Icon name="chevron-backward" />
+        <Icon name={ICONS.control.back} />
       </span>
     </Link>
   );

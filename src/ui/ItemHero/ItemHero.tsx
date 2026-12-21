@@ -1,4 +1,5 @@
 import { Badge } from "../Badge/Badge";
+import { WikiLink } from "../WikiLink/WikiLink";
 import styles from "./ItemHero.module.css";
 
 export type ItemHeroState =
@@ -7,12 +8,16 @@ export type ItemHeroState =
 export function ItemHero({
   kicker,
   name,
+  description = null,
+  wiki = null,
   art,
   state,
   bare = false,
 }: {
   kicker: string;
   name: string;
+  description?: string | null;
+  wiki?: { href: string; label: string } | null;
   art: string | null;
   state: ItemHeroState;
   bare?: boolean;
@@ -20,7 +25,7 @@ export function ItemHero({
   return (
     <header className={styles.hero}>
       <div className={styles.heading}>
-        <p className={styles.kicker}>{kicker}</p>
+        {kicker && <p className={styles.kicker}>{kicker}</p>}
         <h1 className={styles.name}>{name}</h1>
       </div>
       {!bare && (
@@ -36,6 +41,17 @@ export function ItemHero({
             </span>
           )}
         </div>
+      )}
+      {description && (
+        <p className={styles.description}>
+          {description}
+          {wiki && (
+            <>
+              {" "}
+              <WikiLink href={wiki.href} label={wiki.label} target="wiki" />
+            </>
+          )}
+        </p>
       )}
     </header>
   );

@@ -98,7 +98,7 @@ them from the token layer. An icon that is missing degrades to the item's name
 alone, and a wiki that is down costs icons and nothing else.
 
 The interface's own icons are Material Symbols Rounded, the set the frames'
-chevrons and checkboxes already use.
+chevrons and checkboxes already use. Which icon means what is in [`iconography.md`](iconography.md).
 
 Wiki media is under CC BY-NC-SA 3.0. The app earns nothing, so the
 non-commercial clause holds. The licence also asks for attribution, which no

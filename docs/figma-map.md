@@ -244,31 +244,33 @@ Frames last compared with this page on 2026-12-19.
 - Code: `src/screens/item/ItemScreen.tsx`
 - Spec: [09-item-summary](specs/09-item-summary.md)
 
-| Frame                                                 | Node        |
-| ----------------------------------------------------- | ----------- |
-| Item>Overview                                         | `662:5503`  |
-| Item>Overview — Mastered                              | `677:6582`  |
-| Item>Overview — Not obtained                          | `677:6640`  |
-| Item>Overview — Not obtained Prime                    | `677:6694`  |
-| Item>Overview — Collectible                           | `677:6750`  |
-| Item>Overview — Quest                                 | `1394:8466` |
-| Item>Overview — Game mode                             | `1394:8533` |
-| Item>Overview — Keep it                               | `1004:7902` |
-| Item>Overview — Keep it — One recipe mastered         | `1009:7045` |
-| Item>Overview — Keep it — Three recipes               | `1009:7167` |
-| Item>Overview — How to get row with no art of its own | `928:5859`  |
-| Item>Overview — How to get row that names a vendor    | `1263:7250` |
-| Item>Overview — Mod — Point Strike                    | `1156:9487` |
-| Item>Overview — Mod — Serration                       | `1156:9543` |
-| Item>Overview — Mod — Intensify                       | `1156:9599` |
-| Item>Overview — Mod — Infected Clip                   | `1156:9655` |
-| Item>Overview — Mod — Berserker Fury                  | `1156:9711` |
-| Item>Overview — Mod — Hunter Adrenaline               | `1239:7362` |
-| Item>Overview — Mod — Acid Shells                     | `1239:7457` |
-| Item>Overview — Mod — Aerial Ace                      | `1239:7552` |
-| Item>Overview — Mod — Aura — Growing Power            | `1242:7907` |
-| Item>Overview — Mod — Lua challenge — Cunning Drift   | `1242:8001` |
-| Item>Overview — Mod — No number — Truth's Flame       | `1246:7441` |
+| Frame                                               | Node        |
+| --------------------------------------------------- | ----------- |
+| Item>Overview                                       | `662:5503`  |
+| Item>Overview — Mastered                            | `677:6582`  |
+| Item>Overview — Not obtained                        | `677:6640`  |
+| Item>Overview — Not obtained Prime                  | `677:6694`  |
+| Item>Overview — Collectible                         | `677:6750`  |
+| Item>Overview — Quest                               | `1394:8466` |
+| Item>Overview — Game mode                           | `1394:8533` |
+| Item>Overview — No category                         | `1441:9447` |
+| Item>Overview — How to get, every kind of route     | `1445:9095` |
+| Item>Overview — Keep it                             | `1004:7902` |
+| Item>Overview — Keep it — One recipe mastered       | `1009:7045` |
+| Item>Overview — Keep it — Three recipes             | `1009:7167` |
+| Item>Overview — How to get row, Dojo research       | `928:5859`  |
+| Item>Overview — How to get row that names a vendor  | `1263:7250` |
+| Item>Overview — Mod — Point Strike                  | `1156:9487` |
+| Item>Overview — Mod — Serration                     | `1156:9543` |
+| Item>Overview — Mod — Intensify                     | `1156:9599` |
+| Item>Overview — Mod — Infected Clip                 | `1156:9655` |
+| Item>Overview — Mod — Berserker Fury                | `1156:9711` |
+| Item>Overview — Mod — Hunter Adrenaline             | `1239:7362` |
+| Item>Overview — Mod — Acid Shells                   | `1239:7457` |
+| Item>Overview — Mod — Aerial Ace                    | `1239:7552` |
+| Item>Overview — Mod — Aura — Growing Power          | `1242:7907` |
+| Item>Overview — Mod — Lua challenge — Cunning Drift | `1242:8001` |
+| Item>Overview — Mod — No number — Truth's Flame     | `1246:7441` |
 
 ### Item, Step by step
 
@@ -385,60 +387,69 @@ replaced by the ones under "First tour".
 
 Nothing.
 
+## Iconography
+
+The frame `1448:218` Iconography, on the page "Design System", draws every
+interface icon with its one meaning, grouped as
+[`iconography.md`](iconography.md) lists them. Its icons are the `Icon/*`
+components of the Icons row in Atoms. A new icon goes into both before the
+code.
+
 ## Components
 
 "Screens" is read from the code: the screens that import the component, or a
 component that holds it. The shell is on every screen under a tab.
 
-| Code             | Figma                              | Node       | Screens                                                                                                                                                                                                                                      |
-| ---------------- | ---------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Alert`          | Alert                              | `947:159`  | Connect · Profile · Notices and the wait                                                                                                                                                                                                     |
-| `AppUpdated`     | App updated                        | `1358:270` | Notices and the wait                                                                                                                                                                                                                         |
-| `Badge`          | Badge                              | `461:628`  | Catch up · What's new · Updates · Star Chart · Locations · Systems · Search · Item, Overview · Item, Step by step                                                                                                                            |
-| `BuiltInto`      | Built into                         | `1007:238` | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
-| `Button`         | Button                             | `461:678`  | Start · Connect · Where to start · Catch up · What's new · Updates · Search · Advanced search · Profile · First tour · Notices and the wait                                                                                                  |
-| `Checkbox`       | Checkbox                           | `461:686`  | Advanced search                                                                                                                                                                                                                              |
-| `ChoiceCard`     | Choice card                        | `463:241`  | Connect · Where to start · Search                                                                                                                                                                                                            |
-| `CompareBars`    | Compare bars                       | `1188:469` | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
-| `ComponentRow`   | Component row                      | `465:477`  | Item, Step by step                                                                                                                                                                                                                           |
-| `Divider`        | Divider                            | `465:225`  | What's new · Star Chart · Search · Advanced search · Item, Overview · Item, Step by step · Profile                                                                                                                                           |
-| `ElementCombo`   | Element combo                      | `1163:229` | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
-| `EmptyState`     | Empty state                        | `485:122`  | Catch up · What's new · What's new, a category · Updates · Star Chart, a category · Locations · Systems · Search · Mastery Rank goal · Advanced search · Profile                                                                             |
-| `FeaturedCard`   | Featured card                      | `463:275`  | What's new · Star Chart                                                                                                                                                                                                                      |
-| `Field`          | Field                              | `463:69`   | Connect                                                                                                                                                                                                                                      |
-| `FilterChip`     | Filter chip                        | `751:542`  | Advanced search                                                                                                                                                                                                                              |
-| `Header`         | Header                             | `306:1296` | The shell · Connect · Where to start                                                                                                                                                                                                         |
-| `ItemChip`       | Item chip                          | `1007:204` | Mastery Rank goal · Item, Overview · Item, Step by step · Profile                                                                                                                                                                            |
-| `ItemHero`       | Item hero                          | `465:522`  | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
-| `LevelLine`      | Level line                         | `1298:498` | Profile                                                                                                                                                                                                                                      |
-| `ListItem`       | List item                          | `651:5425` | What's new · Star Chart · Search                                                                                                                                                                                                             |
-| `LoadingCard`    | Loading card                       | `465:485`  | Connect · Notices and the wait                                                                                                                                                                                                               |
-| `MilestoneRow`   | Milestone row                      | `1188:311` | Milestones reached                                                                                                                                                                                                                           |
-| `ModEffect`      | Mod effect                         | `1182:514` | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
-| `ModOverview`    | Mod overview                       | `1182:361` | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
-| `OnkkoLine`      | Onkko line                         | `461:751`  | Start · Connect · Where to start · Catch up · What's new · What's new, a category · Updates · Star Chart · Star Chart, a category · Locations · Systems · Search · Mastery Rank goal · Advanced search · Item, Overview · Item, Step by step |
-| `PlaceCrumb`     | Place crumb                        | `465:316`  | Star Chart, a category · Item, Overview · Item, Step by step                                                                                                                                                                                 |
-| `PlaceOverview`  | Place overview                     | `656:211`  | Star Chart                                                                                                                                                                                                                                   |
-| `PlaceRow`       | Place row                          | `465:273`  | Locations · Systems                                                                                                                                                                                                                          |
-| `PlaceSwitcher`  | Place switcher                     | `656:186`  | Star Chart                                                                                                                                                                                                                                   |
-| `RankCard`       | Rank card                          | `1007:407` | Search                                                                                                                                                                                                                                       |
-| `RankOverview`   | Rank overview                      | `1007:390` | Mastery Rank goal · Profile                                                                                                                                                                                                                  |
-| `SearchField`    | Search field                       | `463:79`   | Catch up · Updates · Locations · Search · Advanced search                                                                                                                                                                                    |
-| `SectionHeader`  | Section header                     | `466:150`  | Item, Step by step                                                                                                                                                                                                                           |
-| `Segmented`      | Segmented                          | `463:98`   | What's new, a category · Star Chart, a category · Item, Overview · Item, Step by step · Profile                                                                                                                                              |
-| `Sheet`          | Sheet handle, the grip on top      | `1403:283` | Advanced search · Profile · Notices and the wait                                                                                                                                                                                             |
-| `StepRow`        | Step row                           | `479:3620` | Item, Step by step                                                                                                                                                                                                                           |
-| `SuggestionList` | Suggestion list                    | `466:206`  | Search · Advanced search                                                                                                                                                                                                                     |
-| `SuggestionRow`  | Suggestion row                     | `512:4420` | Search · Advanced search                                                                                                                                                                                                                     |
-| `SummaryRow`     | Summary row                        | `479:3589` | What's new, a category · Star Chart, a category · Item, Overview · Item, Step by step                                                                                                                                                        |
-| `SystemRow`      | System row                         | `465:310`  | Systems                                                                                                                                                                                                                                      |
-| `Tab`            | Tab                                | `463:130`  | The shell                                                                                                                                                                                                                                    |
-| `TabBar`         | Tab bar                            | `476:148`  | The shell                                                                                                                                                                                                                                    |
-| `TopBar`         | Top bar                            | `652:132`  | The shell · Find your ID                                                                                                                                                                                                                     |
-| `UpdateCard`     | Update card                        | `463:256`  | Catch up · Updates                                                                                                                                                                                                                           |
-| `Unlock`         | Unlock hero `1403:281`, Unlock row | `1403:282` | Notices and the wait                                                                                                                                                                                                                         |
-| `WikiLink`       | Wiki link                          | `505:4322` | Item, Step by step                                                                                                                                                                                                                           |
-| `Wordmark`       | Wordmark                           | `461:745`  | The shell · Start · Connect · Where to start · Notices and the wait                                                                                                                                                                          |
+| Code             | Figma                              | Node        | Screens                                                                                                                                                                                                                                      |
+| ---------------- | ---------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Alert`          | Alert                              | `947:159`   | Connect · Profile · Notices and the wait                                                                                                                                                                                                     |
+| `AppUpdated`     | App updated                        | `1358:270`  | Notices and the wait                                                                                                                                                                                                                         |
+| `Badge`          | Badge                              | `461:628`   | Catch up · What's new · Updates · Star Chart · Locations · Systems · Search · Item, Overview · Item, Step by step                                                                                                                            |
+| `BuiltInto`      | Built into                         | `1007:238`  | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
+| `Button`         | Button                             | `461:678`   | Start · Connect · Where to start · Catch up · What's new · Updates · Search · Advanced search · Profile · First tour · Notices and the wait                                                                                                  |
+| `Checkbox`       | Checkbox                           | `461:686`   | Advanced search                                                                                                                                                                                                                              |
+| `ChoiceCard`     | Choice card                        | `463:241`   | Connect · Where to start · Search                                                                                                                                                                                                            |
+| `CompareBars`    | Compare bars                       | `1188:469`  | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
+| `ComponentRow`   | Component row                      | `465:477`   | Item, Step by step                                                                                                                                                                                                                           |
+| `Divider`        | Divider                            | `465:225`   | What's new · Star Chart · Search · Advanced search · Item, Overview · Item, Step by step · Profile                                                                                                                                           |
+| `ElementCombo`   | Element combo                      | `1163:229`  | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
+| `EmptyState`     | Empty state                        | `485:122`   | Catch up · What's new · What's new, a category · Updates · Star Chart, a category · Locations · Systems · Search · Mastery Rank goal · Advanced search · Profile                                                                             |
+| `FeaturedCard`   | Featured card                      | `463:275`   | What's new · Star Chart                                                                                                                                                                                                                      |
+| `Field`          | Field                              | `463:69`    | Connect                                                                                                                                                                                                                                      |
+| `FilterChip`     | Filter chip                        | `751:542`   | Advanced search                                                                                                                                                                                                                              |
+| `Header`         | Header                             | `306:1296`  | The shell · Connect · Where to start                                                                                                                                                                                                         |
+| `ItemChip`       | Item chip                          | `1007:204`  | Mastery Rank goal · Item, Overview · Item, Step by step · Profile                                                                                                                                                                            |
+| `ItemHero`       | Item hero                          | `465:522`   | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
+| `LevelLine`      | Level line                         | `1298:498`  | Profile                                                                                                                                                                                                                                      |
+| `ListItem`       | List item                          | `651:5425`  | What's new · Star Chart · Search                                                                                                                                                                                                             |
+| `LoadingCard`    | Loading card                       | `465:485`   | Connect · Notices and the wait                                                                                                                                                                                                               |
+| `MilestoneRow`   | Milestone row                      | `1188:311`  | Milestones reached                                                                                                                                                                                                                           |
+| `ModEffect`      | Mod effect                         | `1182:514`  | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
+| `ModOverview`    | Mod overview                       | `1182:361`  | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
+| `OnkkoLine`      | Onkko line                         | `461:751`   | Start · Connect · Where to start · Catch up · What's new · What's new, a category · Updates · Star Chart · Star Chart, a category · Locations · Systems · Search · Mastery Rank goal · Advanced search · Item, Overview · Item, Step by step |
+| `PlaceCrumb`     | Place crumb                        | `465:316`   | Star Chart, a category · Item, Overview · Item, Step by step                                                                                                                                                                                 |
+| `PlaceOverview`  | Place overview                     | `656:211`   | Star Chart                                                                                                                                                                                                                                   |
+| `PlaceRow`       | Place row                          | `465:273`   | Locations · Systems                                                                                                                                                                                                                          |
+| `RouteLine`      | Route line                         | `1441:8843` | Item, Overview                                                                                                                                                                                                                               |
+| `PlaceSwitcher`  | Place switcher                     | `656:186`   | Star Chart                                                                                                                                                                                                                                   |
+| `RankCard`       | Rank card                          | `1007:407`  | Search                                                                                                                                                                                                                                       |
+| `RankOverview`   | Rank overview                      | `1007:390`  | Mastery Rank goal · Profile                                                                                                                                                                                                                  |
+| `SearchField`    | Search field                       | `463:79`    | Catch up · Updates · Locations · Search · Advanced search                                                                                                                                                                                    |
+| `SectionHeader`  | Section header                     | `466:150`   | Item, Step by step                                                                                                                                                                                                                           |
+| `Segmented`      | Segmented                          | `463:98`    | What's new, a category · Star Chart, a category · Item, Overview · Item, Step by step · Profile                                                                                                                                              |
+| `Sheet`          | Sheet handle, the grip on top      | `1403:283`  | Advanced search · Profile · Notices and the wait                                                                                                                                                                                             |
+| `StepRow`        | Step row                           | `479:3620`  | Item, Step by step                                                                                                                                                                                                                           |
+| `SuggestionList` | Suggestion list                    | `466:206`   | Search · Advanced search                                                                                                                                                                                                                     |
+| `SuggestionRow`  | Suggestion row                     | `512:4420`  | Search · Advanced search                                                                                                                                                                                                                     |
+| `SummaryRow`     | Summary row                        | `479:3589`  | What's new, a category · Star Chart, a category · Item, Overview · Item, Step by step                                                                                                                                                        |
+| `SystemRow`      | System row                         | `465:310`   | Systems                                                                                                                                                                                                                                      |
+| `Tab`            | Tab                                | `463:130`   | The shell                                                                                                                                                                                                                                    |
+| `TabBar`         | Tab bar                            | `476:148`   | The shell                                                                                                                                                                                                                                    |
+| `TopBar`         | Top bar                            | `652:132`   | The shell · Find your ID                                                                                                                                                                                                                     |
+| `UpdateCard`     | Update card                        | `463:256`   | Catch up · Updates                                                                                                                                                                                                                           |
+| `Unlock`         | Unlock hero `1403:281`, Unlock row | `1403:282`  | Notices and the wait                                                                                                                                                                                                                         |
+| `WikiLink`       | Wiki link                          | `505:4322`  | Item, Step by step                                                                                                                                                                                                                           |
+| `Wordmark`       | Wordmark                           | `461:745`   | The shell · Start · Connect · Where to start · Notices and the wait                                                                                                                                                                          |
 
 These have no component of their own in Figma:
 

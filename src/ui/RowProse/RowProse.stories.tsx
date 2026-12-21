@@ -42,6 +42,6 @@ export const OnePassage: Story = {
 export const OurPage: Story = {
   args: {
     paragraphs: ["Make sure you have an empty slot for this one."],
-    link: <WikiLink href="/item?name=warframe-slot" label="How to get it" target="page" />,
+    link: <WikiLink href="/item?name=warframe-slot" label="Archive →" target="page" />,
   },
 };

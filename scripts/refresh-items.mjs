@@ -11,6 +11,16 @@ const OUT = path.join(ROOT, "data", "vendor", "items.json");
 const PACKAGE = path.join(ROOT, "node_modules", "@wfcd", "items");
 const COMPONENTS = "Components";
 const SKIPPED = new Set(["All", "Enemy", COMPONENTS]);
+const UNDESCRIBED = new Set([
+  "Arcanes",
+  COMPONENTS,
+  "Glyphs",
+  "Mods",
+  "Node",
+  "Relics",
+  "Sigils",
+  "Skins",
+]);
 
 const DROP = { location: true, type: true, chance: true, rarity: true };
 const FIELDS = {
@@ -47,6 +57,11 @@ function maxStats(item) {
   return Array.isArray(last) ? { maxStats: last } : {};
 }
 
+function described(category, item) {
+  const text = typeof item.description === "string" ? item.description.trim() : "";
+  return UNDESCRIBED.has(category) || text === "" ? {} : { description: text };
+}
+
 function kept(value, fields) {
   if (Array.isArray(value)) return value.map((entry) => kept(entry, fields));
   if (fields === true || value === null || typeof value !== "object") return value;
@@ -72,7 +87,9 @@ function main() {
   for (const category of categories()) {
     const items = new Items({ category: [category], ignoreEnemies: true });
     count += items.length;
-    const lines = items.map((item) => JSON.stringify({ ...kept(item, FIELDS), ...maxStats(item) }));
+    const lines = items.map((item) =>
+      JSON.stringify({ ...kept(item, FIELDS), ...described(category, item), ...maxStats(item) }),
+    );
     blocks.push(`  ${JSON.stringify(category)}: [\n${lines.join(",\n")}\n  ]`);
   }
   const head = `{\n "version": ${JSON.stringify(version)},\n "categories": {\n`;

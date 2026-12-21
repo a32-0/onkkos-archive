@@ -2,13 +2,14 @@ import { NAV } from "@/content/nav";
 import type { IconName } from "@/ui/Icon/glyphs";
 import type { TabBarItem } from "@/ui/TabBar/TabBar";
 import { ROUTES } from "@/routes";
+import { ICONS } from "@/ui/Icon/language";
 
 export type ShellTab = "navigation" | "resume" | "goal";
 
 const TABS: readonly { tab: ShellTab; href: string; icon: IconName }[] = [
-  { tab: "navigation", href: ROUTES.system, icon: "explore" },
-  { tab: "resume", href: ROUTES.catchUp, icon: "hourglass" },
-  { tab: "goal", href: ROUTES.goals, icon: "search" },
+  { tab: "navigation", href: ROUTES.system, icon: ICONS.tab.starChart },
+  { tab: "resume", href: ROUTES.catchUp, icon: ICONS.tab.catchUp },
+  { tab: "goal", href: ROUTES.goals, icon: ICONS.tab.search },
 ];
 
 export function tabItems(active: ShellTab | null): TabBarItem[] {

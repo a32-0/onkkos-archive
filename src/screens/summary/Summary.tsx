@@ -14,6 +14,7 @@ import { Shell } from "../shell/Shell";
 import type { ShellChrome } from "../shell/voice";
 import type { SummaryCardView, SummarySection } from "./state";
 import styles from "./Summary.module.css";
+import { ICONS } from "@/ui/Icon/language";
 
 export function Summary({
   chrome,
@@ -43,7 +44,7 @@ export function Summary({
         <FeaturedCard {...card} href={updatesRoute("resume", step)} link={Link} />
         {empty ? (
           <EmptyState
-            icon="hourglass"
+            icon={ICONS.tab.catchUp}
             title={SUMMARY.nothingNew(month)}
             line={SUMMARY.nothingNewLine}
           />

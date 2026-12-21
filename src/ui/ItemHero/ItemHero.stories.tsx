@@ -35,3 +35,17 @@ export const Collectible: Story = {
 };
 
 export const NoArt: Story = { args: { art: null } };
+
+export const Described: Story = {
+  args: {
+    kicker: "Resource",
+    name: "Nano Spores",
+    art: SAMPLE_ART[1],
+    state: { kind: "none" },
+    description: "Fibrous technocyte tumour. Handle Infested tissue with caution.",
+    wiki: { href: "https://wiki.warframe.com/w/Nano_Spores", label: "Wiki " },
+  },
+  parameters: {
+    a11y: { config: { rules: [{ id: "link-in-text-block", enabled: false }] } },
+  },
+};

@@ -2,6 +2,7 @@ import { Icon } from "../Icon/Icon";
 import { fit } from "../fit";
 import type { LinkComponent } from "../link";
 import styles from "./FeaturedCard.module.css";
+import { ICONS } from "../Icon/language";
 
 export function FeaturedCard({
   eyebrow,
@@ -30,7 +31,7 @@ export function FeaturedCard({
         {meta && <span className={styles.meta}>{meta}</span>}
       </span>
       <span className={styles.chevron}>
-        <Icon name="chevron-backward" />
+        <Icon name={ICONS.control.back} />
       </span>
     </Link>
   );

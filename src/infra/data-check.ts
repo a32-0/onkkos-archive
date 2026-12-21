@@ -9,6 +9,7 @@ import {
   resourceCatalog,
 } from "@/infra/catalog/items";
 import { loadModStats } from "@/infra/catalog/mod-stats";
+import { itemNotes } from "@/infra/catalog/notes";
 import { patchNotes } from "@/infra/catalog/patch-notes";
 import { dropSources, updateArt, vendorArt } from "@/infra/catalog/update-art";
 import { loadGraph } from "@/infra/graph/load";
@@ -49,6 +50,7 @@ const READERS = [
   placeIndex,
   catalogData,
   updateSources,
+  itemNotes,
 ];
 
 export function readAllData(): void {

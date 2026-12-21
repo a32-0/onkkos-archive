@@ -19,6 +19,7 @@ The reference pages:
 | [`business-rules.md`](business-rules.md)                               | The rules the owner pinned to the Figma frames, BR-33 first        |
 | [`development.md`](development.md)                                     | How to run, check and change the code                              |
 | [`cetus.md`](cetus.md)                                                 | Why the app looks as it does: colour, type and icons               |
+| [`iconography.md`](iconography.md)                                     | Every interface icon and the one thing it means                    |
 | [`curated-files.md`](curated-files.md)                                 | The hand-written files in `data/`, field by field                  |
 | [`engine.md`](engine.md)                                               | The rules engine over `grafo.yaml`, and which goals it offers      |
 | [`narrative.md`](narrative.md)                                         | What the profile can prove of the story                            |

@@ -159,8 +159,8 @@ Each row:
   20% radiant."
 - **The prose**, the wiki's passage in its paragraphs, three sentences at
   most (BR-48).
-- **Read on the wiki ↗**, in the link colour, closing the passage. For a thing
-  the app answers on its own page it reads "How to get it →" and opens that page
+- **Wiki ↗**, in the link colour, closing the passage. For a thing
+  the app answers on its own page it reads "Archive →" and opens that page
   (BR-30). A page the wiki doesn't have is never linked: the row opens the
   page of what it is for instead (BR-73).
 
@@ -181,7 +181,7 @@ diamond, then "Or {relic} Relic" for the others, "(Vaulted)" on a vaulted one.
 
 No line and no diamond. Each row: a checkbox, the thing's art with no ground
 behind it, "{name} ×{n}" in bold, a chevron, and under them,
-starting where the art starts so nothing sits under the checkbox, the description with **Read on the wiki ↗**
+starting where the art starts so nothing sits under the checkbox, the description with **Wiki ↗**
 closing its line. A resource's description is where it comes from; one that
 comes from nowhere but the foundry, a cut gem or an alloy, says what it is made
 from ("Made in your foundry from 10 Azurite and 1,000 Credits."), and the

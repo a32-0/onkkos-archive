@@ -2,6 +2,7 @@ import { CATALOGUES, GAPS, GOALS } from "@/content/goals";
 import type { ReachGap } from "@/domain/place/reach";
 import { itemRoute, placeRoute, ROUTES } from "@/routes";
 import type { IconName } from "@/ui/Icon/glyphs";
+import { ICONS } from "@/ui/Icon/language";
 
 import type {
   GoalCardView,
@@ -15,27 +16,27 @@ import type {
 const FROM = "goal";
 const SHOWN = 8;
 
-const ICONS: Readonly<Record<string, IconName>> = {
-  unlock_next_planet: "flag",
-  build_necramech: "precision-manufacturing",
-  build_helminth: "biotech",
-  unlock_1999: "auto-stories",
-  play_new_war: "swords",
-  play_jade_shadows: "dark-mode",
-  hunt_archon: "diamond",
-  unlock_steel_path: "skull",
-  play_constellations: "auto-awesome",
-  hunt_kuva_lich: "target",
-  play_tau: "rocket-launch",
+const GOAL_ICONS: Readonly<Record<string, IconName>> = {
+  unlock_next_planet: ICONS.goal.planet,
+  build_necramech: ICONS.category.necramech,
+  build_helminth: ICONS.goal.helminth,
+  unlock_1999: ICONS.goal.quest,
+  play_new_war: ICONS.goal.newWar,
+  play_jade_shadows: ICONS.goal.jadeShadows,
+  hunt_archon: ICONS.goal.archon,
+  unlock_steel_path: ICONS.goal.mode,
+  play_constellations: ICONS.goal.constellations,
+  hunt_kuva_lich: ICONS.goal.lich,
+  play_tau: ICONS.goal.tau,
 };
 
 const KIND_ICONS: Readonly<Record<GoalKind, IconName>> = {
-  planet: "flag",
-  necramech: "precision-manufacturing",
-  quest: "auto-stories",
-  item: "biotech",
-  lich: "target",
-  mode: "skull",
+  planet: ICONS.goal.planet,
+  necramech: ICONS.category.necramech,
+  quest: ICONS.goal.quest,
+  item: ICONS.goal.item,
+  lich: ICONS.goal.lich,
+  mode: ICONS.goal.mode,
 };
 
 function cardWords(goal: GoalInput): { title: string; line: string } | null {
@@ -52,7 +53,7 @@ function cardWords(goal: GoalInput): { title: string; line: string } | null {
 }
 
 function iconOf(goal: GoalInput): IconName {
-  return ICONS[goal.id] ?? KIND_ICONS[goal.kind];
+  return GOAL_ICONS[goal.id] ?? KIND_ICONS[goal.kind];
 }
 
 export function goalCards(goals: readonly GoalInput[]): GoalCardView[] {

@@ -41,6 +41,7 @@ const STEPS: { source: keyof typeof REVIEW.sources; args: string[] }[] = [
   { source: "wiki", args: ["data:wiki"] },
   { source: "art", args: ["data:vendor-art"] },
   { source: "pages", args: ["data:wiki-pages"] },
+  { source: "intros", args: ["data:wiki-intros"] },
   { source: "notes", args: ["data:patch-notes"] },
 ];
 

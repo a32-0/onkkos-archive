@@ -267,6 +267,10 @@ cite one. The Figma comment id is given beside each for traceability.
 - Rule: a category the wiki has no white icon for takes a Material Symbol
   : Archgun rocket launch, Archmelee swords, Necramech
   smart toy, Incarnons cyclone, Ephemera flare, Honoria military tech.
+- Rule (owner, 2026-12-21): one icon, one meaning. Every interface icon and
+  what it means is in [`iconography.md`](iconography.md), drawn in the
+  Iconography frame of the Design System page; the code picks icons only
+  through `ICONS` (`src/ui/Icon/language.ts`).
 
 ### BR-44 · Start here marks the frontier, or the focus
 
@@ -754,6 +758,10 @@ These are the axes in [`acquisition-scenarios.md`](acquisition-scenarios.md).
   resource and currency with an `/item` page.
 - [`ui.md`](ui.md#links-our-answer-first-then-the-wiki) (2026-10-04) says the
   same.
+- Rule (owner, 2026-12-21): the two links read **Archive →** (our page) and
+  **Wiki ↗** (the wiki), on every screen; "How to get it →" and "Read on the
+  wiki ↗" are gone. Both words are `STEPS.ourPage` and `STEPS.wiki` in
+  `src/content/checks.ts`.
 
 ### BR-31 · "Market" is the ship's console
 
@@ -865,7 +873,7 @@ These are the axes in [`acquisition-scenarios.md`](acquisition-scenarios.md).
   resource found on Fornax"), or that has no whole sentence, gives way to the
   page's Acquisition section when it has one. The data detail ("It drops at
   rotation C, 7.5% a run, so about 1 in 13 runs.") stays its own
-  first line, and "Read on the wiki ↗" closes the passage.
+  first line, and "Wiki ↗" closes the passage.
 - This replaces the rule "one sentence per row and never more" in
   [`scenario-guidelines.md`](scenario-guidelines.md) and
   [`step-by-step.md`](step-by-step.md), which treated the drawn paragraphs as
@@ -1271,21 +1279,26 @@ opened the wiki while Nano Spores opened its own page.
   Ki'Teer when he has sold it.
 - A title always says what to do; a thing's bare name is never a step.
 
-### BR-90 · A row wears the art of what it names
+### BR-90 · A How to get row wears the icon of its kind of route
 
-- Component [`1265:270` Summary row, Kind=Place](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1265-270) and
-  [`1265:278` Kind=No art](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1265-278); frames
+- Component `Route line` (Design System, Item) and frames
   [`677:6750` Item>Overview — Collectible](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-6750),
-  [`928:5859` — How to get row with no art of its own](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=928-5859) and
-  [`1263:7250` — How to get row that names a vendor](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1263-7250).
+  [`928:5859` — How to get row, Dojo research](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=928-5859),
+  [`1263:7250` — How to get row that names a vendor](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1263-7250)
+  and [`1445:9095` — How to get, every kind of route](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1445-9095).
 - Type: content.
-- Rule: a How to get row on the item's Overview wears the art of what it
-  names, never the art of the item the page is about, which its hero already
-  shows. A place, a node, a bounty or a planet wears its orb, in the Star
-  Chart's colour; a vendor, an enemy, a boss, a relic or a quest its own art.
-  A row that names nothing with art shows none; its bare slot keeps the text
-  in line with the rows that have art.
-- A line under the title that only repeats the place the title names goes.
+- Rule (owner, 2026-12-21): a How to get row on the item's Overview shows no
+  art. It wears the icon of its kind of route on a gold tile, as
+  [`iconography.md`](iconography.md) lists them: a mission, a bounty, a relic,
+  a vendor, the Market, the Foundry and the rest. Rows share one card, a
+  hairline between them.
+- The row names where first and what to do there under it: "Deimos" over
+  "Any mission", "Venus" over "Bounty, level 10–30", "Suisei (Mercury)" over
+  "Spy". Any other route keeps its own words over the place it names.
+- Short odds sit at the trailing edge, the runs or kills in gold over the
+  rotation; a long price goes under the title, in gold. A line the title
+  already says goes, and so does a reading that only repeats the title.
+- Blueprints and Components keep their art: there the art is the part.
 
 ### BR-73 · Every Wiki link opens a page the wiki has
 
@@ -1584,23 +1597,23 @@ The other proposals went to the Archive page.
   the whole game at once, and each is gone once the profile proves it done.
   Several may open together; that is a player further along.
 - Each card says what the player gets, the wiki's fact and not advice, and
-  carries an icon no other card uses.
+  carries an icon no other card uses, from [`iconography.md`](iconography.md).
 - What makes a milestone, where the cards come from and the candidates are in
   [`milestones.md`](milestones.md).
 
-| Card                              | Waits for                                           | Opens                                                                  | Gone when                                                                 | Icon                      |
-| --------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------- |
-| Unlock the next planet            | Nothing                                             | The frontier                                                           | No junction is left                                                       | `flag`                    |
-| Build a Necramech                 | Deimos reached                                      | The first Necramech the player lacks                                   | The player owns a Necramech                                               | `precision_manufacturing` |
-| Build the Helminth                | Rank 3 with the Entrati (Associate), Mastery Rank 8 | The Helminth Segment's Step by step                                    | The player has used one of the Helminth's own abilities                   | `biotech`                 |
-| Hunt a Kuva Lich                  | The War Within, Mastery Rank 5                      | The first Kuva weapon the player lacks                                 | The player owns a Kuva weapon or holds the Honoria for vanquishing a Lich | `target`                  |
-| Play The New War                  | The War Within                                      | The quest's Step by step                                               | Nataruk, Kahl, the Zariman, the Sanctum Anatomica, Brutus or Pontis Tower | `swords`                  |
-| Unlock The Steel Path             | Every junction                                      | The Steel Path's Step by step, naming the first place with a node left | A node shows a Steel Path clear                                           | `skull`                   |
-| Hunt an Archon                    | The New War                                         | The Archon Hunt's Step by step, Veilbreaker among its prerequisites    | Kahl's Garrison                                                           | `diamond`                 |
-| Play Jade Shadows                 | The New War                                         | The quest's Step by step                                               | Its Honoria, Brutus or Pontis Tower                                       | `dark_mode`               |
-| Play Jade Shadows: Constellations | Jade Shadows                                        | The quest's Step by step                                               | Its Honoria, Pontis Tower, Pride, Wrath or War Prime                      | `auto_awesome`            |
-| Play the Hex Quest                | Whispers in the Walls                               | The quest's Step by step                                               | The Hex's syndicate or Höllvania                                          | `auto_stories`            |
-| Play Tau                          | The Hex, The Old Peace                              | The quest's Step by step                                               | Its Honoria or Perita                                                     | `rocket_launch`           |
+| Card                              | Waits for                                           | Opens                                                                  | Gone when                                                                 | Icon           |
+| --------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------- | -------------- |
+| Unlock the next planet            | Nothing                                             | The frontier                                                           | No junction is left                                                       | `flag`         |
+| Build a Necramech                 | Deimos reached                                      | The first Necramech the player lacks                                   | The player owns a Necramech                                               | `smart_toy`    |
+| Build the Helminth                | Rank 3 with the Entrati (Associate), Mastery Rank 8 | The Helminth Segment's Step by step                                    | The player has used one of the Helminth's own abilities                   | `biotech`      |
+| Hunt a Kuva Lich                  | The War Within, Mastery Rank 5                      | The first Kuva weapon the player lacks                                 | The player owns a Kuva weapon or holds the Honoria for vanquishing a Lich | `target`       |
+| Play The New War                  | The War Within                                      | The quest's Step by step                                               | Nataruk, Kahl, the Zariman, the Sanctum Anatomica, Brutus or Pontis Tower | `visibility`   |
+| Unlock The Steel Path             | Every junction                                      | The Steel Path's Step by step, naming the first place with a node left | A node shows a Steel Path clear                                           | `skull`        |
+| Hunt an Archon                    | The New War                                         | The Archon Hunt's Step by step, Veilbreaker among its prerequisites    | Kahl's Garrison                                                           | `diamond`      |
+| Play Jade Shadows                 | The New War                                         | The quest's Step by step                                               | Its Honoria, Brutus or Pontis Tower                                       | `dark_mode`    |
+| Play Jade Shadows: Constellations | Jade Shadows                                        | The quest's Step by step                                               | Its Honoria, Pontis Tower, Pride, Wrath or War Prime                      | `auto_awesome` |
+| Play the Hex Quest                | Whispers in the Walls                               | The quest's Step by step                                               | The Hex's syndicate or Höllvania                                          | `auto_stories` |
+| Play Tau                          | The Hex, The Old Peace                              | The quest's Step by step                                               | Its Honoria or Perita                                                     | `orbit`        |
 
 - The Steel Path asks for every node before The New War, Lua's and the Kuva
   Fortress's included, except the Mutalist Alad V and Jordas Golem
@@ -1816,3 +1829,20 @@ The other proposals went to the Archive page.
   by an update of the data is never news by itself.
 - The notice shows once. It waits for the first tour and for Archive updated
   (BR-93), and a first connection shows nothing.
+
+### BR-97 · The hero says what the item is
+
+- Frames [`677:6750` Item>Overview — Collectible](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-6750),
+  [`1441:9447` — No category](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1441-9447)
+  and every Item>Step by step frame; component `Item hero` (its Description).
+- Type: content.
+- Rule (owner, 2026-12-21): an item can be many things, so its hero names it
+  and says what it is. The kicker is its own type where that says more than
+  its group ("Companion part", "Tektolyst Artifact"), and under the art comes
+  its description, closed by **Wiki ↗** to its wiki page.
+- The description is DE's (`@wfcd/items`), its "Location:" paragraph left out;
+  when DE has none, the wiki's opening line, two sentences at most
+  (`pnpm data:wiki-intros`). Nobody writes one by hand. No description, no
+  link.
+- It shows on the Overview and on Step by step alike (owner, 2026-12-21).
+- The details are in [spec 09](specs/09-item-summary.md).

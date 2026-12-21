@@ -31,6 +31,7 @@
     "data:compat": "node scripts/data-compat.ts",
     "data:catalog": "node --import tsx --conditions=react-server scripts/catalog-inventory.ts",
     "data:wiki-pages": "node --import tsx --conditions=react-server scripts/refresh-wiki-pages.ts",
+    "data:wiki-intros": "node --import tsx --conditions=react-server scripts/refresh-wiki-intros.ts",
     "content:update": "node --import tsx --conditions=react-server scripts/content-update.ts",
     "fixture": "node scripts/trim-profile.mjs"
   },

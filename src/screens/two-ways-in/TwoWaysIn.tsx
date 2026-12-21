@@ -11,6 +11,7 @@ import { Link } from "../shell/Link";
 import { ReadToast } from "../shell/ReadToast";
 import type { ShellPlayer } from "../shell/read-cycle";
 import styles from "./TwoWaysIn.module.css";
+import { ICONS } from "@/ui/Icon/language";
 
 export function TwoWaysIn({
   name,
@@ -40,7 +41,7 @@ export function TwoWaysIn({
           <ChoiceCard
             use="two-ways-in"
             href={catchUpAt("resume")}
-            icon="hourglass"
+            icon={ICONS.tab.catchUp}
             title={FEATURES.catchUp.title}
             line={FEATURES.catchUp.line}
             link={Link}
@@ -48,7 +49,7 @@ export function TwoWaysIn({
           <ChoiceCard
             use="two-ways-in"
             href={ROUTES.goals}
-            icon="search"
+            icon={ICONS.tab.search}
             title={FEATURES.goals.title}
             line={FEATURES.goals.line}
             link={Link}

@@ -156,14 +156,16 @@ linked, run that command yourself; `wiki-links.test.ts` fails until you do.
    [release a new version](#releasing-a-new-version-of-the-app) once it's
    merged.
 
-| The bug is in…                             | Look in                                                |
-| ------------------------------------------ | ------------------------------------------------------ |
-| What a screen shows, its words or layout   | `src/screens/`, `src/content/`, `src/ui/`              |
-| What counts as new, missing or next        | `src/domain/`                                          |
-| Reading a profile, the wiki or Varzia      | `src/infra/`, and [`api.md`](api.md)                   |
-| An item's source, a quest, a place         | `data/`, and [`curated-files.md`](curated-files.md)    |
-| A Wiki link that opens nothing             | `pnpm data:wiki-pages`, and `tests/wiki-links.test.ts` |
-| The window, the updates, the data at start | `desktop/`, and [`desktop.md`](desktop.md)             |
+| The bug is in…                              | Look in                                                               |
+| ------------------------------------------- | --------------------------------------------------------------------- |
+| What a screen shows, its words or layout    | `src/screens/`, `src/content/`, `src/ui/`                             |
+| What counts as new, missing or next         | `src/domain/`                                                         |
+| Reading a profile, the wiki or Varzia       | `src/infra/`, and [`api.md`](api.md)                                  |
+| An item's source, a quest, a place          | `data/`, and [`curated-files.md`](curated-files.md)                   |
+| A Wiki link that opens nothing              | `pnpm data:wiki-pages`, and `tests/wiki-links.test.ts`                |
+| An item with no description, or a wrong one | `pnpm data:items`, then `pnpm data:wiki-intros` (BR-97)               |
+| An icon that means two things               | [`iconography.md`](iconography.md), and `tests/icon-language.test.ts` |
+| The window, the updates, the data at start  | `desktop/`, and [`desktop.md`](desktop.md)                            |
 
 The layers, and the rule that keeps them apart, are in
 [`development.md`](development.md#the-layers).

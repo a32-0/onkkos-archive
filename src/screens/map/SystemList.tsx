@@ -18,6 +18,7 @@ import { SystemRow } from "@/ui/SystemRow/SystemRow";
 
 import styles from "./Map.module.css";
 import type { SystemRowView } from "./state";
+import { ICONS } from "@/ui/Icon/language";
 
 const ORBIT_MS = 760;
 const ORBIT_STEPS = 24;
@@ -99,7 +100,7 @@ export function SystemList({
           ))}
         </List>
       </div>
-      {more && <EmptyState icon="auto-stories" title={more.title} line={more.line} />}
+      {more && <EmptyState icon={ICONS.empty.beyondReach} title={more.title} line={more.line} />}
     </div>
   );
 }

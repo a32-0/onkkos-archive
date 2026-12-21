@@ -3,6 +3,7 @@ import { ElementCombo } from "../ElementCombo/ElementCombo";
 import type { IconName } from "../Icon/glyphs";
 import { Icon } from "../Icon/Icon";
 import styles from "./ModEffect.module.css";
+import { ICONS } from "../Icon/language";
 
 export interface ModEffectExample {
   label: string;
@@ -52,7 +53,7 @@ export function ModEffect({
       {note && (
         <p className={styles.note}>
           <span className={styles.info}>
-            <Icon name="info" size={20} />
+            <Icon name={ICONS.alert.info} size={20} />
           </span>
           <span>{note}</span>
         </p>
