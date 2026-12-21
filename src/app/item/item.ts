@@ -217,7 +217,7 @@ export async function itemOf(screen: Screen, name: string): Promise<ItemFacts | 
     blocks,
     lines,
     place: placeOf(place),
-    orbs: loadSystems().colors,
+
     beyond: quest
       ? steps.lock !== null
       : itemGaps(reach, { masteryReq: item?.masteryReq ?? 0, place }).length > 0,

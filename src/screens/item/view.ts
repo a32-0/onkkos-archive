@@ -68,14 +68,12 @@ function routeOf(facts: ItemFacts, line: BriefLine, from: string): RouteRowView 
 
 function rowOf(facts: ItemFacts, line: BriefLine, from: string, blueprint: boolean): ItemRowView {
   const words = wordsOf(facts, line);
-  const orb = blueprint || line.place === null ? null : (facts.orbs[line.place] ?? null);
   return {
     key: line.id,
     name: line.optional ? STEP_WORDS.optional(titled(line.title)) : titled(line.title),
     reading: words.reading,
     place: words.place,
-    art: orb === null ? line.imageUrl : null,
-    orb,
+    art: line.imageUrl,
     ...(blueprint && { blueprint: facts.blueprint }),
     ...(blueprint
       ? { href: itemRoute(facts.name, from, STEPS, line.id) }

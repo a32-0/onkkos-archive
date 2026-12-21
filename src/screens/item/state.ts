@@ -62,7 +62,6 @@ export interface ItemFacts {
   blocks: BriefBlock[];
   lines: Readonly<Record<string, { reading: Part[]; where: Part[] }>>;
   place: ItemPlace | null;
-  orbs: Readonly<Record<string, string>>;
   beyond: boolean;
   steps: StepsFacts;
   builtInto: BuiltIntoFact[];
@@ -75,7 +74,6 @@ export interface ItemRowView {
   reading: string;
   place: string;
   art: string | null;
-  orb: string | null;
   blueprint?: string | null;
   href?: string;
 }

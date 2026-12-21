@@ -33,7 +33,10 @@ the materials they call for.
   88 px square at the leading edge, the text padded `space-5` above and below
   and `space-6` at the sides, the name, then the reading in `Reading/Default`
   (Inter Semi Bold 14, gold) and the place in `Body/Default` (Inter Regular
-  14, `ink-muted`).
+  14, `ink-muted`). It has two kinds, Blueprint (the part over the blueprint)
+  and Component (the thing's own art); a row whose thing has no art keeps the
+  sunken ground of its 88 px square. How to get draws `Route line`, never a
+  Summary row (BR-90).
 
 - [`1156:9487` Item>Overview — Mod — Point Strike](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1156-9487) and its four
   siblings (Serration, Intensify, Infected Clip, Berserker Fury): a mod's card

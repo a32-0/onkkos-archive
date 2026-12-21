@@ -120,7 +120,6 @@ export function ItemScreen({ chrome, page }: { chrome: ShellChrome; page: ItemPa
                           reading={row.reading || undefined}
                           place={row.place || undefined}
                           art={row.art}
-                          orb={row.orb}
                           {...(row.blueprint !== undefined && { blueprint: row.blueprint })}
                           link={Link}
                         />

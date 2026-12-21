@@ -84,7 +84,6 @@ function facts(over: Partial<ItemFacts> = {}): ItemFacts {
       },
     },
     place: { system: "origin", systemName: "Origin", place: "Deimos", orb: "#a33" },
-    orbs: { Mercury: "#b9a08a" },
     beyond: false,
     steps: { sections: [], lock: null },
     builtInto: [],
@@ -153,7 +152,6 @@ describe("the item's page (spec 09)", () => {
       reading: "~20 Runs · Rotation C",
       place: "Armatus · Disruption",
       art: "helmet.png",
-      orb: null,
       blueprint: "blueprint.png",
       href: "/item?name=Dante&from=resume&view=steps#part-neuroptics",
     });

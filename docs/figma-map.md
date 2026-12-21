@@ -19,7 +19,7 @@ goes to the page "Archive".
 - **A new frame, a retired one or a new component.** Change this page in the
   same piece of work, and the spec that names the frame.
 
-Frames last compared with this page on 2026-12-19.
+Frames last compared with this page on 2026-12-21.
 
 ## Screens
 
@@ -484,6 +484,12 @@ Retired to the page "Archive" on 2026-12-18: the first Item>Step by step
 (`662:7143`), and, in "Retired components — 2026-12-18" (`1394:8615`), Date
 menu, Done suggestions, Done row, Step section, Icon=Game, Featured card's
 State=Open and Header's Logout and Modal.
+
+Retired on 2026-12-21, in "Retired components — 2026-12-21" (`1456:13093`):
+`Summary row`'s Kind=Place (`1265:270`), Kind=No art (`1265:278`) and
+Kind=Route (`479:3588`), which How to get no longer uses since it draws
+`Route line` (BR-90). `Summary row` keeps Blueprint and Component, as the code
+does: a row with no art keeps its sunken ground.
 
 `System row`, State=Soon, has no frame since Tau opened. It stays: the code
 draws it for a system announced and not yet released.
