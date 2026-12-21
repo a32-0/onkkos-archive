@@ -16,7 +16,18 @@
   color: var(--ink);
   text-align: center;
   text-decoration: none;
+  transition:
+    transform var(--motion-release) var(--motion-out),
+    opacity var(--motion-release) var(--motion-out);
   cursor: pointer;
+}
+
+.button:active:not(:disabled) {
+  --button-press-scale: 0.97;
+  --button-press-opacity: 0.85;
+  transform: scale(var(--button-press-scale));
+  opacity: var(--button-press-opacity);
+  transition-duration: var(--motion-press);
 }
 
 .button:hover:not(:disabled) {

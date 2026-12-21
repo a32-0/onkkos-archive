@@ -31,7 +31,7 @@ export function SystemRow({
     <>
       <span className={styles.arts}>
         <Orb color={orb} size="m" />
-        <span className={styles.satellite}>
+        <span className={styles.satellite} data-satellite>
           <Orb color={satellite ?? null} size="xs" />
         </span>
       </span>

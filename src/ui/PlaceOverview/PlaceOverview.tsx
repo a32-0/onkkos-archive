@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { GameIcon } from "../GameIcon/GameIcon";
 import type { IconName } from "../Icon/glyphs";
 import { Icon } from "../Icon/Icon";
@@ -43,12 +45,15 @@ export function PlaceOverview({
     <div className={styles.overview}>
       <div
         className={styles.ring}
+        style={orb ? ({ "--planet-color": orb } as CSSProperties) : undefined}
+        data-planet
         role="progressbar"
         aria-label={progressLabel}
         aria-valuemin={0}
         aria-valuemax={readable}
         aria-valuenow={done}
       >
+        <span className={styles.halo} data-halo aria-hidden />
         <svg className={styles.arcs} viewBox={`0 0 ${RING} ${RING}`} aria-hidden focusable="false">
           <circle className={styles.track} cx={RING / 2} cy={RING / 2} r={RADIUS} />
           {share > 0 && (
@@ -58,16 +63,19 @@ export function PlaceOverview({
               cy={RING / 2}
               r={RADIUS}
               pathLength={100}
+              data-draw
               strokeDasharray={`${share} 100`}
             />
           )}
         </svg>
         <span className={styles.orb}>
-          <Orb color={orb} size="l" />
+          <Orb color={orb} size="l" live />
         </span>
       </div>
       <p className={styles.count}>
-        <span className={styles.figure}>{count}</span>
+        <span className={styles.figure} data-count>
+          {count}
+        </span>
         <span className={styles.label}>{label}</span>
       </p>
       {left && left.kinds.length > 0 && (

@@ -21,7 +21,7 @@ export function Resume({
   onboarding: boolean;
   updates: readonly ResumeUpdate[];
   choose: ResumeAction;
-  skip: string;
+  skip: string | null;
 }) {
   return (
     <Shell chrome={chrome} tab="resume" tabs={!onboarding}>
@@ -38,11 +38,13 @@ export function Resume({
           </div>
         </section>
 
-        <div className={styles.actions}>
-          <Button variant="secondary" href={skip} link={Link}>
-            {RESUME.skip}
-          </Button>
-        </div>
+        {skip && (
+          <div className={styles.actions}>
+            <Button variant="secondary" href={skip} link={Link}>
+              {RESUME.skip}
+            </Button>
+          </div>
+        )}
       </div>
     </Shell>
   );

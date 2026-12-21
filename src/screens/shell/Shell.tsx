@@ -11,11 +11,13 @@ import { TopBar } from "@/ui/TopBar/TopBar";
 
 import { BackLink, Visit } from "./history";
 import { Link } from "./Link";
+import { Main } from "./Main";
 import { News } from "./News";
 import { ReadToast } from "./ReadToast";
 import styles from "./Shell.module.css";
 import { tabItems, type ShellTab } from "./tabs";
 import { Tour, type TourStep } from "./Tour";
+import { Unlocks } from "./Unlocks";
 import type { ShellChrome } from "./voice";
 
 export interface ShellBar {
@@ -51,7 +53,11 @@ export function Shell({
   const { player } = chrome;
   const items = tabItems(tab);
   return (
-    <div className={styles.shell}>
+    <div
+      className={styles.shell}
+      data-relief={chrome.relief}
+      data-motion={chrome.motion ?? undefined}
+    >
       <Visit />
       <div className={styles.top}>
         {!bar && (
@@ -81,7 +87,7 @@ export function Shell({
         )}
         <ReadToast player={player} />
       </div>
-      <main className={styles.main}>{children}</main>
+      <Main>{children}</Main>
       {tabs && !bar && (
         <div className={styles.bottom}>
           <TabBar label={NAV.label} items={items} placement="bottom" link={Link} />
@@ -89,6 +95,7 @@ export function Shell({
       )}
       {chrome.tour && tabs && !bar && <Tour steps={tourSteps(tab)} end={chrome.endTour} />}
       {chrome.news && tabs && !bar && <News end={chrome.endNews} />}
+      {chrome.unlocks && tabs && !bar && <Unlocks view={chrome.unlocks} end={chrome.endUnlocks} />}
     </div>
   );
 }

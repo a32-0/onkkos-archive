@@ -1,4 +1,5 @@
 .card {
+  composes: press from "../motion.module.css";
   --update-card-ratio: 358 / 202;
   position: relative;
   display: block;
@@ -11,6 +12,7 @@
 
 .button {
   composes: card;
+  composes: press from "../motion.module.css";
   width: 100%;
   padding: 0;
   border: none;

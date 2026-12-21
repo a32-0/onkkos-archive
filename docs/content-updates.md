@@ -76,9 +76,14 @@ What it does, in order (`scripts/content-update.ts`):
    server reads, with its size and SHA-256, and the schema. The desktop app
    reads it from `main` at each start and downloads what changed (spec 13),
    so a merged content update reaches installed apps without a new version.
-6. **Runs `pnpm check`**, so the report says whether the app still builds and
+6. **Lists what a source names and no catalog has**: a name new in the wiki or
+   in DE's drop tables that the inventory doesn't know goes in the report, and
+   counts as something new.
+7. **Rewrites the inventory** in [`catalog.md`](catalog.md) (`pnpm data:catalog`):
+   what the app lists, with its label, and what it leaves out.
+8. **Runs `pnpm check`**, so the report says whether the app still builds and
    its tests still pass with the new data.
-7. **Writes the report** to `docs/updates/<version>.md`, named after the newest
+9. **Writes the report** to `docs/updates/<version>.md`, named after the newest
    update reviewed, or after the day when it found only late items or new
    nodes, prints its first lines in the terminal, and moves
    `data/reviewed-update.json` to the newest update and the new catalog
@@ -115,7 +120,8 @@ The levels are mechanical, never a judgement (`reviewOf()` in
   catalog reads (`ARSENAL_SOURCES`, `COLLECTIBLE_SOURCES`, `RELIC_SOURCES`),
   so the report cannot call something familiar when it is not. Parts
   (`Components`), enemies and nodes listed as items are passed over: a part is
-  reviewed with its item, and nodes come from the wiki.
+  reviewed with its item, and nodes come from the wiki. Cosmetics are passed
+  over too, since the catalog never lists them (BR-84).
 
 Most things that need a source leave `pnpm check` passing: the catalog leaves
 out an item no source places, so the coverage test never sees it, and only the
@@ -181,14 +187,15 @@ nothing else is new. It has no level: there is nothing to curate.
 
 ## The files
 
-| File                        | What it is                                          |
-| --------------------------- | --------------------------------------------------- |
-| `scripts/content-update.ts` | The command                                         |
-| `scripts/review-report.ts`  | The report's shape                                  |
-| `data/reviewed-update.json` | Where the last review stopped, committed            |
-| `scripts/data-manifest.ts`  | `pnpm data:manifest`, which writes the manifest     |
-| `data/manifest.json`        | What the desktop app downloads, committed           |
-| `docs/updates/`             | One report per review, committed with what it wired |
+| File                           | What it is                                                      |
+| ------------------------------ | --------------------------------------------------------------- |
+| `scripts/content-update.ts`    | The command                                                     |
+| `scripts/review-report.ts`     | The report's shape                                              |
+| `data/reviewed-update.json`    | Where the last review stopped, committed                        |
+| `scripts/data-manifest.ts`     | `pnpm data:manifest`, which writes the manifest                 |
+| `scripts/catalog-inventory.ts` | `pnpm data:catalog`, which writes the inventory in `catalog.md` |
+| `data/manifest.json`           | What the desktop app downloads, committed                       |
+| `docs/updates/`                | One report per review, committed with what it wired             |
 
 A hand edit to a file in `data/` needs `pnpm data:manifest` too:
 `tests/data-manifest.test.ts` fails until the manifest matches the files. The

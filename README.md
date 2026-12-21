@@ -46,9 +46,9 @@ update included, by category, and marks the ones you're missing.
 </td>
 <td width="50%" valign="top">
 
-### Plan
+### Search
 
-Search for anything, or take a suggestion, and you get its steps in order.
+Look up anything, or take a milestone, and you get its steps in order.
 They cover the quests that unlock it, where each part drops with the **best
 odds first**, and what you build it from.
 

@@ -2,8 +2,8 @@ import "server-only";
 
 import { cookies } from "next/headers";
 
+import { isChoice, type Choice } from "@/domain/choice";
 import { normalizeAccountId } from "@/domain/profile/account-id";
-import { isOnkkoChoice, type OnkkoChoice } from "@/domain/profile/onkko";
 import { isYearMonth } from "@/domain/since";
 import { ZOOM_COOKIE, zoomFrom, type ZoomLevel } from "@/domain/zoom";
 import { isDemoSite } from "@/infra/edition";
@@ -13,6 +13,8 @@ const ACCOUNT_COOKIE = "wf_account";
 const SINCE_COOKIE = "wf_since";
 const PLACE_COOKIE = "wf_place";
 const ONKKO_COOKIE = "wf_onkko";
+const RELIEF_COOKIE = "wf_relief";
+const MOTION_COOKIE = "wf_motion";
 const TOUR_COOKIE = "wf_tour";
 const TOUR_SEEN = "seen";
 const NEWS_COOKIE = "wf_news";
@@ -60,14 +62,23 @@ export async function forgetAccount(): Promise<void> {
   store.delete(TOAST_COOKIE);
 }
 
-export async function readOnkko(): Promise<OnkkoChoice | null> {
-  const value = (await cookies()).get(ONKKO_COOKIE)?.value;
-  return isOnkkoChoice(value) ? value : null;
+async function readChoice(cookie: string): Promise<Choice | null> {
+  const value = (await cookies()).get(cookie)?.value;
+  return isChoice(value) ? value : null;
 }
 
-export async function writeOnkko(choice: OnkkoChoice): Promise<void> {
-  (await cookies()).set(ONKKO_COOKIE, choice, secured(KEPT));
+async function writeChoice(cookie: string, choice: Choice): Promise<void> {
+  (await cookies()).set(cookie, choice, secured(KEPT));
 }
+
+export const readOnkko = () => readChoice(ONKKO_COOKIE);
+export const writeOnkko = (choice: Choice) => writeChoice(ONKKO_COOKIE, choice);
+
+export const readRelief = () => readChoice(RELIEF_COOKIE);
+export const writeRelief = (choice: Choice) => writeChoice(RELIEF_COOKIE, choice);
+
+export const readMotion = () => readChoice(MOTION_COOKIE);
+export const writeMotion = (choice: Choice) => writeChoice(MOTION_COOKIE, choice);
 
 export async function readZoom(): Promise<ZoomLevel> {
   return zoomFrom((await cookies()).get(ZOOM_COOKIE)?.value);
@@ -108,11 +119,17 @@ function lastPlace(system: string | null, place: string | null): LastPlace | nul
   return SYSTEM_ID.test(system) && PLACE_NAME.test(place) ? { system, place } : null;
 }
 
-export async function readPlace(): Promise<LastPlace | null> {
-  const value = (await cookies()).get(PLACE_COOKIE)?.value;
+export function lastPlaceIn(jar: {
+  get: (name: string) => { value: string } | undefined;
+}): LastPlace | null {
+  const value = jar.get(PLACE_COOKIE)?.value;
   const slash = value?.indexOf("/") ?? -1;
   if (value === undefined || slash < 0) return null;
   return lastPlace(value.slice(0, slash), value.slice(slash + 1));
+}
+
+export async function readPlace(): Promise<LastPlace | null> {
+  return lastPlaceIn(await cookies());
 }
 
 export function placeCookie(system: string | null, place: string | null) {

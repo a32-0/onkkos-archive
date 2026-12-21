@@ -3,15 +3,15 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { isChoice, type Choice } from "@/domain/choice";
 import { normalizeAccountId } from "@/domain/profile/account-id";
-import { isOnkkoChoice } from "@/domain/profile/onkko";
 import type { UpdateState } from "@/domain/types/update-state";
 import { askUpdates, restartToUpdate } from "@/infra/app-updates";
 import { tellZoom } from "@/infra/app-zoom";
 import { zoomFrom } from "@/domain/zoom";
 import { appVersion } from "@/infra/edition";
 import { DEMO_ACCOUNT_IDS } from "@/infra/profile/fixture-source";
-import { forgetStoredProfile, readProfile } from "@/infra/profile/read";
+import { forgetPreviousRead, forgetStoredProfile, readProfile } from "@/infra/profile/read";
 import { sinceFrom } from "@/domain/since";
 import {
   forgetAccount,
@@ -20,8 +20,10 @@ import {
   readNewsSeen,
   writeAccountId,
   writeConnected,
+  writeMotion,
   writeNewsSeen,
   writeOnkko,
+  writeRelief,
   writeSince,
   writeTourSeen,
 } from "@/infra/session";
@@ -86,11 +88,27 @@ export async function disconnect(): Promise<void> {
   redirect(ROUTES.connect);
 }
 
-export async function setOnkko(form: FormData): Promise<void> {
-  const choice = form.get("onkko");
-  if (!isOnkkoChoice(choice)) return;
-  await writeOnkko(choice);
+async function choose(
+  form: FormData,
+  name: string,
+  write: (choice: Choice) => Promise<void>,
+): Promise<void> {
+  const choice = form.get(name);
+  if (!isChoice(choice)) return;
+  await write(choice);
   refresh();
+}
+
+export async function setOnkko(form: FormData): Promise<void> {
+  await choose(form, "onkko", writeOnkko);
+}
+
+export async function setRelief(form: FormData): Promise<void> {
+  await choose(form, "relief", writeRelief);
+}
+
+export async function setMotion(form: FormData): Promise<void> {
+  await choose(form, "motion", writeMotion);
 }
 
 export async function endTour(): Promise<void> {
@@ -100,6 +118,12 @@ export async function endTour(): Promise<void> {
 export async function endNews(): Promise<void> {
   const version = appVersion();
   if (version) await writeNewsSeen(version);
+}
+
+export async function endUnlocks(): Promise<void> {
+  const accountId = await readAccountId();
+  if (accountId) await forgetPreviousRead(accountId);
+  refresh();
 }
 
 export async function resetTour(): Promise<void> {

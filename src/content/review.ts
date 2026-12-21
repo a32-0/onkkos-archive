@@ -49,6 +49,9 @@ export const REVIEW = {
   ownHead: ["What", "Kind", "Where it comes from"],
   noRoute: "Its own page",
   ownLevel: "### Enters on its own",
+  unlisted: "## Named by a source, not in the catalog",
+  unlistedLead:
+    "The wiki or DE's drop tables name these, and no catalog has them. Decide whether each one enters the app; the inventory keeps the list.",
   changed: "## What else changed",
   drops: (changed: number, added: number, removed: number) =>
     changed + added + removed === 0
@@ -57,6 +60,7 @@ export const REVIEW = {
   wiki: (names: readonly string[]) =>
     names.length === 0 ? "Wiki data: unchanged." : `Wiki data: ${listOf(names)} changed.`,
   wikiNames: {
+    items: "Items the package lacks",
     adversaries: "Adversaries",
     baro: "Baro",
     blueprints: "Blueprints",

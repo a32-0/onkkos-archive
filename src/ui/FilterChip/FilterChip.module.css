@@ -2,7 +2,16 @@
   padding: var(--space-4) var(--space-5);
   border: var(--border-1) solid var(--line);
   border-radius: var(--radius-full);
+  transition:
+    transform var(--motion-release) var(--motion-out),
+    background-color var(--motion-release) var(--motion-out),
+    color var(--motion-release) var(--motion-out);
   cursor: pointer;
+}
+
+.chip:active {
+  --chip-press-scale: 0.96;
+  transform: scale(var(--chip-press-scale));
 }
 
 .chip:focus-visible {
@@ -13,7 +22,7 @@
 .off {
   composes: chip;
   composes: label from "../type.module.css";
-  background: var(--surface-sunken);
+  background-color: var(--surface-sunken);
   color: var(--ink);
 }
 
@@ -24,7 +33,7 @@
 .on {
   composes: chip;
   composes: label from "../type.module.css";
-  background: var(--fill-strong);
+  background-color: var(--fill-strong);
   color: var(--ink-inverse);
 }
 

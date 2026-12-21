@@ -23,3 +23,7 @@
   z-index: 1;
   background: var(--canvas);
 }
+
+.drawn {
+  display: contents;
+}

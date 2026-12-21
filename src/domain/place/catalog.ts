@@ -1,5 +1,6 @@
 import { affinityFactor, maxRankOf } from "@/domain/catalog/mastery";
 import { registerTarget, type RewardTarget } from "@/domain/place/resolve";
+import { wikiFileUrl } from "@/domain/wiki-links";
 
 export type Catalog = "arsenal" | "collection";
 
@@ -140,6 +141,7 @@ export interface RawEntry {
   name?: string;
   category?: string;
   imageName?: string;
+  wikiImage?: string;
   wikiaUrl?: string;
   masterable?: boolean;
   components?: { name?: string }[];
@@ -176,7 +178,11 @@ export function buildPlaceCatalog(raw: readonly RawEntry[]): PlaceCatalog {
         category,
         catalog: placement.catalog,
         group: placement.group,
-        imageUrl: item.imageName ? `${ICON_BASE}/${item.imageName}` : null,
+        imageUrl: item.imageName
+          ? `${ICON_BASE}/${item.imageName}`
+          : item.wikiImage
+            ? wikiFileUrl(item.wikiImage)
+            : null,
         wikiUrl: item.wikiaUrl ?? null,
         masterable,
         releaseDate: item.releaseDate ?? item.introduced?.date ?? null,

@@ -106,7 +106,8 @@ or removed something a curated file points at. The test names the rule:
 
 - The wiki has a picture of it or of its base enemy: add the file or page
   to `WIKI_ART` in `scripts/refresh-vendor-art.mjs` and run
-  `pnpm data:vendor-art`.
+  `pnpm data:vendor-art`. What `WIKI_ART` names wins over the page's own image,
+  so it also corrects a wrong one.
 - The wiki has none: the name alone is correct.
 
 6. Run the checks. Commit everything the command changed, including
@@ -232,8 +233,8 @@ merge, never on `dev`.
 
 1. On `dev`, raise `version` in `desktop/package.json` and write what the app
    tells the player after updating in `src/content/app-news.ts`: the same
-   version, its one to three biggest changes, and `hasMore` when there are
-   others (BR-93). `pnpm check` fails if the two versions differ. Commit it
+   version, its one to three biggest changes, each a `title` and a `line`, and
+   `hasMore` when there are others (BR-93). `pnpm check` fails if the two versions differ. Commit it
    with the version as the message (`Desktop 1.2.1`) and push `dev`.
 2. Open the pull request from `dev` to `main`, wait for the checks, and merge
    it.
@@ -319,6 +320,7 @@ Check every month or two, and after each mainline.
 | A check fails on GitHub but not on your machine | Run `pnpm install --frozen-lockfile`; the lockfile may be stale                                                                                                                                                                                           |
 | `pnpm content:update` stops on a source         | That site is down. Wait and run it again; nothing was changed                                                                                                                                                                                             |
 | The manifest test fails                         | Run `pnpm data:manifest` after changing anything in `data/`                                                                                                                                                                                               |
+| The inventory test fails                        | Run `pnpm data:catalog` after changing `data/` or what the catalog lets in, and read the diff of [`catalog.md`](catalog.md)                                                                                                                               |
 | The `data` workflow fails                       | A released app cannot read the new data. Raise the schema ([above](#when-the-data-changes-shape))                                                                                                                                                         |
 | `app.log` says "cannot read the new set"        | The app kept its data. Check that `data/manifest.json`'s schema was raised                                                                                                                                                                                |
 | A function is over the weight limit             | See [`development.md`](development.md#the-weight-of-a-function)                                                                                                                                                                                           |

@@ -78,6 +78,12 @@ function sources(overrides: Partial<ReviewSources> = {}): ReviewSources {
         introduced: { name: "Update 99.0" },
       },
       {
+        uniqueName: "/Test/Sigil",
+        name: "Example Sigil",
+        category: "Sigils",
+        introduced: { name: "Update 99.0" },
+      },
+      {
         uniqueName: "/Test/Late",
         name: "Late Mod",
         category: "Mods",
@@ -151,9 +157,10 @@ describe("the three levels", () => {
     expect(named(told.toUpperCase())?.level).toBe("own");
   });
 
-  it("calls a kind no list knows new to the app, and passes over the parts", () => {
+  it("calls a kind no list knows new to the app, and passes over the parts and the cosmetics", () => {
     expect(named("Example Dice")?.level).toBe("new");
     expect(named("Example Part")).toBeUndefined();
+    expect(named("Example Sigil")).toBeUndefined();
     expect(newest?.findings[0]?.name).toBe("Example Dice");
   });
 
@@ -207,6 +214,7 @@ describe("the report", () => {
     passed: true,
     drops: { changed: 2, added: 1, removed: 0 },
     modules: ["vendors", "nodes"],
+    unlisted: ["Example Beacon"],
   });
 
   it("speaks in the game's names, never a path or a rule id", () => {
@@ -219,6 +227,11 @@ describe("the report", () => {
     expect(report).toContain("**Example Dice** (Dice)");
     expect(report).toContain("Wiki data: Vendors and Missions changed.");
     expect(report).toContain("Drop tables: 2 rows changed, 1 added, 0 removed.");
+  });
+
+  it("names what a source has and no catalog does", () => {
+    expect(report).toContain("## Named by a source, not in the catalog");
+    expect(report).toContain("- Example Beacon");
   });
 
   it("says which dates the catalog corrected, before and now", () => {

@@ -6657,5 +6657,31 @@
    "link": "Moonflesh",
    "image": "Moonflesh.png"
   }
- }
+ },
+ "unavailable": [
+  "Ancient Fusion Core",
+  "Arcane Helmet",
+  "Artificer",
+  "Bracoid",
+  "Cannonade",
+  "Cephalite Resonance",
+  "Contegorus Armor Set",
+  "Copernics",
+  "Datalyst",
+  "Dhampyre Syandana",
+  "Faithful Void Offering",
+  "Fresnels",
+  "Glaxion Festive Skin",
+  "Glaxion Polar Skin",
+  "Humble Void Offering",
+  "Kesslers",
+  "Passionate Void Offering",
+  "Pustrels",
+  "Pyrus Essence",
+  "Sevati Sekhara",
+  "Trachons",
+  "Trembera Essence",
+  "Valdur's Syandana",
+  "Zealot Derelict Code"
+ ]
 }

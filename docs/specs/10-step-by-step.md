@@ -6,7 +6,8 @@ version of the short answer on the item's page, and it is built exactly as the f
 
 ## Frames
 
-- [`662:7143` Item>Step by step](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-7143):
+- [`677:7827` Item>Step by step — Every part from one place](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-7827):
+  the page at its plainest; the scenarios below are the rest.
 
 Row states:
 
@@ -102,7 +103,7 @@ In this order; a section with nothing in it does not render.
    header, "{Part} Blueprint" with the part's art as its icon, ordered by
    best odds (BR-25).
 4. **Components**: what the player collects, in groups split by a plain
-   line inside the card, as `662:7558` draws it: first what only that place gives,
+   line inside the card, as the frames draw it: first what only that place gives,
    then the rest. What a gear's recipe asks for is added in: a resource the plan
    already needs is summed into its row, and credits into the one credits row.
    What only an optional step's gear asks for is summed the same way into one last
@@ -225,14 +226,14 @@ no Components unless the quest asks for an item to be built.
 
 Frames [`1001:7231` Goal>Step by step — Mastery Rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1001-7231),
 [`1009:7703` — Many to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7703), [`1009:7862` — Nothing to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7862) and
-[`1009:8025` — Test ready](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-8025). The page sits under Plan's tab at
-`/goals/rank`, with Plan's top bar and Back to Plan. It is built in the same
+[`1009:8025` — Test ready](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-8025). The page sits under Search's tab at
+`/goals/rank`, with Search's top bar and Back to Search. It is built in the same
 grammar as an item's Step by step:
 
 1. Onkko's line, then "Mastery Rank" as kicker and the next rank as the name
    ("Rank 9", "Legendary 1").
 2. The `Rank overview` (BR-77) with the wiki's icon of that rank in the
-   square. Each item chip opens the item's page, with Plan as its origin.
+   square. Each item chip opens the item's page, with Search as its origin.
 3. **The shortest way**: every way to close the gap, the most mastery a
    piece first. That row is the best, in the accent, with
    "(Most mastery)"; each one after it is an alternative, "Or …", with no
@@ -262,7 +263,7 @@ grammar as an item's Step by step:
    yet.").
 
 Rows are read, never ticked. A profile with no `XPInfo`, or at the highest
-rank, has no goal, and the route returns to Plan.
+rank, has no goal, and the route returns to Search.
 
 ## Data and sources
 
@@ -278,7 +279,8 @@ rank, has no goal, and the route returns to Plan.
 - Links: `wiki-pages.json`, from `pnpm data:wiki-pages` (BR-73).
 - Prose: for a mission its type's Mechanics section, or its lead when it has
   none ; for a prose-only route the item's Acquisition
-  section; otherwise the page's lead (BR-48). Cached a day, its paragraphs
+  section; otherwise the page's lead, or its Acquisition section when the lead
+  only names the place (BR-48). Cached a day, its paragraphs
   kept (BR-48).
 - Varzia's stock, live and cached ten minutes, only for a vaulted Prime on
   screen (BR-29).
@@ -304,7 +306,7 @@ from data Storybook does not load (2026-10-19).
    the lead otherwise.
 4. Relic rows read Open and Or; the best route reads "(Highest chance)" in
    gold.
-5. A quest opened from Plan renders in the grammar above.
+5. A quest opened from Search renders in the grammar above.
 6. With the Ordis fixture, Kuva Sobek's Mastery Rank row reads its gap at full
    contrast and every row after it is locked; with no `PlayerLevel` nothing is
    locked; a prerequisite quest with no evidence locks nothing (BR-63).
@@ -324,7 +326,7 @@ The frames linked above are the design as it stands.
 
 - The View control (Overview, Step by step) is hidden: the goal has one view.
 - "Both are in your arsenal, at ranks 12 and 18" reads "You took them to ranks
-  12 and 18", since `XPInfo` keeps sold items too (BR-76). The Plan card's
+  12 and 18", since `XPInfo` keeps sold items too (BR-76). The Search card's
   "Two weapons in your arsenal take you there." reads "Ranking Lex and Boltor
   takes you there."
 - The highest rank's header reads "Legendary 6", the highest the wiki lists.

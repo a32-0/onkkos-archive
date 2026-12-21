@@ -12,16 +12,19 @@ const STAY_MS = 6000;
 
 function shownKeys(): string[] {
   try {
-    const shown: unknown = JSON.parse(window.sessionStorage.getItem(SHOWN_KEY) ?? "[]");
+    const shown: unknown = JSON.parse(window.localStorage.getItem(SHOWN_KEY) ?? "[]");
     return Array.isArray(shown) ? shown.filter((key) => typeof key === "string") : [];
   } catch {
     return [];
   }
 }
 
-function remember(key: string) {
+function remember(...keys: string[]) {
   try {
-    window.sessionStorage.setItem(SHOWN_KEY, JSON.stringify([...shownKeys(), key].slice(-20)));
+    window.localStorage.setItem(
+      SHOWN_KEY,
+      JSON.stringify([...new Set([...shownKeys(), ...keys])].slice(-20)),
+    );
   } catch {}
 }
 
@@ -30,19 +33,20 @@ export function ReadToast({ player }: { player: ShellPlayer }) {
   const [held, setHeld] = useState(false);
   const toast = player.toast;
   const key = toast?.key ?? null;
+  const read = toast?.read ?? null;
   const connected = toast?.kind === "connected";
 
   useEffect(() => {
-    if (key === null) return;
+    if (key === null || read === null) return;
     if (connected) document.cookie = "wf_toast=; Max-Age=0; Path=/; SameSite=Lax";
     if (shownKeys().includes(key)) return;
     const arrive = window.setTimeout(() => {
-      remember(key);
+      remember(key, read);
       setHeld(false);
       setShown(key);
     });
     return () => window.clearTimeout(arrive);
-  }, [key, connected]);
+  }, [key, read, connected]);
 
   useEffect(() => {
     if (shown === null || held) return;
@@ -51,7 +55,11 @@ export function ReadToast({ player }: { player: ShellPlayer }) {
   }, [shown, held]);
 
   const line =
-    key === null || shown !== key ? null : connected ? SHELL.connected(player.name) : SHELL.updated;
+    key === null || shown !== key
+      ? null
+      : connected
+        ? SHELL.connected(player.name)
+        : SHELL.updated(player.name);
   return (
     <Toast
       line={line}

@@ -1,0 +1,104 @@
+.sheet {
+  --sheet-width: 600px;
+  --sheet-max: 92%;
+  --sheet-tail: 60px;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.sheet[open] {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet::backdrop {
+  background: none;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--sheet-width);
+  max-height: var(--sheet-max);
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  outline: none;
+  background: var(--surface-raised);
+  touch-action: none;
+  user-select: none;
+}
+
+.panel::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: var(--sheet-tail);
+  background: var(--surface-raised);
+  content: "";
+}
+
+.grip {
+  --grip-height: 28px;
+  --grip-width: 40px;
+  display: flex;
+  flex: none;
+  justify-content: center;
+  height: var(--grip-height);
+  cursor: grab;
+}
+
+.grip::before {
+  width: var(--grip-width);
+  height: var(--space-2);
+  margin-top: var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--ink-dim);
+  content: "";
+}
+
+.body {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-height: 0;
+  padding: 0 var(--gutter) var(--space-7);
+}
+
+.body[data-scrolls] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+@media (forced-colors: active) {
+  .panel {
+    border: var(--border-1) solid CanvasText;
+  }
+
+  .grip::before {
+    background: CanvasText;
+  }
+}

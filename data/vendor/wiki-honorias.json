@@ -73,14 +73,14 @@
     }
    ]
   },
-  "Amn-orlin Honoria": {
+  "Amn-Orlin Honoria": {
    "description": "Purchased from the Fornax Alliance for 100,000 Chips.",
    "tags": [
     "Miscellaneous"
    ],
    "price": []
   },
-  "Angel of Death Honoria": {
+  "Angel Of Death Honoria": {
    "description": "Get 100 kills in a single mission.",
    "tags": [
     "Miscellaneous"
@@ -201,7 +201,7 @@
    "price": []
   },
   "Historian of Tau Honoria": {
-   "description": "Awarded for completing the [https://warframe.com/the-old-peace/history-of-tau History of Tau] sequence.",
+   "description": "Awarded for completing the History of Tau sequence.",
    "tags": [
     "Miscellaneous"
    ],
@@ -214,7 +214,7 @@
    ],
    "price": []
   },
-  "Clarion of Hope Honoria": {
+  "Clarion Of Hope Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -288,14 +288,14 @@
     }
    ]
   },
-  "Death from Above Honoria": {
+  "Death From Above Honoria": {
    "description": "Kill 100 grounded enemies while soaring above the Plains of Eidolon, Orb Vallis, or Cambion Drift on your K-Drive or Archwing.",
    "tags": [
     "Open World"
    ],
    "price": []
   },
-  "Defender of the Earth Honoria": {
+  "Defender Of The Earth Honoria": {
    "description": "Purchased from New Loka at Rank 5 for 5000.",
    "tags": [
     "Syndicate"
@@ -378,7 +378,7 @@
     }
    ]
   },
-  "Doesn't Miss Honoria": {
+  "Doesn'T Miss Honoria": {
    "description": "Kill an enemy from over 100 meters away on the Plains of Eidolon.",
    "tags": [
     "Open World"
@@ -420,7 +420,7 @@
    ],
    "price": []
   },
-  "Early Lunch for Honoria": {
+  "Early Lunch For Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -432,7 +432,7 @@
     }
    ]
   },
-  "Eradicator of Corruption Honoria": {
+  "Eradicator Of Corruption Honoria": {
    "description": "Purchased from the Red Veil at Rank 5 for 5000.",
    "tags": [
     "Syndicate"
@@ -490,7 +490,7 @@
     }
    ]
   },
-  "Fire and Brimstone Honoria": {
+  "Fire And Brimstone Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -502,7 +502,7 @@
     }
    ]
   },
-  "Force of Nature Honoria": {
+  "Force Of Nature Honoria": {
    "description": null,
    "tags": [
     "Hunhow"
@@ -561,7 +561,7 @@
    ],
    "price": []
   },
-  "Gyanbura Honoria": {
+  "Gyanburā Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -613,7 +613,7 @@
     }
    ]
   },
-  "Heart of Concrete Honoria": {
+  "Heart Of Concrete Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -625,7 +625,7 @@
     }
    ]
   },
-  "Heart of the Pack Honoria": {
+  "Heart Of The Pack Honoria": {
    "description": "Acquire Voruna Prime.",
    "tags": [
     "Prime"
@@ -646,7 +646,7 @@
    ],
    "price": []
   },
-  "Hive-kin Honoria": {
+  "Hive-Kin Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -755,7 +755,7 @@
    ],
    "price": []
   },
-  "Kaithe Tamer of Duviri Honoria": {
+  "Kaithe Tamer Of Duviri Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -774,7 +774,7 @@
    ],
    "price": []
   },
-  "Keeper of Secrets Honoria": {
+  "Keeper Of Secrets Honoria": {
    "description": null,
    "tags": [
     "Hunhow"
@@ -883,7 +883,7 @@
    ],
    "price": []
   },
-  "Marauder of the Deep Honoria": {
+  "Marauder Of The Deep Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -916,7 +916,7 @@
    ],
    "price": []
   },
-  "Master of Minds Honoria": {
+  "Master Of Minds Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -940,7 +940,7 @@
     }
    ]
   },
-  "Matron of Malaise Honoria": {
+  "Matron Of Malaise Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -952,7 +952,7 @@
     }
    ]
   },
-  "Mayor of Corpus City Honoria": {
+  "Mayor Of Corpus City Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -1081,7 +1081,7 @@
     }
    ]
   },
-  "On this Beach of an Earth Honoria": {
+  "On This Beach Of An Earth Honoria": {
    "description": null,
    "tags": [
     "Event",
@@ -1183,7 +1183,7 @@
     }
    ]
   },
-  "Payer of the Ferryman Honoria": {
+  "Payer Of The Ferryman Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -1223,7 +1223,7 @@
    ],
    "price": []
   },
-  "Plague-bearer Honoria": {
+  "Plague-Bearer Honoria": {
    "description": null,
    "tags": [
     "Hunhow"
@@ -1270,7 +1270,7 @@
    ],
    "price": []
   },
-  "Saint of Altra Honoria": {
+  "Saint Of Altra Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -1315,7 +1315,7 @@
    ],
    "price": []
   },
-  "Seeker of Truth Honoria": {
+  "Seeker Of Truth Honoria": {
    "description": "Purchased from the Arbiters of Hexis at Rank 5 for 5000.",
    "tags": [
     "Syndicate"
@@ -1327,7 +1327,7 @@
     }
    ]
   },
-  "Sentinel of Passion Honoria": {
+  "Sentinel Of Passion Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -1495,7 +1495,7 @@
    ],
    "price": []
   },
-  "Tenno of a Thousand Days Honoria": {
+  "Tenno Of A Thousand Days Honoria": {
    "description": "Awarded for logging into WARFRAME for 1,000 days.",
    "tags": [
     "Miscellaneous"
@@ -1580,7 +1580,7 @@
    ],
    "price": []
   },
-  "The Heir of Two Kingdoms Honoria": {
+  "The Heir Of Two Kingdoms Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -1623,7 +1623,7 @@
     }
    ]
   },
-  "The Last 'Frame of Fornax Honoria": {
+  "The Last 'Frame Of Fornax Honoria": {
    "description": "Purchased from Takkatamma at Rank 5 Fornax Alliance for 50000.",
    "tags": [
     "Miscellaneous"
@@ -1666,7 +1666,7 @@
     }
    ]
   },
-  "The Maniac of Deimos Honoria": {
+  "The Maniac Of Deimos Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -1709,7 +1709,7 @@
     }
    ]
   },
-  "The Power of Harrow Compels Thee Honoria": {
+  "The Power Of Harrow Compels Thee Honoria": {
    "description": "250 Harrow Chassis Blueprints",
    "tags": [
     "Roathe"
@@ -1766,7 +1766,7 @@
    ],
    "price": []
   },
-  "The Warden of Alchemy Honoria": {
+  "The Warden Of Alchemy Honoria": {
    "description": null,
    "tags": [
     "Roathe"
@@ -1778,7 +1778,7 @@
     }
    ]
   },
-  "Thirst for Knowledge Honoria": {
+  "Thirst For Knowledge Honoria": {
    "description": "Purchased from Cephalon Suda at Rank 5 for 5000.",
    "tags": [
     "Syndicate"
@@ -2018,7 +2018,7 @@
    ],
    "price": []
   },
-  "Tried and True Honoria": {
+  "Tried And True Honoria.": {
    "description": "Obtained from having completed both the Law of Retribution and Jordas Verdict Trials.",
    "tags": [
     "Trials"
@@ -2056,7 +2056,7 @@
    ],
    "price": []
   },
-  "On Wings of Ice Honoria": {
+  "On Wings Of Ice Honoria": {
    "description": null,
    "tags": [
     "Melica"

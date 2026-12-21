@@ -192,8 +192,8 @@ importers:
         specifier: 2.0.0
         version: 2.0.0(next@16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@22.18.12)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
       '@wfcd/items':
-        specifier: 1.1276.58
-        version: 1.1276.58(warframe-worldstate-data@3.16.9)
+        specifier: 1.1276.73
+        version: 1.1276.73(warframe-worldstate-data@3.16.9)
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@22.18.12)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -1876,8 +1876,8 @@ packages:
   '@webcontainer/env@1.1.1':
     resolution: {integrity: sha512-6aN99yL695Hi9SuIk1oC88l9o0gmxL1nGWWQ/kNy81HigJ0FoaoTXpytCj6ItzgyCEwA9kF1wixsTuv5cjsgng==}
 
-  '@wfcd/items@1.1276.58':
-    resolution: {integrity: sha512-VtPtD4sVUQRO4Yl5bv/cvtyYln+jo5BMXzs8cTShzHOg+9GaG5Wch1BI1Y+9QDk5MHjmT8FcXC9tvnFYZbCYXQ==}
+  '@wfcd/items@1.1276.73':
+    resolution: {integrity: sha512-p41P21Uh66JIOvFtxwyILQdaAn3/u6NRrSHFQOI+X0FD74RszfdNa23RiXqTu/lit/ZNknObh0EvrZRAPGyaEQ==}
     peerDependencies:
       warframe-worldstate-data: ^3.0.0
 
@@ -5026,7 +5026,7 @@ snapshots:
 
   '@webcontainer/env@1.1.1': {}
 
-  '@wfcd/items@1.1276.58(warframe-worldstate-data@3.16.9)':
+  '@wfcd/items@1.1276.73(warframe-worldstate-data@3.16.9)':
     dependencies:
       warframe-worldstate-data: 3.16.9
 

@@ -1,5 +1,10 @@
+"use client";
+
 import { Button } from "../Button/Button";
+import { UnlockArt, useLight } from "../Unlock/UnlockArt";
 import styles from "./AppUpdated.module.css";
+
+export type AppNote = { title: string; line: string };
 
 export function AppUpdated({
   id,
@@ -14,41 +19,48 @@ export function AppUpdated({
   id: string;
   version: string;
   title: string;
-  notes: readonly string[];
+  notes: readonly AppNote[];
   more: string | null;
   link: { label: string; href: string };
   close: string;
   onClose: () => void;
 }) {
+  const root = useLight();
   return (
-    <section className={styles.card} aria-labelledby={`${id}-title`}>
+    <div ref={root} className={styles.card}>
+      <UnlockArt mark={{ kind: "icon", icon: "history-edu", tone: "gold" }} />
       <div className={styles.heading}>
-        <p className={styles.version}>{version}</p>
-        <h2 id={`${id}-title`} className={styles.title}>
+        <p className={styles.version} data-word>
+          {version}
+        </p>
+        <h2 id={`${id}-title`} className={styles.title} data-word>
           {title}
         </h2>
       </div>
-      <ul id={`${id}-notes`} className={styles.notes} role="list">
+      <ul id={`${id}-notes`} className={styles.notes} role="list" data-word>
         {notes.map((note) => (
-          <li key={note} className={styles.note}>
-            {note}
+          <li key={note.title} className={styles.note}>
+            <span className={styles.change}>{note.title}</span>
+            <span className={styles.line}>{note.line}</span>
           </li>
         ))}
-        {more !== null && <li className={styles.note}>{more}</li>}
+        {more !== null && <li className={styles.line}>{more}</li>}
       </ul>
       <div className={styles.actions}>
-        <span className={styles.link}>
-          <Button variant="text" href={link.href} external>
+        <span className={styles.action}>
+          <Button variant="secondary" href={link.href} external>
             <span>
               {link.label}
               <span aria-hidden> ↗</span>
             </span>
           </Button>
         </span>
-        <span className={styles.close}>
-          <Button onClick={onClose}>{close}</Button>
+        <span className={styles.action}>
+          <Button data-first onClick={onClose}>
+            {close}
+          </Button>
         </span>
       </div>
-    </section>
+    </div>
   );
 }

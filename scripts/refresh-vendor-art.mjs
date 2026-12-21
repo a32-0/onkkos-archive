@@ -179,6 +179,7 @@ const WIKI_ART = {
   "Bloodfrenzy Powerclaw": "File:NightwatchPowerclaw.png",
   "Bloodfrenzy Vertec": "File:AuraxVertec.png",
   "Brachiolyst Disperser": "File:Brachiolyst.png",
+  "Comet Shredder Captain": "File:CometShredderCaptain.png",
   "Commandeered Ash Prime": "Ash Prime",
   "Commandeered Caliban Prime": "Caliban Prime",
   "Commandeered Ember Prime": "Ember Prime",
@@ -194,6 +195,7 @@ const WIKI_ART = {
   "Infested Corpus": "File:Infested Corpus WB.png",
   "Infested Grineer": "File:Infested Grineer WB.png",
   "Kuva Lich Agor Rok": "Kuva Lich",
+  "Mawbound Director": "File:MawboundDirector.png",
   "Narmer Crewman Warden": "Narmer Crewman",
   "Narmer Demolisher Gunner": "File:DemolisherHeavyGunner.png",
   "Narmer Gunner Warden": "File:Narmer Gunner Warden.jpg",
@@ -296,9 +298,9 @@ async function sources() {
     }
     asking = next;
   }
-  const missing = [...out].filter(([name, one]) => one.art === null && WIKI_ART[name]);
-  const chosen = await wikiArt(missing.map(([name]) => name));
-  for (const [name, one] of missing) one.art = chosen.get(name);
+  const picked = [...out].filter(([name]) => WIKI_ART[name]);
+  const chosen = await wikiArt(picked.map(([name]) => name));
+  for (const [name, one] of picked) one.art = chosen.get(name) ?? one.art;
   const steel = steelPathFoes();
   for (const [name, one] of out) if (one.kind === "enemy" && steel.has(name)) one.steelPath = true;
   const sorted = Object.fromEntries([...out].sort(([a], [b]) => a.localeCompare(b)));

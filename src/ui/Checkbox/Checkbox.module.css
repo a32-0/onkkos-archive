@@ -29,3 +29,25 @@
   composes: box;
   color: var(--fill-dim);
 }
+
+.mark {
+  --checkbox-size: 24px;
+  display: block;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  fill: currentColor;
+}
+
+.tick {
+  fill: none;
+  stroke: black;
+  stroke-dasharray: 1;
+  stroke-width: 2;
+  animation: tick var(--motion-tick) var(--motion-tick-ease) var(--motion-tick-wait) backwards;
+}
+
+@keyframes tick {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

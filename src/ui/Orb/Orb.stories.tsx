@@ -23,6 +23,8 @@ export const Row: Story = {};
 
 export const Card: Story = { args: { size: "l" } };
 
+export const Live: Story = { args: { size: "l", live: true } };
+
 export const Small: Story = { args: { size: "s", color: "#ff4a6b" } };
 
 export const Satellite: Story = { args: { size: "xs", color: "#725253" } };

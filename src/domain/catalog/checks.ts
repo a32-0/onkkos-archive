@@ -29,7 +29,7 @@ import {
   type Route,
 } from "@/domain/catalog/scenario";
 import { curatedFor, vendorGates, type Cost, type CuratedSource } from "@/domain/catalog/sources";
-import { researchFor, sameName } from "@/domain/catalog/wiki";
+import { honoriaSeller, researchFor, sameName } from "@/domain/catalog/wiki";
 import { questNeeds, questsBefore } from "@/domain/narrative/chain";
 import type { Quest } from "@/domain/narrative/schema";
 import { placeGap, rankGap, type Reach, type ReachGap } from "@/domain/place/reach";
@@ -427,6 +427,7 @@ const INTRINSICS_WIKI = "Intrinsics";
 const CLAN_WIKI = "Clan Dojo";
 const RAILJACK_WIKI = "Railjack";
 const RELAY_WIKI = "Relay";
+const BLUEPRINT_TOLD = /\bblueprint\b/;
 const BARO_WIKI = "Baro Ki'Teer";
 const INVASION_WIKI = "Invasion";
 const INCUBATOR_WIKI = "Incubator";
@@ -603,7 +604,7 @@ function junctionFrom(data: CatalogData, name: string): string | null {
 
 interface Facts {
   title: Phrase;
-  detail: Phrase | null;
+  detail: Part | null;
   brief: Part[];
 }
 
@@ -778,6 +779,8 @@ function curatedFacts(
         detail: say("tributeDetail", { days: source.days }),
         brief: [],
       };
+    case "told":
+      return { title: say("noRouteTitle"), detail: source.how, brief: parts(source.place) };
     case "goal":
       return {
         title: say("goalTitle", { focus: source.focus, wearing: source.wearing }),
@@ -2392,7 +2395,9 @@ function regionRows(data: CatalogData, collectible: CollectibleView["collectible
   const fact = data.wiki.resources.get(collectible.name);
   return collectible.regions.slice(0, REGIONS_SHOWN).map((place, index) =>
     row(`region:${place}`, say("anyMissionTitle", { place }), {
-      detail: parts(say("regionDetail", { rarity: fact?.rarity ?? null })),
+      detail: (data.regions[place] ?? []).includes(collectible.name)
+        ? parts(say("regionDetail", { rarity: fact?.rarity ?? null }))
+        : [],
       brief: parts(place),
       prose: index === 0 ? lead(fact?.link ?? collectible.name) : null,
       wikiTitle: place,
@@ -2477,7 +2482,7 @@ function incarnonRows(data: CatalogData, reader: Reader, name: string): StepRow[
   return rows;
 }
 
-const SOLD_AT_RANK = /^Purchased from (?:the )?(.+?) at (Rank \d+)\b/;
+const PURCHASED = /^Purchased\b/;
 
 function vendorByCurrency(data: CatalogData, currency: string): string | null {
   if (currency === STANDING) return null;
@@ -2494,10 +2499,10 @@ function honoriaRows(
   if (!honoria) return { rows: [], quests: [] };
   const tag = honoria.tags.map((one) => data.wiki.honoriaTags.get(one)).find(Boolean) ?? null;
   const price = honoria.price.length > 0 ? say("costs", { costs: honoria.price }) : null;
-  const seller = SOLD_AT_RANK.exec(honoria.description ?? "");
+  const seller = honoriaSeller(honoria);
   const vendor =
     tag?.vendor ??
-    seller?.[1] ??
+    seller?.vendor ??
     honoria.price.map((one) => vendorByCurrency(data, one.currency)).find(Boolean) ??
     (honoria.tags.includes(FOCUS_TAG) ? FOCUS_STORE : null);
   if (price !== null && vendor !== null) {
@@ -2509,7 +2514,7 @@ function honoriaRows(
               vendor,
               place: tag?.place ?? null,
               costs: honoria.price,
-              rank: seller?.[2] ?? null,
+              rank: seller?.rank ?? null,
               built: null,
               earned: null,
             }),
@@ -2523,6 +2528,9 @@ function honoriaRows(
   }
   const line = honoria.description ?? tag?.line ?? null;
   if (line === null) return { rows: [], quests: [] };
+  if (PURCHASED.test(line) && collectible.offers.length > 0) {
+    return { rows: [], quests: tag?.quests ?? [] };
+  }
   return {
     rows: [
       row("honoria", say("honoriaEarnTitle"), {
@@ -2705,7 +2713,8 @@ function collectiblePlan(data: CatalogData, reader: Reader, view: CollectibleVie
       (route.kind !== "enemy" || !hunted.has(baseOf(route.source).toLowerCase())),
   );
   const first = collectible.regions.length > 0 ? undefined : routes[0];
-  const place = collectible.regions[0] ?? (first ? routeArea(first) : null);
+  const told = curatedFor(data.curated, collectible.name, null).find((one) => one.type === "told");
+  const place = collectible.regions[0] ?? (first ? routeArea(first) : null) ?? told?.place ?? null;
 
   const honoria = honoriaRows(data, collectible);
   const curated = curatedCollectibleRows(data, reader, collectible.name);
@@ -2729,7 +2738,10 @@ function collectiblePlan(data: CatalogData, reader: Reader, view: CollectibleVie
   how.push(...vendors);
   const blueprint = blueprintRows(data, reader, collectible.name);
   const buildable =
-    blueprint.length > 0 || collectible.offers.some((offer) => offer.blueprint) || how.length === 0;
+    blueprint.length > 0 ||
+    collectible.offers.some((offer) => offer.blueprint) ||
+    BLUEPRINT_TOLD.test(told?.how ?? "") ||
+    how.length === 0;
   if ((collectible.recipe?.ingredients.length ?? 0) > 0 && !collectible.incarnon && buildable) {
     how.push(
       ...blueprint,

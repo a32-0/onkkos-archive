@@ -111,5 +111,38 @@
   --motion-ease: ease-in-out;
   --motion-wait: 400ms;
   --motion-fade: 200ms;
+  --motion-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-press: 120ms;
+  --motion-release: 160ms;
+  --motion-tick: 240ms;
+  --motion-tick-wait: 60ms;
+  --motion-tick-ease: ease-out;
+  --motion-breath: 6s;
+  --motion-turn: 48s;
+  --motion-turn-ease: linear;
   --link-card-height: calc(60px + 2 * var(--space-5));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(:has([data-motion="on"])) {
+    --motion-quill: 0ms;
+    --motion-fade: 0ms;
+    --motion-press: 0ms;
+    --motion-release: 0ms;
+    --motion-tick: 0ms;
+    --motion-tick-wait: 0ms;
+    --motion-breath: 0ms;
+    --motion-turn: 0ms;
+  }
+}
+
+:root:has([data-motion="off"]) {
+  --motion-quill: 0ms;
+  --motion-fade: 0ms;
+  --motion-press: 0ms;
+  --motion-release: 0ms;
+  --motion-tick: 0ms;
+  --motion-tick-wait: 0ms;
+  --motion-breath: 0ms;
+  --motion-turn: 0ms;
 }

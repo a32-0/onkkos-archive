@@ -1,5 +1,5 @@
 import { collectibleStepPlan, stepPlan, type Phrase, type StepPlan } from "@/domain/catalog/checks";
-import { COLLECTIBLE_SOURCES, collectibleView } from "@/domain/catalog/collectibles";
+import { COLLECTIBLE_SOURCES, collectibleView, leftOutBy } from "@/domain/catalog/collectibles";
 import type { CatalogData } from "@/domain/catalog/data";
 import { dossier } from "@/domain/catalog/dossier";
 import { ARSENAL_SOURCES } from "@/domain/catalog/items";
@@ -87,6 +87,10 @@ export function datedOf(entry: ReviewEntry): Dated {
   return { date: entry.releaseDate ?? null, patch: entry.introduced?.name ?? null };
 }
 
+export function reviewId(entry: ReviewEntry): string | undefined {
+  return entry.uniqueName === "" ? entry.name : entry.uniqueName;
+}
+
 export function isReviewed(version: string, from: ReviewFrom): boolean {
   if (from.from !== null) return compareVersions(version, from.from) < 0;
   return from.after !== null && compareVersions(version, from.after) <= 0;
@@ -105,9 +109,9 @@ export function reviewOf(sources: ReviewSources, from: ReviewFrom): Review {
 
   for (const entry of sources.entries) {
     const version = releaseOfName(entry.introduced?.name);
-    const before =
-      entry.uniqueName === undefined ? undefined : sources.before.get(entry.uniqueName);
-    const fresh = entry.uniqueName !== undefined && before === undefined;
+    const id = reviewId(entry);
+    const before = id === undefined ? undefined : sources.before.get(id);
+    const fresh = id !== undefined && before === undefined;
     const after = datedOf(entry);
     const moved =
       before !== undefined && (before.date !== after.date || before.patch !== after.patch);
@@ -187,7 +191,7 @@ function findingOf(sources: ReviewSources, entry: ReviewEntry): Finding | null {
   const { data, now } = sources;
   const category = entry.category ?? "";
   const name = entry.name ?? "";
-  if (name.length === 0 || PASSED_OVER.has(category)) return null;
+  if (name.length === 0 || PASSED_OVER.has(category) || leftOutBy(entry, data.wiki)) return null;
 
   if (category === QUESTS) {
     const told = data.spine.arcs.some((arc) =>

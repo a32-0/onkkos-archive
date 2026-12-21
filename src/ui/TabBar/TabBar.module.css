@@ -1,4 +1,5 @@
 .bottom {
+  isolation: isolate;
   --tab-bar-height: 65px;
   display: flex;
   align-items: stretch;
@@ -7,6 +8,7 @@
 }
 
 .floating {
+  isolation: isolate;
   --tab-bar-floating-offset: 48px;
   position: fixed;
   bottom: var(--tab-bar-floating-offset);

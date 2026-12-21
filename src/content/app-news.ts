@@ -1,17 +1,26 @@
 export const APP_NEWS = {
-  version: "2.4.0",
+  version: "2.5.0",
   notes: [
-    "Play Tau is a new milestone in Plan, with every step to get there.",
-    "Catch up now counts the update you pick, and the Star Chart starts from the newest one.",
-    "Step by step asks for the right rank with Necraloid, Conclave and Kahl's Garrison.",
+    {
+      title: "New unlocks",
+      line: "When your profile is read again, the app tells you what you unlocked.",
+    },
+    {
+      title: "A livelier Star Chart",
+      line: "Planets turn, and screens move. Turn it off in Profile.",
+    },
+    {
+      title: "Plan is now Search",
+      line: "The same tab, with a name that says what it does.",
+    },
   ],
   hasMore: true,
 } as const;
 
 export const APP_UPDATED = {
-  title: "App updated",
+  title: "Archive updated",
   version: (version: string) => `Version ${version}`,
   more: "And more…",
-  releaseNotes: "Release notes",
+  releaseNotes: "Notes",
   close: "Got it",
 } as const;

@@ -18,32 +18,32 @@
       "sha256": "cb916069f7356336900f1aca6e09db1b4ed32611a69410b2e07355eb8c60e019"
     },
     "quest_evidence.yaml": {
-      "size": 15941,
-      "sha256": "64529397234edb7dafef08e4b3d721fe0db70dc918cba8b6d2843a9897d8b833"
+      "size": 16438,
+      "sha256": "ad8ed2fad564a6ce075aaf3a4e202138dc6a7306f8856c89868c30f4e7934e9c"
     },
     "sources.yaml": {
-      "size": 53385,
-      "sha256": "d6748c4a26581933658aa3919ff150bfd3fe54e32e0f34edd70d23c8f3fd8de0"
+      "size": 61506,
+      "sha256": "f35eb433ffbdfa736f0ae85bf7e962088426958c4bf5cf3f73dbb2c8fd6321bc"
     },
     "systems.yaml": {
-      "size": 1926,
-      "sha256": "451288a8c7a24b832df4a36b2fdf2a20d35984829288aba2fde44050c3453283"
+      "size": 2013,
+      "sha256": "124a46376c3a6e5a9cb2e4f93c5e3ab79d290f1be34defdff7bc3ad71ee2fc67"
     },
     "vendor/drop-sources.json": {
-      "size": 120166,
-      "sha256": "6d66d637c2ac42cac25b2e5666330cd1449e1e501bedd2f5fde349c081055f91"
+      "size": 120373,
+      "sha256": "54c4091202f157c7c8b5c3e300b11a89a2728ec8bf85cfdd9479d772c323b280"
     },
     "vendor/items.json": {
-      "size": 21634667,
-      "sha256": "a272bb540e5a8a94a097ec87bf560acaa2e1bb6f71456d921b60d853b81d3912"
+      "size": 21636260,
+      "sha256": "7b985e346095f728f142eb30ab272792b35fdc3572324037d8ae774737236219"
     },
     "vendor/manifest.json": {
       "size": 554,
-      "sha256": "276a9ff4fcf511a86468cced2c27192949536d21760c8084712f60520cdf7382"
+      "sha256": "52c763f5c41bc689c38958322ef6c34cb24cbef1c7c1d0bba411bc07088f166b"
     },
     "vendor/patch-notes.json": {
       "size": 25870,
-      "sha256": "024c85da57434d61ba7cf2209a809da42ab79c21d16d9a08e139ed9e9e0ad375"
+      "sha256": "11a8714c83a6bc7c0b8b40ecbeb1c4e7d1e29f62b48986059f08bdebc13c6e20"
     },
     "vendor/place-rewards.json": {
       "size": 1897109,
@@ -58,8 +58,8 @@
       "sha256": "c2339be499270186f5bfc77ee9369272c3dbeda5f8f40fe777cf5d2428caa25a"
     },
     "vendor/vendor-art.json": {
-      "size": 3034,
-      "sha256": "f1b6e04b448ad3e7f7d909e2e469a566272519860f45ce126e0702931ee0e695"
+      "size": 3168,
+      "sha256": "7c01363b17be73cf7e73878bf13bde43bdd4e7186cd696992a16c27daff5b9bd"
     },
     "vendor/wiki-adversaries.json": {
       "size": 2392,
@@ -86,32 +86,36 @@
       "sha256": "82cd7d2007407c076f4efcb8b5bd784242408f4a8a4254484b72d8dcc8f22619"
     },
     "vendor/wiki-honorias.json": {
-      "size": 38347,
-      "sha256": "d86cbbfb19a419202acf864987f7078fbaf87d32750560dbb5d7e7d87b06271d"
+      "size": 38297,
+      "sha256": "77ffd04b0fa7fbcb41ddad2165d0e05ead3b25989c9392506bce48ee0283d67d"
     },
     "vendor/wiki-incarnons.json": {
       "size": 15693,
       "sha256": "062c03c7f03e5c424c73520470b2d5495d2bd846be8f3b7651e2ae0c16731c74"
     },
+    "vendor/wiki-items.json": {
+      "size": 33032,
+      "sha256": "8816edd2587ef2b2bb8ee44c3b04c32e575eb7aab79ca84d54e3f7ebe3c411d7"
+    },
     "vendor/wiki-nodes.json": {
-      "size": 83732,
-      "sha256": "6f494b1c3fa9897def10c3947c98a813eea5ac5cac7c279c012b916e2650c250"
+      "size": 83982,
+      "sha256": "bf54427842b0585944533442ebde6fe7c5c38b577c3c6dd9df4c28a31e23803f"
     },
     "vendor/wiki-pages.json": {
-      "size": 258489,
-      "sha256": "9dbba60b7f68ca1938a7bda807963f5bb69dbfcbb5d04e1901ae529ce03add55"
+      "size": 196233,
+      "sha256": "39821525487fd196ab65b138102b1ff03a5415ebcc11f7ed3cfed655be0346e1"
     },
     "vendor/wiki-relics.json": {
-      "size": 501028,
-      "sha256": "111d5a6a5ce37a5d9abcb722bca468ad88ae4826562e977ecd0fc50e2007d6e3"
+      "size": 501046,
+      "sha256": "e8da6e954a1592ccfcbe344f086d04135924e1924ff33dd754163a9da3cb7346"
     },
     "vendor/wiki-research.json": {
       "size": 68668,
       "sha256": "c12d1c6a1cd3e087974c4d1aacdfcda475f7d23ac1e6031761cb33c4bef99338"
     },
     "vendor/wiki-resources.json": {
-      "size": 175698,
-      "sha256": "cdc61eb062c02527fa9cea9c516ca87cbde296414885b48ac0391a3c3ede643c"
+      "size": 176209,
+      "sha256": "d6881da32041cf759ac59cb2c3eb2402c815093f8b9ea2e5fede5ac9c0d3cf29"
     },
     "vendor/wiki-titles.json": {
       "size": 37306,
@@ -122,8 +126,8 @@
       "sha256": "5346ea9b490ad3f0488d96e11691794e79d435df5d8b63dc1ff0c9b6e6190618"
     },
     "vendor/wiki-vendors.json": {
-      "size": 471075,
-      "sha256": "c9621fd68a9027d1a1a5d0f478b0c3229af477e1c4147e89914b31381dbb7889"
+      "size": 470913,
+      "sha256": "2afb44ae943a99105f9a29e568a7c7b7f81f9fd11281df96d89fca277f8e1cdc"
     }
   }
 }

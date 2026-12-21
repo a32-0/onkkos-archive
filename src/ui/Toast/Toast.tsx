@@ -2,7 +2,8 @@ import { Alert } from "../Alert/Alert";
 import styles from "./Toast.module.css";
 
 const show = (toast: HTMLButtonElement | null) => {
-  if (toast && !toast.matches(":popover-open")) toast.showPopover();
+  if (!toast || toast.matches(":popover-open") || document.querySelector("dialog:modal")) return;
+  toast.showPopover();
 };
 
 export function Toast({

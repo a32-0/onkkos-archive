@@ -19,7 +19,12 @@ import { RELIC_SOURCES, type RawRelic } from "@/domain/catalog/relics";
 import type { Introduced } from "@/domain/catalog/updates";
 
 interface Snapshot {
-  categories: Record<string, unknown[]>;
+  categories: Record<string, RawItem[]>;
+}
+
+interface WikiItems {
+  names: Record<string, string>;
+  items: Record<string, RawItem[]>;
 }
 
 let snapshot: Map<string, string> | undefined;
@@ -28,13 +33,34 @@ let cachedResources: CatalogResource[] | undefined;
 let cachedGlyphs: Map<string, string> | undefined;
 let cachedWeights: Map<string, MasteryWeight> | undefined;
 
+function vendorFile<T>(name: string): T {
+  return JSON.parse(readFileSync(path.join(process.cwd(), "data", "vendor", name), "utf8")) as T;
+}
+
+export function withWikiItems<T extends RawItem>(
+  category: string,
+  items: readonly T[],
+  wiki: WikiItems,
+): T[] {
+  return [
+    ...items.map((item) => ({ ...item, name: wiki.names[item.uniqueName] ?? item.name })),
+    ...((wiki.items[category] ?? []) as T[]),
+  ];
+}
+
+export function wikiItems(): WikiItems {
+  return vendorFile<WikiItems>("wiki-items.json");
+}
+
 function readSnapshot(): Map<string, string> {
   if (!snapshot) {
-    const { categories } = JSON.parse(
-      readFileSync(path.join(process.cwd(), "data", "vendor", "items.json"), "utf8"),
-    ) as Snapshot;
+    const { categories } = vendorFile<Snapshot>("items.json");
+    const wiki = wikiItems();
     snapshot = new Map(
-      Object.entries(categories).map(([name, items]) => [name, JSON.stringify(items)]),
+      Object.entries(categories).map(([name, items]) => [
+        name,
+        JSON.stringify(withWikiItems(name, items, wiki)),
+      ]),
     );
   }
   return snapshot;

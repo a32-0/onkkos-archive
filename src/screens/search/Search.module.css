@@ -30,50 +30,44 @@
 }
 
 .filters {
+  composes: press from "../../ui/motion.module.css";
   grid-area: filters;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  align-self: start;
-  padding: var(--space-6);
-  border-radius: var(--radius-l);
-  background: var(--surface-card);
-  color: var(--ink);
-}
-
-.folded {
-  composes: filters;
-}
-
-.folded .body,
-.folded .clear {
-  display: none;
-}
-
-.head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.toggle {
-  display: flex;
-  flex: 1 0 0;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-4);
+  box-sizing: border-box;
+  width: 100%;
   min-width: 0;
-  padding: 0;
+  padding: var(--space-6);
   border: 0;
-  background: none;
-  color: inherit;
+  border-radius: var(--radius-l);
+  background-color: var(--surface-card);
+  color: var(--ink);
   text-align: left;
   cursor: pointer;
 }
 
-.toggle:focus-visible {
+.filters:hover {
+  background-image: linear-gradient(var(--hover), var(--hover));
+}
+
+.filters:focus-visible {
   outline: var(--border-2) solid var(--focus);
-  outline-offset: var(--space-2);
+  outline-offset: calc(var(--border-2) * -1);
+}
+
+.head {
+  --search-head: 45px;
+  display: flex;
+  align-items: center;
+  min-height: var(--search-head);
+}
+
+.heading {
+  composes: heading from "../../ui/type.module.css";
+  flex: 1 0 0;
+  margin: 0;
 }
 
 .headline {
@@ -101,12 +95,6 @@
   color: var(--ink-muted);
 }
 
-.up {
-  display: flex;
-  flex: none;
-  transform: rotate(90deg);
-}
-
 .down {
   display: flex;
   flex: none;
@@ -116,12 +104,6 @@
 .clear {
   display: flex;
   flex: none;
-}
-
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
 }
 
 .group {

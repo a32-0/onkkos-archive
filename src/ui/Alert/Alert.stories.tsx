@@ -23,7 +23,7 @@ export const Informative: Story = { args: { tone: "info", message: "Informative"
 export const Success: Story = {
   args: {
     tone: "success",
-    message: "Your profile is up to date. Onkko read it from Warframe just now.",
+    message: "Welcome back, 00111000. Your profile is up to date.",
   },
 };
 

@@ -1,4 +1,5 @@
 .item {
+  composes: press from "../motion.module.css";
   --list-item-height: 56px;
   display: flex;
   align-items: center;

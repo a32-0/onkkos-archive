@@ -56,7 +56,7 @@ export function Updates({
           }}
         />
         {found.length === 0 ? (
-          <EmptyState icon="hourglass" title={RESUME.noMatch} line={RESUME.noMatchLine} />
+          <EmptyState icon="auto-stories" title={RESUME.noMatch} line={RESUME.noMatchLine} />
         ) : (
           <form action={choose} className={styles.cards}>
             {onboarding && <input type="hidden" name="step" value="resume" />}

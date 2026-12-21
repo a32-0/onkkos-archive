@@ -6,7 +6,7 @@ export const FEATURES = {
     line: "Pick an update and see what came out from then on.",
   },
   goals: {
-    title: "Plan",
+    title: "Search",
     line: "Pick one thing you want and get the steps to it, in order, read from your profile.",
   },
   skip: "Skip",

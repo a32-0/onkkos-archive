@@ -1,4 +1,5 @@
 .card {
+  composes: press from "../motion.module.css";
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
@@ -29,11 +30,13 @@
 
 .two-ways-in {
   composes: card;
+  composes: press from "../motion.module.css";
   background-color: var(--surface);
 }
 
 .goal {
   composes: card;
+  composes: press from "../motion.module.css";
   background-color: var(--surface-card);
 }
 

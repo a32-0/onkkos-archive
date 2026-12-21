@@ -16,6 +16,9 @@ the materials they call for.
 - [`677:6750` Item>Overview — Collectible](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-6750):
   a resource's page. The hero is kicker, name and art with no state, and the
   Overview is How to get in the row style (`Summary row`, Kind=Route).
+- [`1394:8466` Item>Overview — Quest](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1394-8466) and
+  [`1394:8533` Item>Overview — Game mode](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1394-8533):
+  no state on the hero, and How to get with one row, where it starts.
 - [`1004:7902` Item>Overview — Keep it](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1004-7902),
   [`1009:7045` — One recipe mastered](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7045) and [`1009:7167` — Three recipes](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7167):
   Keep it under the hero (BR-79).

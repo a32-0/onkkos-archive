@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { collectibleStepPlan, stepPlan, type StepPlan } from "@/domain/catalog/checks";
 import { collectibleView } from "@/domain/catalog/collectibles";
 import { dossier } from "@/domain/catalog/dossier";
+import type { RawItem } from "@/domain/catalog/items";
 import { proseOnly, thinArsenal } from "@/domain/catalog/review";
+import { masteryCatalog, readItems } from "@/infra/catalog/items";
 
 import { testData } from "./helpers";
 
@@ -45,6 +47,110 @@ describe("what the sources leave out or fill in", () => {
     expect(data.collectibles.has("Big Spender Honoria")).toBe(true);
     expect(data.collectibles.has("Seonang Ephemera")).toBe(true);
     expect(data.collectibles.has("Eskhatos Infinitas Ephemera")).toBe(true);
+  });
+
+  it("has everything that gives mastery (BR-84)", () => {
+    const known = new Set(
+      [...data.arsenal, ...data.collectibles.values()].map((one) => one.uniqueName),
+    );
+    const out = readItems<RawItem>()
+      .filter((item) => masteryCatalog().has(item.uniqueName) && !known.has(item.uniqueName))
+      .map((item) => item.name);
+    expect(out).toEqual(["Orion & Sirius"]);
+    expect(data.arsenal.some((item) => item.name === "Sirius & Orion")).toBe(true);
+  });
+
+  it("leaves out what only gives Standing, and what belongs to a live event (BR-84)", () => {
+    for (const name of [
+      "Universal Medallion",
+      "Exalted Mark",
+      "Moonflesh",
+      "Volatile Motes",
+      "Curse Of Seeing",
+      "Fomorian Disruptor",
+    ]) {
+      expect(data.collectibles.has(name), name).toBe(false);
+    }
+    for (const name of [
+      "Fornax Alliance Joker Card",
+      "Voidplume Down",
+      "Synthula",
+      "Animo Nav Beacon",
+      "Blood Rush",
+    ]) {
+      expect(data.collectibles.has(name), name).toBe(true);
+    }
+  });
+
+  it("leaves out what is withdrawn, a quest's own object and an event's gear (BR-84)", () => {
+    for (const name of [
+      "Bracoid",
+      "Humble Void Offering",
+      "Test Forma",
+      "Jahu Gargoyle",
+      "Limbo Systems Theorem",
+      "Oplink",
+      "Stalker Specter",
+    ]) {
+      expect(data.collectibles.has(name), name).toBe(false);
+    }
+    for (const name of [
+      "Mandachord",
+      "Amalgam Serration",
+      "Dreadful Killshot",
+      "Nightfall Apothic",
+    ]) {
+      expect(data.collectibles.has(name), name).toBe(true);
+    }
+  });
+
+  it("answers what no table carries from sources.yaml", () => {
+    for (const name of [
+      "Javlok Capacitor",
+      "Void Relic Segment",
+      "Riven Splicer",
+      "Codex Scanner",
+    ]) {
+      expect(data.collectibles.has(name), name).toBe(true);
+    }
+  });
+
+  it("keeps a mod named like a skin, and a mod that shares a Focus node's name", () => {
+    expect(data.collectibles.get("Diamond Skin")?.kind).toBe("Warframe Mod");
+    expect(data.collectibles.get("Lightning Dash")?.kind).toBe("Warframe Mod");
+    expect(data.collectibles.has("Stone Skin")).toBe(false);
+  });
+
+  it("leaves out the cosmetics, whoever sells them (BR-84)", () => {
+    for (const name of [
+      "Abrasys Syandana",
+      "Adis Floof Bloom",
+      "Accord Sigil",
+      "1999 Drippy Glyph",
+      "Albrecht's Archive Scene",
+      "Arbiters Combat Emote",
+      "Ambulas Arena Simulacrum",
+      "Fortuna Login Music",
+      "Happy Zephyr",
+      "Eros Arrow Skin",
+    ]) {
+      expect(data.collectibles.has(name), name).toBe(false);
+    }
+  });
+
+  it("keeps what is collected or helps to play beside them", () => {
+    for (const name of [
+      "Rizoma Ephemera",
+      "Arcane Aura Helmet",
+      "Braton Incarnon Genesis",
+      "Amber Archon Shard",
+      "Helminth Segment",
+      "Mantis",
+      "Apoc Mk I",
+      "Squad Health Restore (Large)",
+    ]) {
+      expect(data.collectibles.has(name), name).toBe(true);
+    }
   });
 
   it("reads a part's relics from the relics' rewards when the part carries no drops", () => {

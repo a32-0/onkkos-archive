@@ -1,5 +1,6 @@
 .row {
   composes: row from "../PlaceRow/PlaceRow.module.css";
+  composes: press from "../motion.module.css";
 }
 
 .row[aria-current] {
@@ -29,6 +30,7 @@
 }
 
 .arts {
+  isolation: isolate;
   position: relative;
   flex: none;
 }

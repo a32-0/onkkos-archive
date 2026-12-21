@@ -1,6 +1,5 @@
 import { GOALS } from "@/content/goals";
 import { VOICE } from "@/content/voice";
-import { Button } from "@/ui/Button/Button";
 import { ChoiceCard } from "@/ui/ChoiceCard/ChoiceCard";
 import { Divider } from "@/ui/Divider/Divider";
 import { EmptyState } from "@/ui/EmptyState/EmptyState";
@@ -22,13 +21,11 @@ export function Goals({
   cards,
   rank = null,
   reached = null,
-  skip,
 }: {
   chrome: ShellChrome;
   cards: readonly GoalCardView[];
   rank?: RankCardView | null;
   reached?: { href: string; count: number } | null;
-  skip: string;
 }) {
   const any = cards.length > 0 || rank !== null || reached !== null;
   return (
@@ -75,12 +72,6 @@ export function Goals({
             )}
           </div>
         )}
-
-        <div className={styles.column}>
-          <Button variant="secondary" href={skip} link={Link}>
-            {GOALS.skip}
-          </Button>
-        </div>
       </div>
     </Shell>
   );

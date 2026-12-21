@@ -8,6 +8,7 @@ export interface Store {
 
 export const storeKeys = {
   profile: (id: string) => `wf:profile:${id}`,
+  previous: (id: string) => `wf:previous:${id}`,
   notFound: (id: string) => `wf:notfound:${id}`,
   lock: (id: string) => `wf:lock:${id}`,
   budget: (visitor: string) => `wf:budget:${visitor}`,

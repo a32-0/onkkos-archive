@@ -137,14 +137,15 @@ cite one. The Figma comment id is given beside each for traceability.
 - Frame `206:774`, the tiles and the Skip button.
 - Type: behaviour.
 - Rule: from What's new the player either opens an item, which opens that
-  item's page, or presses Skip, which opens the map on one place: the
+  item's page, or, before the tab bar shows (BR-40), presses Skip, which opens
+  the map on one place: the
   frontier when the player has one, otherwise the focus
   ([`system.md`](system.md#two-lenses-that-cut-every-level-at-once)). The two
   are separate decisions: Skip does not lead to quests.
 
 ### BR-37 · A goal opens the steps of what it names
 
-- Frame [`208:90` Plan](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=208-90),
+- Frame [`208:90` Search](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=208-90),
   the goal cards ("Build a Necramech", "Play the Hex Quest").
 - Type: behaviour.
 - Rule: choosing a goal opens the Step by step of the item, the quest or the
@@ -156,7 +157,7 @@ cite one. The Figma comment id is given beside each for traceability.
   needs owned ("Have a Railjack"), each saying where it comes from and
   linking to its page; How to get names where it starts.
 - A game mode (The Steel Path, the Archon Hunt) takes the same page under the
-  kicker "Game mode". It is reached from Plan's milestones alone: the search
+  kicker "Game mode". It is reached from Search's milestones alone: the search
   does not find it. The Steel Path asks for every node of the Star Chart and
   names the planet with nodes left, which "You're on" opens on the map.
 - A quest's or a mode's page says what the player cannot read in the game:
@@ -217,9 +218,12 @@ cite one. The Figma comment id is given beside each for traceability.
 - Frame [`203:140` Features](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=203-140),
   the Skip button under the two cards.
 - Type: behaviour.
-- Rule: every screen between Connect and the map, Where to start, Catch up and the
-  What's new, ends in Skip, in the secondary style. It opens the map on one place
-  (BR-36): the frontier when the player has one, otherwise the focus.
+- Rule: every screen between Connect and the map that draws no tab bar, Where to
+  start and the Catch up and What's new reached from it, ends in Skip, in the
+  secondary style. It opens the map on one place (BR-36): the frontier when the
+  player has one, otherwise the focus.
+- A screen with the tab bar has no Skip: the Star Chart tab is already there
+  (owner, 2026-12-19). The first tour keeps its own Skip, which ends the tour.
 - Where to start also keeps **Back**, in the text style, under Skip: it returns
   to `/connect` with the player's id in the field. The screen has no player menu,
   so Back is how a player changes account or demo there (the button read "Go
@@ -233,10 +237,11 @@ cite one. The Figma comment id is given beside each for traceability.
 - Type: behaviour.
 - Rule: reached from "Catch up" (BR-40's screen), Catch up is
   onboarding and looks as drawn: no tab bar. Reached from the Catch up tab, it
-  is a section of the shell: the tab bar shows. Both end in Skip (BR-40, since
-  2026-10-16). Everything else is the same screen.
+  is a section of the shell: the tab bar shows. Only the onboarding entrance ends
+  in Skip (BR-40, since 2026-12-19). Everything else is the same screen.
 - Catch up has no Go back since 2026-10-16 : the way back is the
-  browser's, and Skip is the one way forward without choosing.
+  browser's, and the way forward without choosing is Skip in onboarding and the
+  tab bar after it.
 - What's new that follows keeps the entrance: no tab bar after the onboarding
   entrance, the tab bar after the tab's. Its frames draw the first.
 
@@ -251,14 +256,14 @@ cite one. The Figma comment id is given beside each for traceability.
 ### BR-42 · The placeholder circles are the game's icons
 
 - Frames `212:159` and its collapsed state: the light circles in the tab bar
-  (Star Chart, Catch up, Plan) and before each category row (Warframes,
+  (Star Chart, Catch up, Search) and before each category row (Warframes,
   Primary…).
 - Type: content.
 - Rule: a category row carries the game's own icon for that category, from the
   wiki, under the terms in [`cetus.md`](cetus.md#icons-are-the-games-own). The
   interface's own icons are Material Symbols Rounded, drawn in the frames on
-  2026-10-06: the tab bar's explore, hourglass and flag; hourglass and flag on
-  Where to start; precision manufacturing and auto stories on the Plan cards.
+  2026-10-06: the tab bar's explore, hourglass and search (a flag until 2026-12-19);
+  hourglass and search on Where to start; precision manufacturing and auto stories on the Search cards.
 - Rule: a category the wiki has no white icon for takes a Material Symbol
   : Archgun rocket launch, Archmelee swords, Necramech
   smart toy, Incarnons cyclone, Ephemera flare, Honoria military tech.
@@ -318,6 +323,9 @@ cite one. The Figma comment id is given beside each for traceability.
 - The place is kept in a cookie, `wf_place`, as `{system}/{place}`, because the
   server renders the map. It is a convenience: losing it only reopens on Start
   here.
+- `src/proxy.ts` sends `/system` to that place's address before any screen is
+  drawn, so the tab never passes through an empty one. Without the cookie the
+  page itself chooses the place and sends the player on.
 
 ### BR-47 · The systems in the frame's order
 
@@ -381,16 +389,16 @@ cite one. The Figma comment id is given beside each for traceability.
   these two lines, which the build then follows:
 - "Catch up": "Pick an update and see what came out from then on."
   (reworded with BR-35, 2026-12-17)
-- "Plan": "Pick one thing you want and get the steps to it, in order, read
+- "Search" (Plan until 2026-12-19): "Pick one thing you want and get the steps to it, in order, read
   from your profile."
   and collection".
 
-### BR-05 · "Plan" runs on frontier and focus
+### BR-05 · "Search" runs on frontier and focus
 
 - Frame `203:140` · pin (185, 533) · layer: Profile Description Container
   ("Select or create a goal curated against your profile…") · comment `1933735165`
 - Type: behaviour.
-- Rule: the goal offered behind "Plan" follows the frontier / focus
+- Rule: the goal offered behind "Search" follows the frontier / focus
   logic.
 
 ### BR-06 · The player menu
@@ -772,11 +780,11 @@ These are the axes in [`acquisition-scenarios.md`](acquisition-scenarios.md).
 - [`scenario-guidelines.md`](scenario-guidelines.md#components-gather-every-recipe-the-plan-names)
   says the same since 2026-10-04.
 
-## Plan: settled when its spec was written
+## Search: settled when its spec was written
 
 ### BR-53 · The search suggests as the player types
 
-- Frame [`208:90` Plan](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=208-90),
+- Frame [`208:90` Search](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=208-90),
   the "Choose a target" card.
 - Type: behaviour.
 - Rule: from the second character, a list opens under the field with the
@@ -832,7 +840,7 @@ These are the axes in [`acquisition-scenarios.md`](acquisition-scenarios.md).
 
 ### BR-57 · The Dojo is a place in the Origin System
 
-- Frame `372:355` Nesha, "You're on Origin > Dojo". Settled by the owner on
+- Frame `372:355` Nezha, "You're on Origin > Dojo". Settled by the owner on
   2026-10-06.
 - Type: content.
 - Rule: the Origin System holds a place, Dojo, that holds everything built
@@ -853,7 +861,9 @@ These are the axes in [`acquisition-scenarios.md`](acquisition-scenarios.md).
   type's Mechanics section, how it plays (Dante's "Play Armatus"); for an item
   whose route only prose names, its Acquisition section; for anything else
   (a boss, a lab, a vendor), the lead of its page. A mission type's page with
-  no Mechanics section gives its lead. The data detail ("It drops at
+  no Mechanics section gives its lead. A lead that only names the place ("a
+  resource found on Fornax"), or that has no whole sentence, gives way to the
+  page's Acquisition section when it has one. The data detail ("It drops at
   rotation C, 7.5% a run, so about 1 in 13 runs.") stays its own
   first line, and "Read on the wiki ↗" closes the passage.
 - This replaces the rule "one sentence per row and never more" in
@@ -1046,10 +1056,10 @@ is never an Alert, which is for the app's own states.
 
 ### BR-62 · A search shows everything, and says the gap
 
-- Frames `474:920` (Plan, results) and `215:610` (the place list's search);
+- Frames `474:920` (Search, results) and `215:610` (the place list's search);
   `Suggestion row` Beyond reach (`526:107`).
 - Type: behaviour.
-- Rule: a search is how the player lifts BR-59 for one thing. The Plan search
+- Rule: a search is how the player lifts BR-59 for one thing. The search on Search
   and the place list's search reach everything they reached before (BR-53,
   spec 07), what is in reach first among matches as close to the name. A result beyond reach is the Beyond reach
   row: its catalogue, then the gap, short enough for one line: "Sniper ·
@@ -1091,8 +1101,8 @@ is never an Alert, which is for the app's own states.
 - Before Cetus the lines do not show and the setting is not offered.
 - The splash and Connect come before any profile is read, so their lines
   always show.
-- The menu also shows Language (English, Español) and Tutorial (Reset),
-  disabled: they wait for later versions.
+- The menu also shows Tutorial (Reset). Language is hidden until the app has a
+  second one (owner, 2026-12-19).
 
 ### BR-65 · The place card shows what is still to master, by kind
 
@@ -1153,7 +1163,7 @@ opened the wiki while Nano Spores opened its own page.
 
 ### BR-68 · A filter narrows and never hides why
 
-- Frames [`752:4545` Plan — Advanced search](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=752-4545)
+- Frames [`752:4545` Search — Advanced search](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=752-4545)
   and [`753:5217` Search — Filtered](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=753-5217) (spec 12).
 - Type: behaviour.
 - Rule: a filter on the advanced search takes results out of the list; it
@@ -1204,14 +1214,17 @@ opened the wiki while Nano Spores opened its own page.
 - Rule: a toast floats 12 px under the header or the top bar, across the
   column, on any screen of the shell. It leaves on its own after six seconds,
   held while the pointer or the focus is on it, or when tapped, and it shows once
-  for each read, never again on a refresh or on going back.
+  for each read, never again on a refresh or on going back. It stays behind an
+  open sheet or the tour, whichever of the two came first (owner, 2026-12-20).
 - **Connected**, after Connect worked: "Welcome, {name}. Your profile is
   loaded." Not "Welcome back": the player has just given their id, and the
   app had nothing of theirs before.
-- **Updated**, after the twelve-hour read worked: "Your profile is up to
-  date. Onkko read it from Warframe just now." It shows on opening the app as
-  well: any screen within a minute of that read shows it, since the screen that
-  read DE may only have redirected.
+- **Updated**, after the twelve-hour read worked: "Welcome back, {name}. Your
+  profile is up to date." It does not name the read, which sounded like one on
+  every opening; when it was is in Profile (owner, 2026-12-20). It shows on
+  opening the app as well: any screen within a minute of that read shows it,
+  since the screen that read DE may only have redirected. Reopening the app
+  within that minute does not repeat it.
 - A failed read has no toast: BR-69's band in Profile says it. The demo never
   shows a toast, since it reads no account.
 
@@ -1336,7 +1349,7 @@ The other proposals went to the Archive page.
 - Type: behaviour.
 - Rule: the goal reads the player's mastery from the profile and shows how far
   they are to the next rank, then the steps to get there. Its page sits under
-  Plan's tab, at `/goals/rank`.
+  Search's tab, at `/goals/rank`.
 - Mastery comes from three readable parts, added up with the wiki's
   [Mastery Rank](https://wiki.warframe.com/w/Mastery_Rank) rules:
 - each item in `XPInfo`: 100 points a rank for a weapon, 200 for a
@@ -1409,12 +1422,12 @@ The other proposals went to the Archive page.
   icon of the rank it chases.
 - Profile shows no chips and no empty state: the square and its share open
   the goal, and the share's line reads in `--link`. What to rank, and that the
-  test is ready, are told on the goal and on Plan's card; "See the Rank {n} test"
+  test is ready, are told on the goal and on Search's card; "See the Rank {n} test"
   already says it on Profile.
 
-### BR-78 · The Mastery Rank card leads Plan's suggestions
+### BR-78 · The Mastery Rank card leads Search's suggestions
 
-- Component [`1007:407` Rank card](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1007-407); frames [`1001:7542` Plan — Mastery Rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1001-7542),
+- Component [`1007:407` Rank card](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1007-407); frames [`1001:7542` Search — Mastery Rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1001-7542),
   [`1009:7199` — Test ready](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7199) and [`1009:7275` — Highest rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7275).
 - Type: ordering.
 - Rule: the card comes before every other suggestion, since it is the one
@@ -1463,7 +1476,7 @@ The other proposals went to the Archive page.
   row, an alert) keeps the padding inside it.
 - Two gaps separate things on a screen: `--space-6` (16 px) between
   components, and `--space-7` (24 px) between large blocks, such as the
-  search and the suggestions on Plan, the sections of an item page, or
+  search card and the milestones on Search, the sections of an item page, or
   Profile's account and settings.
 - The rows of Step by step keep `--space-7` between them, since each row
   carries a title and a passage of its own.
@@ -1483,7 +1496,7 @@ The other proposals went to the Archive page.
 - The route answers only in the app (`WF_EDITION=app`), never reads a
   profile, and on the demo site answers 404.
 
-## Enemy drops and what Plan finds
+## Enemy drops and what Search finds
 
 ### BR-83 · A drop from an enemy is never left out by missions
 
@@ -1499,23 +1512,56 @@ The other proposals went to the Archive page.
 - A table with rotations is a mission, whatever its name: it reads "Play
   {it}", per run. Sunkiller is one.
 
-### BR-84 · Plan finds what has a known source
+### BR-84 · Search finds what has a known source
 
 - No frame of its own: it changes what the search finds, not how a result
   looks.
 - Type: content.
-- Rule: an entry of the catalog is searchable when any source says how to get
-  it: a drop, a vendor, Baro, a recipe or `sources.yaml`. That brings in Primed
-  mods, Archon Shards, Legendary Core, companion weapons, companion and Zaw
-  parts, and Railjack weapons, whose drops name their house ("Zetki Apoc Mk I").
+- Rule: four questions, in this order, decide whether a thing is in the app
+  (owner, 2026-12-20). The first one that answers "out" settles it.
+  1. **Is it an item of its own?** The player gets it and holds it by itself. A
+     part, a node or a quest is told on its own page. An ability's weapon, a
+     landing craft's ability, a Nightwave challenge, a mod set's bonus, a Focus
+     node, an object built inside a quest and an internal name are out.
+  2. **What is it for?** It gives mastery, or the player plays with it: equips
+     it, spends it, builds with it or uses it in a mission. What only turns
+     into Standing is out: the faction syndicates' medallions and Conservation
+     Tags. The Fornax Alliance cards, the voidplumes and the Hex treasures are
+     in, because ranking up asks for them. What only changes
+     how something looks or sounds is out, whoever sells it: skins, syandanas,
+     armour, ship and Orbiter decorations, sigils, glyphs, emotes, colour
+     palettes, fur patterns, arcade minigames, Captura scenes, simulacrum
+     arenas, Somachord songs and fireworks. Honoria and Ephemera are the one
+     exception: they only show, and they are in because players collect them.
+  3. **Can it be had outside a live event?** The app does not move at an
+     event's pace, so an event's resources, and the gear made from them, are
+     out, even when the event comes back. So is what the wiki lists as
+     currently unavailable. Mods are in whoever gives them, an event or
+     Nightwave included: once owned, a mod serves for good. What gives mastery, Honoria and Ephemera stay either way, and their
+     page says "No longer obtainable" when nothing gives them.
+  4. **Does a source say how?** A drop, a vendor, Baro, a recipe, the wiki's
+     location or `sources.yaml`. With none it waits in
+     [`catalog.md`](catalog.md) until one does; nothing is guessed.
+- The items are those of `@wfcd/items`, plus the ones it lacks and the wiki has
+  (`wiki-items.json`): a few mods, the Tektolyst Artifacts and their arcanes,
+  the mission keys and the Railjack's ordnance. The Honoria the package calls
+  only "Honoria" take their name from the wiki too. All of them answer the same
+  four questions.
+- So Primed mods, Archon Shards, Legendary Core, companion weapons, companion
+  and Zaw parts, Orbiter segments and Railjack weapons, whose drops name their
+  house ("Zetki Apoc Mk I"), are in. The Arcane helmets are in too:
+  `@wfcd/items` files them as skins, but they change stats.
 - The Drift mods come from the Halls of Ascension on Lua ("Pass the Cunning
   Test", Lua).
-- Captura scenes, Conservation Tags, Ship Segments and the Operator's Focus
-  nodes, which `@wfcd/items` files as mods, stay out.
+- `leftOutBy()` in `src/domain/catalog/collectibles.ts` answers the first
+  three questions, and the catalog builder the fourth. A live event's thing is
+  one the wiki types as "Event", one whose path in the game's files ends in an
+  event's name, one made from either, or gear only an event's vendor sells. [`catalog.md`](catalog.md)
+  counts every kind in the app and every kind left out, with the reason.
 
 ### BR-85 · In Step by step, only Blueprints and Components carry art
 
-- Frame [`662:7143` Item>Step by step](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-7143)
+- Frame [`677:7827` Item>Step by step — Every part from one place](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-7827)
   and the `Step row` variants with art (`1087:7320`, `1087:7328`, `1087:7336`).
 - Type: content.
 - Rule: below the item's hero, art belongs to Blueprints (a flat list's rows, a
@@ -1525,15 +1571,15 @@ The other proposals went to the Archive page.
 
 ## Progression walls
 
-### BR-86 · Plan suggests the progression walls, one step at a time
+### BR-86 · Search suggests the progression walls, one step at a time
 
-- Frames [`1142:7324` Plan — Milestones](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7324),
+- Frames [`1142:7324` Search — Milestones](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7324),
   [`1142:7408` — After The New War](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7408),
   [`1142:7500` — After Jade Shadows](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1142-7500),
   [`1382:7860` — After The Hex](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1382-7860)
-  and [`1165:8337` Plan>Milestones reached](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1165-8337).
+  and [`1165:8337` Search>Milestones reached](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1165-8337).
 - Type: content and ordering.
-- Rule: the walls the wiki documents are suggestions on Plan. Each waits for
+- Rule: the walls the wiki documents are suggestions on Search. Each waits for
   what comes before it in the game, so a player sees the next steps and not
   the whole game at once, and each is gone once the profile proves it done.
   Several may open together; that is a player further along.
@@ -1554,7 +1600,7 @@ The other proposals went to the Archive page.
 | Play Jade Shadows                 | The New War                                         | The quest's Step by step                                               | Its Honoria, Brutus or Pontis Tower                                       | `dark_mode`               |
 | Play Jade Shadows: Constellations | Jade Shadows                                        | The quest's Step by step                                               | Its Honoria, Pontis Tower, Pride, Wrath or War Prime                      | `auto_awesome`            |
 | Play the Hex Quest                | Whispers in the Walls                               | The quest's Step by step                                               | The Hex's syndicate or Höllvania                                          | `auto_stories`            |
-| Play Tau                          | The Hex, The Old Peace                              | The quest's Step by step                                               | Perita                                                                    | `rocket_launch`           |
+| Play Tau                          | The Hex, The Old Peace                              | The quest's Step by step                                               | Its Honoria or Perita                                                     | `rocket_launch`           |
 
 - The Steel Path asks for every node before The New War, Lua's and the Kuva
   Fortress's included, except the Mutalist Alad V and Jordas Golem
@@ -1577,7 +1623,7 @@ The other proposals went to the Archive page.
   earned, and of `Stats` only the Helminth's abilities used (spec 11).
 - The divider over the cards reads "Milestones".
 - Under the cards, once one is done, a `List item` "Milestones reached",
-  "{n} done", opens Plan>Milestones reached: every milestone the profile proves
+  "{n} done", opens Search>Milestones reached: every milestone the profile proves
   done, in the ladder's order (the order of `grafo.yaml`), each a
   `Milestone row` with its icon, its title and what it gave. The next planet
   reads "Every junction cleared." A quest's or a game mode's row opens its
@@ -1681,7 +1727,7 @@ The other proposals went to the Archive page.
   as its frame, only larger. The window is never narrower than 390 px times
   the level, so the page keeps its 390 px; 130% is the last level that fits
   BR-39's 600 px with room to spare.
-- Profile's Settings carry a **Zoom** row under Language: a `Level line`, a
+- Profile's Settings carry a **Zoom** row, the first: a `Level line`, a
   line with one node per level and the level under each; the chosen node is
   filled in `--fill-strong` and its level reads in Label. It is a radio
   group, so arrow keys move it, and it applies at once, as Onkko's Phrases
@@ -1694,17 +1740,79 @@ The other proposals went to the Archive page.
 ### BR-93 · After an update, the app says what changed, once
 
 - Component [`1358:270` App updated](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-270); frames
-  [`1358:7602` Star Chart — App updated](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7602) and
-  [`1358:7801` Star Chart — App updated — One note](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7801).
+  [`1415:11040` Star Chart — Archive updated — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1415-11040) and
+  [`1358:7801` Star Chart — Archive updated — One note — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7801).
 - Type: behaviour.
 - Rule: the first time a tab's first screen opens on a new version of the app,
-  a dialog over it names the version and its changes. It shows once per
+  a bottom sheet over it (BR-94) names the version and its changes. It shows once per
   version, on the GitHub and the Store editions alike.
 - It holds one to three notes, the changes a player will notice most, the
-  biggest first. When the version brings others, a last point reads "And
-  more…". **Release notes ↗** opens the full notes on GitHub.
-- It is called "App updated" because "What's new" is Catch up's page, about
-  the game.
+  biggest first, each a short title and one line. When the version brings
+  others, a last line reads "And more…". **Notes ↗** opens the full notes on
+  GitHub.
+- A quill over a page, in the gold ring of the unlocks (BR-96), opens it and
+  lights up the same way, once (BR-95).
+- It is titled "Archive updated", in the app's own story (owner, 2026-12-19).
+  It is not "What's new" because that is Catch up's page, about the game.
 - It never shows on a first install, where nothing has changed for the
   player, nor on the demo site. When the first tour is due, the tour goes
   first.
+
+### BR-94 · What interrupts comes from below
+
+- Frames [`1404:8096` Profile — Disconnect — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8096),
+  [`1415:11040` Star Chart — Archive updated — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1415-11040) and
+  [`1404:8339` Advanced search — Filters — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8339).
+- Type: behaviour.
+- Rule: what opens over a screen and asks for an answer is a bottom sheet
+  (`src/ui/Sheet`): Disconnect, Archive updated and the advanced search's filters.
+  The first tour stays a coach mark, since it points at what it names.
+- A sheet closes four ways that mean the same: its own button, Escape, a press
+  outside it, or a drag down, past 35% of its height or faster than 0.5 px per
+  millisecond. A shorter drag returns it to its place.
+- Its content scrolls inside it on a window too short for it. Then only the
+  grip drags.
+- The focus goes into the sheet and returns to what opened it.
+
+### BR-95 · Motion says what changed, and stops when asked
+
+- The owner approved it on 2026-12-19, from a working preview.
+- Type: behaviour.
+- Rule: a thing moves to say where it came from or what changed, once. Only
+  the planet on the Star Chart keeps moving. What moves, and for how long, is
+  in [ui.md](ui.md#what-moves).
+- Profile's Settings carry two rows of their own, On or Off, kept for a year
+  on the device ([`819:48` Profile — App](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=819-48)). **Animations** (`wf_motion`)
+  follows the system until the player chooses: when the system asks for less
+  motion it reads Off. Off, nothing moves and each screen shows its final state
+  at once. **Planet textures** (`wf_relief`), on by default, draws the surface of
+  every sphere; off, a sphere is its colour and its shade.
+- No animation library: CSS for what a style can do, and the browser's own
+  animations (`src/ui/motion.ts`) for the rest.
+
+### BR-96 · What a new reading unlocked is told once
+
+- Frames [`1404:8419` Star Chart — Unlocked — Milestone](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8419),
+  [`1404:8531` Place](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8531), [`1404:8641` Mastered](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8641),
+  [`1404:8751` Mastery Rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8751) and [`1404:8862` Several](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8862).
+- Type: behaviour.
+- Rule: when a new reading of the profile shows something the one before did
+  not, the first screen with the tab bar says so in a bottom sheet (BR-94). It
+  comes with the reading, every twelve hours at most (BR-07), never live.
+- A milestone is named as done ("Helminth built", not "Build the Helminth") with
+  what it gave, in `UNLOCKS.milestones`; Search keeps its own titles (owner,
+  2026-12-20). "Hunt an Archon" is proven by Veilbreaker, so it reads
+  "Veilbreaker completed".
+- Four things count: a higher Mastery Rank, a milestone reached (BR-86), a
+  planet whose junction was cleared, and an item that got to its last rank. An
+  item only obtained does not: its Mastery is what the app follows.
+- Every unlock reads in one order: icon, what changed, its name, what comes
+  next, one button that takes the player there. The icon is the rank's number,
+  the milestone's own, the planet's sphere or the item's category. It is never
+  the item's art, so all of them look alike.
+- Two or more share one sheet that lists up to four, in that order of kinds,
+  and counts the rest. Each row opens its own, so the sheet needs no button.
+- Both readings are compared with the rules of today. A proof or an item added
+  by an update of the data is never news by itself.
+- The notice shows once. It waits for the first tour and for Archive updated
+  (BR-93), and a first connection shows nothing.

@@ -78,6 +78,17 @@ describe("no raw value outside the token layer", () => {
   });
 });
 
+describe("a keyframe the browser can blend", () => {
+  it("never declares a custom property inside, which would jump halfway", () => {
+    const found = modules.flatMap((rel) =>
+      [...read(rel).matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)/g)]
+        .filter(([, , frames]) => /--[a-z0-9-]+\s*:/.test(frames!))
+        .map(([, name]) => `${rel}: ${name}`),
+    );
+    expect(found).toEqual([]);
+  });
+});
+
 describe("a composed type style reaches the page", () => {
   const composes = (body: string) =>
     [...body.matchAll(/composes:\s*([a-z0-9\s-]+?)\s*(?:from\s+["']([^"']+)["'])?\s*;/g)].map(

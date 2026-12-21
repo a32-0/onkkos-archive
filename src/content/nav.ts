@@ -38,7 +38,7 @@ export const NAV = {
   label: "Sections",
   navigation: "Star Chart",
   resume: "Catch up",
-  goal: "Plan",
+  goal: "Search",
 } as const;
 
 export const SHELL = {
@@ -55,11 +55,10 @@ export const SHELL = {
     "This device will forget your ID. Next time you’ll need to paste it again. Your Warframe account isn’t touched.",
   cancel: "Cancel",
   settings: "Settings",
-  language: "Language",
-  english: "English",
-  spanish: "Español",
   onkko: "Onkko’s Phrases",
   zoom: "Zoom",
+  relief: "Planet textures",
+  motion: "Animations",
   zoomLevel: (level: number) => `${level}%`,
   tutorial: "Tutorial",
   reset: "Reset",
@@ -86,7 +85,7 @@ export const SHELL = {
   },
   wait: "Onkko is turning the page...",
   connected: (name: string) => `Welcome, ${name}. Your profile is loaded.`,
-  updated: "Your profile is up to date. Onkko read it from Warframe just now.",
+  updated: (name: string) => `Welcome back, ${name}. Your profile is up to date.`,
   stale: (age: string, local: string) =>
     `Warframe didn’t answer. You’re seeing your data from ${age}. We’ll try again at ${local}.`,
   readCycle: (age: string, local: string) => [

@@ -12,7 +12,7 @@ export interface ShellPlayer {
   nextReadAt: number;
   fresh: boolean;
   failedAt: number | null;
-  toast: { kind: "connected" | "updated"; key: string } | null;
+  toast: { kind: "connected" | "updated"; key: string; read: string } | null;
 }
 
 const LOCAL_TIME: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit" };

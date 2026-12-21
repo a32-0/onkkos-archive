@@ -50,8 +50,8 @@ top, as `662:4709` draws it:
    **Newest**, and the one the player already chose wears **Selected**
    (BR-75). Five show, then "Show more", a `Button` in its text style,
    which shows five more.
-6. **Skip**, from both entrances; from the Catch up tab, the tab bar under it
-   (BR-40, BR-41).
+6. From Where to start, **Skip**; from the Catch up tab, the tab bar and no
+   Skip (BR-40, BR-41).
 
 ### Choosing
 
@@ -68,8 +68,8 @@ top, as `662:4709` draws it:
   leaves the player on Catch up.
 - **Skip** opens the map on the frontier or the focus, as on Where to start.
 
-Skip follows BR-40: every screen before the map ends in it. Catch up has no Go
-back.
+Skip follows BR-40: only a screen without the tab bar ends in it. Catch up has
+no Go back.
 
 ## The update card
 
@@ -112,7 +112,8 @@ with its stories.
 3. A card or a month sets `wf_since` and opens What's new.
 4. The search filters by name, version and date; no match shows the empty
    line.
-5. Skip shows from both entrances; the tab bar follows the entrance (BR-41).
+5. Skip shows only from Where to start, and the tab bar only from its tab
+   (BR-41).
 6. `pnpm check` passes.
 
 ## Frame corrections

@@ -15,20 +15,28 @@ import {
   buildArsenalCatalog,
   buildResourceCatalog,
   RESOURCE_SOURCES,
+  type RawItem,
 } from "@/domain/catalog/items";
 import { buildRelicCatalog, RELIC_SOURCES } from "@/domain/catalog/relics";
 import { gameUpdates } from "@/domain/catalog/updates";
 import { buildPlaceCatalog } from "@/domain/place/catalog";
 import { glyphArt, GLYPH_SOURCES } from "@/domain/profile/avatar";
-import { readItems } from "@/infra/catalog/items";
+import { readItems, wikiItems, withWikiItems } from "@/infra/catalog/items";
 
 import { testData, testGraph, testUpdates } from "./helpers";
 
 function fromPackage<T>(category?: readonly string[]): T[] {
-  return new Items({
+  const items = new Items({
     ...(category ? { category: [...category] } : {}),
     ignoreEnemies: true,
-  } as ConstructorParameters<typeof Items>[0]) as unknown as T[];
+  } as ConstructorParameters<typeof Items>[0]) as unknown as RawItem[];
+  const wiki = wikiItems();
+  const added = (category ?? Object.keys(wiki.items)).flatMap((one) =>
+    withWikiItems(one, [], wiki),
+  );
+  return [...withWikiItems("", items, wiki), ...added].sort(
+    (a, b) => a.name.localeCompare(b.name) || a.uniqueName.localeCompare(b.uniqueName),
+  ) as unknown as T[];
 }
 
 function both<T, R>(category: readonly string[] | undefined, build: (raw: T[]) => R): [R, R] {
@@ -45,6 +53,24 @@ describe("the items snapshot", () => {
       readFileSync(path.join(root, "node_modules", "@wfcd", "items", "package.json"), "utf8"),
     ) as { version: string };
     expect(snapshot.version).toBe(installed.version);
+  });
+
+  it("adds from the wiki only what the package lacks, and names what it leaves bare", () => {
+    const packaged = new Items({ ignoreEnemies: true } as ConstructorParameters<
+      typeof Items
+    >[0]) as unknown as RawItem[];
+    const ids = new Set(packaged.map((item) => item.uniqueName));
+    const names = new Set(packaged.map((item) => item.name.toLowerCase()));
+    const { items, names: named } = wikiItems();
+    const added = Object.values(items).flat();
+    expect(added.length).toBeGreaterThan(0);
+    expect(
+      added.filter((item) => ids.has(item.uniqueName) || names.has(item.name.toLowerCase())),
+    ).toEqual([]);
+    const bare = new Set(
+      packaged.filter((item) => item.name === "Honoria").map((item) => item.uniqueName),
+    );
+    expect(Object.keys(named).filter((id) => !bare.has(id))).toEqual([]);
   });
 
   it("builds the arsenal, the resources and the glyphs as the package does", () => {

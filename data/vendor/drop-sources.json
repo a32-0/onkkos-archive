@@ -130,7 +130,7 @@
   },
   "Ancient Mutalist": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/FactionsInfested.png?ee4f6"
+   "art": "https://wiki.warframe.com/images/Attack_Mutalist.png?6823a"
   },
   "Ancient Protector": {
    "kind": "enemy",
@@ -451,7 +451,7 @@
   },
   "Bladeswarm Ramsled": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/Ramsled.png?7f547"
+   "art": "https://wiki.warframe.com/images/CorpusRamsled.png?810cd"
   },
   "Bladeswarm Roller Sentry": {
    "kind": "enemy",
@@ -511,7 +511,7 @@
   },
   "Bloodfrenzy Hyena": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/DEHyenacombine.png?d2ebf"
+   "art": "https://wiki.warframe.com/images/BloodfrenzyHyena.png?3171f"
   },
   "Bloodfrenzy Machinist": {
    "kind": "enemy",
@@ -535,7 +535,7 @@
   },
   "Bloodfrenzy Raptor": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/RaptorTwoMortar.png?49201"
+   "art": "https://wiki.warframe.com/images/CCTeamBRaptorAgent.png?a6284"
   },
   "Bloodfrenzy Sister": {
    "kind": "enemy",
@@ -631,7 +631,7 @@
   },
   "Comet Shredder Captain": {
    "kind": "enemy",
-   "art": null
+   "art": "https://wiki.warframe.com/images/CometShredderCaptain.png?e4a5f"
   },
   "Commandeered Ash Prime": {
    "kind": "enemy",
@@ -1219,11 +1219,11 @@
   },
   "Elite Bladeswarm Basilisk": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/TaroBasilisk.png?17eda"
+   "art": "https://wiki.warframe.com/images/TaroBasiliskElite.png?59568"
   },
   "Elite Bladeswarm Weaver": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/TaroWeaver.png?c868c"
+   "art": "https://wiki.warframe.com/images/TaroWeaverElite.png?f6612"
   },
   "Elite Bursa": {
    "kind": "enemy",
@@ -1801,11 +1801,11 @@
   },
   "Infested Corpus": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/GolemFullAvatar.png?49439"
+   "art": "https://wiki.warframe.com/images/thumb/Infested_Corpus_WB.png/480px-Infested_Corpus_WB.png?aed70"
   },
   "Infested Grineer": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/GolemFullAvatar.png?49439"
+   "art": "https://wiki.warframe.com/images/thumb/Infested_Grineer_WB.png/480px-Infested_Grineer_WB.png?52792"
   },
   "Infested Mesa": {
    "kind": "enemy",
@@ -2181,7 +2181,7 @@
   },
   "Latcher": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/RollingDroneAvatar.png?012f7"
+   "art": "https://wiki.warframe.com/images/LatcherDE.png?85201"
   },
   "Latrox Une": {
    "kind": "enemy",
@@ -2271,7 +2271,7 @@
   },
   "Mawbound Director": {
    "kind": "enemy",
-   "art": null
+   "art": "https://wiki.warframe.com/images/MawboundDirector.png?e06f0"
   },
   "Mimic": {
    "kind": "enemy",
@@ -2320,7 +2320,7 @@
   },
   "Mutalist Lightning Carrier": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/MutalistLightningCarrier.png?6b66f"
+   "art": "https://wiki.warframe.com/images/MutalistLightningCarrier.png?760d9"
   },
   "Mutalist Osprey": {
    "kind": "enemy",
@@ -2332,7 +2332,7 @@
   },
   "Mutalist Toxic Carrier": {
    "kind": "enemy",
-   "art": "https://wiki.warframe.com/images/MutalistToxicCarrier.png?636cf"
+   "art": "https://wiki.warframe.com/images/MutalistToxicCarrier.png?85123"
   },
   "Nako Xol": {
    "kind": "enemy",

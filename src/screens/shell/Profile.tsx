@@ -1,9 +1,17 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore, useTransition } from "react";
+import {
+  useEffect,
+  useId,
+  useOptimistic,
+  useState,
+  useSyncExternalStore,
+  useTransition,
+} from "react";
 
 import { SHELL } from "@/content/nav";
 import { RANK } from "@/content/rank";
+import type { Choice } from "@/domain/choice";
 import type { UpdateState } from "@/domain/types/update-state";
 import type { RankOverviewView } from "@/screens/rank/state";
 import { releaseNotes } from "@/routes";
@@ -13,9 +21,12 @@ import { ControlRow } from "@/ui/ControlRow/ControlRow";
 import { Divider } from "@/ui/Divider/Divider";
 import { LevelLine } from "@/ui/LevelLine/LevelLine";
 import { List, ListEntry } from "@/ui/List/List";
+import { LESS_MOTION } from "@/ui/motion";
 import { RankOverview } from "@/ui/RankOverview/RankOverview";
 import { Segmented } from "@/ui/Segmented/Segmented";
+import { Sheet } from "@/ui/Sheet/Sheet";
 
+import { Drawn } from "./Drawn";
 import { Link } from "./Link";
 import styles from "./Profile.module.css";
 import { readCycle, staleLine, useLocalTime } from "./read-cycle";
@@ -61,6 +72,51 @@ function ZoomRow({ zoom }: { zoom: ZoomSetting }) {
   );
 }
 
+function followMotion(notify: () => void): () => void {
+  const query = window.matchMedia(LESS_MOTION);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+}
+
+function asksLessMotion(): boolean {
+  return window.matchMedia(LESS_MOTION).matches;
+}
+
+function SwitchRow({
+  label,
+  name,
+  value,
+  choose,
+}: {
+  label: string;
+  name: string;
+  value: Choice;
+  choose: (form: FormData) => Promise<void>;
+}) {
+  const [shown, show] = useOptimistic<string>(value);
+  const [, start] = useTransition();
+  return (
+    <ControlRow label={label}>
+      <Segmented
+        label={label}
+        options={[
+          { value: "on", label: SHELL.on },
+          { value: "off", label: SHELL.off },
+        ]}
+        chosen={shown}
+        onChoose={(next) =>
+          start(async () => {
+            show(next);
+            const form = new FormData();
+            form.set(name, next);
+            await choose(form);
+          })
+        }
+      />
+    </ControlRow>
+  );
+}
+
 function updateLine(update: UpdateState): string {
   if (update.state === "current") return SHELL.upToDate;
   if (update.state === "downloading") return SHELL.downloading(update.version);
@@ -89,13 +145,12 @@ export function Profile({
   rank?: RankOverviewView | null;
   zoom?: ZoomSetting | null;
 }) {
-  const { player, voice, disconnect, setOnkko, resetTour } = chrome;
-  const [onkko, setChoice] = useState(voice.on ? "on" : "off");
+  const { player, voice, disconnect, resetTour } = chrome;
+  const calm = useSyncExternalStore(followMotion, asksLessMotion, () => false);
   const local = useLocalTime(player.nextReadAt);
-  const [, start] = useTransition();
   const [update, setUpdate] = useState<UpdateState | null>(null);
   const [checking, startCheck] = useTransition();
-  const confirm = useRef<HTMLDialogElement>(null);
+  const [leaving, setLeaving] = useState(false);
   const ids = useId();
   useEffect(() => {
     if (update?.state !== "downloading" || !check) return;
@@ -116,13 +171,6 @@ export function Profile({
       startCheck(() => setUpdate(answer));
     });
   };
-  const choose = (value: string) => {
-    setChoice(value);
-    const form = new FormData();
-    form.set("onkko", value);
-    start(() => setOnkko(form));
-  };
-
   return (
     <Shell chrome={chrome} tab={tab} tabs bar={{ title: SHELL.profile, back }}>
       <div className={styles.page}>
@@ -137,7 +185,9 @@ export function Profile({
                 <span className={styles.title}>{SHELL.rankTitle(player.masteryRank)}</span>
               </p>
             </div>
-            <RankOverview {...rank} link={Link} />
+            <Drawn>
+              <RankOverview {...rank} link={Link} />
+            </Drawn>
           </div>
         ) : (
           <div className={styles.player}>
@@ -159,38 +209,35 @@ export function Profile({
         <section className={styles.settings}>
           <Divider label={SHELL.settings} />
           <List label={SHELL.settings}>
-            <ListEntry>
-              <ControlRow label={SHELL.language}>
-                <Segmented
-                  label={SHELL.language}
-                  options={[
-                    { value: "en", label: SHELL.english },
-                    { value: "es", label: SHELL.spanish },
-                  ]}
-                  chosen="en"
-                  onChoose={() => {}}
-                  disabled
-                />
-              </ControlRow>
-            </ListEntry>
             {zoom && (
               <ListEntry>
                 <ZoomRow zoom={zoom} />
               </ListEntry>
             )}
+            <ListEntry>
+              <SwitchRow
+                label={SHELL.relief}
+                name="relief"
+                value={chrome.relief}
+                choose={chrome.setRelief}
+              />
+            </ListEntry>
+            <ListEntry>
+              <SwitchRow
+                label={SHELL.motion}
+                name="motion"
+                value={chrome.motion ?? (calm ? "off" : "on")}
+                choose={chrome.setMotion}
+              />
+            </ListEntry>
             {voice.met && (
               <ListEntry>
-                <ControlRow label={SHELL.onkko}>
-                  <Segmented
-                    label={SHELL.onkko}
-                    options={[
-                      { value: "on", label: SHELL.on },
-                      { value: "off", label: SHELL.off },
-                    ]}
-                    chosen={onkko}
-                    onChoose={choose}
-                  />
-                </ControlRow>
+                <SwitchRow
+                  label={SHELL.onkko}
+                  name="onkko"
+                  value={voice.on ? "on" : "off"}
+                  choose={chrome.setOnkko}
+                />
               </ListEntry>
             )}
             <ListEntry>
@@ -257,14 +304,14 @@ export function Profile({
           </section>
         )}
         <div className={styles.foot}>
-          <Button variant="danger" onClick={() => confirm.current?.showModal()}>
+          <Button variant="danger" onClick={() => setLeaving(true)}>
             {SHELL.disconnect}
           </Button>
-          <dialog
-            ref={confirm}
-            className={styles.confirm}
-            aria-labelledby={`${ids}-title`}
-            aria-describedby={`${ids}-body`}
+          <Sheet
+            open={leaving}
+            onClose={() => setLeaving(false)}
+            labelledBy={`${ids}-title`}
+            describedBy={`${ids}-body`}
           >
             <h2 id={`${ids}-title`} className={styles.confirmTitle}>
               {SHELL.disconnectTitle}
@@ -276,12 +323,12 @@ export function Profile({
               <Button variant="danger" type="submit">
                 {SHELL.disconnect}
               </Button>
-              <Button variant="secondary" autoFocus onClick={() => confirm.current?.close()}>
+              <Button variant="secondary" data-first onClick={() => setLeaving(false)}>
                 {SHELL.cancel}
               </Button>
               <FormWait />
             </form>
-          </dialog>
+          </Sheet>
           {player.failedAt === null && local !== null && (
             <p className={styles.cycle}>
               {readCycle(player, local).map((part, index) => (

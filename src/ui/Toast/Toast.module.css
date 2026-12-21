@@ -20,6 +20,12 @@
   animation: arrive var(--motion-fade) var(--motion-ease);
 }
 
+.toast:not(:popover-open) {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+}
+
 .toast:focus-visible {
   outline: var(--border-2) solid var(--focus);
   outline-offset: var(--border-2);
@@ -33,16 +39,10 @@
 }
 
 @supports (top: anchor(top)) {
-  .toast {
+  .toast:popover-open {
     position-anchor: --toast;
     top: anchor(top);
     right: anchor(right);
     left: anchor(left);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .toast {
-    animation: none;
   }
 }

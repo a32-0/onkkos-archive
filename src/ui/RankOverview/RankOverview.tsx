@@ -67,6 +67,7 @@ export function RankOverview({
               className={highest ? styles.full : styles.arc}
               d={SQUARE}
               pathLength={100}
+              data-draw
               strokeDasharray={`${filled} 100`}
             />
           )}
@@ -76,7 +77,9 @@ export function RankOverview({
         </span>
       </div>
       <p className={styles.count}>
-        <span className={styles.figure}>{figure}</span>
+        <span className={styles.figure} data-count>
+          {figure}
+        </span>
         <span className={styles.label}>{label}</span>
       </p>
     </>

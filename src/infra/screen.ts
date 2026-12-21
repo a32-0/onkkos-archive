@@ -9,7 +9,7 @@ import type { FailureReason, RawProfile } from "@/domain/types/profile";
 import { loadGraph } from "@/infra/graph/load";
 import { loadEvidenceRules } from "@/infra/narrative/evidence-load";
 import { PROFILE_TTL_MS } from "@/infra/profile/cache";
-import { readProfile } from "@/infra/profile/read";
+import { readPrevious, readProfile } from "@/infra/profile/read";
 import { readAccountId, readConnected } from "@/infra/session";
 
 export interface Screen {
@@ -69,6 +69,18 @@ export const readScreen = cache(async (): Promise<ScreenRead> => {
     },
   };
 });
+
+export async function previousScreen(screen: Screen): Promise<Screen | null> {
+  const profile = await readPrevious(screen.accountId);
+  return (
+    profile && {
+      ...screen,
+      profile,
+      display: toDisplayProfile(profile),
+      confirmedQuests: confirmedQuests(loadEvidenceRules(), profile),
+    }
+  );
+}
 
 export function nextReadAt(fetchedAt: number, failedAt: number | null = null): number {
   return Math.max(fetchedAt, failedAt ?? 0) + PROFILE_TTL_MS;

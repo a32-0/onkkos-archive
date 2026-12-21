@@ -227,6 +227,21 @@ describe("proxy.ts writes the last place visited (BR-46)", () => {
     }
   });
 
+  it("opens the map at the last place without passing through an empty screen", async () => {
+    const { proxy } = await import("@/proxy");
+    const open = (query: string, place: string) =>
+      proxy(
+        new NextRequest(`http://localhost/system${query}`, {
+          headers: { cookie: `wf_place=${encodeURIComponent(place)}` },
+        }),
+      ).headers.get("location");
+    expect(open("", "origin/Kuva Fortress")).toBe(
+      "http://localhost/system?system=origin&place=Kuva+Fortress",
+    );
+    expect(open("?system=origin&place=Earth", "origin/Mars")).toBeNull();
+    expect(open("", "Origin System")).toBeNull();
+  });
+
   it("runs on the map and never on a prefetch of it", async () => {
     const { config } = await import("@/proxy");
     const runs = (url: string, headers: Record<string, string> = {}) =>
@@ -543,7 +558,7 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
     throw new Error("no redirect");
   }
 
-  it("from the tab: the tab bar, five cards newest first, Show more and Skip", async () => {
+  it("from the tab: the tab bar, five cards newest first, Show more and no Skip (BR-40)", async () => {
     jar.set("wf_account", { value: CY, options: {} });
     const html = await page();
     expect(html).toContain("Pick an update.");
@@ -553,7 +568,7 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
     expect(html.match(/>Newest</g)).toHaveLength(1);
     expect(html).toMatch(/Update [\d.]+ · [A-Z][a-z]{2} \d{4}/);
     expect(html).toContain(">Show more<");
-    expect(html).toMatch(/<a [^>]*href="\/system\?system=[^"]+"[^>]*>Skip<\/a>/);
+    expect(html).not.toMatch(/<a [^>]*>Skip<\/a>/);
     expect(html).not.toContain('name="step"');
   });
 
@@ -579,7 +594,7 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
     });
     afterEach(() => vi.unstubAllGlobals());
 
-    it("from the tab: the title, the lead, the card, the categories, Skip and the tab bar", async () => {
+    it("from the tab: the title, the lead, the card, the categories, the tab bar and no Skip (BR-40)", async () => {
       jar.set("wf_since", { value: "2026-03", options: {} });
       const html = await page();
       expect(html).toContain("What came out from your update on.");
@@ -592,7 +607,7 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
       expect(html).toMatch(/\d+ New/);
       expect(html).not.toContain("aria-expanded");
       expect(html).toContain("We are prepared to provide.");
-      expect(html).toMatch(/<a [^>]*href="\/system\?system=[^"]+"[^>]*>Skip<\/a>/);
+      expect(html).not.toMatch(/<a [^>]*>Skip<\/a>/);
       expect(html).toMatch(/<nav[^>]*>/);
       expect(html).not.toMatch(/Nightwave|Running now|Pick up/);
     });
@@ -602,6 +617,7 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
       const html = await page("summary");
       expect(html).toContain("What came out from your update on.");
       expect(html).not.toMatch(/<nav/);
+      expect(html).toMatch(/<a [^>]*href="\/system\?system=[^"]+"[^>]*>Skip<\/a>/);
       expect(html).toMatch(/href="\/catch-up\/warframes\?step=summary"/);
     });
 
@@ -695,7 +711,7 @@ describe("Catch up and What's new (spec 05, spec 06, BR-41)", () => {
       expect(html).toContain("The arsenal and the collection have nothing from then on yet.");
       expect(html).not.toContain(">Arsenal<");
       expect(html).not.toContain("This is what shipped since you left off.");
-      expect(html).toContain(">Skip<");
+      expect(html).not.toMatch(/<a [^>]*>Skip<\/a>/);
     });
   });
 
@@ -985,7 +1001,7 @@ describe("the goals (spec 08, BR-54, BR-62)", () => {
     ]) {
       expect(html).not.toContain(wall);
     }
-    expect(html).toContain("Skip");
+    expect(html).not.toMatch(/<a [^>]*>Skip<\/a>/);
   });
 
   it("offers no Necramech to a player who has not reached Deimos", async () => {
@@ -1072,11 +1088,13 @@ describe("the advanced search (spec 12, BR-68)", () => {
       ),
     ].map((match) => [match[1], match[2]]);
 
-  it("opens with Goal lit, the term carried and the filters open", async () => {
+  it("opens with Goal lit, the term carried and the filters in a closed sheet", async () => {
     const html = await page({ q: "ash" });
     expect(html).toContain("Advanced search");
     expect(html).toContain('value="ash"');
-    expect(html).toContain('aria-expanded="true"');
+    expect(html).toContain('aria-haspopup="dialog"');
+    expect(html).not.toContain("<dialog open");
+    expect(html).toContain(">Show 28 results<");
     expect(names(html)[0]?.[0]).toBe("Ash");
   });
 
@@ -1086,7 +1104,8 @@ describe("the advanced search (spec 12, BR-68)", () => {
     expect(rows.length).toBeGreaterThan(0);
     expect(rows.every(([, catalogue]) => catalogue?.startsWith("Mod"))).toBe(true);
     expect(html).toMatch(/\d+ results?/);
-    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain(">1 on<");
+    expect(html).toContain(">Show 45 results<");
   });
 
   it("lists by name with no term, and keeps out what is beyond reach on request", async () => {
@@ -1279,7 +1298,7 @@ describe("the Mastery Rank (spec 04, spec 08, spec 10)", () => {
 
 describe("the notice after an update (BR-93)", () => {
   const VERSION = APP_NEWS.version;
-  const NOTICE = "App updated";
+  const NOTICE = "Archive updated";
 
   beforeEach(() => {
     vi.stubEnv("WF_EDITION", "app");

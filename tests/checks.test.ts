@@ -167,6 +167,20 @@ describe("the passage each source names (BR-48)", () => {
     ]);
   });
 
+  it("reads Acquisition when the lead only names the place", async () => {
+    const found = "It can be found by destroying urns.";
+    wikiReturns({
+      "Distilled Lashali": `Distilled Lashali is a resource found on Perita in the Tau System.\n\n== Acquisition ==\n${found}`,
+      "Sentient Vitalizer": `Sentient Vitalizer is a resource found on Fornax\n\n== Acquisition ==\n${found}`,
+      "Chimeric Distillate": "Chimeric Distillate is a rare resource found on Fornax.",
+    });
+    expect(await wikiPassage("Distilled Lashali", "lead")).toEqual([found]);
+    expect(await wikiPassage("Sentient Vitalizer", "lead")).toEqual([found]);
+    expect(await wikiPassage("Chimeric Distillate", "lead")).toEqual([
+      "Chimeric Distillate is a rare resource found on Fornax.",
+    ]);
+  });
+
   it("reads a Hound's Acquisition from its model's section of another page", async () => {
     const model = [
       "A Model is the head of a MOA or a Hound.",

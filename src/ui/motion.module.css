@@ -1,0 +1,13 @@
+.press {
+  --press-scale: 0.985;
+  --press-opacity: 0.85;
+  transition:
+    transform var(--motion-release) var(--motion-out),
+    opacity var(--motion-release) var(--motion-out);
+}
+
+.press:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+  opacity: var(--press-opacity);
+  transition-duration: var(--motion-press);
+}

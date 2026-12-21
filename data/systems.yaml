@@ -8,6 +8,7 @@ hubs:
   La Cathédrale: Deimos
   Pontis Tower: Uranus Proxima
   Nightcap: Venus
+  Chief Neressh: Perita
 
 colors:
   Earth: "#2f8cff"
@@ -32,7 +33,7 @@ colors:
   Zariman: "#a5f0d0"
   Dojo: "#fff0f0"
   "Höllvania": "#39ff14"
-  Duviri: "#ddc986"
+  Duviri: "#1a5cff"
   "Earth Proxima": "#a7d9ff"
   "Venus Proxima": "#fff7aa"
   "Saturn Proxima": "#c9ffe0"
@@ -40,13 +41,14 @@ colors:
   "Neptune Proxima": "#1f6ec7"
   "Pluto Proxima": "#8ad8e0"
   "Veil Proxima": "#c71d00"
-  "Dark Refractory": "#d4320b"
-  Fornax: "#a855f7"
-  Perita: "#5fa8ff"
+  "Dark Refractory": "#e00d00"
+  Fornax: "#9a6464"
+  Perita: "#3fae6a"
 
 systems:
   - id: origin
     name: Origin
+    color: "#ffd23f"
     released: true
     places:
       - Earth
@@ -82,6 +84,7 @@ systems:
       - Duviri
   - id: empyrean
     name: Empyrean Proxima
+    color: "#c9920a"
     released: true
     places:
       - Earth Proxima
@@ -98,6 +101,7 @@ systems:
       - Dark Refractory
   - id: tau
     name: Tau
+    color: "#ffffff"
     released: true
     places:
       - Fornax

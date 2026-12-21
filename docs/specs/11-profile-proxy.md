@@ -81,12 +81,19 @@ memory holds them while it runs and the file keeps them when it closes:
 closing and opening the app never reads DE again inside the window, and never
 resets a budget or closes an open circuit.
 
-| Lock      | Key                     | Lives for                                             |
-| --------- | ----------------------- | ----------------------------------------------------- |
-| Profile   | the account id          | until replaced; after Disconnect, to the window's end |
-| Not-found | the account id          | DE's `max-age`, clamped                               |
-| Budget    | the machine             | twelve hours from first spend                         |
-| Circuit   | one key for the machine | thirty minutes once opened                            |
+That memory is one for the whole server. Next.js loads a module once for the
+pages and once more for the API routes, so the open store and the reads in
+progress hang from `globalThis`, never from a module's own variable: with one
+copy each, a page and the search read DE once apiece when the twelve hours
+ended with the app open (fixed 2026-12-19).
+
+| Lock             | Key                     | Lives for                                             |
+| ---------------- | ----------------------- | ----------------------------------------------------- |
+| Profile          | the account id          | until replaced; after Disconnect, to the window's end |
+| Previous reading | the account id          | until its notice is closed, or Disconnect             |
+| Not-found        | the account id          | DE's `max-age`, clamped                               |
+| Budget           | the machine             | twelve hours from first spend                         |
+| Circuit          | one key for the machine | thirty minutes once opened                            |
 
 Only the app's window can reach its server (spec 13), so every request is the
 player's own and the budget is the machine's. Development uses the memory
@@ -95,7 +102,19 @@ store, which keeps the same locks until the process stops.
 ## What is kept, and what is not
 
 - Kept: the trimmed profile last read, with when it was read and when a
-  later read last failed; nothing else about a player.
+  later read last failed.
+- Kept too, since 2026-12-19 (owner): the reading before it, in the same trimmed
+  form, only to say what a new one unlocked (BR-96). When a new reading arrives
+  with none kept, the one it replaces stays; a third never pushes the oldest
+  out, so nothing unlocked in between is lost. It goes when the player closes
+  the notice, at once when nothing was unlocked, and on Disconnect. A reading
+  that kept other fields than today's is never compared, so a new field is
+  never news. Each reading carries a mark of its fields since 2.5.0. One with
+  no mark is compared when it holds `ChallengeProgress` or `Stats`, kept only
+  since 2.0.0 with the fields 2.5.0 marks, so updating to 2.5.0 loses no
+  unlock. Without either it may come from 1.x, where a milestone left no proof,
+  and it is not compared.
+- Nothing else about a player.
 - On the device: `wf_account` (one year) and `wf_since` (the month), both
   cookies; `wf_place` (BR-46).
 - Never: the raw payload, a computed result.
@@ -113,7 +132,8 @@ store, which keeps the same locks until the process stops.
 
 1. A malformed id never builds a request.
 2. Two screens reading the same id at once, or the same id twice inside
-   twelve hours with the app closed and opened between them, call DE once.
+   twelve hours with the app closed and opened between them, call DE once. So
+   do a page and the search when the twelve hours end with the app open.
 3. A third lookup on one machine in a window answers `limited` and never
    reaches DE; a cached profile costs nothing.
 4. Three refusals in a row open the circuit for thirty minutes, and a restart
@@ -127,5 +147,7 @@ store, which keeps the same locks until the process stops.
    calls DE again only twelve hours after that try.
 10. After Disconnect, connecting the same id inside the twelve hours calls DE
     no more, and the stored profile is gone once they end.
-11. `pnpm check` passes, with the client, budget and circuit tests run against
+11. The reading before the last stays only until its notice is closed, and goes
+    on Disconnect.
+12. `pnpm check` passes, with the client, budget and circuit tests run against
     the store's interface, and the store file's own tests.

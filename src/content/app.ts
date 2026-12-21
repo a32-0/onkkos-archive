@@ -17,7 +17,7 @@ export const PAGE_TITLES = {
   map: "Star Chart",
   locations: "Locations",
   systems: "Systems",
-  goal: "Plan",
+  goal: "Search",
   search: "Advanced search",
   profile: "Profile",
 } as const;

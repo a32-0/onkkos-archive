@@ -9,6 +9,7 @@ export interface ReportFacts {
   passed: boolean;
   drops: { changed: number; added: number; removed: number };
   modules: readonly string[];
+  unlisted: readonly string[];
 }
 
 function cell(text: string): string {
@@ -114,6 +115,10 @@ export function renderReport(review: Review, facts: ReportFacts): string {
     );
   }
   if (review.nodes.length > 0) lines.push("", REVIEW.places, ...levels(review.nodes));
+  if (facts.unlisted.length > 0) {
+    lines.push("", REVIEW.unlisted, "", REVIEW.unlistedLead, "");
+    lines.push(...facts.unlisted.map((name) => `- ${name}`));
+  }
   lines.push(
     "",
     REVIEW.changed,

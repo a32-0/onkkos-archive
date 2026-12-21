@@ -35,6 +35,7 @@
 }
 
 .system {
+  composes: press from "../../ui/motion.module.css";
   display: flex;
   align-items: center;
   gap: var(--space-6);
