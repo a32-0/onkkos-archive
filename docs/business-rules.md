@@ -170,9 +170,8 @@ cite one. The Figma comment id is given beside each for traceability.
 - A place chosen as a target opens the map on that place, as Next does
   (BR-36).
 - The next Mastery Rank is a goal of its own since 2026-11-02 (BR-76): it
-  opens its own steps, not an item's. Syndicate rank is
-  not a target; [`deferred.md`](deferred.md) keeps what it was and how it
-  worked.
+  opens its own steps, not an item's. Syndicate rank and
+  Intrinsics are not targets; [`deferred.md`](deferred.md) says why.
 
 ### BR-38 · Loading and errors happen on the id form
 

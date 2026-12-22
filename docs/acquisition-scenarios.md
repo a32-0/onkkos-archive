@@ -44,15 +44,15 @@ axes:
 
 | Scenario           | Axes                    | Wireframe | Items | Examples                             |
 | ------------------ | ----------------------- | --------- | ----: | ------------------------------------ |
-| `same-source`      | one-source + with-parts | 1         |    73 | Dante, Nezha, Kullervo               |
-| `blueprint-apart`  | one-source + apart      | 2         |    44 | Ember, Frost, Atlas, Grendel, Vauban |
-| `same-place`       | one-place               | 3         |    11 | Gyre, Gara, Garuda, Revenant, Xaku   |
-| `many-places`      | many-places             | 4 and 6   |   180 | Ash, Ivara, and 154 of the Primes    |
+| `same-source`      | one-source + with-parts | 1         |    75 | Dante, Nezha, Kullervo               |
+| `blueprint-apart`  | one-source + apart      | 2         |    45 | Ember, Frost, Atlas, Grendel, Vauban |
+| `same-place`       | one-place               | 3         |    13 | Gyre, Gara, Garuda, Revenant, Xaku   |
+| `many-places`      | many-places             | 4 and 6   |   188 | Ash, Ivara, and 161 of the Primes    |
 | `parts-unknown`    | unknown                 | —         |     6 | the Invasion Wraiths, Dera Vandal    |
-| `single-blueprint` | alone                   | —         |   288 | Akbolto, Aegrit, most Market weapons |
-| `no-recipe`        | none                    | —         |   176 | Kuva and Tenet weapons, Prisma, Mk1  |
+| `single-blueprint` | alone                   | —         |   363 | Akbolto, Aegrit, Kuva and Tenet      |
+| `no-recipe`        | none                    | —         |   101 | Coda weapons, Prisma, Mk1            |
 
-Counted on 2026-10-13 over the 778 items `arsenalCatalog()` returns,
+Counted on 2026-12-21 over the 791 items `arsenalCatalog()` returns,
 de-duplicated by `uniqueName`.
 
 ### Wireframe 5 is not a layout
@@ -74,10 +74,10 @@ sources; see [Nothing is left to prose alone](#nothing-is-left-to-prose-alone).
 
 ### Primes are `many-places`
 
-154 of 166 Primes land in `many-places`: each part sits in its own relic, and a
-relic is never the same "place" as another relic. Six Prime weapons are
-`same-source`: every part of Aklex, Akmagnus, Akvasto and Vasto Prime shares
-one relic, and every part of Galariak and Sagek Prime shares one source. Akbronco Prime is `blueprint-apart`. The five Primes with no
+161 of 172 Primes land in `many-places`: each part sits in its own relic, and a
+relic is never the same "place" as another relic. Five Prime weapons are
+`same-source`: every part of Aklex, Akmagnus and Akvasto Prime shares one
+relic, and every part of Galariak and Sagek Prime shares one source. Akbronco Prime is `blueprint-apart`. The five Primes with no
 relic at all (Excalibur, Lato, Skana, Gotva and War Prime) are `no-recipe`.
 
 ## Seven kinds of route
@@ -242,9 +242,10 @@ Wraith and Vandal weapons are split across five kinds of source, not one:
 - **Five** are Invasion rewards: Karak, Latron, Strun and Twin Vipers Wraith,
   and Snipetron Vandal.
 - **Dera Vandal** is an Invasion reward by its own prose, but carries no
-  trait, so it stays prose only.
+  trait, so its `invasion` source is curated in `sources.yaml` and leads to
+  the same Invasion system.
 
-The other fourteen, the Baro, Invasion and Dera Vandal items, appear nowhere
+The other fifteen, the Baro, Invasion and Dera Vandal items, appear nowhere
 in DE's drop table page. This was checked against the page itself, not only
 the WFCD mirror the app vendors.
 
@@ -381,8 +382,8 @@ the mapping of the families with no wireframe of their own, is in
 
 ### Fully vaulted Prime
 
-124 of the 166 Primes have every part in relics that no longer drop. 35 still
-drop everywhere, and none is half vaulted (2026-10-13). This is the common Prime case, not
+104 of the 172 Primes have every part in relics that no longer drop. 61 still
+drop everywhere, and none is half vaulted (2026-12-21). This is the common Prime case, not
 an edge. `vaultedOf()` reads it: a Prime whose every part has routes, all of
 them relics, all vaulted.
 

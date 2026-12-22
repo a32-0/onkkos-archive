@@ -1,17 +1,17 @@
 export const APP_NEWS = {
-  version: "2.5.0",
+  version: "2.6.0",
   notes: [
     {
-      title: "New unlocks",
-      line: "When your profile is read again, the app tells you what you unlocked.",
+      title: "What each item is",
+      line: "A short description under its picture, with a link to the wiki.",
     },
     {
-      title: "A livelier Star Chart",
-      line: "Planets turn, and screens move. Turn it off in Profile.",
+      title: "Clearer How to get",
+      line: "Each way to get an item has its own icon, the place first.",
     },
     {
-      title: "Plan is now Search",
-      line: "The same tab, with a name that says what it does.",
+      title: "One icon, one meaning",
+      line: "The same icon always means the same thing across the app.",
     },
   ],
   hasMore: true,
