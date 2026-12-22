@@ -772,8 +772,8 @@ export const STEPS = {
     title.startsWith("Or ") ? title : `Or ${title.charAt(0).toLowerCase()}${title.slice(1)}`,
   relicAlternative: (relic: string, vaulted: boolean) =>
     vaulted ? `Or ${relic} (Vaulted)` : `Or ${relic}`,
-  wiki: "Read on the wiki ",
-  ourPage: "How to get it →",
+  wiki: "Wiki ",
+  ourPage: "Archive →",
 } as const;
 
 export function detailLine(parts: readonly (string | null)[]): string | null {

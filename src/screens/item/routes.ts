@@ -1,0 +1,112 @@
+import { ITEM } from "@/content/item";
+import type { Phrase } from "@/domain/catalog/checks";
+import type { IconName } from "@/ui/Icon/glyphs";
+import { ICONS } from "@/ui/Icon/language";
+
+import { titled } from "../summary/lines";
+
+const VOID = "Void";
+const JOIN = " · ";
+
+const BY_PHRASE: Readonly<Partial<Record<Phrase["say"], IconName>>> = {
+  playTitle: ICONS.route.mission,
+  anyMissionTitle: ICONS.route.mission,
+  cachesTitle: ICONS.route.mission,
+  reachTitle: ICONS.route.mission,
+  junctionTitle: ICONS.route.mission,
+  enigmaTitle: ICONS.route.mission,
+  raceTitle: ICONS.route.mission,
+  challengeTitle: ICONS.route.mission,
+  playBountiesTitle: ICONS.route.bounty,
+  bountyTitle: ICONS.route.bounty,
+  phaseTitle: ICONS.route.bounty,
+  defeatTitle: ICONS.route.enemy,
+  openRelicTitle: ICONS.route.relic,
+  openVoidRelicTitle: ICONS.route.relic,
+  resurgenceRelicTitle: ICONS.route.relic,
+  vaultedTitle: ICONS.route.vaulted,
+  unavailableTitle: ICONS.route.vaulted,
+  marketTitle: ICONS.route.market,
+  buyTitle: ICONS.route.market,
+  primeAccessTitle: ICONS.route.market,
+  vendorTitle: ICONS.route.vendor,
+  vendorBlueprintTitle: ICONS.route.vendor,
+  curatedVendorTitle: ICONS.route.vendor,
+  copiesTitle: ICONS.route.vendor,
+  varziaTitle: ICONS.route.vendor,
+  ayaTitle: ICONS.route.vendor,
+  wholeTitle: ICONS.route.vendor,
+  rankTitle: ICONS.route.syndicate,
+  researchTitle: ICONS.route.research,
+  foundryTitle: ICONS.route.foundry,
+  baroTitle: ICONS.route.baro,
+  invasionTitle: ICONS.route.invasion,
+  questTitle: ICONS.goal.quest,
+  questRewardTitle: ICONS.goal.quest,
+  questStartTitle: ICONS.goal.quest,
+  modeStartTitle: ICONS.goal.mode,
+  vanquishTitle: ICONS.goal.lich,
+  findTitle: ICONS.goal.lich,
+  tradeTitle: ICONS.goal.lich,
+  adversaryTitle: ICONS.goal.lich,
+  nemesisTitle: ICONS.goal.lich,
+  visitSonTitle: ICONS.route.vendor,
+  houndTitle: ICONS.route.companion,
+  existingKavatTitle: ICONS.route.companion,
+  breedTitle: ICONS.route.companion,
+  useIncubatorTitle: ICONS.route.companion,
+  imprintTitle: ICONS.route.companion,
+  captureTitle: ICONS.route.companion,
+  bundledTitle: ICONS.route.companion,
+};
+
+export function routeIcon(title: Phrase): IconName {
+  return BY_PHRASE[title.say] ?? ICONS.route.told;
+}
+
+function lead(place: string): string {
+  const [first = ""] = place.split(JOIN);
+  return first;
+}
+
+function rest(place: string, head: string): string {
+  return place.startsWith(`${head}${JOIN}`) ? place.slice(head.length + JOIN.length) : "";
+}
+
+export function routeWords(title: Phrase, place: string): { title: string; line: string } {
+  switch (title.say) {
+    case "anyMissionTitle":
+      return {
+        title: title.place === VOID ? `The ${VOID}` : title.place,
+        line: ITEM.route.anyMission,
+      };
+    case "playTitle":
+      return lead(place).startsWith(title.node)
+        ? { title: lead(place), line: rest(place, lead(place)) }
+        : { title: title.node, line: place };
+    case "playBountiesTitle":
+      return { title: title.place, line: ITEM.route.bounties };
+    case "bountyTitle":
+      return place
+        ? { title: lead(place), line: ITEM.route.bounty(title.low, title.high, title.tier) }
+        : { title: titled(title), line: "" };
+    case "foundryTitle":
+      return { title: ITEM.route.foundry, line: ITEM.route.fromBlueprint };
+    case "noRouteTitle":
+      return place ? { title: place, line: "" } : { title: titled(title), line: "" };
+    default:
+      return { title: titled(title), line: place };
+  }
+}
+
+const SHORT_ODDS = 16;
+
+export function oddsOf(
+  reading: string,
+  title: string,
+): { odds: string; rotation: string; price: string } {
+  if (reading.toLowerCase() === title.toLowerCase()) return { odds: "", rotation: "", price: "" };
+  const [odds = "", ...more] = reading.split(JOIN);
+  if (odds.length > SHORT_ODDS) return { odds: "", rotation: "", price: reading };
+  return { odds, rotation: more.join(JOIN), price: "" };
+}

@@ -39,7 +39,7 @@ export interface ModPageView {
     rarity: Rarity | null;
   };
   title: string;
-  effects: (Omit<ModEffect, "icon" | "example" | "pairs"> & {
+  effects: (Omit<ModEffect, "family" | "example" | "pairs"> & {
     icon: IconName;
     example: ModEffectExample | null;
     pairs: { label: string; combos: { meets: string; makes: string }[] } | null;
@@ -48,6 +48,9 @@ export interface ModPageView {
 
 export interface ItemFacts {
   name: string;
+  type: string | null;
+  description: string | null;
+  wikiUrl: string | null;
   group: Group | null;
   collectible: boolean;
   quest: boolean;
@@ -59,7 +62,6 @@ export interface ItemFacts {
   blocks: BriefBlock[];
   lines: Readonly<Record<string, { reading: Part[]; where: Part[] }>>;
   place: ItemPlace | null;
-  orbs: Readonly<Record<string, string>>;
   beyond: boolean;
   steps: StepsFacts;
   builtInto: BuiltIntoFact[];
@@ -72,8 +74,18 @@ export interface ItemRowView {
   reading: string;
   place: string;
   art: string | null;
-  orb: string | null;
   blueprint?: string | null;
+  href?: string;
+}
+
+export interface RouteRowView {
+  key: string;
+  icon: IconName;
+  title: string;
+  line: string;
+  odds: string;
+  rotation: string;
+  price: string;
   href?: string;
 }
 
@@ -81,6 +93,7 @@ export interface ItemSectionView {
   id: string;
   title: string;
   rows: ItemRowView[];
+  routes: RouteRowView[] | null;
 }
 
 export interface ItemPageView {
@@ -89,6 +102,8 @@ export interface ItemPageView {
   tab: ShellTab | null;
   kicker: string;
   name: string;
+  description: string | null;
+  wiki: { href: string; label: string } | null;
   art: string | null;
   hero: ItemHeroState;
   owned: boolean;

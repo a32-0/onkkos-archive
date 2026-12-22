@@ -1,6 +1,7 @@
 import { Icon } from "../Icon/Icon";
 import type { LinkComponent } from "../link";
 import styles from "./TopBar.module.css";
+import { ICONS } from "../Icon/language";
 
 export function TopBar({
   title,
@@ -20,7 +21,7 @@ export function TopBar({
   return (
     <header className={styles.bar}>
       <Link href={back} className={styles.back} aria-label={backLabel}>
-        <Icon name="chevron-backward" />
+        <Icon name={ICONS.control.back} />
       </Link>
       <Title className={styles.title}>{title}</Title>
     </header>

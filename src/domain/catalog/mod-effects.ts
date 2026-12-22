@@ -37,7 +37,7 @@ const rawLine = z
 
 const rawMod = z.object({ mod: z.string(), lines: z.array(rawLine).min(1) });
 
-const rawFamily = z.object({ id: z.string(), icon: z.string(), match: z.string() });
+const rawFamily = z.object({ id: z.string(), match: z.string() });
 
 const rawModStats = z.object({
   version: z.number(),
@@ -52,7 +52,7 @@ type RawStat = z.infer<typeof rawStat>;
 type RawLine = z.infer<typeof rawLine>;
 
 export interface ModStats {
-  families: { id: string; icon: string; match: RegExp }[];
+  families: { id: string; match: RegExp }[];
   elements: Readonly<Record<string, Readonly<Record<string, string>>>>;
   stats: ReadonlyMap<string, RawStat>;
   mods: ReadonlyMap<string, readonly RawLine[]>;
@@ -63,7 +63,6 @@ export function normalizeModStats(input: unknown): ModStats {
   return {
     families: raw.families.map((family) => ({
       id: family.id,
-      icon: family.icon,
       match: new RegExp(family.match, "i"),
     })),
     elements: raw.elements,
@@ -84,7 +83,7 @@ interface ModExample {
 }
 
 export interface ModEffect {
-  icon: string;
+  family: string;
   outcome: string;
   amount: string | null;
   stat: string | null;
@@ -191,9 +190,9 @@ export function lines(stats: readonly string[]): ModLine[] {
   return out;
 }
 
-function familyIcon(stats: ModStats, text: string): string {
+function familyOf(stats: ModStats, text: string): string {
   const family = stats.families.find((one) => one.match.source === "" || one.match.test(text));
-  return family?.icon ?? "extension";
+  return family?.id ?? "utility";
 }
 
 function round(value: number): number {
@@ -258,9 +257,9 @@ function ownExample(example: RawLine["example"]): ModExample | null {
   };
 }
 
-function ownLine(own: RawLine, icon: string, trigger: string | null): ModEffect {
+function ownLine(own: RawLine, family: string, trigger: string | null): ModEffect {
   return {
-    icon,
+    family,
     outcome: own.outcome,
     amount: own.amount ?? null,
     stat: own.stat ?? null,
@@ -290,13 +289,13 @@ export function effectOf(
       : null;
     return ownLine(
       own,
-      familyIcon(stats, own.stat ?? own.outcome),
+      familyOf(stats, own.stat ?? own.outcome),
       [trigger, wait].filter(Boolean).join(" ") || null,
     );
   }
   const parsed = parseLine(line.text);
   const curated = parsed ? stats.stats.get(parsed.stat.toLowerCase()) : undefined;
-  const icon = familyIcon(stats, parsed?.stat ?? line.text);
+  const family = familyOf(stats, parsed?.stat ?? line.text);
   const trigger = line.trigger
     ? words.trigger({
         on: line.trigger,
@@ -306,7 +305,7 @@ export function effectOf(
     : null;
   if (!parsed || !curated) {
     return {
-      icon,
+      family,
       outcome: line.text,
       amount: null,
       stat: null,
@@ -331,7 +330,7 @@ export function effectOf(
       ? exampleOf(curated.example, parsed, share)
       : null;
   return {
-    icon,
+    family,
     outcome,
     amount,
     stat: curated.stat,

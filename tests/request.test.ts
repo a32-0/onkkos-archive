@@ -1167,11 +1167,9 @@ describe("the item (spec 09, BR-51, BR-62)", () => {
     expect(absent).toContain("These will assist.");
   });
 
-  it("draws each planet's orb on a resource's How to get, never the resource's art (BR-90)", async () => {
+  it("names each planet of a resource's How to get, with no art (BR-90)", async () => {
     const html = await page(DEMO_ACCOUNT_IDS.cy, { name: "Ferrite", from: "goal" });
-    expect(html).toContain(">Play any mission on Mercury<");
-    expect(html).toContain("--orb-color:#b9a08a");
-    expect(html).not.toMatch(/>Play any mission on Mercury<\/span><span[^>]*>Mercury</);
+    expect(html).toMatch(/>Mercury<\/span><span[^>]*>Any mission</);
   });
 
   it("draws Step by step as cards under dividers, with no checkbox to tick (spec 10)", async () => {
@@ -1222,15 +1220,16 @@ describe("the item (spec 09, BR-51, BR-62)", () => {
     expect(body.results.map((hit) => hit.name)).not.toContain("The Steel Path");
   });
 
-  it("shows the Larvling and the Lich, not the weapon, on a Kuva weapon's Overview", async () => {
+  it("tells a Kuva weapon's Overview by the Larvling and the Lich, in words", async () => {
     const html = await page(ORDIS, { name: "Kuva Bramma", from: "goal", view: "summary" });
-    expect(html).toContain("Male_Kuva_Larvling.png");
-    expect(html).toContain("KuvaLiches.jpg");
+    expect(html).toContain(">Find a Kuva Larvling<");
+    expect(html).toContain(">Vanquish a Kuva Lich<");
+    expect(html).not.toContain("KuvaLiches.jpg");
   });
 
   it("names the place the Summary's first line names (BR-51)", async () => {
     const serration = await page(DEMO_ACCOUNT_IDS.cy, { name: "Serration", from: "navigation" });
-    expect(serration).toMatch(/Origin &gt; Mercury[\s\S]*Suisei \(Mercury\)/);
+    expect(serration).toMatch(/Origin &gt; Mercury[\s\S]*>Suisei \(Mercury\)</);
     const spores = await page(DEMO_ACCOUNT_IDS.cy, { name: "Nano Spores", from: "resume" });
     expect(spores).toContain("Origin &gt; Deimos");
   });

@@ -14,8 +14,13 @@ the materials they call for.
   [`677:6694` Item>Overview — Not obtained Prime](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-6694):
   the hero Mastered, Not obtained, and Not obtained Prime.
 - [`677:6750` Item>Overview — Collectible](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-6750):
-  a resource's page. The hero is kicker, name and art with no state, and the
-  Overview is How to get in the row style (`Summary row`, Kind=Route).
+  a resource's page. The hero is kicker, name, art with no state and its
+  description, and the Overview is How to get in `Route line`s (BR-90).
+- [`1441:9447` Item>Overview — No category](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1441-9447):
+  Adlet Core, an item with no group of the map's: its kicker is its own type,
+  its description the wiki's opening line.
+- [`1445:9095` Item>Overview — How to get, every kind of route](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1445-9095):
+  one `Route line` per kind of route, with its icon.
 - [`1394:8466` Item>Overview — Quest](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1394-8466) and
   [`1394:8533` Item>Overview — Game mode](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1394-8533):
   no state on the hero, and How to get with one row, where it starts.
@@ -28,7 +33,10 @@ the materials they call for.
   88 px square at the leading edge, the text padded `space-5` above and below
   and `space-6` at the sides, the name, then the reading in `Reading/Default`
   (Inter Semi Bold 14, gold) and the place in `Body/Default` (Inter Regular
-  14, `ink-muted`).
+  14, `ink-muted`). It has two kinds, Blueprint (the part over the blueprint)
+  and Component (the thing's own art); a row whose thing has no art keeps the
+  sunken ground of its 88 px square. How to get draws `Route line`, never a
+  Summary row (BR-90).
 
 - [`1156:9487` Item>Overview — Mod — Point Strike](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1156-9487) and its four
   siblings (Serration, Intensify, Infected Clip, Berserker Fury): a mod's card
@@ -53,6 +61,10 @@ the materials they call for.
 - [BR-18](../business-rules.md#br-18--every-image-sits-on-the-drawn-ground)
   and [BR-19](../business-rules.md#br-19--a-blueprints-art-carries-the-blueprint-behind-it):
   image grounds and blueprint art.
+- [BR-97](../business-rules.md#br-97--the-hero-says-what-the-item-is):
+  the kicker and the description.
+- [BR-90](../business-rules.md#br-90--a-how-to-get-row-wears-the-icon-of-its-kind-of-route):
+  How to get's rows, and [`iconography.md`](../iconography.md) for their icons.
 - [BR-30](../business-rules.md#br-30--a-thing-we-curate-links-to-our-page-not-the-wiki):
   our page before the wiki.
 - [BR-51](../business-rules.md#br-51--youre-on-names-the-items-place):
@@ -80,8 +92,18 @@ app, returns to the root of its tab. From the top:
    researched (BR-57). An item from relics or from a game system has none. It
    opens the map on that place.
 3. **The hero**, on the page and not on a card : the
-   catalogue as kicker ("Warframe", "Primary"…), the name in the display face,
-   and the square image carrying the state:
+   kicker, the name in the display face, the square image carrying the state
+   and what the item is, on the Overview and on Step by step alike. The kicker is the catalogue
+   ("Warframe", "Primary"…), or the item's own type where that says more
+   ("Companion weapon" on Akaten, "Companion part" on Adlet Core, "Tektolyst
+   Artifact"; `ITEM.types`), or its type alone when the map gives it no group
+   ("Focus Lens", "Ship Segment"). The description is DE's
+   (`@wfcd/items`, its "Location:" paragraph left out, since How to get says
+   it), or the wiki's opening line when DE has none (`wiki-intros.json`),
+   centred under the image in `Body/Default`, `ink-muted`, closed by
+   **Wiki ↗** to the item's wiki page (the page `wiki-pages.json` checked,
+   its section kept), in the link colour, as Step by step closes a passage.
+   No description, no link:
 
 | State               | Border and badge                    | Frame      |
 | ------------------- | ----------------------------------- | ---------- |
@@ -129,20 +151,12 @@ hero is kicker, name and art, as `677:6750` draws a resource.
   bought blueprint is how the item is had, so it leads, never its first
   ingredient (on Thornbak and Thalys). A quest's own page leads with the row that
   starts it.
-- A How to get row wears the art of what it names, never the item's, which the
-  hero already shows:
-  - a place, a mission node, a bounty or a planet, its `Orb` in the
-    `Summary row` Kind=Place ([`1265:270`](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1265-270)), in the colour the
-    Star Chart gives it (`data/systems.yaml`);
-  - a vendor its art (`data/vendor/vendor-art.json`), a Lich's or a Sister's
-    steps the enemy's (`sources.yaml`, `art`), a boss, a relic or a quest its
-    own;
-  - nothing with art, no image, in Kind=No art ([`1265:278`](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1265-278)):
-    the slot stays, bare, so the text keeps the line of the rows that have art.
-- A line under the title that only repeats the place the title names goes:
-  "Play any mission on Mercury" has no "Mercury" under it.
+- A How to get row is a `Route line` (BR-90): the icon of its kind of route
+  on a gold tile, where first and what to do there under it ("Deimos" over
+  "Any mission"), the odds at the trailing edge, the runs in gold over the
+  rotation. No row in How to get shows art.
 - Drawn in [`677:6750` Item>Overview — Collectible](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-6750),
-  [`928:5859` Item>Overview — How to get row with no art of its own](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=928-5859)
+  [`928:5859` Item>Overview — How to get row, Dojo research](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=928-5859)
   and [`1263:7250` Item>Overview — How to get row that names a vendor](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1263-7250).
 
 ### What a row does
@@ -163,7 +177,12 @@ hero is kicker, name and art, as `677:6750` draws a resource.
 - Art: `@wfcd/items` on `cdn.warframestat.us`, the blueprint ground from the
   catalog's `blueprint.png`; place art from the wiki.
 - The catalogue kicker: the catalog's category, named as the map names its
-  groups (spec 07).
+  groups (spec 07), or the item's type (`@wfcd/items`).
+- What the item is: `itemNote()` in `src/infra/catalog/notes.ts`, DE's
+  `description` from `items.json`, then `wiki-intros.json`
+  (`pnpm data:wiki-intros`).
+- How to get's icons and words: `src/screens/item/routes.ts`, the icon of each
+  route phrase from `ICONS.route` (`src/ui/Icon/language.ts`).
 - A mod: its rarity, its type and its max-rank stats from `@wfcd/items`
   (vendored by `pnpm data:items`, the entry without `Beginner`,
   `Intermediate` or `Expert` in its path); what each stat does from
@@ -174,7 +193,8 @@ hero is kicker, name and art, as `677:6750` draws a resource.
 
 `TopBar`, `PlaceCrumb` (You're on), `ItemHero` (Rank, Mastered, Not obtained,
 Not obtained Prime, no state, collectible), `Badge`, `Segmented`, `Divider`,
-`SummaryRow` (blueprint, component, route), `BlueprintArt`, `BuiltInto` and
+`SummaryRow` (blueprint, component), `RouteLine` and `RouteList` (How to get),
+`BlueprintArt`, `BuiltInto` and
 `ItemChip` (Default, Done, Hover, Focus), `ModOverview`, `ModEffect` (stat,
 trigger, element, game words), `CompareBars`, `ElementCombo`,
 `OnkkoLine`, each with its stories.

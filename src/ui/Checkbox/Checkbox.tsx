@@ -2,6 +2,7 @@ import { useId, type InputHTMLAttributes } from "react";
 
 import { Icon } from "../Icon/Icon";
 import styles from "./Checkbox.module.css";
+import { ICONS } from "../Icon/language";
 
 const TICK = "M7.05 11.25L10.6 14.8L16.95 8.45";
 
@@ -32,7 +33,7 @@ export function Checkbox({
           <rect x={3} y={3} width={18} height={18} rx={2} mask={`url(#${mask})`} />
         </svg>
       ) : (
-        <Icon name="check-box-outline-blank" />
+        <Icon name={ICONS.control.unchecked} />
       )}
     </span>
   );

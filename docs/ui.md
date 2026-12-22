@@ -85,6 +85,10 @@ advanced search to Search (spec 04).
   app does not answer link to `wiki.warframe.com`. An item's or a resource's
   wiki link ends in `#Acquisition`, since the app's question is always where
   to get it; a quest's link comes from the narrative spine and has no anchor.
+- **Two words for the two kinds of link**
+  ([BR-30](business-rules.md#br-30--a-thing-we-curate-links-to-our-page-not-the-wiki)):
+  **Archive →** opens our page, **Wiki ↗** opens the wiki in a new tab. The
+  item's hero closes its description with **Wiki ↗** (BR-97).
 - **One link to `warframe.com`**, on `/connect`: the site to log in at, where
   the player reads their id from the `gid` cookie (spec 02).
 - **One link to GitHub**, on the demo's `/connect`: **Download the app** opens

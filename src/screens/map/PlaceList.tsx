@@ -18,6 +18,7 @@ import { SearchField } from "@/ui/SearchField/SearchField";
 
 import styles from "./Map.module.css";
 import type { PlaceListSystem } from "./state";
+import { ICONS } from "@/ui/Icon/language";
 
 const ORB_MS = 320;
 
@@ -67,7 +68,7 @@ export function PlaceList({
           </span>
         </span>
         <span className={styles.chevron}>
-          <Icon name="chevron-backward" />
+          <Icon name={ICONS.control.back} />
         </span>
       </Link>
       <SearchField
@@ -78,7 +79,7 @@ export function PlaceList({
       />
       {rows.length === 0 ? (
         <EmptyState
-          icon="explore"
+          icon={ICONS.empty.noMatch}
           title={MAP.noPlace}
           line={MAP.noPlaceLine(system.name, query.trim())}
         />
@@ -105,7 +106,11 @@ export function PlaceList({
         </div>
       )}
       {!typed && system.more && (
-        <EmptyState icon="auto-stories" title={system.more.title} line={system.more.line} />
+        <EmptyState
+          icon={ICONS.empty.beyondReach}
+          title={system.more.title}
+          line={system.more.line}
+        />
       )}
     </div>
   );

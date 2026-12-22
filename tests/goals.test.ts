@@ -59,7 +59,7 @@ describe("the goals offered (BR-05)", () => {
     ]);
     expect(cards.map((card) => [card.title, card.icon])).toEqual([
       ["Unlock the next planet", "flag"],
-      ["Build a Necramech", "precision-manufacturing"],
+      ["Build a Necramech", "smart-toy"],
     ]);
     expect(cards[0]?.line).toBe("Clear the Mars Junction, on Earth, to open the next planet.");
   });
@@ -159,7 +159,7 @@ describe("the progression walls (BR-86)", () => {
       { id: "build_helminth", kind: "item", href: "/item?name=Helminth+Segment", junction: null },
     ]);
     expect(cards.map((card) => [card.title, card.icon])).toEqual([
-      ["Play The New War", "swords"],
+      ["Play The New War", "visibility"],
       ["Unlock The Steel Path", "skull"],
       ["Play Jade Shadows: Constellations", "auto-awesome"],
       ["Hunt a Kuva Lich", "target"],
@@ -207,7 +207,7 @@ describe("the milestones reached (BR-86)", () => {
       [
         "Play The New War",
         "The Nataruk bow, and the way to Jade Shadows, Veilbreaker and the Zariman.",
-        "swords",
+        "visibility",
       ],
     ]);
   });

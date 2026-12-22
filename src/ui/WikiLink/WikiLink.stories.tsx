@@ -33,7 +33,7 @@ export const Wiki: Story = {
   args: { target: "wiki", label: "Wiki", href: "https://wiki.warframe.com/w/Armatus" },
 };
 
-export const OurPage: Story = { args: { target: "page", label: "How to get it", href: "/item" } };
+export const OurPage: Story = { args: { target: "page", label: "Archive →", href: "/item" } };
 
 export const Focus: Story = {
   args: Wiki.args,

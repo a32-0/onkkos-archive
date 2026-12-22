@@ -150,20 +150,32 @@ linked, run that command yourself; `wiki-links.test.ts` fails until you do.
    real account, run the desktop app (`pnpm --dir desktop dev`). It reads
    your own account live, through the same locks a player's app uses: read
    once, don't loop.
-2. Write a test in `tests/` that fails because of the bug.
-3. Fix it, run the checks and push.
-4. If the bug is in the installed app,
+2. Follow the wrong value back to what produces it, usually a file in
+   `data/` or a function in `src/domain/`, then forward to every screen that
+   reads it (the table below). Fix it where it is made, with the smallest
+   change that covers the failure, and check each of those screens.
+3. If the cause isn't plain, write down each possible cause with one thing
+   that would rule it out, and check the cheapest first. The same symptom can
+   have another cause than last time.
+4. Write a test in `tests/` that fails because of the bug, and check the
+   nearest case that should not change, so the fix doesn't move it.
+5. Fix it, run the checks and push.
+6. If it taught something the code can't say, append it to
+   [`lessons.md`](lessons.md).
+7. If the bug is in the installed app,
    [release a new version](#releasing-a-new-version-of-the-app) once it's
    merged.
 
-| The bug is in…                             | Look in                                                |
-| ------------------------------------------ | ------------------------------------------------------ |
-| What a screen shows, its words or layout   | `src/screens/`, `src/content/`, `src/ui/`              |
-| What counts as new, missing or next        | `src/domain/`                                          |
-| Reading a profile, the wiki or Varzia      | `src/infra/`, and [`api.md`](api.md)                   |
-| An item's source, a quest, a place         | `data/`, and [`curated-files.md`](curated-files.md)    |
-| A Wiki link that opens nothing             | `pnpm data:wiki-pages`, and `tests/wiki-links.test.ts` |
-| The window, the updates, the data at start | `desktop/`, and [`desktop.md`](desktop.md)             |
+| The bug is in…                              | Look in                                                               |
+| ------------------------------------------- | --------------------------------------------------------------------- |
+| What a screen shows, its words or layout    | `src/screens/`, `src/content/`, `src/ui/`                             |
+| What counts as new, missing or next         | `src/domain/`                                                         |
+| Reading a profile, the wiki or Varzia       | `src/infra/`, and [`api.md`](api.md)                                  |
+| An item's source, a quest, a place          | `data/`, and [`curated-files.md`](curated-files.md)                   |
+| A Wiki link that opens nothing              | `pnpm data:wiki-pages`, and `tests/wiki-links.test.ts`                |
+| An item with no description, or a wrong one | `pnpm data:items`, then `pnpm data:wiki-intros` (BR-97)               |
+| An icon that means two things               | [`iconography.md`](iconography.md), and `tests/icon-language.test.ts` |
+| The window, the updates, the data at start  | `desktop/`, and [`desktop.md`](desktop.md)                            |
 
 The layers, and the rule that keeps them apart, are in
 [`development.md`](development.md#the-layers).
@@ -311,6 +323,11 @@ Check every month or two, and after each mainline.
 - **Never commit a real profile**, a token or a password. Vercel and GitHub
   hold every secret.
 - **Never rehost the game's art.** The app links it from the wiki and DE.
+- **Never touch an installed app or a player's data.** Don't edit or delete
+  anything in the app's own folder
+  ([`desktop.md`](desktop.md#where-it-writes)), and don't close an app
+  someone has open. Reading `app.log` is fine. Tests use the demo players in
+  `fixtures/`, and a player's `app.log` is read on a copy, never committed.
 
 ## When something goes wrong
 

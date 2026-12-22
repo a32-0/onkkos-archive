@@ -3,6 +3,7 @@
 import { Button } from "../Button/Button";
 import { UnlockArt, useLight } from "../Unlock/UnlockArt";
 import styles from "./AppUpdated.module.css";
+import { ICONS } from "../Icon/language";
 
 export type AppNote = { title: string; line: string };
 
@@ -28,7 +29,7 @@ export function AppUpdated({
   const root = useLight();
   return (
     <div ref={root} className={styles.card}>
-      <UnlockArt mark={{ kind: "icon", icon: "history-edu", tone: "gold" }} />
+      <UnlockArt mark={{ kind: "icon", icon: ICONS.app.notes, tone: "gold" }} />
       <div className={styles.heading}>
         <p className={styles.version} data-word>
           {version}

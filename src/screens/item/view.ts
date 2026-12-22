@@ -5,10 +5,11 @@ import { MAP } from "@/content/system";
 import type { BriefLine } from "@/domain/catalog/summary";
 import { itemRoute, placeRoute, type ItemView } from "@/routes";
 import type { BuiltIntoChip } from "@/ui/BuiltInto/BuiltInto";
-import { GLYPHS, type IconName } from "@/ui/Icon/glyphs";
+import type { IconName } from "@/ui/Icon/glyphs";
 import type { ItemHeroState } from "@/ui/ItemHero/ItemHero";
 
 import { openedFrom, tabHome } from "../shell/tabs";
+import { oddsOf, routeIcon, routeWords } from "./routes";
 import { stepsView } from "./steps/view";
 import { detailOf, tileLines, titled } from "../summary/lines";
 import type {
@@ -16,9 +17,11 @@ import type {
   ItemPageView,
   ItemRowView,
   ItemSectionView,
+  RouteRowView,
   ModFactsView,
   ModPageView,
 } from "./state";
+import { ICONS } from "@/ui/Icon/language";
 
 const STEPS = "steps";
 const SUMMARY = "summary";
@@ -37,20 +40,40 @@ export function heroState(facts: ItemFacts): ItemHeroState {
   return { kind: "none" };
 }
 
-function rowOf(facts: ItemFacts, line: BriefLine, from: string, blueprint: boolean): ItemRowView {
+function wordsOf(facts: ItemFacts, line: BriefLine): { reading: string; place: string } {
   const own = line.thing === null ? undefined : facts.lines[line.thing];
   const told = own ? tileLines(own.reading, own.where) : tileLines(line.reading, line.where);
   const words =
     told.reading || told.place ? told : { reading: "", place: detailOf(line.detail) ?? "" };
-  const orb = blueprint || line.place === null ? null : (facts.orbs[line.place] ?? null);
   const repeats = (text: string) => line.place !== null && text === line.place;
+  return {
+    reading: repeats(words.reading) ? "" : words.reading,
+    place: repeats(words.place) ? "" : words.place,
+  };
+}
+
+function routeOf(facts: ItemFacts, line: BriefLine, from: string): RouteRowView {
+  const words = wordsOf(facts, line);
+  const named = routeWords(line.title, words.place);
+  const title = line.optional ? STEP_WORDS.optional(named.title) : named.title;
+  return {
+    key: line.id,
+    icon: routeIcon(line.title),
+    title,
+    line: title.toLowerCase().includes(named.line.toLowerCase()) ? "" : named.line,
+    ...oddsOf(words.reading, title),
+    ...(line.thing !== null && { href: itemRoute(line.thing, from) }),
+  };
+}
+
+function rowOf(facts: ItemFacts, line: BriefLine, from: string, blueprint: boolean): ItemRowView {
+  const words = wordsOf(facts, line);
   return {
     key: line.id,
     name: line.optional ? STEP_WORDS.optional(titled(line.title)) : titled(line.title),
-    reading: repeats(words.reading) ? "" : words.reading,
-    place: repeats(words.place) ? "" : words.place,
-    art: orb === null ? line.imageUrl : null,
-    orb,
+    reading: words.reading,
+    place: words.place,
+    art: line.imageUrl,
     ...(blueprint && { blueprint: facts.blueprint }),
     ...(blueprint
       ? { href: itemRoute(facts.name, from, STEPS, line.id) }
@@ -59,11 +82,31 @@ function rowOf(facts: ItemFacts, line: BriefLine, from: string, blueprint: boole
 }
 
 function sectionsOf(facts: ItemFacts, from: string): ItemSectionView[] {
-  return facts.blocks.map((block) => ({
-    id: block.id,
-    title: titled(block.title),
-    rows: block.lines.map((line) => rowOf(facts, line, from, block.id === "blueprints")),
-  }));
+  return facts.blocks.map((block) =>
+    block.id === "how"
+      ? {
+          id: block.id,
+          title: titled(block.title),
+          rows: [],
+          routes: block.lines.map((line) => routeOf(facts, line, from)),
+        }
+      : {
+          id: block.id,
+          title: titled(block.title),
+          rows: block.lines.map((line) => rowOf(facts, line, from, block.id === "blueprints")),
+          routes: null,
+        },
+  );
+}
+
+function kickerOf(facts: ItemFacts): string {
+  if (facts.mode) return ITEM.mode;
+  if (facts.quest) return ITEM.quest;
+  if (facts.mod?.category) return ITEM.modKicker(facts.mod.category);
+  const named = facts.type === null ? undefined : ITEM.types[facts.type];
+  if (named) return named;
+  if (facts.group) return ITEM.kicker[facts.group];
+  return facts.type !== null && !ITEM.plainTypes.includes(facts.type) ? facts.type : "";
 }
 
 export function builtIntoChips(facts: ItemFacts, from: string): BuiltIntoChip[] {
@@ -84,15 +127,7 @@ export function itemPage(
 ): ItemPageView {
   const tab = openedFrom(from);
   const origin = from ?? "";
-  const kicker = facts.mode
-    ? ITEM.mode
-    : facts.quest
-      ? ITEM.quest
-      : facts.mod?.category
-        ? ITEM.modKicker(facts.mod.category)
-        : facts.group
-          ? ITEM.kicker[facts.group]
-          : "";
+  const kicker = kickerOf(facts);
   const state = facts.state.kind;
   return {
     title: facts.mode
@@ -106,6 +141,9 @@ export function itemPage(
     tab,
     kicker,
     name: facts.name,
+    description: facts.description,
+    wiki:
+      facts.description && facts.wikiUrl ? { href: facts.wikiUrl, label: STEP_WORDS.wiki } : null,
     art: facts.art,
     hero: heroState(facts),
     owned: !facts.collectible && !facts.quest && (state === "done" || state === "ranked"),
@@ -126,8 +164,8 @@ export function itemPage(
   };
 }
 
-function modIcon(icon: string): IconName {
-  return icon in GLYPHS ? (icon as IconName) : "extension";
+function modIcon(family: string): IconName {
+  return family in ICONS.mod ? ICONS.mod[family as keyof typeof ICONS.mod] : ICONS.mod.utility;
 }
 
 function modPage(mod: ModFactsView, facts: Pick<ItemFacts, "art" | "name">): ModPageView {
@@ -138,9 +176,9 @@ function modPage(mod: ModFactsView, facts: Pick<ItemFacts, "art" | "name">): Mod
       rarity: mod.rarity,
     },
     title: MOD.whatItDoes,
-    effects: mod.effects.map((effect) => ({
+    effects: mod.effects.map(({ family, ...effect }) => ({
       ...effect,
-      icon: modIcon(effect.icon),
+      icon: modIcon(family),
       example: effect.example && {
         label: MOD.example,
         before: { label: MOD.without, ...effect.example.before },

@@ -17,6 +17,7 @@ import { Shell } from "../shell/Shell";
 import type { ShellChrome } from "../shell/voice";
 import type { SummaryGroup, SummaryLens } from "./state";
 import styles from "./Summary.module.css";
+import { ICONS } from "@/ui/Icon/language";
 
 const LENSES: readonly [SegmentedOption, SegmentedOption] = [
   { value: "left", label: SUMMARY.toGet },
@@ -61,7 +62,7 @@ export function SummaryCategory({
         )}
         {tiles.length === 0 && !more && group.lenses ? (
           <EmptyState
-            icon="explore"
+            icon={ICONS.tab.catchUp}
             title={group.empty[lens].title}
             line={group.empty[lens].line}
           />
@@ -85,7 +86,7 @@ export function SummaryCategory({
         )}
         {more && (
           <EmptyState
-            icon="auto-stories"
+            icon={ICONS.empty.beyondReach}
             title={tiles.length > 0 ? more.title : more.whole}
             line={more.line}
           />

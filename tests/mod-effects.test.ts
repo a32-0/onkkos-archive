@@ -3,17 +3,16 @@ import { describe, expect, it } from "vitest";
 import { effectOf, lines, modFacts } from "@/domain/catalog/mod-effects";
 import { MOD } from "@/content/mod";
 import { loadModStats, modEntry } from "@/infra/catalog/mod-stats";
-import { GLYPHS } from "@/ui/Icon/glyphs";
+import { ICONS } from "@/ui/Icon/language";
 
 const stats = loadModStats();
 const effects = (name: string) =>
   lines(modEntry(name)?.maxStats ?? []).map((line) => effectOf(stats, line, MOD));
 
 describe("mod_stats.yaml", () => {
-  it("names only icons the app draws, one per family", () => {
-    const icons = stats.families.map((family) => family.icon);
-    for (const icon of icons) expect(Object.keys(GLYPHS)).toContain(icon);
-    expect(new Set(icons).size).toBe(icons.length);
+  it("names only families the icon language draws, each once", () => {
+    const ids = stats.families.map((family) => family.id);
+    expect([...ids].sort()).toEqual(Object.keys(ICONS.mod).sort());
   });
 });
 
@@ -90,7 +89,7 @@ describe("a mod's effects (BR-87)", () => {
   it("works the example out of the weapon's own value", () => {
     const [crit] = effects("Point Strike");
     expect(crit).toMatchObject({
-      icon: "crisis-alert",
+      family: "critical",
       outcome: "More critical hits",
       amount: "+150%",
       stat: "Critical Chance",
@@ -146,7 +145,7 @@ describe("a mod's effects (BR-87)", () => {
       effectOf(stats, line, MOD, "Hunter Adrenaline"),
     );
     expect(own).toMatchObject({
-      icon: "bolt",
+      family: "ability",
       outcome: "Damage to your health gives you energy",
       amount: "+45%",
       stat: "Health damage to Energy",

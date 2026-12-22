@@ -7,11 +7,12 @@ import { isDemoSite } from "@/infra/edition";
 import { DEMO_ACCOUNT_IDS, loadFixtureProfile } from "@/infra/profile/fixture-source";
 import { readAccountId } from "@/infra/session";
 import { Connect } from "@/screens/connect/Connect";
+import { DEMO_ICONS } from "@/screens/connect/icons";
 import type { Demo } from "@/screens/connect/state";
 
 const DEMOS = [
-  { key: "ordis", accountId: DEMO_ACCOUNT_IDS.ordis, icon: "rocket-launch" },
-  { key: "cy", accountId: DEMO_ACCOUNT_IDS.cy, icon: "military-tech" },
+  { key: "ordis", accountId: DEMO_ACCOUNT_IDS.ordis, icon: DEMO_ICONS.ordis },
+  { key: "cy", accountId: DEMO_ACCOUNT_IDS.cy, icon: DEMO_ICONS.cy },
 ] as const;
 
 function demos(): Demo[] {

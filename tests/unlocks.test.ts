@@ -107,7 +107,7 @@ describe("what a new reading unlocked (BR-96)", () => {
     const view = await after({ ChallengeProgress: [TAU] });
     const tau = view?.shown.find((one) => one.key === "milestone:play_tau");
     expect(tau).toMatchObject({
-      mark: { kind: "icon", icon: "rocket-launch" },
+      mark: { kind: "icon", icon: "orbit" },
       state: "Milestone reached",
       name: "Tau completed",
       next: "Fornax and Perita are open to you.",

@@ -34,8 +34,8 @@
       "sha256": "54c4091202f157c7c8b5c3e300b11a89a2728ec8bf85cfdd9479d772c323b280"
     },
     "vendor/items.json": {
-      "size": 21636260,
-      "sha256": "7b985e346095f728f142eb30ab272792b35fdc3572324037d8ae774737236219"
+      "size": 21991325,
+      "sha256": "9b48ce88bdb55db87c5ad72b1007bc40e80776b2058a3025c5a9a5890bb43a59"
     },
     "vendor/manifest.json": {
       "size": 554,
@@ -92,6 +92,10 @@
     "vendor/wiki-incarnons.json": {
       "size": 15693,
       "sha256": "062c03c7f03e5c424c73520470b2d5495d2bd846be8f3b7651e2ae0c16731c74"
+    },
+    "vendor/wiki-intros.json": {
+      "size": 75377,
+      "sha256": "857b406d94e7de765dc744a83ea2b45aeb7778b59336d5ead9123e51e1cabf12"
     },
     "vendor/wiki-items.json": {
       "size": 33032,

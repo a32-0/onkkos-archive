@@ -19,6 +19,7 @@ import type { Standing } from "../goals/state";
 import styles from "./Search.module.css";
 import type { SearchFilters, SearchPageView, TypeGroup } from "./state";
 import { chosen, cleared, PAGE, searchHref, toggledType, TYPE_GROUPS } from "./view";
+import { ICONS } from "@/ui/Icon/language";
 
 const WAIT_MS = 250;
 const STATES: readonly (Standing | null)[] = [null, "absent", "ranked", "done"];
@@ -76,7 +77,7 @@ export function SearchPanel({
         </span>
         {on.length > 0 && <span className={styles.supporting}>{on.join(", ")}</span>}
         <span className={styles.down}>
-          <Icon name="chevron-backward" />
+          <Icon name={ICONS.control.back} />
         </span>
       </button>
 
@@ -148,7 +149,11 @@ export function SearchPanel({
 
       <div className={styles.results} aria-busy={busy || undefined}>
         {page.total === 0 ? (
-          <EmptyState icon="auto-stories" title={ADVANCED.empty.title} line={ADVANCED.empty.line} />
+          <EmptyState
+            icon={ICONS.empty.noMatch}
+            title={ADVANCED.empty.title}
+            line={ADVANCED.empty.line}
+          />
         ) : (
           <>
             <Divider label={ADVANCED.count(page.total)} />

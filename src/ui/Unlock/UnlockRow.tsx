@@ -4,6 +4,7 @@ import { Icon } from "../Icon/Icon";
 import type { LinkComponent } from "../link";
 import styles from "./Unlock.module.css";
 import { UnlockMark, type UnlockMarkView } from "./UnlockMark";
+import { ICONS } from "../Icon/language";
 
 export function UnlockRow({
   mark,
@@ -29,7 +30,7 @@ export function UnlockRow({
         <span className={styles.title}>{name}</span>
       </span>
       <span className={styles.chevron}>
-        <Icon name="chevron-backward" />
+        <Icon name={ICONS.control.back} />
       </span>
     </Link>
   );

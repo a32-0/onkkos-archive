@@ -42,8 +42,8 @@ for the demo player Cy (Next planet: Ordis):
   offered.
 - [BR-39](../business-rules.md#br-39--wider-than-the-frames-the-layout-follows-width-classes),
   [BR-42](../business-rules.md#br-42--the-placeholder-circles-are-the-games-icons).
-- [`deferred.md`](../deferred.md): Mastery Rank, syndicate and Intrinsics
-  goals are not in this version.
+- [`deferred.md`](../deferred.md): syndicate rank and Intrinsics are not
+  goals.
 
 ## What the screen does
 

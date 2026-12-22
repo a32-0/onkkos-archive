@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { Icon } from "../Icon/Icon";
 import styles from "./StepRow.module.css";
+import { ICONS } from "../Icon/language";
 
 export function StepRow({
   title,
@@ -44,7 +45,7 @@ export function StepRow({
         <span className={best ? styles.best : done ? styles.done : styles.title}>{title}</span>
         {status && <span className={styles.status}>{status}</span>}
         <span className={open ? styles.up : styles.down}>
-          <Icon name="chevron-backward" />
+          <Icon name={ICONS.control.back} />
         </span>
       </button>
       {open && (

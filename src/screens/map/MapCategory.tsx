@@ -20,6 +20,7 @@ import type { ShellChrome } from "../shell/voice";
 import { nextLens, shownIn } from "./lens";
 import styles from "./Map.module.css";
 import type { Lens, MapGroupView } from "./state";
+import { ICONS } from "@/ui/Icon/language";
 
 const TO_GET: SegmentedOption = { value: "left", label: MAP.toGet };
 const MASTERED: SegmentedOption = { value: "mastered", label: MAP.mastered };
@@ -78,7 +79,11 @@ export function MapCategory({
           </ControlRow>
         )}
         {tiles.length === 0 && !more ? (
-          <EmptyState icon="explore" title={empty[lens].title} line={empty[lens].line} />
+          <EmptyState
+            icon={ICONS.tab.starChart}
+            title={empty[lens].title}
+            line={empty[lens].line}
+          />
         ) : (
           tiles.length > 0 && (
             <List label={group.name}>
@@ -99,7 +104,7 @@ export function MapCategory({
         )}
         {more && (
           <EmptyState
-            icon="auto-stories"
+            icon={ICONS.empty.beyondReach}
             title={tiles.length > 0 ? more.title : more.whole}
             line={more.line}
           />

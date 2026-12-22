@@ -22,6 +22,7 @@ import { placeWithNodesLeft } from "@/domain/graph/steel-path";
 import { itemGaps, readReach, type Reach } from "@/domain/place/reach";
 import { canonicalPlace } from "@/domain/place/schema";
 import { itemRanks, stateByName } from "@/domain/place/state";
+import { pageOf } from "@/domain/catalog/wiki";
 import { wikiUrl } from "@/domain/wiki-links";
 import { catalogData } from "@/infra/catalog/data";
 import { questArt } from "@/infra/catalog/update-art";
@@ -33,6 +34,7 @@ import { fetchVarzia } from "@/infra/worldstate/client";
 import { effectOf, lines } from "@/domain/catalog/mod-effects";
 import { MOD } from "@/content/mod";
 import { loadModStats, modEntry } from "@/infra/catalog/mod-stats";
+import { itemNote } from "@/infra/catalog/notes";
 import type { BuiltIntoFact, ItemFacts, ItemPlace, ModFactsView } from "@/screens/item/state";
 import { groupIcon } from "@/screens/rank/view";
 import type { StepsFacts } from "@/screens/item/steps/state";
@@ -194,8 +196,12 @@ export async function itemOf(screen: Screen, name: string): Promise<ItemFacts | 
 
   const steps = await stepsOf(data, plan, reach, name);
   const ranks = itemRanks(screen.profile, entries);
+  const note = itemNote(name);
   return {
     name,
+    type: collectible?.kind ?? note.type,
+    description: note.description,
+    wikiUrl: itemWikiUrl(data, name, item?.wikiUrl ?? collectible?.wikiUrl ?? null),
     group: entries.get(name)?.group ?? null,
     collectible: collectible !== null,
     quest: quest !== null,
@@ -211,7 +217,7 @@ export async function itemOf(screen: Screen, name: string): Promise<ItemFacts | 
     blocks,
     lines,
     place: placeOf(place),
-    orbs: loadSystems().colors,
+
     beyond: quest
       ? steps.lock !== null
       : itemGaps(reach, { masteryReq: item?.masteryReq ?? 0, place }).length > 0,
@@ -219,6 +225,16 @@ export async function itemOf(screen: Screen, name: string): Promise<ItemFacts | 
     builtInto: item ? await builtIntoOf(data, item, ranks, entries) : [],
     mod: collectible?.group === "mods" ? modOf(name) : null,
   };
+}
+
+function itemWikiUrl(data: CatalogData, name: string, own: string | null): string | null {
+  const page = pageOf(data.wiki, name);
+  if (page === null) return null;
+  if (!page) return own ?? wikiUrl(name);
+  const [base = page, section] = page.split("#");
+  return section
+    ? `${wikiUrl(base)}#${encodeURIComponent(section.replace(/ /g, "_"))}`
+    : wikiUrl(base);
 }
 
 function modOf(name: string): ModFactsView | null {

@@ -9,6 +9,9 @@ import { heroState, initialView, itemPage } from "@/screens/item/view";
 function facts(over: Partial<ItemFacts> = {}): ItemFacts {
   return {
     name: "Dante",
+    type: "Warframe",
+    description: null,
+    wikiUrl: null,
     group: "warframes",
     collectible: false,
     quest: false,
@@ -81,7 +84,6 @@ function facts(over: Partial<ItemFacts> = {}): ItemFacts {
       },
     },
     place: { system: "origin", systemName: "Origin", place: "Deimos", orb: "#a33" },
-    orbs: { Mercury: "#b9a08a" },
     beyond: false,
     steps: { sections: [], lock: null },
     builtInto: [],
@@ -150,7 +152,6 @@ describe("the item's page (spec 09)", () => {
       reading: "~20 Runs · Rotation C",
       place: "Armatus · Disruption",
       art: "helmet.png",
-      orb: null,
       blueprint: "blueprint.png",
       href: "/item?name=Dante&from=resume&view=steps#part-neuroptics",
     });
@@ -171,12 +172,25 @@ describe("the item's page (spec 09)", () => {
     expect(credits?.place).toBe("Every mission pays them; The Index, on Neptune, pays the most.");
   });
 
+  it("closes what the item is with a link to its wiki page", () => {
+    const page = itemPage(
+      facts({ description: "Seeker of knowledge.", wikiUrl: "https://wiki.warframe.com/w/Dante" }),
+      null,
+      null,
+    );
+    expect(page.description).toBe("Seeker of knowledge.");
+    expect(page.wiki).toEqual({ href: "https://wiki.warframe.com/w/Dante", label: "Wiki " });
+    expect(
+      itemPage(facts({ wikiUrl: "https://wiki.warframe.com/w/Dante" }), null, null).wiki,
+    ).toBeNull();
+  });
+
   it("speaks only for an item the player has (BR-64)", () => {
     expect(itemPage(facts(), null, null).owned).toBe(true);
     expect(itemPage(facts({ state: { kind: "absent" } }), null, null).owned).toBe(false);
   });
 
-  it("never puts the item's own art on a row, which the hero already shows", () => {
+  it("draws How to get as icons, never art (BR-90)", () => {
     const start: BriefLine = {
       id: "start:Octavia's Anthem",
       title: { say: "questStartTitle", quest: "Octavia's Anthem" },
@@ -196,11 +210,14 @@ describe("the item's page (spec 09)", () => {
       blocks: [{ id: "how", title: { say: "sectionHowToGet" }, lines: [start] }],
     });
     const [how] = itemPage(quest, "goal", null).sections;
-    expect(how?.rows[0]?.art).toBeNull();
-    expect(how?.rows[0]?.orb).toBeNull();
+    expect(how?.rows).toEqual([]);
+    expect(how?.routes?.[0]).toMatchObject({
+      icon: "auto-stories",
+      title: "Start Octavia's Anthem",
+    });
   });
 
-  it("draws a place's orb on the row that names it, and drops a line that repeats it", () => {
+  it("names the planet first, then what to play there, on its own icon (BR-90)", () => {
     const region: BriefLine = {
       id: "region:Mercury",
       title: { say: "anyMissionTitle", place: "Mercury" },
@@ -219,11 +236,14 @@ describe("the item's page (spec 09)", () => {
       art: "ferrite.png",
       blocks: [{ id: "how", title: { say: "sectionHowToGet" }, lines: [region] }],
     });
-    const [row] = itemPage(ferrite, "goal", null).sections[0]?.rows ?? [];
-    expect(row?.orb).toBe("#b9a08a");
-    expect(row?.art).toBeNull();
-    expect(row?.reading).toBe("");
-    expect(row?.place).toBe("");
+    const [route] = itemPage(ferrite, "goal", null).sections[0]?.routes ?? [];
+    expect(route).toMatchObject({
+      icon: "public",
+      title: "Mercury",
+      line: "Any mission",
+      odds: "",
+      rotation: "",
+    });
   });
 
   it("keeps the view in the link it writes", () => {
@@ -257,7 +277,7 @@ describe("a mod's Overview (BR-87)", () => {
           category: "Primary",
           effects: [
             {
-              icon: "crisis-alert",
+              family: "critical",
               outcome: "More critical hits",
               amount: "+150%",
               stat: "Critical Chance",

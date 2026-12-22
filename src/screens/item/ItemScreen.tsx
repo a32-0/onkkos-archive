@@ -14,6 +14,7 @@ import { ModEffect } from "@/ui/ModEffect/ModEffect";
 import { ModOverview } from "@/ui/ModOverview/ModOverview";
 import { OnkkoLine } from "@/ui/OnkkoLine/OnkkoLine";
 import { PlaceCrumb } from "@/ui/PlaceCrumb/PlaceCrumb";
+import { RouteLine, RouteList } from "@/ui/RouteLine/RouteLine";
 import { Segmented, type SegmentedOption } from "@/ui/Segmented/Segmented";
 import { SummaryRow } from "@/ui/SummaryRow/SummaryRow";
 
@@ -65,6 +66,8 @@ export function ItemScreen({ chrome, page }: { chrome: ShellChrome; page: ItemPa
           <ItemHero
             kicker={page.kicker}
             name={page.name}
+            description={page.description}
+            wiki={page.wiki}
             art={page.art}
             state={page.hero}
             bare={page.mod !== null}
@@ -91,21 +94,38 @@ export function ItemScreen({ chrome, page }: { chrome: ShellChrome; page: ItemPa
               {page.sections.map((section) => (
                 <section key={section.id} className={styles.section}>
                   <Divider label={section.title} />
-                  <div className={styles.card}>
-                    {section.rows.map((row) => (
-                      <SummaryRow
-                        key={row.key}
-                        href={row.href}
-                        name={row.name}
-                        reading={row.reading || undefined}
-                        place={row.place || undefined}
-                        art={row.art}
-                        orb={row.orb}
-                        {...(row.blueprint !== undefined && { blueprint: row.blueprint })}
-                        link={Link}
-                      />
-                    ))}
-                  </div>
+                  {section.routes ? (
+                    <RouteList>
+                      {section.routes.map((route) => (
+                        <RouteLine
+                          key={route.key}
+                          icon={route.icon}
+                          title={route.title}
+                          line={route.line || undefined}
+                          price={route.price || undefined}
+                          odds={route.odds || undefined}
+                          rotation={route.rotation || undefined}
+                          {...(route.href !== undefined && { href: route.href })}
+                          link={Link}
+                        />
+                      ))}
+                    </RouteList>
+                  ) : (
+                    <div className={styles.card}>
+                      {section.rows.map((row) => (
+                        <SummaryRow
+                          key={row.key}
+                          href={row.href}
+                          name={row.name}
+                          reading={row.reading || undefined}
+                          place={row.place || undefined}
+                          art={row.art}
+                          {...(row.blueprint !== undefined && { blueprint: row.blueprint })}
+                          link={Link}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </section>
               ))}
             </div>

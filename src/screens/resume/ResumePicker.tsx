@@ -12,6 +12,7 @@ import { FormWait } from "../shell/Wait";
 import { FIRST, MORE } from "./batches";
 import styles from "./Resume.module.css";
 import { matchesUpdate, type ResumeAction, type ResumeUpdate } from "./state";
+import { ICONS } from "@/ui/Icon/language";
 
 export function ResumePicker({
   updates,
@@ -45,7 +46,7 @@ export function ResumePicker({
         </div>
       </div>
       {found.length === 0 ? (
-        <EmptyState icon="auto-stories" title={RESUME.noMatch} line={RESUME.noMatchLine} />
+        <EmptyState icon={ICONS.empty.noMatch} title={RESUME.noMatch} line={RESUME.noMatchLine} />
       ) : (
         <form action={choose} className={styles.cards}>
           {step && <input type="hidden" name="step" value={step} />}

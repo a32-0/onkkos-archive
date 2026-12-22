@@ -38,8 +38,7 @@ halfway through a real player's goal.
 
 Field paths follow `Root`, `Root.property`, `Root[]`, `Root[].property` or
 `Root.{placeholder}`. No goal in the first version takes a parameter, but the
-engine still resolves a placeholder from the parameters it is given, so the
-deferred goals (`deferred.md`) come back without touching it.
+engine still resolves a placeholder from the parameters it is given.
 
 ## `predicates.ts`: the mini-DSL
 

@@ -16,7 +16,7 @@ import { previousScreen, type Screen } from "@/infra/screen";
 import { gameIcons } from "@/infra/wiki/icons";
 import { mapCategoryRoute, placeRoute, ROUTES } from "@/routes";
 import { milestoneRows } from "@/screens/goals/view";
-import { GROUP_SYMBOLS } from "@/screens/map/symbols";
+import { GROUP_SYMBOLS, ITEM_MASTERED } from "@/screens/map/symbols";
 import type { UnlocksView, UnlockView } from "@/screens/shell/unlocks-view";
 
 const SHOWN = 4;
@@ -104,7 +104,7 @@ function itemView(
     key: `item:${item.uniqueName}`,
     mark: url
       ? ({ kind: "game", url } as const)
-      : ({ kind: "icon", icon: symbol ?? "military-tech", tone: "green" } as const),
+      : ({ kind: "icon", icon: symbol ?? ITEM_MASTERED, tone: "green" } as const),
     state: UNLOCKS.states.item,
     name: item.name,
   };

@@ -18,6 +18,7 @@ import type { ShellChrome } from "../shell/voice";
 import { FormWait } from "../shell/Wait";
 import type { SummaryAction, SummaryUpdate } from "./state";
 import styles from "./Summary.module.css";
+import { ICONS } from "@/ui/Icon/language";
 
 export function Updates({
   chrome,
@@ -56,7 +57,7 @@ export function Updates({
           }}
         />
         {found.length === 0 ? (
-          <EmptyState icon="auto-stories" title={RESUME.noMatch} line={RESUME.noMatchLine} />
+          <EmptyState icon={ICONS.empty.noMatch} title={RESUME.noMatch} line={RESUME.noMatchLine} />
         ) : (
           <form action={choose} className={styles.cards}>
             {onboarding && <input type="hidden" name="step" value="resume" />}

@@ -1,6 +1,7 @@
 import { GameIcon } from "../GameIcon/GameIcon";
 import { Icon } from "../Icon/Icon";
 import styles from "./SectionHeader.module.css";
+import { ICONS } from "../Icon/language";
 
 export type SectionFold = { open: boolean; controls: string; onToggle: () => void };
 
@@ -41,7 +42,7 @@ export function SectionHeader({
         >
           {label}
           <span className={fold.open ? styles.up : styles.down}>
-            <Icon name="chevron-backward" />
+            <Icon name={ICONS.control.back} />
           </span>
         </button>
       ) : (
