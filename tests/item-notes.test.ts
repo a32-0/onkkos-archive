@@ -62,6 +62,23 @@ describe("a How to get row (BR-90)", () => {
     expect(routeIcon({ say: "baroTitle" })).toBe("luggage");
     expect(routeIcon({ say: "questStartTitle", quest: "The New War" })).toBe("auto-stories");
     expect(routeIcon({ say: "noRouteTitle" })).toBe("signpost");
+    expect(routeIcon({ say: "circuitModeTitle", mode: "normal" })).toBe("all-inclusive");
+    expect(routeIcon({ say: "marketTitle2", blueprint: false })).toBe("shopping-cart");
+    expect(routeIcon({ say: "dojoTitle", room: "Dagath's Hollow" })).toBe("castle");
+    expect(routeIcon({ say: "dropTitle", source: "Exploiter Orb" })).toBe("sports-martial-arts");
+    expect(routeIcon({ say: "returnTitle" })).toBe("storefront");
+    expect(routeIcon({ say: "tradePlayerTitle" })).toBe("swap-horiz");
+    expect(routeIcon({ say: "nightwaveTitle" })).toBe("podcasts");
+    expect(routeIcon({ say: "vendorTitle", vendor: "Nightwave" })).toBe("podcasts");
+  });
+
+  it("tells a syndicate from a vendor, and a vaulted relic from one that drops", () => {
+    const syndicates = new Set(["New Loka"]);
+    expect(routeIcon({ say: "vendorTitle", vendor: "New Loka" }, syndicates)).toBe("handshake");
+    expect(routeIcon({ say: "vendorTitle", vendor: "Baro" }, syndicates)).toBe("storefront");
+    const relic = { say: "openRelicTitle", relic: "Axi A1 Relic" } as const;
+    expect(routeIcon({ ...relic, vaulted: true })).toBe("event-busy");
+    expect(routeIcon({ ...relic, vaulted: false })).toBe("hexagon");
   });
 
   it("puts short odds at the edge and a long price under the title", () => {

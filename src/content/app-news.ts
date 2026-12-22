@@ -1,17 +1,17 @@
 export const APP_NEWS = {
-  version: "2.6.0",
+  version: "2.7.0",
   notes: [
     {
-      title: "What each item is",
-      line: "A short description under its picture, with a link to the wiki.",
+      title: "How to get comes first",
+      line: "Every item opens with where it comes from.",
     },
     {
-      title: "Clearer How to get",
-      line: "Each way to get an item has its own icon, the place first.",
+      title: "Wiki links that help",
+      line: "Each step opens the page that explains it.",
     },
     {
-      title: "One icon, one meaning",
-      line: "The same icon always means the same thing across the app.",
+      title: "Nothing to master",
+      line: "The Void and Perita say so, instead of counting 0/0.",
     },
   ],
   hasMore: true,

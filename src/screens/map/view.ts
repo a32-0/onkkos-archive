@@ -231,6 +231,7 @@ export function mapView(input: MapViewInput): MapView {
   const hidden = input.standings.length - listed.length;
   const kinds = leftByKind(map, input);
   const every = input.everyPlace;
+  const nothing = every === null && !map.sections.some((section) => section.catalog === "arsenal");
   return {
     place: map.place,
     systemName: map.system.name,
@@ -242,6 +243,9 @@ export function mapView(input: MapViewInput): MapView {
       label: every === null ? MAP.itemsMastered : MAP.everyPlace,
       progressLabel: MAP.progress(map.place),
       ...(kinds.length > 0 && !map.mastered && { left: { caption: MAP.stillToMaster, kinds } }),
+      ...(nothing && {
+        nothing: { title: MAP.nothingToMaster, line: MAP.nothingToMasterLine(map.place) },
+      }),
     },
     empty: {
       left: MAP.emptyLens.left(map.place),

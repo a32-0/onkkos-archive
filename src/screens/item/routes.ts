@@ -6,6 +6,7 @@ import { ICONS } from "@/ui/Icon/language";
 import { titled } from "../summary/lines";
 
 const VOID = "Void";
+const NIGHTWAVE = "Nightwave";
 const JOIN = " · ";
 
 const BY_PHRASE: Readonly<Partial<Record<Phrase["say"], IconName>>> = {
@@ -51,6 +52,15 @@ const BY_PHRASE: Readonly<Partial<Record<Phrase["say"], IconName>>> = {
   adversaryTitle: ICONS.goal.lich,
   nemesisTitle: ICONS.goal.lich,
   visitSonTitle: ICONS.route.vendor,
+  mutagenTitle: ICONS.route.vendor,
+  antigenTitle: ICONS.route.vendor,
+  returnTitle: ICONS.route.vendor,
+  marketTitle2: ICONS.route.market,
+  circuitModeTitle: ICONS.route.endless,
+  dojoTitle: ICONS.route.research,
+  dropTitle: ICONS.route.enemy,
+  tradePlayerTitle: ICONS.route.trade,
+  nightwaveTitle: ICONS.route.nightwave,
   houndTitle: ICONS.route.companion,
   existingKavatTitle: ICONS.route.companion,
   breedTitle: ICONS.route.companion,
@@ -60,7 +70,16 @@ const BY_PHRASE: Readonly<Partial<Record<Phrase["say"], IconName>>> = {
   bundledTitle: ICONS.route.companion,
 };
 
-export function routeIcon(title: Phrase): IconName {
+const NONE: ReadonlySet<string> = new Set();
+
+export function routeIcon(title: Phrase, syndicates = NONE): IconName {
+  if (title.say === "openRelicTitle" && title.vaulted) return ICONS.route.vaulted;
+  if ("vendor" in title && BY_PHRASE[title.say] === ICONS.route.vendor) {
+    if (title.vendor === NIGHTWAVE) return ICONS.route.nightwave;
+    return title.vendor !== null && syndicates.has(title.vendor)
+      ? ICONS.route.syndicate
+      : ICONS.route.vendor;
+  }
   return BY_PHRASE[title.say] ?? ICONS.route.told;
 }
 
@@ -96,6 +115,22 @@ export function routeWords(title: Phrase, place: string): { title: string; line:
       return place ? { title: place, line: "" } : { title: titled(title), line: "" };
     default:
       return { title: titled(title), line: place };
+  }
+}
+
+export function sourceWords(title: Phrase, place: string): { title: string; line: string } {
+  switch (title.say) {
+    case "openRelicTitle":
+      return { title: title.relic, line: title.vaulted ? ITEM.route.vaulted : "" };
+    case "vendorTitle":
+    case "curatedVendorTitle":
+      return { title: title.vendor, line: place };
+    case "researchTitle":
+      return { title: title.lab, line: "" };
+    case "dojoTitle":
+      return { title: title.room, line: "" };
+    default:
+      return routeWords(title, place);
   }
 }
 

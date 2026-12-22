@@ -170,7 +170,7 @@ animate its entrance.
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------- |
 | Choosing a place        | Its sphere leaves the row and grows into the Star Chart's; the list fades and the screen's parts rise one after the other       | 520 ms, the list 200 ms   | `screens/map/Landing.tsx`           |
 | Choosing a system       | Its satellite goes round it once, behind and in front; then Locations opens                                                     | 760 ms                    | `screens/map/SystemList.tsx`        |
-| The planet              | Its surface turns and its glow breathes; its light stays still                                                                  | 48 s a turn, 6 s a breath | `ui/Orb`, `ui/PlaceOverview`        |
+| The planet              | Its surface turns and its glow breathes, behind the cards; its light stays still                                                | 48 s a turn, 6 s a breath | `ui/Orb`, `ui/PlaceOverview`        |
 | The ring and its count  | The ring draws itself and the number counts with it                                                                             | 700 ms                    | `ui/motion.ts`                      |
 | Mastery Rank's square   | The same, in Profile and in the Mastery Rank goal                                                                               | 800 ms                    | `screens/shell/Drawn.tsx`           |
 | A screen                | It rises 6 px as it appears                                                                                                     | 220 ms                    | `screens/shell/Main.tsx`            |
@@ -195,7 +195,7 @@ so it can turn with no seam. Its colour stays the system's or the place's.
 
 `/item` renders every item and collectible, wherever it is reached from, so
 an item's answer is the same from the map, What's new, Search or the advanced
-search. The Overview is Step by step in short form (`briefOf()`), so the two
+search. The Overview is Step by step in short form (`overviewOf()`), so the two
 never disagree. [`step-by-step.md`](step-by-step.md) and
 [`scenario-guidelines.md`](scenario-guidelines.md) have the detail.
 

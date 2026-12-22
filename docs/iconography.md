@@ -135,11 +135,11 @@ One per kind of route, in the `Route line` of the item's Overview.
 | Icon                      | Meaning                                       |
 | ------------------------- | --------------------------------------------- |
 | `public`                  | A mission: a node, or any mission on a planet |
-| `all-inclusive`           | An endless mission, by rotation               |
+| `all-inclusive`           | The Circuit, an endless mission               |
 | `assignment`              | A bounty                                      |
 | `hexagon`                 | A relic                                       |
 | `sports-martial-arts`     | An enemy or a boss                            |
-| `castle`                  | Research in the clan's Dojo                   |
+| `castle`                  | The clan's Dojo: its research and its rooms   |
 | `storefront`              | A vendor                                      |
 | `shopping-cart`           | The Market                                    |
 | `precision-manufacturing` | The Foundry                                   |
@@ -148,6 +148,8 @@ One per kind of route, in the `Route line` of the item's Overview.
 | `event-busy`              | Vaulted, not to be had now                    |
 | `pets`                    | A companion it comes with                     |
 | `handshake`               | A syndicate                                   |
+| `swap-horiz`              | A trade with another player                   |
+| `podcasts`                | Nightwave                                     |
 | `signpost`                | A way the wiki tells, of any other kind       |
 
 A quest's route wears `auto-stories`, and a Lich's or a Sister's `target`, as

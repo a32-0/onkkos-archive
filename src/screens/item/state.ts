@@ -60,6 +60,7 @@ export interface ItemFacts {
   prime: boolean;
   state: ItemState;
   blocks: BriefBlock[];
+  syndicates: ReadonlySet<string>;
   lines: Readonly<Record<string, { reading: Part[]; where: Part[] }>>;
   place: ItemPlace | null;
   beyond: boolean;

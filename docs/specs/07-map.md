@@ -105,7 +105,7 @@ the top, as `662:5177` draws it:
    system, 11 px for an update's name); at the floor it takes a second
    line, and past that ends in an ellipsis; the card never grows.
 4. The **place** (`Place overview`, `656:211`), on the page and not on a
-   card: its sphere in its colour, 140 px, inside a 172 px ring with a 5 px edge that fills counter-clockwise from
+   card: its sphere in its colour, 140 px, its glow always behind the cards and the words, with 16 px of its own above and below (BR-81), inside a 172 px ring with a 5 px edge that fills counter-clockwise from
    the top with the share of its readable items mastered; under it "{n}/{m}" in
    the display face and "Items mastered". The place counts items alone: a place is
    mastered by its items, never by its nodes, which the game already shows. While
@@ -116,7 +116,10 @@ the top, as `662:5177` draws it:
    so its count reads in `--link`. When every readable item is mastered the ring
    closes in the mastered colour and the chips go. When that is so of every
    place, the words under the ring become how many places there are, "31/31",
-   and "Every place mastered" (BR-77, `masteredPlaces()`).
+   and "Every place mastered" (BR-77, `masteredPlaces()`). A place no Arsenal
+   item comes from keeps its sphere with no ring, no figure and no chips, over
+   "Nothing to master here" and "No Arsenal item comes from {place}."
+   ([`1461:9528`](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1461-9528), BR-65), unless every place is mastered.
 5. The **Arsenal** divider and its categories, one per catalogue: Warframes,
    Primary, Secondary, Melee, Archgun, Archmelee, Amp, Companion, Necramech,
    Archwing, Railjack.

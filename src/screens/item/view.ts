@@ -1,7 +1,8 @@
-import { STEPS as STEP_WORDS } from "@/content/checks";
+import { briefLine, STEPS as STEP_WORDS } from "@/content/checks";
 import { ITEM } from "@/content/item";
 import { MOD } from "@/content/mod";
 import { MAP } from "@/content/system";
+import type { Part } from "@/domain/catalog/checks";
 import type { BriefLine } from "@/domain/catalog/summary";
 import { itemRoute, placeRoute, type ItemView } from "@/routes";
 import type { BuiltIntoChip } from "@/ui/BuiltInto/BuiltInto";
@@ -9,7 +10,7 @@ import type { IconName } from "@/ui/Icon/glyphs";
 import type { ItemHeroState } from "@/ui/ItemHero/ItemHero";
 
 import { openedFrom, tabHome } from "../shell/tabs";
-import { oddsOf, routeIcon, routeWords } from "./routes";
+import { oddsOf, routeIcon, routeWords, sourceWords } from "./routes";
 import { stepsView } from "./steps/view";
 import { detailOf, tileLines, titled } from "../summary/lines";
 import type {
@@ -23,6 +24,7 @@ import type {
 } from "./state";
 import { ICONS } from "@/ui/Icon/language";
 
+const NO_PARTS: readonly Part[] = [];
 const STEPS = "steps";
 const SUMMARY = "summary";
 
@@ -58,11 +60,27 @@ function routeOf(facts: ItemFacts, line: BriefLine, from: string): RouteRowView 
   const title = line.optional ? STEP_WORDS.optional(named.title) : named.title;
   return {
     key: line.id,
-    icon: routeIcon(line.title),
+    icon: routeIcon(line.title, facts.syndicates),
     title,
     line: title.toLowerCase().includes(named.line.toLowerCase()) ? "" : named.line,
     ...oddsOf(words.reading, title),
     ...(line.thing !== null && { href: itemRoute(line.thing, from) }),
+  };
+}
+
+function sourceOf(facts: ItemFacts, line: BriefLine, several: boolean): RouteRowView {
+  const { place } = tileLines(NO_PARTS, line.where);
+  const named = sourceWords(line.title, place);
+  const activity = named.title.toLowerCase().includes(named.line.toLowerCase()) ? "" : named.line;
+  const gives = several ? (line.gives ?? []).map(titled).join(", ") : "";
+  return {
+    key: line.id,
+    icon: routeIcon(line.title, facts.syndicates),
+    title: named.title,
+    line: briefLine([gives, activity]),
+    odds: "",
+    rotation: "",
+    price: "",
   };
 }
 
@@ -88,7 +106,9 @@ function sectionsOf(facts: ItemFacts, from: string): ItemSectionView[] {
           id: block.id,
           title: titled(block.title),
           rows: [],
-          routes: block.lines.map((line) => routeOf(facts, line, from)),
+          routes: block.lines.map((line) =>
+            line.gives ? sourceOf(facts, line, block.lines.length > 1) : routeOf(facts, line, from),
+          ),
         }
       : {
           id: block.id,

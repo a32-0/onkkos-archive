@@ -137,6 +137,7 @@ Frames last compared with this page on 2026-12-21.
 | Star Chart — Everything mastered  | `676:5988`  |
 | Star Chart — Every place mastered | `1375:7916` |
 | Star Chart — Zoom 130%            | `1298:8454` |
+| Star Chart — Nothing to master    | `1461:9528` |
 
 ### Star Chart, a category
 

@@ -8,6 +8,7 @@ import {
 } from "@/domain/catalog/data";
 import type { Dossier } from "@/domain/catalog/dossier";
 import { BLUEPRINT_ART, type SlotKind } from "@/domain/catalog/items";
+import { foePage, placePage, playedPage } from "@/domain/catalog/links";
 import { oneIn } from "@/domain/catalog/odds";
 import { rewardRoutes } from "@/domain/catalog/rewards";
 import {
@@ -352,6 +353,7 @@ export interface StepRow {
   done: boolean;
   thing: string | null;
   gear: { name: string; count: number } | null;
+  route?: Phrase;
 }
 
 interface StepGroup {
@@ -442,6 +444,7 @@ const VARZIA_WIKI = "Varzia";
 const CIRCUIT_WIKI = "The Circuit";
 const HONORIA_WIKI = "Honoria";
 const MARKET_WIKI = "Market";
+const NIGHTWAVE_WIKI = "Nightwave";
 const TRADING_WIKI = "Trading";
 const STAR_CHART_WIKI = "Star Chart";
 const STAR_CHART_ROW = "star-chart";
@@ -476,6 +479,7 @@ function row(
     done: rest.done ?? false,
     thing: rest.thing ?? null,
     gear: rest.gear ?? null,
+    ...(rest.route && { route: rest.route }),
   };
 }
 
@@ -904,7 +908,7 @@ function routeRow(
         ...shared,
         where: parts(say("nodeOn", { node: route.node, place: route.place }), route.mission),
         prose: mechanics(route.mission),
-        wikiTitle: route.node,
+        wikiTitle: playedPage(route),
         place: route.place,
       });
     case "endless":
@@ -930,7 +934,7 @@ function routeRow(
         {
           ...shared,
           where: parts(route.place, BOUNTY),
-          wikiTitle: route.place,
+          wikiTitle: BOUNTY,
           place: route.place,
         },
       );
@@ -943,7 +947,7 @@ function routeRow(
           : say("playTitle", { node: route.source.replace(REWARDS, "") }),
         {
           ...shared,
-          wikiTitle: baseOf(route.source),
+          wikiTitle: foePage(baseOf(route.source)),
           imageUrl: route.rotation === null ? sourceArt(data, route.source) : null,
         },
       );
@@ -972,11 +976,38 @@ function routeRow(
     case "market":
       return row(id, say("marketTitle"), { ...shared, wikiTitle: MARKET_WIKI });
     case "curated":
-      return row(id, curatedFacts(data, reader, route.source, route.item).title, {
+      return curatedRow(data, id, curatedFacts(data, reader, route.source, route.item).title, {
         ...shared,
         wikiTitle: route.cite,
       });
   }
+}
+
+function curatedPage(data: CatalogData, title: Phrase): string | null {
+  switch (title.say) {
+    case "curatedVendorTitle":
+    case "copiesTitle":
+      return title.vendor;
+    case "marketTitle2":
+      return MARKET_WIKI;
+    case "questRewardTitle":
+      return questPage(data, title.quest);
+    case "junctionTitle":
+      return title.junction;
+    case "nightwaveTitle":
+      return NIGHTWAVE_WIKI;
+    default:
+      return null;
+  }
+}
+
+function curatedRow(
+  data: CatalogData,
+  id: string,
+  title: Phrase,
+  rest: Partial<Omit<StepRow, "id" | "title">> & { wikiTitle: string },
+): StepRow {
+  return row(id, title, { ...rest, wikiTitle: curatedPage(data, title) ?? rest.wikiTitle });
 }
 
 function waysListed(routes: readonly Route[]): Route[] {
@@ -1026,7 +1057,7 @@ function rarityRank(rarity: string | null): number {
   return index === -1 ? RARITY_ORDER.length : index;
 }
 
-function howRow(data: CatalogData, reader: Reader, route: Route, found: Acquisition): StepRow {
+function howRow(data: CatalogData, reader: Reader, route: Route): StepRow {
   if (route.kind === "drop") {
     return row("how", say(route.caches ? "cachesTitle" : "playTitle", { node: route.node }), {
       detail: parts(
@@ -1034,7 +1065,7 @@ function howRow(data: CatalogData, reader: Reader, route: Route, found: Acquisit
       ),
       brief: parts(route.place, route.boss ?? route.mission),
       prose: route.boss ? lead(route.boss) : mechanics(route.mission),
-      wikiTitle: route.node,
+      wikiTitle: playedPage(route),
       place: route.place,
     });
   }
@@ -1047,7 +1078,7 @@ function howRow(data: CatalogData, reader: Reader, route: Route, found: Acquisit
       ),
       brief: routeBrief(data, reader, route),
       prose: mechanics(BOUNTY),
-      wikiTitle: found.places[0] ?? route.place,
+      wikiTitle: BOUNTY,
       place: route.place,
     });
   }
@@ -1121,6 +1152,11 @@ function questNames(data: CatalogData): ReadonlyMap<string, string> {
   return names;
 }
 
+function questPage(data: CatalogData, name: string): string {
+  const quests = [...data.spine.arcs.flatMap((arc) => arc.quests), ...data.spine.modes];
+  return quests.find((quest) => quest.name === name)?.wikiTitle ?? name;
+}
+
 function knownQuests(data: CatalogData, quests: readonly string[]): string[] {
   const names = questNames(data);
   return [...new Set(quests.flatMap((quest) => names.get(quest) ?? []))];
@@ -1131,7 +1167,7 @@ function questRowsFor(data: CatalogData, quests: readonly string[]): StepRow[] {
     ...questNeeds(data.spine, quest).junctions.map((junction) => junctionRow(data, junction)),
     row(`quest:${quest}`, say("questTitle", { quest }), {
       detail: parts(say("questDetail")),
-      wikiTitle: quest,
+      wikiTitle: questPage(data, quest),
     }),
   ]);
 }
@@ -1149,8 +1185,13 @@ function requirementRows(
   out.push(...questRowsFor(data, quests));
   out.push(...junctions.map((junction) => junctionRow(data, junction)));
   for (const node of quests.filter((name) => !known.has(name))) {
-    if (!data.wiki.nodes.some((one) => one.name === node)) continue;
-    out.push(row(`node:${node}`, say("playTitle", { node }), { wikiTitle: node }));
+    const found = data.wiki.nodes.find((one) => one.name === node);
+    if (!found) continue;
+    out.push(
+      row(`node:${node}`, say("playTitle", { node }), {
+        wikiTitle: playedPage({ node, mission: found.type, boss: found.boss, caches: false }),
+      }),
+    );
   }
   for (const one of requirements) {
     if (one.kind === "mastery" && one.rank !== null) {
@@ -1208,7 +1249,7 @@ function reachRows(data: CatalogData, places: readonly string[]): StepRow[] {
       detail: junction
         ? parts(say("junctionDetail", { junction: junction.name, from: junction.from }))
         : openingDetail(data.openings.get(place)),
-      wikiTitle: junction?.name ?? place,
+      wikiTitle: junction?.name ?? placePage(place),
     });
   });
 }
@@ -2265,8 +2306,8 @@ function itemPlan(data: CatalogData, reader: Reader, view: Dossier): StepPlan {
       section("how", say("sectionHowToGet"), [
         only
           ? only.kind === "vendor"
-            ? { ...howRow(data, reader, only, found), detail: routeDetail(data, reader, only) }
-            : howRow(data, reader, only, found)
+            ? { ...howRow(data, reader, only), detail: routeDetail(data, reader, only) }
+            : howRow(data, reader, only)
           : row("how", say("noRouteTitle"), {
               prose: acquisition(item.name),
               wikiTitle: item.name,
@@ -2278,9 +2319,7 @@ function itemPlan(data: CatalogData, reader: Reader, view: Dossier): StepPlan {
       ]),
     );
   } else if (shape === "one-source" && sharedRoute) {
-    sections.push(
-      section("how", say("sectionHowToGet"), [howRow(data, reader, sharedRoute, found)]),
-    );
+    sections.push(section("how", say("sectionHowToGet"), [howRow(data, reader, sharedRoute)]));
     sections.push(
       section(
         "blueprints",
@@ -2295,6 +2334,7 @@ function itemPlan(data: CatalogData, reader: Reader, view: Dossier): StepPlan {
                 : routeDetail(data, reader, route),
             brief: route ? routeBrief(data, reader, route) : [],
             where: route ? routeRow(data, reader, `part:${part.name}`, route).where : [],
+            ...(route && { route: routeRow(data, reader, `part:${part.name}`, route).title }),
             imageUrl: images.get(part.name) ?? null,
           });
         }),
@@ -2302,9 +2342,7 @@ function itemPlan(data: CatalogData, reader: Reader, view: Dossier): StepPlan {
     );
   } else {
     if (shape === "one-place" && sharedRoute?.kind === "bounty") {
-      sections.push(
-        section("how", say("sectionHowToGet"), [howRow(data, reader, sharedRoute, found)]),
-      );
+      sections.push(section("how", say("sectionHowToGet"), [howRow(data, reader, sharedRoute)]));
     }
     for (const part of byBestOdds(listed)) {
       const rows =
@@ -2547,7 +2585,7 @@ function curatedCollectibleRows(data: CatalogData, reader: Reader, name: string)
   const cite = data.curated.items.get(name)?.cite ?? name;
   return curatedFor(data.curated, name, null).map((source, index) => {
     const facts = curatedFacts(data, reader, source, name);
-    return row(`curated:${index}`, facts.title, {
+    return curatedRow(data, `curated:${index}`, facts.title, {
       detail: parts(facts.detail),
       brief: facts.brief,
       wikiTitle: cite,

@@ -19,6 +19,8 @@ export const MAP = {
   changeSystem: "Change system",
   itemsMastered: "Items mastered",
   everyPlace: "Every place mastered",
+  nothingToMaster: "Nothing to master here",
+  nothingToMasterLine: (place: string) => `No Arsenal item comes from ${place}.`,
   fraction: (done: number, total: number) => `${done}/${total}`,
   progress: (place: string) => `Items mastered on ${place}`,
   rank: (rank: number, max: number) => `Rank ${rank}/${max}`,

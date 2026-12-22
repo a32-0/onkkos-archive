@@ -3,7 +3,7 @@
 The item's page has two views. **Overview** answers "what do I need and
 where"; **Step by step** answers "walk me through it". `?view=steps` on
 `/item` opens it, and an item beyond the player's reach opens on it. The
-Overview is this plan in short form (`briefOf()` in
+Overview is this plan in short form (`overviewOf()` in
 `src/domain/catalog/summary.ts`), so the two views never disagree. What each
 frame draws is in [spec 10](specs/10-step-by-step.md); how an item's parts
 are grouped and which sources feed each route is in
@@ -117,7 +117,14 @@ two nodes in a title, a bare name and "100% a run".
 whether each page a row links to or quotes exists, follows its redirects,
 tries a few small fixes of the title, and writes the answer to
 `wiki-pages.json`. `withProse()` then links a missing page to the page of
-what the row is for and never asks for its passage. `tests/wiki-links.test.ts`
+what the row is for and never asks for its passage. The file also keeps the
+section each redirect lands on (`sections`, apart from `pages`, since released
+apps read `pages` as plain titles) and which pages are disambiguations,
+enemies and mission nodes (`kinds`, read by the test alone). A title once
+checked stays in the file, because released apps still ask for it.
+
+Which page a row links to is decided in `links.ts` and `linkedPage()`
+([BR-98](business-rules.md#br-98--a-wiki-link-helps-with-what-its-step-asks)). `tests/wiki-links.test.ts`
 builds the same plans offline and fails on a link the file hasn't checked,
 so a change that adds one says to run the command.
 

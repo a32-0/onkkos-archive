@@ -16,13 +16,13 @@ import { dossier } from "@/domain/catalog/dossier";
 import { BLUEPRINT_ART, type CatalogItem } from "@/domain/catalog/items";
 import { allPlaces } from "@/domain/catalog/places";
 import { vaultedPrime } from "@/domain/catalog/relics";
-import { briefOf, type BriefBlock } from "@/domain/catalog/summary";
+import { briefOf, overviewOf, type BriefBlock } from "@/domain/catalog/summary";
 import { bestPlaces, itemLine, type WhatsNewSources } from "@/domain/catalog/whats-new";
 import { placeWithNodesLeft } from "@/domain/graph/steel-path";
 import { itemGaps, readReach, type Reach } from "@/domain/place/reach";
 import { canonicalPlace } from "@/domain/place/schema";
 import { itemRanks, stateByName } from "@/domain/place/state";
-import { pageOf } from "@/domain/catalog/wiki";
+import { linkedPage, linkPage } from "@/domain/catalog/wiki";
 import { wikiUrl } from "@/domain/wiki-links";
 import { catalogData } from "@/infra/catalog/data";
 import { questArt } from "@/infra/catalog/update-art";
@@ -39,12 +39,17 @@ import type { BuiltIntoFact, ItemFacts, ItemPlace, ModFactsView } from "@/screen
 import { groupIcon } from "@/screens/rank/view";
 import type { StepsFacts } from "@/screens/item/steps/state";
 
+const SYNDICATE = "Syndicate";
 const NO_PARTS: Part[] = [];
 
 function systemPlace(name: string): string | null {
   const { systems, aliases } = loadSystems();
   const place = canonicalPlace(aliases, name);
   return systems.some((one) => one.released && one.places.includes(place)) ? place : null;
+}
+
+function syndicatesOf(data: CatalogData): ReadonlySet<string> {
+  return new Set(data.wiki.vendors.filter((one) => one.kind === SYNDICATE).map((one) => one.name));
 }
 
 function namedPlace(blocks: readonly BriefBlock[]): string | null {
@@ -74,8 +79,9 @@ async function stepsOf(
   plan: StepPlan,
   reach: Reach,
   owner: string,
+  ownerLinked: boolean,
 ): Promise<StepsFacts> {
-  const ready = await withProse(data.wiki, plan, owner);
+  const ready = await withProse(data.wiki, plan, owner, ownerLinked);
   return {
     sections: ready.map((section) => ({
       ...section,
@@ -177,14 +183,14 @@ export async function itemOf(screen: Screen, name: string): Promise<ItemFacts | 
       : item && stepPlan(data, dossier(item, data.arsenal), reader);
   if (!drafted) return null;
   const plan = provenPlan(data, drafted, proofOf(screen.profile, reach));
-  const blocks = briefOf(plan);
+  const blocks = overviewOf(plan);
   const how = plan.sections.filter((section) => section.id === "how");
   const place = quest
     ? (placeLeft ?? quest.availableAt[0] ?? quest.locations[0] ?? null)
     : collectible
       ? (namedPlace(briefOf({ sections: how })) ??
         (collectible.recipe === null ? (best.get(name) ?? null) : null))
-      : (namedPlace(blocks) ?? best.get(name) ?? null);
+      : (namedPlace(briefOf(plan)) ?? best.get(name) ?? null);
 
   const lines: Record<string, { reading: Part[]; where: Part[] }> = {};
   for (const line of blocks.flatMap((block) => block.lines)) {
@@ -194,14 +200,15 @@ export async function itemOf(screen: Screen, name: string): Promise<ItemFacts | 
     }
   }
 
-  const steps = await stepsOf(data, plan, reach, name);
-  const ranks = itemRanks(screen.profile, entries);
   const note = itemNote(name);
+  const page = quest?.wikiTitle ?? name;
+  const steps = await stepsOf(data, plan, reach, page, note.description !== null);
+  const ranks = itemRanks(screen.profile, entries);
   return {
     name,
     type: collectible?.kind ?? note.type,
     description: note.description,
-    wikiUrl: itemWikiUrl(data, name, item?.wikiUrl ?? collectible?.wikiUrl ?? null),
+    wikiUrl: itemWikiUrl(data, page, item?.wikiUrl ?? collectible?.wikiUrl ?? null),
     group: entries.get(name)?.group ?? null,
     collectible: collectible !== null,
     quest: quest !== null,
@@ -215,6 +222,7 @@ export async function itemOf(screen: Screen, name: string): Promise<ItemFacts | 
     prime: item?.isPrime ?? false,
     state: item ? stateByName(name, ranks, entries) : { kind: "unknown" },
     blocks,
+    syndicates: syndicatesOf(data),
     lines,
     place: placeOf(place),
 
@@ -228,13 +236,10 @@ export async function itemOf(screen: Screen, name: string): Promise<ItemFacts | 
 }
 
 function itemWikiUrl(data: CatalogData, name: string, own: string | null): string | null {
-  const page = pageOf(data.wiki, name);
-  if (page === null) return null;
-  if (!page) return own ?? wikiUrl(name);
-  const [base = page, section] = page.split("#");
-  return section
-    ? `${wikiUrl(base)}#${encodeURIComponent(section.replace(/ /g, "_"))}`
-    : wikiUrl(base);
+  const asked = linkPage(data.wiki, name);
+  if (data.wiki.pages.get(asked) === undefined) return own ?? wikiUrl(asked);
+  const page = linkedPage(data.wiki, name, null);
+  return page === null ? null : wikiUrl(page);
 }
 
 function modOf(name: string): ModFactsView | null {

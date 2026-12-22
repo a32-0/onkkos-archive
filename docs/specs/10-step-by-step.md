@@ -300,7 +300,7 @@ from data Storybook does not load (2026-10-19).
 1. At 390 px every scenario above matches its frame in layout, row types,
    states and order, with the data's own texts.
 2. A collapsed row matches `479:3620`; a component matches `465:477`, with no
-   checkbox.
+   checkbox, and its description starts where its name does.
 3. Prose shows the source's paragraphs, from the source BR-48 names for the
    row's kind: Mechanics for a mission, Acquisition for a prose-only route,
    the lead otherwise.
@@ -313,7 +313,8 @@ from data Storybook does not load (2026-10-19).
 7. At 360 and 600 nothing overlaps or is cut, and wider than 600 the page stays a centred 600 px column (BR-39).
 8. `pnpm check` passes, with a test per scenario that the plan has the sections
    and row types its frame draws.
-9. Every link a step opens is a page the wiki has (`wiki-links.test.ts`), and
+9. Every link a step opens is a page the wiki has, and it helps with what the
+   step asks without repeating the hero's link (BR-98, `wiki-links.test.ts`), and
    no title shows a drop table's label, two nodes joined, the bare name of
    the thing, or "100% a run" (`step-words.test.ts`).
 10. With Cy, the Mastery Rank goal shows Rank 28, the shortest way and the

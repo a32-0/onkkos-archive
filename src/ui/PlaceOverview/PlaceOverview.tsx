@@ -27,6 +27,7 @@ export function PlaceOverview({
   label,
   progressLabel,
   left,
+  nothing,
   link,
 }: {
   orb: string | null;
@@ -36,11 +37,32 @@ export function PlaceOverview({
   label: string;
   progressLabel: string;
   left?: { caption: string; kinds: readonly PlaceOverviewKind[] };
+  nothing?: { title: string; line: string };
   link?: LinkComponent;
 }) {
   const Link = link ?? "a";
   const share = readable > 0 ? Math.min(100, (done / readable) * 100) : 0;
   const mastered = readable > 0 && done >= readable;
+  if (nothing) {
+    return (
+      <div className={styles.overview}>
+        <div
+          className={styles.ring}
+          style={orb ? ({ "--planet-color": orb } as CSSProperties) : undefined}
+          data-planet
+        >
+          <span className={styles.halo} data-halo aria-hidden />
+          <span className={styles.orb}>
+            <Orb color={orb} size="l" live />
+          </span>
+        </div>
+        <div className={styles.nothing}>
+          <p className={styles.nothingTitle}>{nothing.title}</p>
+          <p className={styles.nothingLine}>{nothing.line}</p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={styles.overview}>
       <div

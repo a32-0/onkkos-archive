@@ -1139,9 +1139,9 @@ describe("the item (spec 09, BR-51, BR-62)", () => {
     expect(html).toContain('href="/system?system=origin&amp;place=Deimos"');
     expect(html).toMatch(/>Warframe<[\s\S]*>Dante</);
     expect(html).toMatch(/aria-pressed="true"[^>]*>Overview</);
-    expect(html).toMatch(/>Blueprints<[\s\S]*>Components</);
+    expect(html).toMatch(/>How to get<[\s\S]*>Blueprints<[\s\S]*>Components</);
     expect(html).toContain("/item?name=Dante&amp;from=navigation&amp;view=steps#part-neuroptics");
-    expect(html).toContain("Armatus (Deimos) · Disruption");
+    expect(html).toMatch(/>Armatus \(Deimos\)<[\s\S]*>Disruption</);
     expect(html).toContain(">70,000 Credits<");
     expect(html).not.toMatch(/<nav/);
   });
