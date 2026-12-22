@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useId, useState } from "react";
+import { Fragment, useId } from "react";
 
 import { STATES } from "@/content/states";
 import { ComponentRow } from "@/ui/ComponentRow/ComponentRow";
@@ -12,6 +12,7 @@ import { StepRow } from "@/ui/StepRow/StepRow";
 import { Timeline } from "@/ui/Timeline/Timeline";
 import { WikiLink } from "@/ui/WikiLink/WikiLink";
 
+import { foldedRows, useItemMemory } from "../memory";
 import type { StepRowView, StepsView } from "./state";
 import styles from "./Steps.module.css";
 
@@ -32,15 +33,15 @@ function RowBody({ row }: { row: StepRowView }) {
 
 export function Steps({ view }: { view: StepsView }) {
   const prefix = useId();
-  const [flipped, setFlipped] = useState<ReadonlySet<string>>(new Set());
-  const flip = (id: string) =>
-    setFlipped((now) => {
-      const next = new Set(now);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  const open = (id: string) => !flipped.has(id);
+  const [{ rows = {} }, remember] = useItemMemory(view.scope);
+  const open = (row: StepRowView) => rows[row.id] ?? !row.done;
+  const flip = (row: StepRowView) => {
+    const known = view.blocks.flatMap((block) =>
+      block.cards.flatMap((card) => card.groups.flatMap((group) => group.rows.map(({ id }) => id))),
+    );
+    const next = { id: row.id, open: !open(row), opensByItself: !row.done };
+    remember({ rows: foldedRows(rows, next, new Set(known)) });
+  };
   const bodyId = (id: string) => `${prefix}-${id.replace(/[^A-Za-z0-9]+/g, "-")}`;
 
   return (
@@ -63,9 +64,9 @@ export function Steps({ view }: { view: StepsView }) {
                             art={row.art ?? null}
                             locked={row.locked}
                             status={row.locked ? STATES.locked : undefined}
-                            open={open(row.id)}
+                            open={open(row)}
                             bodyId={bodyId(row.id)}
-                            onToggle={() => flip(row.id)}
+                            onToggle={() => flip(row)}
                           >
                             <RowBody row={row} />
                           </ComponentRow>
@@ -91,9 +92,9 @@ export function Steps({ view }: { view: StepsView }) {
                               status={
                                 row.locked ? STATES.locked : row.done ? STATES.done : undefined
                               }
-                              open={row.done ? flipped.has(row.id) : open(row.id)}
+                              open={open(row)}
                               bodyId={bodyId(row.id)}
-                              onToggle={() => flip(row.id)}
+                              onToggle={() => flip(row)}
                             >
                               <RowBody row={row} />
                             </StepRow>

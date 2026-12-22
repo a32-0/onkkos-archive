@@ -99,17 +99,18 @@ advanced search to Search (spec 04).
 
 The app asks only what it cannot read.
 
-| Answer                                      | Kept in                                         | Read by                                                 |
-| ------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------- |
-| The account id                              | the `wf_account` cookie, a year, out of scripts | the server                                              |
-| The month the player counts from            | the `wf_since` cookie, as `YYYY-MM`             | the server                                              |
-| The last place opened                       | the `wf_place` cookie, as `{system}/{place}`    | the server, and `proxy.ts`, which opens `/system` at it |
-| Whether Onkko speaks                        | the `wf_onkko` cookie, a year (BR-64)           | the server                                              |
-| Whether spheres show their relief           | the `wf_relief` cookie, a year (BR-95)          | the server                                              |
-| Whether things move                         | the `wf_motion` cookie, a year (BR-95)          | the server                                              |
-| The version whose notice was closed         | the `wf_news` cookie, a year (BR-93)            | the server                                              |
-| The last twenty reads whose toast was shown | `wf_toasts` in `localStorage` (BR-70)           | the browser                                             |
-| The first tour was seen                     | the `wf_tour` cookie, a year (T-45)             | the server                                              |
+| Answer                                      | Kept in                                             | Read by                                                 |
+| ------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------- |
+| The account id                              | the `wf_account` cookie, a year, out of scripts     | the server                                              |
+| The month the player counts from            | the `wf_since` cookie, as `YYYY-MM`                 | the server                                              |
+| The last place opened                       | the `wf_place` cookie, as `{system}/{place}`        | the server, and `proxy.ts`, which opens `/system` at it |
+| Whether Onkko speaks                        | the `wf_onkko` cookie, a year (BR-64)               | the server                                              |
+| Whether spheres show their relief           | the `wf_relief` cookie, a year (BR-95)              | the server                                              |
+| Whether things move                         | the `wf_motion` cookie, a year (BR-95)              | the server                                              |
+| The version whose notice was closed         | the `wf_news` cookie, a year (BR-93)                | the server                                              |
+| The last twenty reads whose toast was shown | `wf_toasts` in `localStorage` (BR-70)               | the browser                                             |
+| The view and the folded rows of each item   | `wf_items` in `localStorage`, the last 100 (BR-101) | the browser                                             |
+| The first tour was seen                     | the `wf_tour` cookie, a year (T-45)                 | the server                                              |
 
 `since` is a cookie because the server needs it while it renders
 Catch up, What's new and the map's update card.
@@ -145,11 +146,11 @@ profile, never inferred, with one treatment per context:
 Every row of Step by step is in one of three states, the same on every item
 (spec 10):
 
-| State     | Means                                                       | Treatment                                                   |
-| --------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| Open      | A step to read or to do                                     | Full contrast, its detail and the wiki's passage under it   |
-| Collapsed | The player folded it for this visit                         | The title and a chevron pointing down; the fold is not kept |
-| Locked    | It waits on a prerequisite the profile proves unmet (BR-63) | Half opacity, open and readable, never hidden               |
+| State     | Means                                                       | Treatment                                                          |
+| --------- | ----------------------------------------------------------- | ------------------------------------------------------------------ |
+| Open      | A step to read or to do                                     | Full contrast, its detail and the wiki's passage under it          |
+| Collapsed | The player folded it                                        | The title and a chevron pointing down; kept for that item (BR-101) |
+| Locked    | It waits on a prerequisite the profile proves unmet (BR-63) | Half opacity, open and readable, never hidden                      |
 
 What the profile already proves is not a state: a quest the profile confirms
 is left out of Prerequisites

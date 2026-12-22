@@ -22,6 +22,11 @@ const meta = {
       href: "https://github.com/a32-0/onkkos-archive/releases/tag/v2.3.0",
     },
     close: "Got it",
+    feedback: {
+      ask: "Something missing or wrong?",
+      label: "Share feedback",
+      href: "https://tally.so/r/zEezGa?version=2.3.0",
+    },
     onClose: () => {},
   },
   decorators: [

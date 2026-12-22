@@ -129,15 +129,16 @@ replaced the player menu, a full-screen sheet:
 2. **Settings**: a divider, then the settings as a grouped list, one row
    each: **Zoom** (100%, 115%, 130%; the app
    alone, BR-92), **Planet textures** and **Animations** (On, Off; BR-95),
-   **Onkko's Phrases** (On, Off) and
-   **Tutorial** (Reset, a button 200 px wide). Onkko's Phrases shows once the
+   **Onkko's phrases** (On, Off) and
+   **Tutorial** (Reset, a button 200 px wide). Onkko's phrases shows once the
    player has reached Cetus (BR-64). A Language row was shown disabled until
    2026-12-19; it is hidden until the app has a second language. Tutorial's Reset shows the first tour again: it forgets `wf_tour` and
    opens the map, where the tour starts (T-45).
-3. **About**, in the app alone (`819:48` Profile — App, `913:5958` — Installs on restart): a divider, then two
+3. **About** (`819:48` Profile — App, `913:5958` — Installs on restart): a divider, then three
    rows: **Version**, the app's version in `--ink-muted`, and **Updates**, a
    **Check** button 200 px wide that asks GitHub Releases at once (spec 13,
-   "Updates"). The demo site shows neither. The version comes from the main
+   "Updates"), and **Ideas and bugs**, the last, with the link **Share feedback ↗**
+   (BR-99). The demo site shows the last alone ([`1478:9324` Profile — Demo site](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1478-9324)). The version comes from the main
    process (`WF_APP_VERSION`, `appVersion()`). Check's states are spec 13's
    "Updates".
 4. **Disconnect**, a red button across the width. It asks first, in a
@@ -241,8 +242,8 @@ short sentences:
 ## After an update
 
 Built by [BR-93](../business-rules.md#br-93--after-an-update-the-app-says-what-changed-once).
-In the app alone, the first screen with the tab bar on a new version opens a
-bottom sheet over it ([`1415:11040` Star Chart — Archive updated — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1415-11040),
+In the app alone, the first screen shown on a new version, whichever it is
+(BR-100), opens a bottom sheet over it ([`1415:11040` Star Chart — Archive updated — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1415-11040),
 [`1358:7801` One note](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7801)): the icon
 `history-edu` in a gold ring, "Version {version}", "Archive updated", one to
 three notes, each a title and a line, "And more…" when the version brings
@@ -267,7 +268,7 @@ others, then **Notes ↗** and **Got it**, each half of one row.
 ## What was unlocked
 
 Built by [BR-96](../business-rules.md#br-96--what-a-new-reading-unlocked-is-told-once).
-The first screen with the tab bar after a new reading opens a bottom sheet
+The first screen after a new reading, whichever it is, opens a bottom sheet
 with what that reading unlocked.
 
 | What         | What changed          | What comes next                                                    | Its button                        |
@@ -323,7 +324,7 @@ Disconnect uses; Profile is a screen.
 10. With Cy, Profile shows "Mastery Rank 27" and the square filled to the
     share of the way to Rank 28, as a link to the goal, with no chips
     (`request.test.ts`, `rank-view.test.ts`).
-11. The notice after an update shows once per version, never on a first
+11. The notice after an update shows once per version, on any screen, never on a first
     install nor on the demo site (`request.test.ts`, `content.test.ts`).
 12. `pnpm check` passes.
 

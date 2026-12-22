@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { APP_NEWS } from "@/content/app-news";
 import { DESKTOP } from "@/content/desktop";
 import { SHELL } from "@/content/nav";
+import { feedbackForm, releaseNotes } from "@/routes";
 
 describe("the player's rank title (spec 04)", () => {
   it("names each rank as the wiki's Mastery Rank page does", () => {
@@ -54,6 +55,25 @@ describe("the notice after an update (BR-93)", () => {
     for (const { title, line } of APP_NEWS.notes) {
       expect(title.trim()).not.toBe("");
       expect(line.trim()).not.toBe("");
+    }
+  });
+});
+
+describe("the feedback form (BR-99)", () => {
+  it("carries the app's version and nothing else", () => {
+    const { searchParams } = new URL(feedbackForm("2.7.0"));
+    expect([...searchParams]).toEqual([["version", "2.7.0"]]);
+  });
+
+  it("says web on the demo site, which has no version", () => {
+    expect(new URL(feedbackForm(null)).searchParams.get("version")).toBe("web");
+  });
+
+  it("opens from the desktop window, as the release notes do", () => {
+    const source = readFileSync("desktop/src/links.ts", "utf8");
+    const allowed = /new Set\(\[([^\]]*)\]\)/.exec(source)?.[1] ?? "";
+    for (const url of [feedbackForm("2.7.0"), releaseNotes("2.7.0")]) {
+      expect(allowed).toContain(`"${new URL(url).hostname}"`);
     }
   });
 });

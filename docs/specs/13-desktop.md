@@ -111,7 +111,9 @@ GitHub beside it for Linux and for anyone who wants the installer.
 - One app at a time: opening it again brings the open window forward.
 - **Desktop — Starting** shows from the first frame, before the server
   answers, and gives way once it does: to `/` for a device that remembers no
-  id, and to the map (`/system`) for one that does.
+  id, and for one that does, to the page the app was closed on, or the map
+  (`/system`) the first time
+  ([BR-100](../business-rules.md#br-100--the-app-opens-where-it-was-closed)).
 - If the server cannot start, **Desktop — Can't start** replaces it. Nothing
   else is tried until the player presses **Restart**, which relaunches the
   app and so tries again.
@@ -158,6 +160,7 @@ AppImage mounts read-only. The one exception is the updater's cache, which
 | The trimmed profile and every lock of spec 11                                                | One store file                | Each lock's own window, as spec 11                                                               |
 | `wf_account`, `wf_since`, `wf_place`, `wf_onkko`, `wf_tour`                                  | The window's cookies          | As on the demo                                                                                   |
 | `wf_news`, the last version whose notice was closed (BR-93)                                  | The window's cookies          | A year from when it was closed                                                                   |
+| `wf_page` and `wf_scroll`, the last page and how far down it (BR-100)                        | The window's cookies          | A year from the last page opened, or until Disconnect                                            |
 | `wf_zoom`, the zoom level (BR-92)                                                            | The window's cookies          | A year from its last change                                                                      |
 | Wiki prose and icons, Varzia, rotations                                                      | Next's fetch cache, in memory | A day at most, Varzia ten minutes; gone when the app closes                                      |
 | The current `data/`                                                                          | A data folder (below)         | Until a newer set replaces it                                                                    |
@@ -275,16 +278,17 @@ steps are in [`desktop.md`](../desktop.md#cutting-a-version).
 ## Acceptance
 
 1. A packaged build on Windows and on Linux opens on **Desktop — Starting**
-   and then the splash or the map (The window, above), 390 wide, matching each frame; widened to
+   and then the splash, the last page or the map (The window, above), 390 wide, matching each frame; widened to
    600 it holds BR-39, and it can be neither narrower nor wider.
 2. The window cannot reach Node, opens no other origin inside itself, and
-   sends every link outside the app (the wiki, warframe.com, GitHub) to the
+   sends every link outside the app (the wiki, warframe.com, GitHub, the feedback form) to the
    system's browser; any other address is refused.
 3. A request to the server from outside the window (a browser tab, `curl`)
    answers `403` and never reads a profile or calls DE.
 4. After closing and opening the app within twelve hours, the same account
    is read from the store, with no request to DE; the id, the month and the
-   last place are all still there.
+   last place are all still there, and the app opens on the page it was
+   closed on (BR-100).
 5. A manifest with a newer set replaces the data in one start; a wrong hash,
    another schema, a set this version cannot read or no connection leaves the
    current set in use, and the app opens normally.

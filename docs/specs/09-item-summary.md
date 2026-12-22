@@ -123,8 +123,9 @@ hero is kicker, name and art, as `677:6750` draws a resource.
    there is no block. Each chip opens that recipe's page, with the same
    origin as the page it sits on.
 5. **View**, a row holding a segmented control, **Overview** and **Step by
-   step**. Overview is the default; the choice is kept in `?view=steps` so a
-   link can open either. Step by step is spec 10. An item beyond the player's
+   step**. Overview is the default, then the view last chosen for that
+   item (BR-101); the choice is also in `?view=steps` so a link can open
+   either. Step by step is spec 10. An item beyond the player's
    reach (BR-59) opens with Step by step chosen, where the prerequisite in the
    way leads (BR-62); Overview is one tap away and shows as it always does.
 6. The Overview view (BR-55), each section a divider naming it over its rows:

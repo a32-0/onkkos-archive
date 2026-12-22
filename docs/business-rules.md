@@ -1108,13 +1108,13 @@ is never an Alert, which is for the app's own states.
 ### BR-64 · Onkko speaks once the player has reached Cetus
 
 - Frame [`270:1145` Menú del jugador](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=270-1145),
-  Settings › Onkko's Phrases. Después podrá activarlas o desactivarlas."
+  Settings › Onkko's phrases. Después podrá activarlas o desactivarlas."
 - Type: behaviour.
 - Rule: Onkko's lines (`OnkkoLine`) show only to a player who has reached
   Cetus, where Onkko lives. The profile shows it in `Missions[]`: the Cetus
   hub (`CetusHub4`) or the Plains of Eidolon (`SolNode228`). A profile with
   no `Missions[]` counts as reached (BR-59).
-- From then on the player menu shows Settings › Onkko's Phrases, On and Off,
+- From then on the player menu shows Settings › Onkko's phrases, On and Off,
   On by default. The choice is kept in a cookie, `wf_onkko`, for a year, and
   Disconnect forgets it with the account.
 - Before Cetus the lines do not show and the setting is not offered.
@@ -1359,6 +1359,60 @@ led nowhere.
 - The rule lives in `src/domain/catalog/links.ts`, with the few names whose
   page the wiki files under another title. Nobody lists links one by one.
   `wiki-links.test.ts` checks every step of every plan.
+
+### BR-99 · A player can always say what they think, and is never asked to
+
+- Frames [`819:48` Profile — App](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=819-48) and
+  [`1415:11040` Star Chart — Archive updated — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1415-11040).
+- Type: behaviour.
+- Rule (owner, 2026-12-22): **Share feedback ↗** has two places, the last row
+  of About in Profile and one line under the buttons of the update's notice
+  (BR-93). No prompt, reminder or request for a rating ever asks for it.
+- It opens a form on Tally in the system's browser, since many players have no
+  GitHub account. The link carries the app's version and nothing else: never
+  the ID, the name or anything of the profile. The app itself sends nothing.
+- The demo site has it too, in Profile, where it is About's only row
+  ([`1478:9324` Profile — Demo site](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1478-9324)). It has no version, so its link says `web`.
+- `feedbackForm()` in `src/routes.ts` holds the address, and
+  `desktop/src/links.ts` lets `tally.so` out of the window.
+
+### BR-100 · The app opens where it was closed
+
+- Type: behaviour. The desktop app only: a browser keeps its own tabs.
+- Rule (owner, 2026-12-22): with an account connected, the app opens on the
+  last page the player had open, whichever it was, in the same view and at the
+  point where they were reading. Getting one item takes days, and the player should not look for it
+  again each time. No kind of page is left out: which ones help is not known.
+- The screens before an account (the splash, Connect, Find your ID) are never
+  kept. After a read that failed, the app so opens on the player's page and
+  tries again, not on an old error.
+- With no account it opens on the splash, and disconnecting forgets the page.
+  A page that no longer exists opens the Star Chart; an item no longer in the
+  data opens the tab it was opened from.
+- When a read fails with no profile kept, Connect takes over. Connecting the
+  same account again returns to that page; another account starts at its own
+  entrance (BR-03).
+- The Star Chart tab still opens the last place (BR-46).
+- The main process keeps the page in `wf_page`; `KeepSpot` keeps the scroll in
+  `wf_scroll` with the page it belongs to, and only the app's first page uses
+  it.
+
+### BR-101 · An item is found as the player left it
+
+- Type: behaviour.
+- Rule (owner, 2026-12-22): each item remembers two things: the view chosen in
+  Overview / Step by step, and the rows folded or opened there. Getting one
+  item takes days, and folding what is done is how the player keeps track. The
+  Mastery Rank goal keeps its rows the same way.
+- Only the switch chooses the view. A link that asks for a view shows that one
+  and changes nothing kept.
+- A row is kept only while it differs from how it opens by itself, so a step
+  folded and later proven done stays closed. A row that an update of the data
+  removes is dropped, and a new one opens as drawn.
+- What hides results is not kept between visits: the filters, the lens of a
+  category and the text typed in a list.
+- `src/screens/item/memory.ts` keeps it in the browser's storage (`wf_items`),
+  for the last 100 items changed, until Disconnect.
 
 ### BR-74 · A drop table's label is never a place to go
 
@@ -1791,7 +1845,7 @@ The other proposals went to the Archive page.
 - Profile's Settings carry a **Zoom** row, the first: a `Level line`, a
   line with one node per level and the level under each; the chosen node is
   filled in `--fill-strong` and its level reads in Label. It is a radio
-  group, so arrow keys move it, and it applies at once, as Onkko's Phrases
+  group, so arrow keys move it, and it applies at once, as Onkko's phrases
   does.
 - Ctrl + and Ctrl − step one level and stop at the ends; Ctrl 0 goes back to
   100%. The row and the keys change the same level, which stays for the next
@@ -1804,13 +1858,15 @@ The other proposals went to the Archive page.
   [`1415:11040` Star Chart — Archive updated — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1415-11040) and
   [`1358:7801` Star Chart — Archive updated — One note — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7801).
 - Type: behaviour.
-- Rule: the first time a tab's first screen opens on a new version of the app,
-  a bottom sheet over it (BR-94) names the version and its changes. It shows once per
-  version, on the GitHub and the Store editions alike.
+- Rule: the first time a new version of the app opens, a bottom sheet (BR-94)
+  names the version and its changes, over whichever screen the app opened on
+  (BR-100; owner, 2026-12-22). It shows once per version, on the GitHub and the Store editions alike.
 - It holds one to three notes, the changes a player will notice most, the
   biggest first, each a short title and one line. When the version brings
   others, a last line reads "And more…". **Notes ↗** opens the full notes on
   GitHub.
+- Under its buttons, one quiet line asks "Something missing or wrong?" and
+  links **Share feedback ↗** (BR-99).
 - A quill over a page, in the gold ring of the unlocks (BR-96), opens it and
   lights up the same way, once (BR-95).
 - It is titled "Archive updated", in the app's own story (owner, 2026-12-19).
@@ -1858,7 +1914,7 @@ The other proposals went to the Archive page.
   [`1404:8751` Mastery Rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8751) and [`1404:8862` Several](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8862).
 - Type: behaviour.
 - Rule: when a new reading of the profile shows something the one before did
-  not, the first screen with the tab bar says so in a bottom sheet (BR-94). It
+  not, the first screen shown says so in a bottom sheet (BR-94), whichever it is. It
   comes with the reading, every twelve hours at most (BR-07), never live.
 - A milestone is named as done ("Helminth built", not "Build the Helminth") with
   what it gave, in `UNLOCKS.milestones`; Search keeps its own titles (owner,

@@ -13,6 +13,7 @@ export interface ShellChrome {
   voice: OnkkoVoice;
   relief: Choice;
   motion: Choice | null;
+  keepsSpot: boolean;
   tour: boolean;
   news: boolean;
   unlocks: UnlocksView | null;

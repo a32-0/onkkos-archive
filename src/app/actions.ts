@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 
 import { isChoice, type Choice } from "@/domain/choice";
 import { normalizeAccountId } from "@/domain/profile/account-id";
+import type { RawProfile } from "@/domain/types/profile";
 import type { UpdateState } from "@/domain/types/update-state";
 import { askUpdates, restartToUpdate } from "@/infra/app-updates";
 import { tellZoom } from "@/infra/app-zoom";
@@ -18,6 +19,7 @@ import {
   forgetTour,
   readAccountId,
   readNewsSeen,
+  readPage,
   writeAccountId,
   writeConnected,
   writeMotion,
@@ -37,6 +39,11 @@ async function startNews(): Promise<void> {
   if (version && (await readNewsSeen()) === null) await writeNewsSeen(version);
 }
 
+async function entranceOf(accountId: string, profile: RawProfile): Promise<string> {
+  const returning = (await readAccountId()) === accountId;
+  return (returning ? await readPage() : null) ?? entranceAfter(profile);
+}
+
 export async function connect(_previous: ConnectState, form: FormData): Promise<ConnectState> {
   const typed = form.get("accountId");
   const value = typeof typed === "string" ? typed : "";
@@ -52,19 +59,21 @@ export async function connect(_previous: ConnectState, form: FormData): Promise<
     return { value, reason: read.reason, retryAt };
   }
 
+  const entrance = await entranceOf(accountId, read.profile);
   await startNews();
   await writeAccountId(accountId);
   await writeConnected();
-  redirect(entranceAfter(read.profile));
+  redirect(entrance);
 }
 
 export async function demo(form: FormData): Promise<void> {
   const accountId = form.get("profile") === "ordis" ? DEMO_ACCOUNT_IDS.ordis : DEMO_ACCOUNT_IDS.cy;
   const read = await readProfile(accountId);
   if (!read.ok) redirect(connectAfter(read.reason, null));
+  const entrance = await entranceOf(accountId, read.profile);
   await startNews();
   await writeAccountId(accountId);
-  redirect(entranceAfter(read.profile));
+  redirect(entrance);
 }
 
 export async function resume(form: FormData): Promise<void> {

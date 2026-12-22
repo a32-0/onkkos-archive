@@ -28,8 +28,12 @@ const NO_PARTS: readonly Part[] = [];
 const STEPS = "steps";
 const SUMMARY = "summary";
 
+function isAsked(asked: string | null): asked is ItemView {
+  return asked === STEPS || asked === SUMMARY;
+}
+
 export function initialView(asked: string | null, beyond: boolean): ItemView {
-  if (asked === STEPS || asked === SUMMARY) return asked;
+  if (isAsked(asked)) return asked;
   return beyond ? STEPS : SUMMARY;
 }
 
@@ -173,6 +177,7 @@ export function itemPage(
       orb: facts.place.orb,
     },
     view: initialView(asked, facts.beyond),
+    asked: isAsked(asked),
     hrefs: {
       summary: itemRoute(facts.name, origin, SUMMARY),
       steps: itemRoute(facts.name, origin, STEPS),

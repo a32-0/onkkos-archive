@@ -42,9 +42,9 @@ export const Settings: Story = {
   render: () => (
     <List label="Settings">
       <ListEntry>
-        <ControlRow label="Onkko’s Phrases">
+        <ControlRow label="Onkko’s phrases">
           <Segmented
-            label="Onkko’s Phrases"
+            label="Onkko’s phrases"
             options={[
               { value: "on", label: "On" },
               { value: "off", label: "Off" },

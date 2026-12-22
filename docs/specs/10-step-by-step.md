@@ -153,7 +153,7 @@ Each row:
   (Balla's blueprint opens with Hok), as
   [`928:5860` Item>Step by step — Enemy drop](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=928-5860)
   draws it.
-- **A chevron**, up while open. Every row starts open, as drawn.
+- **A chevron**, up while open. Every row starts open, as drawn, until the player folds it (BR-101).
 - **The detail**, one line of data when there is one: "It drops at rotation C,
   7.5% a run, so about 1 in 13 runs." "Uncommon. 11% intact and
   20% radiant."
@@ -190,8 +190,8 @@ thing's own page (BR-67). A component has no checkbox (BR-21).
 
 ### A collapsed row (`479:3620`)
 
-Only the title and a chevron pointing down. The chevron opens it. A fold is per
-visit and is not kept.
+Only the title and a chevron pointing down. The chevron opens it. A fold is
+kept for that item ([BR-101](../business-rules.md#br-101--an-item-is-found-as-the-player-left-it)).
 
 ### Locked rows (BR-63)
 

@@ -321,6 +321,7 @@ Frames last compared with this page on 2026-12-21.
 | Profile — App                            | `819:48`    |
 | Profile — App — Installs on restart      | `913:5958`  |
 | Profile — App — Check states             | `827:4748`  |
+| Profile — Demo site                      | `1478:9324` |
 | Profile — Disconnect — Sheet             | `1404:8096` |
 | Profile — Stale read                     | `943:5889`  |
 | Profile — Mastery Rank                   | `1004:7696` |

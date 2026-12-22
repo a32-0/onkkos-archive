@@ -110,6 +110,7 @@ export interface ItemPageView {
   owned: boolean;
   crumb: { href: string; place: string; orb: string | null } | null;
   view: ItemView;
+  asked: boolean;
   hrefs: Record<ItemView, string>;
   sections: ItemSectionView[];
   steps: StepsView;
