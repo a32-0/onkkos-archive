@@ -204,9 +204,6 @@ export function Profile({
             </div>
           </div>
         )}
-        {player.failedAt !== null && local !== null && (
-          <Alert tone="warning" message={staleLine(player, local)} />
-        )}
         <section className={styles.settings}>
           <Divider label={SHELL.settings} />
           <List label={SHELL.settings}>
@@ -327,6 +324,19 @@ export function Profile({
           </List>
         </section>
         <div className={styles.foot}>
+          {player.failedAt !== null && local !== null && (
+            <Alert tone="warning" message={staleLine(player, local)} />
+          )}
+          {player.failedAt === null && local !== null && (
+            <Alert
+              tone="info"
+              message={readCycle(player, local).map((part, index) => (
+                <span key={index} className={part.strong ? styles.strong : undefined}>
+                  {part.text}
+                </span>
+              ))}
+            />
+          )}
           <Button variant="danger" onClick={() => setLeaving(true)}>
             {SHELL.disconnect}
           </Button>
@@ -352,15 +362,6 @@ export function Profile({
               <FormWait />
             </form>
           </Sheet>
-          {player.failedAt === null && local !== null && (
-            <p className={styles.cycle}>
-              {readCycle(player, local).map((part, index) => (
-                <span key={index} className={part.strong ? styles.strong : undefined}>
-                  {part.text}
-                </span>
-              ))}
-            </p>
-          )}
         </div>
       </div>
     </Shell>

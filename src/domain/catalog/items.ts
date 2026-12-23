@@ -246,7 +246,7 @@ function toCatalogItem(item: RawItem, owners: Map<string, string>): CatalogItem 
     slot: slotOf(group, productCategory),
     masteryReq: typeof item.masteryReq === "number" ? item.masteryReq : 0,
     maxRank: maxRankOf(item.maxLevelCap, productCategory),
-    affinityFactor: affinityFactor(productCategory),
+    affinityFactor: affinityFactor(item),
     imageUrl: iconUrl(item.imageName),
     isPrime: item.isPrime === true,
     vaulted: item.vaulted === true,

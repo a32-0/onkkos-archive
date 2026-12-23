@@ -141,7 +141,12 @@ replaced the player menu, a full-screen sheet:
    (BR-99). The demo site shows the last alone ([`1478:9324` Profile — Demo site](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1478-9324)). The version comes from the main
    process (`WF_APP_VERSION`, `appVersion()`). Check's states are spec 13's
    "Updates".
-4. **Disconnect**, a red button across the width. It asks first, in a
+4. At the foot, the read cycle in an `Alert`, Informative: "Data is read every
+   **12 hours**. Last read: **{age}**. Next: **{h:mm AM}**." The time
+   is the player's own, from the system's time zone, which only the browser
+   knows, so the line is written once the page has loaded and never in UTC
+   (`useLocalTime()` in `read-cycle.ts`).
+5. Under it, **Disconnect**, a red button across the width. It asks first, in a
    bottom sheet (BR-94, [`1404:8096` Profile — Disconnect — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8096)):
    "Disconnect?", "This device will forget your ID. Next time you'll need to paste
    it again. Your Warframe account isn't touched.", a red **Disconnect** and
@@ -149,14 +154,9 @@ replaced the player menu, a full-screen sheet:
    sheet close it. Its
    Disconnect forgets `wf_account`, `wf_since` and `wf_onkko` and opens `/connect`
    with an empty field.
-5. Under it, the read cycle in Inter, `Body/Default`: "Data is read every **12 hours**. The last
-   read was **{age}**, and the next one will be at **{h:mm AM}**." The time
-   is the player's own, from the system's time zone, which only the browser
-   knows, so the line is written once the page has loaded and never in UTC
-   (`useLocalTime()` in `read-cycle.ts`).
 
-After a later read failed, the read cycle gives way to the Warning alert under the
-player's name and rank, with BR-69's words: the age of the data shown and the
+After a later read failed, the read cycle gives way to the Warning alert, in the
+same place over Disconnect, with BR-69's words: the age of the data shown and the
 time of the next try (`943:5889`).
 
 ### The toast
@@ -187,11 +187,15 @@ Examples](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=9
 `Alert` is one message in one of four states, each its own ground, ink and
 Material Symbols icon at 18 px: **Informative** (`info`), **Success**
 (`check-circle`), **Warning** (`warning`) and **Error** (`error`). The text is
-Inter regular, `Body/Default`. Each ink reaches about 7:1 on its ground (WCAG
-AAA for text, and well over the 3:1 an icon needs). Error is a screen-reader
-alert; the others are a polite status. Error carries BR-38's messages on the id
-form, Warning BR-69's in Profile, Success the toast. Nothing uses Informative
-yet.
+Inter regular, `Body/Default`, bold only for the figures of the read cycle.
+Each ink reaches about 7:1 on its ground (WCAG AAA for text, and well over the
+3:1 an icon needs). Informative is a standing note on the page, so it is the
+one on a dark ground, `--alert-info`, with its text in `--alert-info-ink` and
+its icon in `--alert-info-icon`; it sits with the cards and still reads as a
+message (owner, 2026-12-23). Error is a screen-reader alert, Success and
+Warning are a polite status, and Informative is plain text with no role. Error carries BR-38's messages on the id
+form, Warning BR-69's in Profile, Success the toast, and Informative the read
+cycle in Profile (BR-07) and the gilded note on the Mastery Rank goal (BR-76).
 
 ### The wait
 

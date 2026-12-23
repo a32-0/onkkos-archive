@@ -3,6 +3,7 @@
 import { GOALS } from "@/content/goals";
 import { VOICE } from "@/content/voice";
 import { ROUTES } from "@/routes";
+import { Alert } from "@/ui/Alert/Alert";
 import { OnkkoLine } from "@/ui/OnkkoLine/OnkkoLine";
 import { RankOverview } from "@/ui/RankOverview/RankOverview";
 
@@ -32,6 +33,7 @@ export function RankScreen({ chrome, page }: { chrome: ShellChrome; page: RankPa
           <Drawn>
             <RankOverview {...page.overview} link={Link} />
           </Drawn>
+          {page.note && <Alert tone="info" message={page.note} />}
         </div>
         <Steps view={page.steps} />
       </div>

@@ -98,7 +98,7 @@ describe("the tab bar (spec 04)", () => {
 describe("the read cycle (BR-07)", () => {
   it("reads as the frame draws it, with the next read in the player's own time", () => {
     expect(text(readCycle(PLAYER, "9:30 AM"))).toBe(
-      "Data is read every 12 hours. The last read was 12 minutes ago, and the next one will be at 9:30 AM.",
+      "Data is read every 12 hours. Last read: 12 minutes ago. Next: 9:30 AM.",
     );
   });
 
@@ -108,8 +108,8 @@ describe("the read cycle (BR-07)", () => {
     );
     expect(strong.map((part) => part.text)).toEqual([
       "12 hours",
-      "less than a minute ago,",
-      "9:30 AM.",
+      "less than a minute ago",
+      "9:30 AM",
     ]);
   });
 

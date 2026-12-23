@@ -225,8 +225,9 @@ no Components unless the quest asks for an item to be built.
 ## The Mastery Rank goal (BR-76)
 
 Frames [`1001:7231` Goal>Step by step — Mastery Rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1001-7231),
-[`1009:7703` — Many to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7703), [`1009:7862` — Nothing to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7862) and
-[`1009:8025` — Test ready](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-8025). The page sits under Search's tab at
+[`1009:7703` — Many to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7703), [`1009:7862` — Nothing to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7862),
+[`1009:8025` — Test ready](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-8025) and
+[`1480:347` — Gilded note](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1480-347). The page sits under Search's tab at
 `/goals/rank`, with Search's top bar and Back to Search. It is built in the same
 grammar as an item's Step by step:
 
@@ -234,6 +235,9 @@ grammar as an item's Step by step:
    ("Rank 9", "Legendary 1").
 2. The `Rank overview` (BR-77) with the wiki's icon of that rank in the
    square. Each item chip opens the item's page, with Search as its origin.
+   Under it, when the player ranked an item that has to be gilded, an `Alert`,
+   Informative: "Items you haven't gilded may be counted, so you may need a bit
+   more than shown." (BR-76).
 3. **The shortest way**: every way to close the gap, the most mastery a
    piece first. That row is the best, in the accent, with
    "(Most mastery)"; each one after it is an alternative, "Or …", with no
@@ -269,7 +273,8 @@ rank, has no goal, and the route returns to Search.
 
 - The Mastery Rank goal: `rankProgress()` in `src/domain/profile/mastery-rank.ts`,
   over `XPInfo`, `Missions` (with `Tier` for the Steel Path), `PlayerSkills`,
-  every masterable item in `@wfcd/items` and the node mastery the wiki keeps
+  every item that gives mastery (`masteryWeights()`, which corrects what
+  `@wfcd/items` gets wrong, BR-76) and the node mastery the wiki keeps
   (`tag` and `mastery` in `wiki-nodes.json`, from `MasteryExp` in
   `Module:Missions/data`). Its words are in `src/content/rank.ts`.
 - The plan: `stepPlan()` and `collectibleStepPlan()` in `src/domain/catalog/`,

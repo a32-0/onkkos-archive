@@ -114,13 +114,6 @@
   gap: var(--space-6);
 }
 
-.cycle {
-  composes: body from "../../ui/type.module.css";
-  margin: 0;
-  color: var(--ink-dim);
-  text-align: center;
-}
-
 .strong {
   composes: label-s from "../../ui/type.module.css";
 }

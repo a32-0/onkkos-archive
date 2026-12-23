@@ -25,6 +25,7 @@ function progress(over: Partial<Progress> = {}): Progress {
     next: 9,
     share: 0.92,
     full: false,
+    gilds: false,
     left: 3_000,
     shown: [
       { item: item("Lex"), rank: 12, left: 1_800 },

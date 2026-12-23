@@ -59,6 +59,7 @@ export const RANK = {
     title: (rank: number) => `Ready for the ${rankName(rank)} test`,
     line: "Take it in the game. If you fail, you can try again after 24 hours.",
   },
+  gilds: "Items you haven’t gilded may be counted, so you may need a bit more than shown.",
   card: {
     reach: (rank: number) =>
       rank >= LEGENDARY_FROM ? `Reach ${rankName(rank)}` : `Reach Mastery Rank ${rank}`,

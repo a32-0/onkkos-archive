@@ -428,9 +428,10 @@ cite one. The Figma comment id is given beside each for traceability.
   hours as an example and settled on twelve on 2026-10-04: nothing the app
   reads about an item changes faster than its build, and twelve hours is the
   arsenal's floor ([`public-release.md`](history/public-release.md#how-long-a-read-lasts)).
-- The footer reads as the frame draws it: "Data is read every **12 hours**.
-  The last read was **12 minutes ago,** and the next one will be at **9:30
-  AM.**", the next time being the last read plus `PROFILE_TTL_MS` (`nextReadAt()`
+- Over Disconnect, an `Alert` in its Informative state reads: "Data is read
+  every **12 hours**. Last read: **12 minutes ago**. Next: **9:30 AM**.", two
+  lines on a phone (owner, 2026-12-23; until then a longer line of plain
+  text), the next time being the last read plus `PROFILE_TTL_MS` (`nextReadAt()`
   in `src/infra/screen.ts`). The age is said in whole words: "just now" after a
   fresh read, "less than a minute ago", "1 minute ago", "{n} minutes ago", "1
   hour ago", "{n} hours ago".
@@ -1221,8 +1222,8 @@ opened the wiki while Nano Spores opened its own page.
 - Rule: when the twelve hours have passed and the next read fails, for any
   reason, the app keeps showing the profile it read last and tries again
   twelve hours after the failed try. Nothing sends the player back to
-  `/connect`. Profile shows a Warning alert in place of the read cycle, under
-  the player's name and rank: "Warframe didn't answer. You're seeing your
+  `/connect`. Profile shows a Warning alert in place of the read cycle, over
+  Disconnect (owner, 2026-12-23; until then under the player's name and rank): "Warframe didn't answer. You're seeing your
   data from 14 hours ago. We'll try again at 9:30 PM.".
   The age and the time follow BR-07: the time is the player's own, and the
   alert shows once the page has loaded.
@@ -1465,17 +1466,38 @@ The other proposals went to the Archive page.
 - Mastery comes from three readable parts, added up with the wiki's
   [Mastery Rank](https://wiki.warframe.com/w/Mastery_Rank) rules:
 - each item in `XPInfo`: 100 points a rank for a weapon, 200 for a
-  Warframe, a companion, an Archwing or a Necramech, up to the item's own
-  max rank;
+  Warframe, a companion, an Archwing, a Necramech, a K-Drive or the Plexus,
+  up to the item's own max rank;
 - each Star Chart node completed (`Missions`), worth the node's
   `MasteryExp` on the wiki's `Module:Missions/data`, and the same again
   when the Steel Path completed it (`Tier`);
 - each rank of an Intrinsics tree (`PlayerSkills`), 1,500 points.
 - A rank needs 2,500 × rank² points up to 30, and each Legendary rank 147,500
   more. Legendary 6 is the highest there is (read on 2026-11-02).
-- The sum never falls below what the player's rank already proves. The
-  catalog marks a few masterable items (amps, Venari) as not masterable, so
-  the sum may run short; it is lifted to the rank's own threshold.
+- `@wfcd/items` gets some of these wrong, and `src/domain/catalog/mastery.ts`
+  sets them right from the item's path and category (owner, 2026-12-23), as
+  the wiki's [Mastery Rank Checklist](https://wiki.warframe.com/w/Mastery_Rank_Checklist)
+  counts them:
+  - the eight Amp Prisms (the Mote's included), the Sporelacer and Vermisplicer
+    Kitgun chambers, Venari, Venari Prime and Laika give mastery, though the
+    package says they don't;
+  - the Plexus gives 6,000, and the package doesn't list it;
+  - MOAs, Hounds and K-Drives rank as companions do, 200 points a rank, though
+    the package files them as pistols. Their rank is read that way on every
+    screen;
+  - Orion, the second half of Sirius & Orion, gives none of his own.
+- They count towards the sum only: this adds no item page and no suggestion.
+- A modular item gives mastery once gilded. The profile doesn't say whether it
+  is, so the app takes its `XPInfo` as it comes and says so: under the
+  overview, on the goal only, an `Alert` in its Informative state reads "Items
+  you haven't gilded may be counted, so you may need a bit more than shown."
+  ([`1480:347` — Gilded note](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1480-347),
+  owner, 2026-12-23). It shows when the player ranked an Amp other than the
+  Mote, a Kitgun, a Zaw, a MOA, a Hound, a Predasite or a Vulpaphyla, with the
+  bar full or nothing left to rank too; Profile and Search's card don't repeat
+  it.
+- The sum never falls below what the player's rank already proves: if it runs
+  short, it is lifted to the rank's own threshold.
 - The shortest way lists every source of mastery, the most mastery a piece
   first, in the accent with "(Most mastery)", the rest as "Or" alternatives
   : a new Necramech (8,000 at rank 40, only the ones never

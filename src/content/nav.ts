@@ -93,9 +93,10 @@ export const SHELL = {
   readCycle: (age: string, local: string) => [
     { text: "Data is read every " },
     { text: "12 hours", strong: true },
-    { text: ". The last read was " },
-    { text: `${age},`, strong: true },
-    { text: " and the next one will be at " },
-    { text: `${local}.`, strong: true },
+    { text: ". Last read: " },
+    { text: age, strong: true },
+    { text: ". Next: " },
+    { text: local, strong: true },
+    { text: "." },
   ],
 } as const;

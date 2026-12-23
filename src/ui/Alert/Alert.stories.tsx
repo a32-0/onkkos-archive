@@ -18,7 +18,12 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Informative: Story = { args: { tone: "info", message: "Informative" } };
+export const Informative: Story = {
+  args: {
+    tone: "info",
+    message: "Items you haven’t gilded may be counted, so you may need a bit more than shown.",
+  },
+};
 
 export const Success: Story = {
   args: {

@@ -56,7 +56,7 @@ describe("what the sources leave out or fill in", () => {
     const out = readItems<RawItem>()
       .filter((item) => masteryCatalog().has(item.uniqueName) && !known.has(item.uniqueName))
       .map((item) => item.name);
-    expect(out).toEqual(["Orion & Sirius"]);
+    expect(out).toEqual(["Laika", "Mote Prism", "Venari", "Venari Prime"]);
     expect(data.arsenal.some((item) => item.name === "Sirius & Orion")).toBe(true);
   });
 

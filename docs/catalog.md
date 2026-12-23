@@ -136,23 +136,25 @@ Written by `pnpm data:catalog`. Don't edit anything below this heading by hand.
 
 | Label      | Names     |
 | ---------- | --------- |
-| Mastery    | 814       |
-| Play       | 3,457     |
+| Mastery    | 823       |
+| Play       | 3,448     |
 | Collection | 335       |
 | **All**    | **4,606** |
 
 #### Mastery
 
-| Group      | Kind             | Names | For example                         |
-| ---------- | ---------------- | ----- | ----------------------------------- |
-| Archwing   | Archwing         | 33    | Agkuza, Amesha, Arbucep             |
-| Companions | Companions       | 39    | Adarza Kavat, Bhaira Hound, Carrier |
-| Melee      | Melee            | 239   | Ack & Brunt, Amanata, Amphis        |
-| Other      | Companion Weapon | 24    | Akaten, Artax, Batoten              |
-| Primary    | Primary          | 199   | Acceltra, Acceltra Prime, Aeolak    |
-| Secondary  | Secondary        | 157   | Acrid, Aegrit, Afuris               |
-| Warframes  | Necramech        | 2     | Bonewidow, Voidrig                  |
-| Warframes  | Warframes        | 121   | Ash, Ash Prime, Atlas               |
+| Group      | Kind             | Names | For example                               |
+| ---------- | ---------------- | ----- | ----------------------------------------- |
+| Archwing   | Archwing         | 33    | Agkuza, Amesha, Arbucep                   |
+| Companions | Companions       | 39    | Adarza Kavat, Bhaira Hound, Carrier       |
+| Melee      | Melee            | 239   | Ack & Brunt, Amanata, Amphis              |
+| Other      | Amp              | 7     | Cantic Prism, Granmu Prism, Klamora Prism |
+| Other      | Companion Weapon | 24    | Akaten, Artax, Batoten                    |
+| Other      | Pistol           | 2     | Sporelacer, Vermisplicer                  |
+| Primary    | Primary          | 199   | Acceltra, Acceltra Prime, Aeolak          |
+| Secondary  | Secondary        | 157   | Acrid, Aegrit, Afuris                     |
+| Warframes  | Necramech        | 2     | Bonewidow, Voidrig                        |
+| Warframes  | Warframes        | 121   | Ash, Ash Prime, Atlas                     |
 
 #### Play
 
@@ -196,7 +198,7 @@ Written by `pnpm data:catalog`. Don't edit anything below this heading by hand.
 | Mods      | Warframe Mod               | 405   | Abating Link, Abundant Mutation, Accumulating Whipclaw                         |
 | Mods      | Zaw Riven Mod              | 1     | Zaw Riven Mod                                                                  |
 | Other     | Alloy                      | 4     | Auroxium Alloy, Coprite Alloy, Fersteel Alloy                                  |
-| Other     | Amp                        | 21    | Anspatha Brace, Cantic Prism, Certus Brace                                     |
+| Other     | Amp                        | 14    | Anspatha Brace, Certus Brace, Clapkra Brace                                    |
 | Other     | Arcane helmet              | 27    | Arcane Aura Helmet, Arcane Aurora Helmet, Arcane Avalon Helmet                 |
 | Other     | Ayatan Sculpture           | 10    | Ayatan Anasa Sculpture, Ayatan Ayr Sculpture, Ayatan Chattraka Sculpture       |
 | Other     | Ayatan Star                | 2     | Ayatan Amber Star, Ayatan Cyan Star                                            |
@@ -216,7 +218,7 @@ Written by `pnpm data:catalog`. Don't edit anything below this heading by hand.
 | Other     | Orbiter                    | 6     | Mantis, Nightwave, Parallax                                                    |
 | Other     | Pet Parts                  | 16    | Adra Mutagen, Arioli Mutagen, Chiten Mutagen                                   |
 | Other     | Pet Resource               | 30    | Adlet Core, Aegron Gyro, Alcrom Core                                           |
-| Other     | Pistol                     | 8     | Arcroid, Macro Arcroid, Macro Thymoid                                          |
+| Other     | Pistol                     | 6     | Arcroid, Macro Arcroid, Macro Thymoid                                          |
 | Other     | Railjack weapon            | 144   | Apoc Mk I, Apoc Mk Ii, Apoc Mk Iii                                             |
 | Other     | Ship Segment               | 15    | Arsenal Segment, Comms Segment, Foundry Segment                                |
 | Other     | Tektolyst Artifact         | 5     | Cogron, Lorak, Nidri                                                           |

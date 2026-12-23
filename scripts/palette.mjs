@@ -68,6 +68,8 @@ const CONTRAST = [
   ["mastered on its ground", "--state-mastered", "--state-mastered-ground", TEXT_FLOOR],
   ["rank on its ground", "--state-rank", "--state-rank-ground", TEXT_FLOOR],
   ["not obtained on a card", "--state-absent", "--surface", TEXT_FLOOR],
+  ["information on its ground", "--alert-info-ink", "--alert-info", TEXT_FLOOR],
+  ["information icon on its ground", "--alert-info-icon", "--alert-info", NON_TEXT_FLOOR],
   ["brand mark on canvas", "--brand", "--canvas", NON_TEXT_FLOOR],
   ["header rule on the header", "--brand", "--surface-header", NON_TEXT_FLOOR],
   ["focus ring on canvas", "--focus", "--canvas", NON_TEXT_FLOOR],

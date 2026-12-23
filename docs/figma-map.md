@@ -19,7 +19,7 @@ goes to the page "Archive".
 - **A new frame, a retired one or a new component.** Change this page in the
   same piece of work, and the spec that names the frame.
 
-Frames last compared with this page on 2026-12-21.
+Frames last compared with this page on 2026-12-23.
 
 ## Screens
 
@@ -224,6 +224,7 @@ Frames last compared with this page on 2026-12-21.
 | Goal>Step by step — Mastery Rank — Many to rank    | `1009:7703` |
 | Goal>Step by step — Mastery Rank — Nothing to rank | `1009:7862` |
 | Goal>Step by step — Mastery Rank — Test ready      | `1009:8025` |
+| Goal>Step by step — Mastery Rank — Gilded note     | `1480:347`  |
 
 ### Advanced search
 
@@ -373,6 +374,11 @@ Frames last compared with this page on 2026-12-21.
 | Desktop — Starting    | `886:5808` |
 | Desktop — Can't start | `764:5389` |
 
+## Archived on 2026-12-23
+
+On the Archive page: Profile — Mastery Rank — Read note (`1482:372`), the
+approved proposal of the read note, now drawn in every Profile frame.
+
 ## Archived on 2026-12-19
 
 In the section "Retired — 2026-12-19" of the Archive page: Profile —
@@ -404,7 +410,7 @@ component that holds it. The shell is on every screen under a tab.
 
 | Code             | Figma                              | Node        | Screens                                                                                                                                                                                                                                      |
 | ---------------- | ---------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Alert`          | Alert                              | `947:159`   | Connect · Profile · Notices and the wait                                                                                                                                                                                                     |
+| `Alert`          | Alert                              | `947:159`   | Connect · Mastery Rank goal · Profile · Notices and the wait                                                                                                                                                                                 |
 | `AppUpdated`     | App updated                        | `1358:270`  | Notices and the wait                                                                                                                                                                                                                         |
 | `Badge`          | Badge                              | `461:628`   | Catch up · What's new · Updates · Star Chart · Locations · Systems · Search · Item, Overview · Item, Step by step                                                                                                                            |
 | `BuiltInto`      | Built into                         | `1007:238`  | Item, Overview · Item, Step by step                                                                                                                                                                                                          |

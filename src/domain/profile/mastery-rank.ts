@@ -43,6 +43,7 @@ export type RankProgress =
       next: number;
       share: number;
       full: boolean;
+      gilds: boolean;
       left: number;
       shown: RankItem[];
       more: number;
@@ -137,6 +138,7 @@ function waysOf(
 
 interface Ranked {
   owned: number;
+  gilds: boolean;
   items: RankItem[];
 }
 
@@ -150,14 +152,16 @@ function ranked(
   const byUniqueName = catalogByUniqueName(catalog);
   const items: RankItem[] = [];
   let owned = 0;
+  let gilds = false;
   for (const entry of xpInfo) {
     const item = byUniqueName.get(entry.ItemType);
     const weight =
       weights.get(entry.ItemType) ??
-      (item ? { factor: item.affinityFactor, maxRank: item.maxRank } : null);
+      (item ? { factor: item.affinityFactor, maxRank: item.maxRank, gilded: false } : null);
     if (!weight) continue;
     const rank = rankFromXp(entry.XP ?? 0, weight.factor, weight.maxRank);
     owned += points(weight.factor, rank);
+    if (weight.gilded && rank > 0) gilds = true;
     if (item) {
       items.push({
         item,
@@ -166,7 +170,7 @@ function ranked(
       });
     }
   }
-  return { owned, items };
+  return { owned, gilds, items };
 }
 
 function shortestWay(below: readonly RankItem[], left: number): RankItem[] {
@@ -196,7 +200,7 @@ export function rankProgress(
   if (read === null) return null;
   if (rank >= HIGHEST_RANK) return { state: "highest", rank };
 
-  const { owned, items } = read;
+  const { owned, gilds, items } = read;
   const total = Math.max(
     owned + nodePoints(profile, nodes) + intrinsicRanks(profile) * POINTS_PER_INTRINSIC,
     rankThreshold(rank),
@@ -216,6 +220,7 @@ export function rankProgress(
     next,
     share: Math.min(1, (total - from) / (to - from)),
     full: left === 0,
+    gilds,
     left,
     shown,
     more: shown.length > 0 ? below.length - shown.length : 0,

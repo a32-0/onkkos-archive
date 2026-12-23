@@ -26,5 +26,6 @@ export interface RankPageView {
   kicker: string;
   name: string;
   overview: RankOverviewView;
+  note: string | null;
   steps: StepsView;
 }

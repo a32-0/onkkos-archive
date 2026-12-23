@@ -1,17 +1,17 @@
 export const APP_NEWS = {
-  version: "2.7.0",
+  version: "2.8.0",
   notes: [
     {
-      title: "Right where you left it",
-      line: "The app opens on the page where you closed it.",
+      title: "A truer Mastery Rank",
+      line: "Your progress now counts Amps, the Plexus, Venari and more.",
     },
     {
-      title: "How to get comes first",
-      line: "See where an item comes from before its blueprints.",
+      title: "Companions at their real rank",
+      line: "MOAs, Hounds and K-Drives showed a higher rank than yours.",
     },
     {
-      title: "Wiki links that help",
-      line: "Each step opens the page that explains it.",
+      title: "Clearer notes",
+      line: "Profile shows when your data was read, over Disconnect.",
     },
   ],
   hasMore: true,
