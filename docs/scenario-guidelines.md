@@ -25,19 +25,20 @@ Overview and Step by step say the same thing. Overview is the short form and
 Step by step is the long form. Overview is derived from the step plan itself:
 `briefOf()` in `src/domain/catalog/summary.ts` reads the plan and keeps each
 row's title and its `brief`, a one-line reading the plan builder writes next to
-the long detail. There is no second engine to drift.
+the long detail; `overviewOf()` then groups the blueprints by where they come
+from. There is no second engine to drift.
 
 The plan, `stepPlan()` in `src/domain/catalog/checks.ts`, holds no words. Each
 title, detail and reading is a typed phrase (a key and its values: a node, a
 chance, a price), and the screens give each phrase its words. The runs, the
 odds and the dates are values, so both densities read the same numbers.
 
-| Step by step section    | Overview shows (BR-55, 2026-10-06)                                        |
-| ----------------------- | ------------------------------------------------------------------------- |
-| Prerequisites           | Nothing                                                                   |
-| How to get, Acquisition | Nothing, unless the item has no blueprint and no component: then its rows |
-| Part sections           | **Blueprints**: one row per blueprint, its best route, reading and place  |
-| Components              | **Components**: one row per ingredient, reading and place                 |
+| Step by step section    | Overview shows (BR-55, 2026-12-22)                                                                    |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| Prerequisites           | Nothing                                                                                               |
+| How to get, Acquisition | **How to get**, first: one line per source of the parts, or its own rows when nothing has a blueprint |
+| Part sections           | **Blueprints**: one row per blueprint, its best reading; the place is in How to get                   |
+| Components              | **Components**: one row per ingredient, reading and place                                             |
 
 The Overview carries no credits of the recipe's own. They are the last step's
 cost only, and would contradict the tree total in Components.

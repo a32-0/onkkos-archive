@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { stepPlan, type Part } from "@/domain/catalog/checks";
 import { dossier } from "@/domain/catalog/dossier";
-import { briefOf } from "@/domain/catalog/summary";
+import { briefOf, overviewOf } from "@/domain/catalog/summary";
 
 import { tileLines } from "@/screens/summary/lines";
 
@@ -51,6 +51,17 @@ describe("the item's Summary (BR-55)", () => {
     }
   });
 
+  it("names the dojo room beside a blueprint's price", () => {
+    for (const name of ["Dagath", "Dorrclave"]) {
+      const blueprints = briefOf(planOf(name)).find((block) => block.id === "blueprints");
+      const main = blueprints?.lines.find((line) => line.reading.length > 0);
+      expect(tileLines(main?.reading ?? [], main?.where ?? []), name).toEqual({
+        reading: "15,000 credits",
+        place: "Dagath's Hollow",
+      });
+    }
+  });
+
   it("falls back to How to get or Acquisition when an item has neither", () => {
     const bare = data.arsenal.filter((item) => item.recipe === null);
     expect(bare.length).toBeGreaterThan(0);
@@ -86,6 +97,66 @@ describe("the item's Summary (BR-55)", () => {
     expect(row?.title).toEqual({ say: "vendorTitle", vendor: "Acrithis" });
     expect(row?.wikiTitle).toBe("Scuttler Husk");
     expect(JSON.stringify(row?.detail)).toContain("The Hex");
+  });
+});
+
+describe("every Overview opens with How to get (BR-55)", () => {
+  const sourcesOf = (name: string) => {
+    const [how] = overviewOf(planOf(name));
+    return (how?.lines ?? []).map((line) => ({
+      title: line.title,
+      gives: (line.gives ?? []).map((one) => ("part" in one ? one.part : one.say)),
+    }));
+  };
+
+  it("leads every item of the arsenal, once, whatever comes after", () => {
+    for (const item of data.arsenal) {
+      const ids = overviewOf(stepPlan(data, dossier(item, data.arsenal), reader)).map(
+        (block) => block.id,
+      );
+      expect(ids[0], item.name).toBe("how");
+      expect(new Set(ids).size, item.name).toBe(ids.length);
+    }
+  });
+
+  it("gives one line to the one source every part shares", () => {
+    expect(sourcesOf("Higasa")).toEqual([
+      {
+        title: { say: "playTitle", node: "Saya's Visions" },
+        gives: ["Barrel", "Blueprint", "Receiver", "Stock"],
+      },
+    ]);
+  });
+
+  it("gives a line to each source, with the parts it gives", () => {
+    expect(sourcesOf("Agkuza")).toEqual([
+      { title: { say: "vendorTitle", vendor: "New Loka" }, gives: ["Blade"] },
+      { title: { say: "vendorTitle", vendor: "Steel Meridian" }, gives: ["Guard"] },
+      { title: { say: "vendorTitle", vendor: "Red Veil" }, gives: ["Handle"] },
+    ]);
+  });
+
+  it("keeps a blueprint that comes from elsewhere apart from its parts", () => {
+    expect(sourcesOf("Voidrig")[0]).toEqual({
+      title: { say: "questRewardTitle", quest: "Heart of Deimos" },
+      gives: ["Blueprint"],
+    });
+    expect(sourcesOf("Ambassador").map((one) => one.gives)).toEqual([
+      ["Barrel", "Receiver", "Stock"],
+      ["Blueprint"],
+    ]);
+  });
+
+  it("lists every part once, and leaves the place out of Blueprints", () => {
+    for (const item of data.arsenal) {
+      const [how, blueprints] = overviewOf(stepPlan(data, dossier(item, data.arsenal), reader));
+      if (blueprints?.id !== "blueprints") continue;
+      const given = (how?.lines ?? []).flatMap((line) => line.gives ?? []);
+      expect(given.length, item.name).toBe(blueprints.lines.length);
+      for (const line of blueprints.lines) {
+        expect(tileLines(line.reading, line.where).place, `${item.name} ${line.id}`).toBe("");
+      }
+    }
   });
 });
 

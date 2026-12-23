@@ -80,6 +80,8 @@ export const ICONS = {
     vaulted: "event-busy",
     companion: "pets",
     syndicate: "handshake",
+    trade: "swap-horiz",
+    nightwave: "podcasts",
     told: "signpost",
   },
 } as const satisfies Record<string, Record<string, IconName>>;

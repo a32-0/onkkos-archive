@@ -10,6 +10,7 @@ import { TabBar } from "@/ui/TabBar/TabBar";
 import { TopBar } from "@/ui/TopBar/TopBar";
 
 import { BackLink, Visit } from "./history";
+import { KeepSpot } from "./KeepSpot";
 import { Link } from "./Link";
 import { Main } from "./Main";
 import { News } from "./News";
@@ -59,6 +60,7 @@ export function Shell({
       data-motion={chrome.motion ?? undefined}
     >
       <Visit />
+      {chrome.keepsSpot && <KeepSpot />}
       <div className={styles.top}>
         {!bar && (
           <Header
@@ -94,8 +96,8 @@ export function Shell({
         </div>
       )}
       {chrome.tour && tabs && !bar && <Tour steps={tourSteps(tab)} end={chrome.endTour} />}
-      {chrome.news && tabs && !bar && <News end={chrome.endNews} />}
-      {chrome.unlocks && tabs && !bar && <Unlocks view={chrome.unlocks} end={chrome.endUnlocks} />}
+      {chrome.news && <News end={chrome.endNews} />}
+      {chrome.unlocks && <Unlocks view={chrome.unlocks} end={chrome.endUnlocks} />}
     </div>
   );
 }

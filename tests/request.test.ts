@@ -1139,9 +1139,9 @@ describe("the item (spec 09, BR-51, BR-62)", () => {
     expect(html).toContain('href="/system?system=origin&amp;place=Deimos"');
     expect(html).toMatch(/>Warframe<[\s\S]*>Dante</);
     expect(html).toMatch(/aria-pressed="true"[^>]*>Overview</);
-    expect(html).toMatch(/>Blueprints<[\s\S]*>Components</);
+    expect(html).toMatch(/>How to get<[\s\S]*>Blueprints<[\s\S]*>Components</);
     expect(html).toContain("/item?name=Dante&amp;from=navigation&amp;view=steps#part-neuroptics");
-    expect(html).toContain("Armatus (Deimos) · Disruption");
+    expect(html).toMatch(/>Armatus \(Deimos\)<[\s\S]*>Disruption</);
     expect(html).toContain(">70,000 Credits<");
     expect(html).not.toMatch(/<nav/);
   });
@@ -1295,6 +1295,47 @@ describe("the Mastery Rank (spec 04, spec 08, spec 10)", () => {
   });
 });
 
+describe("connecting again (BR-100)", () => {
+  const KOUMEI = "/item?name=Koumei&from=navigation&view=steps";
+
+  async function connected(accountId: string): Promise<unknown> {
+    const { connect } = await import("@/app/actions");
+    const form = new FormData();
+    form.set("accountId", accountId);
+    return connect({ value: "", reason: null, retryAt: null }, form);
+  }
+
+  it("returns the same account to its last page", async () => {
+    jar.set("wf_account", { value: ORDIS, options: {} });
+    jar.set("wf_page", { value: KOUMEI, options: {} });
+    await expect(connected(ORDIS)).rejects.toMatchObject({ url: KOUMEI });
+  });
+
+  it("takes another account, or a new one, to its own entrance", async () => {
+    jar.set("wf_page", { value: KOUMEI, options: {} });
+    await expect(connected(ORDIS)).rejects.toMatchObject({ url: "/features" });
+    jar.set("wf_account", { value: DEMO_ACCOUNT_IDS.cy, options: {} });
+    await expect(connected(ORDIS)).rejects.toMatchObject({ url: "/features" });
+  });
+
+  it("ignores a page that is not the app's, or that comes before an account", async () => {
+    for (const value of ["//example.com/x", "https://example.com/", "/connect?reason=down", "/"]) {
+      jar.set("wf_account", { value: ORDIS, options: {} });
+      jar.set("wf_page", { value, options: {} });
+      await expect(connected(ORDIS)).rejects.toMatchObject({ url: "/features" });
+    }
+  });
+
+  it("forgets the page and its scroll with the account", async () => {
+    jar.set("wf_account", { value: ORDIS, options: {} });
+    jar.set("wf_page", { value: KOUMEI, options: {} });
+    jar.set("wf_scroll", { value: "800/x", options: {} });
+    const { disconnect } = await import("@/app/actions");
+    await expect(disconnect()).rejects.toMatchObject({ url: "/connect" });
+    expect(jar.has("wf_page") || jar.has("wf_scroll")).toBe(false);
+  });
+});
+
 describe("the notice after an update (BR-93)", () => {
   const VERSION = APP_NEWS.version;
   const NOTICE = "Archive updated";
@@ -1360,9 +1401,19 @@ describe("the notice after an update (BR-93)", () => {
     expect(html).not.toContain(NOTICE);
   });
 
-  it("is not shown where the tab bar is not, nor on the demo site", async () => {
+  it("shows on whichever screen the app opened, an item or a step with no tab bar", async () => {
     updated();
-    expect(await resume("resume")).not.toContain(NOTICE);
+    expect(await resume("resume")).toContain(NOTICE);
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { default: ItemPage } = await import("@/app/item/page");
+    const query = { name: "Koumei", from: "navigation", view: "steps" };
+    expect(
+      renderToStaticMarkup(await ItemPage({ searchParams: Promise.resolve(query) })),
+    ).toContain(NOTICE);
+  });
+
+  it("is not shown on the demo site", async () => {
+    updated();
     vi.stubEnv("WF_EDITION", "demo");
     expect(await resume()).not.toContain(NOTICE);
   });

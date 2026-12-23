@@ -32,6 +32,7 @@ export async function chromeOf(screen: Screen): Promise<ShellChrome> {
     voice: await voiceOf(screen),
     relief: (await readRelief()) ?? "on",
     motion: await readMotion(),
+    keepsSpot: appVersion() !== null,
     tour,
     news,
     unlocks: tour || news ? null : await unlocksOf(screen),

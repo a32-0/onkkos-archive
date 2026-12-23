@@ -3,6 +3,7 @@ import path from "node:path";
 import { app, BrowserWindow, screen, session, type UtilityProcess } from "electron";
 
 import { LAUNCH_HEADER } from "./guard.js";
+import { MAP, openingUrl, PAGE_COOKIE, pageOf } from "./last-page.js";
 import { holdLinks } from "./links.js";
 import { keepLog } from "./log.js";
 import { currentServer, refreshData, type DataPlaces } from "./data.js";
@@ -14,12 +15,12 @@ import { isZoomMessage, stepZoom, widthAt, zoomFrom, zoomStepOf, type ZoomLevel 
 const WINDOW = { width: 390, widest: 600, height: 844, lowest: 640 } as const;
 const APP_ID = "onkkos-archive";
 const GROUND = "#16130e";
-const RETURNING = "/system";
+const ACCOUNT_COOKIE = "wf_account";
 const STARTING = path.join(import.meta.dirname, "starting");
 const ICON = path.join(import.meta.dirname, "icon.png");
 const NO_SCROLL_BAR = "html { scrollbar-width: none; }";
 const ZOOM_COOKIE = "wf_zoom";
-const ZOOM_KEPT_SECONDS = 60 * 60 * 24 * 365;
+const KEPT_SECONDS = 60 * 60 * 24 * 365;
 const DATA_SOURCE =
   process.env.WF_DATA_SOURCE ?? "https://raw.githubusercontent.com/a32-0/onkkos-archive/main/data";
 
@@ -96,6 +97,22 @@ function showZoom(window: BrowserWindow, level: ZoomLevel): void {
   if (width < least) window.setContentSize(least, height);
 }
 
+async function keptCookie(origin: string, name: string): Promise<string | undefined> {
+  const [kept] = await session.defaultSession.cookies.get({ url: origin, name });
+  return kept?.value;
+}
+
+async function keepCookie(origin: string, name: string, value: string): Promise<void> {
+  await session.defaultSession.cookies.set({
+    url: origin,
+    name,
+    value,
+    path: "/",
+    sameSite: "lax",
+    expirationDate: Math.floor(Date.now() / 1000) + KEPT_SECONDS,
+  });
+}
+
 function keepZoom(
   window: BrowserWindow,
   server: UtilityProcess,
@@ -105,14 +122,7 @@ function keepZoom(
   let level = kept;
   const choose = async (next: ZoomLevel) => {
     level = next;
-    await session.defaultSession.cookies.set({
-      url: origin,
-      name: ZOOM_COOKIE,
-      value: String(level),
-      path: "/",
-      sameSite: "lax",
-      expirationDate: Math.floor(Date.now() / 1000) + ZOOM_KEPT_SECONDS,
-    });
+    await keepCookie(origin, ZOOM_COOKIE, String(level));
     showZoom(window, level);
   };
   window.webContents.on("dom-ready", () => showZoom(window, level));
@@ -125,6 +135,30 @@ function keepZoom(
   server.on("message", (message: unknown) => {
     if (isZoomMessage(message)) void choose(message.level);
   });
+}
+
+function keepPage(window: BrowserWindow, origin: string): void {
+  const keep = (url: string) => {
+    const page = pageOf(url, origin);
+    if (page) void keepCookie(origin, PAGE_COOKIE, encodeURIComponent(page)).catch(console.warn);
+  };
+  window.webContents.on("did-navigate", (_event, url, status) => {
+    if (status < 400) keep(url);
+  });
+  window.webContents.on("did-navigate-in-page", (_event, url, isMainFrame) => {
+    if (isMainFrame) keep(url);
+  });
+}
+
+async function openAt(window: BrowserWindow, url: string, origin: string): Promise<void> {
+  let answered = 0;
+  const note = (_event: unknown, _url: string, status: number) => {
+    answered = status;
+  };
+  window.webContents.on("did-navigate", note);
+  await window.loadURL(url);
+  window.webContents.off("did-navigate", note);
+  if (answered >= 400) await window.loadURL(origin + MAP);
 }
 
 function signRequests(origin: string, token: string): void {
@@ -156,16 +190,13 @@ async function start(): Promise<void> {
     origin = server.origin;
     answerChecks(server.child);
     signRequests(server.origin, server.token);
-    const remembered = await session.defaultSession.cookies.get({
-      url: server.origin,
-      name: "wf_account",
-    });
-    const zoom = await session.defaultSession.cookies.get({
-      url: server.origin,
-      name: ZOOM_COOKIE,
-    });
-    keepZoom(window, server.child, server.origin, zoomFrom(zoom[0]?.value));
-    await window.loadURL(remembered.length > 0 ? `${server.origin}${RETURNING}` : server.origin);
+    const account = await keptCookie(server.origin, ACCOUNT_COOKIE);
+    const zoom = await keptCookie(server.origin, ZOOM_COOKIE);
+    const page = await keptCookie(server.origin, PAGE_COOKIE);
+    keepZoom(window, server.child, server.origin, zoomFrom(zoom));
+    const opening = account === undefined ? server.origin : openingUrl(page, server.origin);
+    keepPage(window, server.origin);
+    await openAt(window, opening, server.origin);
     keepUpdated();
   } catch (error) {
     console.error(error);

@@ -26,6 +26,7 @@ export async function withProse(
   wiki: Wiki,
   plan: StepPlan,
   owner: string,
+  ownerLinked = false,
 ): Promise<ReadySection[]> {
   const asks = new Map<string, ProseAsk>();
   for (const section of plan.sections) {
@@ -52,7 +53,8 @@ export async function withProse(
         return {
           ...row,
           prose: ask ? (answers.get(askKey(ask)) ?? null) : null,
-          wikiTitle: row.wikiTitle === null ? null : linkedPage(wiki, row.wikiTitle, owner),
+          wikiTitle:
+            row.wikiTitle === null ? null : linkedPage(wiki, row.wikiTitle, owner, ownerLinked),
         };
       }),
     })),

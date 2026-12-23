@@ -15,6 +15,8 @@ export interface BriefLine {
   thing: string | null;
   optional: boolean;
   more: number;
+  own?: Phrase;
+  gives?: Phrase[];
 }
 
 export interface BriefBlock {
@@ -43,6 +45,8 @@ function sourceOf(title: Phrase | null): Part[] {
       return [title.thing];
     case "openRelicTitle":
       return [title.relic];
+    case "dojoTitle":
+      return [title.room];
     case "enigmaTitle":
       return [title];
     default:
@@ -81,6 +85,7 @@ function line(row: Row): BriefLine {
     thing: row.thing,
     optional: row.optional,
     more: 0,
+    ...(row.route && { own: row.route }),
   };
 }
 
@@ -129,4 +134,65 @@ export function briefOf(plan: StepPlan): BriefBlock[] {
         ? []
         : [how];
   return [...first, ...components];
+}
+
+function told(reading: readonly Part[]): Part[] {
+  return reading.filter((part) => typeof part === "string");
+}
+
+function priced(reading: readonly Part[]): Part[] {
+  return reading.flatMap((part) => {
+    if (typeof part === "string") return [];
+    if (part.say !== "vendorBrief") return [part];
+    const { cost, currency, rank } = part;
+    return [{ say: "priceBrief", cost, currency, rank }];
+  });
+}
+
+function sourceTitle(part: BriefLine, shared: Phrase | null): Phrase | null {
+  if (part.route !== null) return part.route;
+  if (shared?.say === "playBountiesTitle") return shared;
+  return part.own ?? shared;
+}
+
+function sameParts(a: readonly Part[], b: readonly Part[]): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+export function overviewOf(plan: StepPlan): BriefBlock[] {
+  const blocks = briefOf(plan);
+  const [blueprints, ...rest] = blocks;
+  if (blueprints?.id !== "blueprints") return blocks;
+  const shared = sharedSource(plan);
+  const sources = new Map<string, BriefLine>();
+  const lines = blueprints.lines.map((part) => {
+    const title = sourceTitle(part, shared);
+    if (title === null) return part;
+    const named = part.where.length > 0 ? part.where : told(part.reading);
+    const where = sameParts(named, sourceOf(title)) ? NO_PARTS : named;
+    const key = JSON.stringify([title, where]);
+    const source = sources.get(key);
+    if (source) source.gives?.push(part.title);
+    else {
+      sources.set(key, {
+        ...part,
+        id: `source:${sources.size}`,
+        title,
+        route: null,
+        reading: NO_PARTS,
+        where,
+        detail: NO_PARTS,
+        imageUrl: null,
+        more: 0,
+        gives: [part.title],
+      });
+    }
+    return { ...part, reading: priced(part.reading), where: NO_PARTS, detail: NO_PARTS };
+  });
+  if (sources.size === 0) return blocks;
+  return [
+    { id: "how", title: { say: "sectionHowToGet" }, lines: [...sources.values()] },
+    { ...blueprints, lines },
+    ...rest,
+  ];
 }

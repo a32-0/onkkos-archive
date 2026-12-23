@@ -75,6 +75,7 @@ function facts(over: Partial<ItemFacts> = {}): ItemFacts {
         ],
       },
     ],
+    syndicates: new Set(["New Loka"]),
     lines: {
       "Nano Spores": {
         reading: [
@@ -122,6 +123,44 @@ describe("the hero's state (BR-17, BR-52)", () => {
 
   it("gives a collectible no state", () => {
     expect(of({ kind: "done" }, { collectible: true })).toEqual({ kind: "none" });
+  });
+});
+
+describe("where each part comes from, on the Overview (BR-55, BR-90)", () => {
+  const source = (relic: string, vaulted: boolean, part: string): BriefLine => ({
+    id: relic,
+    title: { say: "openRelicTitle", relic, vaulted },
+    route: null,
+    reading: [],
+    where: [],
+    detail: [],
+    imageUrl: null,
+    place: null,
+    thing: null,
+    optional: false,
+    more: 0,
+    gives: [{ say: "partTitle", part, count: 1 }],
+  });
+  const routesOf = (lines: BriefLine[]) =>
+    itemPage(
+      facts({ blocks: [{ id: "how", title: { say: "sectionHowToGet" }, lines }] }),
+      "resume",
+      null,
+    ).sections[0]?.routes?.map(({ icon, title, line }) => ({ icon, title, line }));
+
+  it("names the part each source gives when there are several", () => {
+    expect(
+      routesOf([source("Axi A1 Relic", false, "Chassis"), source("Neo B2 Relic", true, "Systems")]),
+    ).toEqual([
+      { icon: "hexagon", title: "Axi A1 Relic", line: "Chassis" },
+      { icon: "event-busy", title: "Neo B2 Relic", line: "Systems · Vaulted" },
+    ]);
+  });
+
+  it("names no part when one source gives them all", () => {
+    expect(routesOf([source("Axi A1 Relic", false, "Chassis")])).toEqual([
+      { icon: "hexagon", title: "Axi A1 Relic", line: "" },
+    ]);
   });
 });
 

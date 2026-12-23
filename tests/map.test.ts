@@ -233,6 +233,22 @@ describe("the place overview", () => {
     ).toBeUndefined();
   });
 
+  it("says there is nothing to master on a place with no Arsenal item, with no ring", () => {
+    for (const place of ["Void", "Perita"]) {
+      const system = place === "Void" ? "origin" : "tau";
+      const view = viewOf(fixture("profile-cy"), system, place, "2026-12");
+      expect(view.sections.map((section) => section.id)).not.toContain("arsenal");
+      expect(view.overview.nothing).toEqual({
+        title: "Nothing to master here",
+        line: `No Arsenal item comes from ${place}.`,
+      });
+      expect(view.overview.left).toBeUndefined();
+    }
+    expect(viewOf(fixture("profile-cy"), "origin", "Earth", "2026-12").overview.nothing).toBe(
+      undefined,
+    );
+  });
+
   it("counts the items mastered", () => {
     const view = viewOf(fixture("profile-cy"), "origin", "Earth", "2026-12");
     expect(view.overview.done).toBeLessThanOrEqual(view.overview.readable);
@@ -383,8 +399,9 @@ describe("every place mastered", () => {
   };
 
   it("says so under the ring of any place, with no chips", () => {
-    for (const place of ["Earth", "Venus"]) {
+    for (const place of ["Earth", "Venus", "Void"]) {
       const view = viewOf(all, "origin", place, "2026-12");
+      expect(view.overview.nothing).toBeUndefined();
       expect(view.overview.label).toBe("Every place mastered");
       expect(view.overview.count).toMatch(/^(\d+)\/\1$/);
       expect(view.overview.left).toBeUndefined();

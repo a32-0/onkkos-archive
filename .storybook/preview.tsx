@@ -16,7 +16,18 @@ const WIDTHS = [
   { width: 1440, height: 900, type: "desktop" },
 ] as const;
 
+async function animationsEnd(): Promise<void> {
+  const ending = document
+    .getAnimations()
+    .filter(
+      (one) =>
+        one.playState === "running" && Number.isFinite(one.effect?.getComputedTiming().endTime),
+    );
+  await Promise.allSettled(ending.map((one) => one.finished));
+}
+
 const preview: Preview = {
+  afterEach: animationsEnd,
   parameters: {
     layout: "fullscreen",
     a11y: { test: "error" },

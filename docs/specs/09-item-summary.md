@@ -123,31 +123,32 @@ hero is kicker, name and art, as `677:6750` draws a resource.
    there is no block. Each chip opens that recipe's page, with the same
    origin as the page it sits on.
 5. **View**, a row holding a segmented control, **Overview** and **Step by
-   step**. Overview is the default; the choice is kept in `?view=steps` so a
-   link can open either. Step by step is spec 10. An item beyond the player's
+   step**. Overview is the default, then the view last chosen for that
+   item (BR-101); the choice is also in `?view=steps` so a link can open
+   either. Step by step is spec 10. An item beyond the player's
    reach (BR-59) opens with Step by step chosen, where the prerequisite in the
    way leads (BR-62); Overview is one tap away and shows as it always does.
 6. The Overview view (BR-55), each section a divider naming it over its rows:
 
+- **How to get** (BR-55): one `Route line` per source of the blueprints, in
+  the order Step by step gives the parts. With several sources the second line
+  names the parts each gives, then what to do there: "Barrel · Void Cascade".
+  Without Blueprints, these are the plan's own How to get rows.
+- A line names a mission node as the wiki and the players write it, "{Node}
+  ({Planet})" over "{Mission}": "Armatus (Deimos)" over "Disruption", so it is
+  found at once on the star chart. A Prime part names its relic ("Axi P10
+  Relic"). The Overview alone tells the player where to go.
 - **Blueprints**: one row per blueprint, the main Blueprint first, then the
   parts in the order Step by step gives them. Each row is the part's art
-  over the blueprint (BR-19), its name, its best route's reading, "~{n}
-  Runs · Rotation {x}" (BR-56), in gold, and its place.
-- A blueprint whose drop has no node names what its step plays, defeats
-  or opens, as Catch up's rows do (spec 06): Uriel's parts read "The
-  Descendia: Roathe", a Prime part names its relic ("Axi P10 Relic"). The
-  Overview alone tells the player where to go.
-- A row's place names a mission node as the wiki and the players write
-  it, "{Node} ({Planet}) · {Mission}": "Armatus (Deimos) · Disruption",
-  so it is found at once on the star chart. A route
-  that groups nodes of several planets names the nodes alone.
+  over the blueprint (BR-19), its name, and its best route's reading in gold,
+  "~{n} Runs · Rotation {x}" (BR-56) or its price. The place is in How to get.
 - **Components**: one row per ingredient, "{name} ×{n}", with its art, its
   reading and its place when it has a known drop, and "{n} Credits" last. A row
   with no reading and no place shows its description from Step by step instead,
   so no row is a bare name; a thing bought from a vendor names the vendor; what
   only an optional step asks for ends "(Optional)".
-- Without Blueprints, **How to get** comes first: the item's How to get or
-  Acquisition rows in the same row style, then Components. A quest's reward or a
+- Without Blueprints, How to get holds the item's How to get or
+  Acquisition rows, then Components. A quest's reward or a
   bought blueprint is how the item is had, so it leads, never its first
   ingredient (on Thornbak and Thalys). A quest's own page leads with the row that
   starts it.
@@ -170,7 +171,7 @@ hero is kicker, name and art, as `677:6750` draws a resource.
 ## Data and sources
 
 - The plan: `stepPlan()` / `collectibleStepPlan()`, and the Overview through
-  `briefOf()` in `src/domain/catalog/summary.ts`, never a second engine.
+  `overviewOf()` in `src/domain/catalog/summary.ts`, never a second engine.
 - State: `XPInfo` through `src/domain/place/state.ts`.
 - Keep it: the recipes that take the item, `usedIn` in
   `src/domain/catalog/dossier.ts`, each one's state from `XPInfo`.
@@ -206,7 +207,7 @@ trigger, element, game words), `CompareBars`, `ElementCombo`,
 2. At 360 and 600 nothing overlaps or is cut, and wider than 600 the page stays a centred 600 px column (BR-39).
 3. The hero shows the player's state from `XPInfo`, and no state without it.
 4. You're on shows only for an item with a place, and opens the map there.
-5. Overview shows Blueprints and Components, or How to get when it has neither;
+5. Overview opens with How to get on every item, then Blueprints and Components;
    its facts never contradict Step by step.
 6. Every part's art sits on the blueprint ground.
 7. An item beyond reach opens on Step by step unless `?view=` says otherwise.

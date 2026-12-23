@@ -78,6 +78,11 @@ cite one. The Figma comment id is given beside each for traceability.
   floating tab bar from 840 and two panes from 1200 for the map and the item.
   The owner retired them with the 600 px column: nobody drew them, and the
   app never reached them.
+- An item page's descriptions keep a margin at the right, so a line stays
+  short enough to read (owner, 2026-12-21). Under a row it is `--space-8`, and
+  twice that from 480 px up (`--reading-inset`). The hero's description keeps
+  `--space-6` on each side, in line with the text inside the cards, and the
+  same 64 px from 480 (`--hero-inset`).
 - Background art covers the whole column at every width.
 - An illustration keeps the proportions its frame draws as it grows: an update
   card's art grows taller with its width, 358 by 202 in the frame, and is never
@@ -812,22 +817,29 @@ These are the axes in [`acquisition-scenarios.md`](acquisition-scenarios.md).
 
 ## The item: settled when its spec was written
 
-### BR-55 · The item's Overview is Blueprints and Components
+### BR-55 · The item's Overview opens with How to get
 
 - Frame [`208:287` Item Overview](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=208-287).
 - Type: content.
-- Rule: the Overview view shows the two sections the frame draws, and nothing
-  else: Blueprints, one row per blueprint with its best route, and
-  Components, one row per ingredient. Every row is drawn as the frame
-  draws it: the art (a part on its blueprint, BR-19), the name, the reading in
-  gold and the place. Prerequisites and How to get stay in Step by step.
-- An item with neither (a Kuva weapon, a Tenet weapon, a bred companion) shows
-  its "How to get", or its Acquisition, in the same rows instead, so the
-  Overview is never empty.
+- Rule (owner, 2026-12-22): every Overview opens with **How to get**, so the
+  answer to "where" is always in the same place and looks the same. Until then
+  an item with Blueprints had none, and its page looked as if something were
+  missing beside one that had it.
+- How to get has one `Route line` (BR-90) per source, each source once. With
+  one source the line says what to do there ("Saya's Visions (Earth)" over
+  "Shrine Defense"). With several, it says first which parts that source gives
+  ("New Loka" over "Blade").
+- **Blueprints** follows: one row per blueprint, its art on its blueprint
+  (BR-19), its name, and its odds or its price in gold. It never repeats the
+  place. A part with neither shows its art and its name.
+- **Components** comes last, one row per ingredient, with its reading and its
+  place. An item with no Blueprints (a Kuva weapon, a Tenet weapon, a bred
+  companion) goes from How to get to Components.
+- Prerequisites stay in Step by step.
 - The table in [`scenario-guidelines.md`](scenario-guidelines.md#one-answer-two-densities)
   that listed Prerequisites and How to get in the Overview is replaced by this
-  rule. Overview is still `briefOf()` over the same plan: a subset, never a
-  second engine.
+  rule. Overview is `overviewOf()`, over `briefOf()` and the same plan: a
+  subset, never a second engine.
 
 ### BR-56 · The gold line reads in runs
 
@@ -1096,13 +1108,13 @@ is never an Alert, which is for the app's own states.
 ### BR-64 · Onkko speaks once the player has reached Cetus
 
 - Frame [`270:1145` Menú del jugador](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=270-1145),
-  Settings › Onkko's Phrases. Después podrá activarlas o desactivarlas."
+  Settings › Onkko's phrases. Después podrá activarlas o desactivarlas."
 - Type: behaviour.
 - Rule: Onkko's lines (`OnkkoLine`) show only to a player who has reached
   Cetus, where Onkko lives. The profile shows it in `Missions[]`: the Cetus
   hub (`CetusHub4`) or the Plains of Eidolon (`SolNode228`). A profile with
   no `Missions[]` counts as reached (BR-59).
-- From then on the player menu shows Settings › Onkko's Phrases, On and Off,
+- From then on the player menu shows Settings › Onkko's phrases, On and Off,
   On by default. The choice is kept in a cookie, `wf_onkko`, for a year, and
   Disconnect forgets it with the account.
 - Before Cetus the lines do not show and the setting is not offered.
@@ -1132,6 +1144,13 @@ is never an Alert, which is for the app's own states.
   under it ("13/19", "Items mastered"): the figure is what the eye lands on.
 - Each chip opens its category's list for the place, on what is left, and
   its count reads in `--link`.
+- A place no Arsenal item comes from, as the Void and Perita are, has nothing
+  to count (owner, 2026-12-21; frame
+  [`1461:9528` Star Chart — Nothing to master](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1461-9528)):
+  its sphere stands with no ring and no figure, over "Nothing to master here"
+  and "No Arsenal item comes from {place}." It is read from the place's items,
+  never from a 0/0, which a profile with no mastery data gives too. With every
+  place mastered, the words of BR-77 win.
 
 ### BR-66 · Similar prerequisites share one row
 
@@ -1297,6 +1316,9 @@ opened the wiki while Nano Spores opened its own page.
 - Short odds sit at the trailing edge, the runs or kills in gold over the
   rotation; a long price goes under the title, in gold. A line the title
   already says goes, and so does a reading that only repeats the title.
+- A vaulted relic wears `event-busy` and says "Vaulted"; one that still drops
+  wears `hexagon`. A seller the wiki's vendor data files as a syndicate wears
+  `handshake`, any other `storefront` (owner, 2026-12-22).
 - Blueprints and Components keep their art: there the art is the part.
 
 ### BR-73 · Every Wiki link opens a page the wiki has
@@ -1313,6 +1335,84 @@ led nowhere.
   passage. The
   test `wiki-links.test.ts` fails on any link the file hasn't checked;
   `pnpm content:update` refreshes it with every Warframe update.
+
+### BR-98 · A Wiki link helps with what its step asks
+
+- Type: content and behaviour.
+- Rule (owner, 2026-12-21): a step carries **Wiki ↗** only when the page
+  explains how to do what the step asks. A page that exists is not enough
+  (BR-73).
+
+| The step asks to                 | The link opens                                                                |
+| -------------------------------- | ----------------------------------------------------------------------------- |
+| Play a node                      | Its mission type or game mode; its boss, for an assassination. Never the node |
+| Open a node's caches             | Resource Cache                                                                |
+| Do a bounty                      | Bounty, not the planet                                                        |
+| Defeat, buy from, research       | The enemy, the vendor or the lab, at the section its name redirects to        |
+| Complete a quest                 | The quest's page in the narrative spine                                       |
+| Anything with no page of its own | The page of what the step is for, unless the hero already links it            |
+
+- A link that repeats the hero's (BR-97) is left out. A mod or a relic has no
+  description, so its hero has no link: there the step keeps it, since it is
+  the only way to the wiki.
+- No link opens a disambiguation page.
+- The rule lives in `src/domain/catalog/links.ts`, with the few names whose
+  page the wiki files under another title. Nobody lists links one by one.
+  `wiki-links.test.ts` checks every step of every plan.
+
+### BR-99 · A player can always say what they think, and is never asked to
+
+- Frames [`819:48` Profile — App](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=819-48) and
+  [`1415:11040` Star Chart — Archive updated — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1415-11040).
+- Type: behaviour.
+- Rule (owner, 2026-12-22): **Share feedback ↗** has two places, the last row
+  of About in Profile and one line under the buttons of the update's notice
+  (BR-93). No prompt, reminder or request for a rating ever asks for it.
+- It opens a form on Tally in the system's browser, since many players have no
+  GitHub account. The link carries the app's version and nothing else: never
+  the ID, the name or anything of the profile. The app itself sends nothing.
+- The demo site has it too, in Profile, where it is About's only row
+  ([`1478:9324` Profile — Demo site](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1478-9324)). It has no version, so its link says `web`.
+- `feedbackForm()` in `src/routes.ts` holds the address, and
+  `desktop/src/links.ts` lets `tally.so` out of the window.
+
+### BR-100 · The app opens where it was closed
+
+- Type: behaviour. The desktop app only: a browser keeps its own tabs.
+- Rule (owner, 2026-12-22): with an account connected, the app opens on the
+  last page the player had open, whichever it was, in the same view and at the
+  point where they were reading. Getting one item takes days, and the player should not look for it
+  again each time. No kind of page is left out: which ones help is not known.
+- The screens before an account (the splash, Connect, Find your ID) are never
+  kept. After a read that failed, the app so opens on the player's page and
+  tries again, not on an old error.
+- With no account it opens on the splash, and disconnecting forgets the page.
+  A page that no longer exists opens the Star Chart; an item no longer in the
+  data opens the tab it was opened from.
+- When a read fails with no profile kept, Connect takes over. Connecting the
+  same account again returns to that page; another account starts at its own
+  entrance (BR-03).
+- The Star Chart tab still opens the last place (BR-46).
+- The main process keeps the page in `wf_page`; `KeepSpot` keeps the scroll in
+  `wf_scroll` with the page it belongs to, and only the app's first page uses
+  it.
+
+### BR-101 · An item is found as the player left it
+
+- Type: behaviour.
+- Rule (owner, 2026-12-22): each item remembers two things: the view chosen in
+  Overview / Step by step, and the rows folded or opened there. Getting one
+  item takes days, and folding what is done is how the player keeps track. The
+  Mastery Rank goal keeps its rows the same way.
+- Only the switch chooses the view. A link that asks for a view shows that one
+  and changes nothing kept.
+- A row is kept only while it differs from how it opens by itself, so a step
+  folded and later proven done stays closed. A row that an update of the data
+  removes is dropped, and a new one opens as drawn.
+- What hides results is not kept between visits: the filters, the lens of a
+  category and the text typed in a list.
+- `src/screens/item/memory.ts` keeps it in the browser's storage (`wf_items`),
+  for the last 100 items changed, until Disconnect.
 
 ### BR-74 · A drop table's label is never a place to go
 
@@ -1486,6 +1586,9 @@ The other proposals went to the Archive page.
 - Rule: a component without a surface has no vertical padding; the space
   around it is its container's gap. A component with a surface (a card, a
   row, an alert) keeps the padding inside it.
+- `Place overview` is the exception (owner, 2026-12-21): it keeps `--space-6`
+  above and below, in every state, so its glow has room between the card over
+  it and the divider under it.
 - Two gaps separate things on a screen: `--space-6` (16 px) between
   components, and `--space-7` (24 px) between large blocks, such as the
   search card and the milestones on Search, the sections of an item page, or
@@ -1742,7 +1845,7 @@ The other proposals went to the Archive page.
 - Profile's Settings carry a **Zoom** row, the first: a `Level line`, a
   line with one node per level and the level under each; the chosen node is
   filled in `--fill-strong` and its level reads in Label. It is a radio
-  group, so arrow keys move it, and it applies at once, as Onkko's Phrases
+  group, so arrow keys move it, and it applies at once, as Onkko's phrases
   does.
 - Ctrl + and Ctrl − step one level and stop at the ends; Ctrl 0 goes back to
   100%. The row and the keys change the same level, which stays for the next
@@ -1755,13 +1858,15 @@ The other proposals went to the Archive page.
   [`1415:11040` Star Chart — Archive updated — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1415-11040) and
   [`1358:7801` Star Chart — Archive updated — One note — Sheet](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1358-7801).
 - Type: behaviour.
-- Rule: the first time a tab's first screen opens on a new version of the app,
-  a bottom sheet over it (BR-94) names the version and its changes. It shows once per
-  version, on the GitHub and the Store editions alike.
+- Rule: the first time a new version of the app opens, a bottom sheet (BR-94)
+  names the version and its changes, over whichever screen the app opened on
+  (BR-100; owner, 2026-12-22). It shows once per version, on the GitHub and the Store editions alike.
 - It holds one to three notes, the changes a player will notice most, the
   biggest first, each a short title and one line. When the version brings
   others, a last line reads "And more…". **Notes ↗** opens the full notes on
   GitHub.
+- Under its buttons, one quiet line asks "Something missing or wrong?" and
+  links **Share feedback ↗** (BR-99).
 - A quill over a page, in the gold ring of the unlocks (BR-96), opens it and
   lights up the same way, once (BR-95).
 - It is titled "Archive updated", in the app's own story (owner, 2026-12-19).
@@ -1809,7 +1914,7 @@ The other proposals went to the Archive page.
   [`1404:8751` Mastery Rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8751) and [`1404:8862` Several](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1404-8862).
 - Type: behaviour.
 - Rule: when a new reading of the profile shows something the one before did
-  not, the first screen with the tab bar says so in a bottom sheet (BR-94). It
+  not, the first screen shown says so in a bottom sheet (BR-94), whichever it is. It
   comes with the reading, every twelve hours at most (BR-07), never live.
 - A milestone is named as done ("Helminth built", not "Build the Helminth") with
   what it gave, in `UNLOCKS.milestones`; Search keeps its own titles (owner,

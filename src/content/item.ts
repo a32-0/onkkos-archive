@@ -21,6 +21,7 @@ export const ITEM = {
   plainTypes: ["Misc", "Resource", "Skin", "Pets"] as readonly string[],
   route: {
     anyMission: "Any mission",
+    vaulted: "Vaulted",
     foundry: "Your Foundry",
     fromBlueprint: "Build it from its blueprint",
     bounties: "Bounties",

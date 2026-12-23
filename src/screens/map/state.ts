@@ -43,6 +43,7 @@ interface PlaceOverviewView {
   label: string;
   progressLabel: string;
   left?: { caption: string; kinds: readonly PlaceOverviewKind[] };
+  nothing?: { title: string; line: string };
 }
 
 export interface PlaceRowView {

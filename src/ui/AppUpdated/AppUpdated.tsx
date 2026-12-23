@@ -15,6 +15,7 @@ export function AppUpdated({
   more,
   link,
   close,
+  feedback,
   onClose,
 }: {
   id: string;
@@ -24,6 +25,7 @@ export function AppUpdated({
   more: string | null;
   link: { label: string; href: string };
   close: string;
+  feedback: { ask: string; label: string; href: string };
   onClose: () => void;
 }) {
   const root = useLight();
@@ -61,6 +63,13 @@ export function AppUpdated({
             {close}
           </Button>
         </span>
+      </div>
+      <div className={styles.feedback}>
+        <span>{feedback.ask}</span>
+        <a className={styles.share} href={feedback.href} target="_blank" rel="noreferrer">
+          {feedback.label}
+          <span aria-hidden> ↗</span>
+        </a>
       </div>
     </div>
   );

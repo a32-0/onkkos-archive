@@ -60,8 +60,9 @@ fixtures (`pnpm dev`); the app is for checking the app.
 | `src/serve.ts`               | The utility process's entry: the guard, then Next's `server.js`                                                                                                                                                                                                                     |
 | `src/guard.ts`               | The check in front of Next: the secret and the `Host`, or `403`                                                                                                                                                                                                                     |
 | `src/zoom.ts`                | The three zoom levels, the step for each key, and the width each level needs                                                                                                                                                                                                        |
+| `src/last-page.ts`           | The page the app was closed on: what is kept, what is not, and the address the next start opens                                                                                                                                                                                     |
 | `src/window-bounds.ts`       | The size and place the window was left at, read back inside its limits and the screens                                                                                                                                                                                              |
-| `src/links.ts`               | Navigation held to the server's origin; the wiki, warframe.com and GitHub opened in the system's browser; **Restart** on Can't start relaunches the app                                                                                                                             |
+| `src/links.ts`               | Navigation held to the server's origin; the wiki, warframe.com, GitHub and the feedback form on Tally opened in the system's browser; **Restart** on Can't start relaunches the app                                                                                                 |
 | `src/log.ts`                 | `app.log`: the server's output and the main process's warnings, each line stamped with its time                                                                                                                                                                                     |
 | `src/data.ts`                | The data check at each start: the manifest from `main`, the new server folder, each hash, the read check, the swap                                                                                                                                                                  |
 | `tests/data.test.ts`         | A newer set swapped in; the same set, a wrong hash, another schema, a set this version cannot read, no connection, a timeout and a new app version each keep or restore the set in use                                                                                              |
@@ -80,6 +81,16 @@ in the app's folder, and the next start opens there. A saved size is held
 inside the same limits and the height of the screen it opens on, so a smaller
 screen or a broken file opens at 390 by 844 or the screen's height. Checked on
 2026-10-23: widened to 520 by 760, closed, and reopened at 520 by 760.
+
+The last page (BR-100) is the main process's too. Every page the window shows
+writes its path, query and hash to the `wf_page` cookie, without the origin
+because the port can change. It is a cookie, as the zoom is, so the server can
+read it when the player connects again and Disconnect deletes it. The scroll is
+the page's own (`src/screens/shell/KeepSpot.tsx`), in `wf_scroll`, since only
+the page knows it. Checked on 2026-12-22 in the staged app with the demo
+player: an item, Profile, a search and the map came back, a long page at the
+point it was left; an unknown page or item and another site's address opened
+the Star Chart; disconnecting removed both cookies.
 
 The zoom (BR-92) is the main process's. `src/zoom.ts` holds the levels, the
 keys and the width each level needs; `main.ts` applies the level with
@@ -166,7 +177,7 @@ Checked on 2026-10-23, with the app running. The right secret on another
   window shows can run nothing on the machine.
 - No developer tools in a packaged build (`devTools: !app.isPackaged`).
 - `will-navigate` keeps the window on the server's origin. A link out to
-  the wiki, warframe.com or GitHub opens in the system's browser over HTTPS.
+  the wiki, warframe.com, GitHub or the feedback form (`tally.so`) opens in the system's browser over HTTPS.
   Any other address is refused. `window.open` is always denied and follows
   the same rule.
 - `requestSingleInstanceLock`: opening the app again brings the open window

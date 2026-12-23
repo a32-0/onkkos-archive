@@ -1,6 +1,6 @@
 import { app, shell, type BrowserWindow } from "electron";
 
-const OUTSIDE = new Set(["wiki.warframe.com", "www.warframe.com", "github.com"]);
+const OUTSIDE = new Set(["wiki.warframe.com", "www.warframe.com", "github.com", "tally.so"]);
 const RESTART = "app:restart";
 
 function outward(url: string): void {

@@ -23,6 +23,10 @@
   flex: 1 0 auto;
 }
 
+.main {
+  isolation: isolate;
+}
+
 .cards {
   display: grid;
   gap: var(--space-6);

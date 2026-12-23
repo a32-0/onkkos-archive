@@ -46,6 +46,18 @@ export const Mastered: Story = {
   args: { done: 21, count: "21/21", left: undefined },
 };
 
+export const NothingToMaster: Story = {
+  args: {
+    orb: "#d4af37",
+    done: 0,
+    readable: 0,
+    count: "0/0",
+    progressLabel: "Items mastered on Void",
+    left: undefined,
+    nothing: { title: "Nothing to master here", line: "No Arsenal item comes from Void." },
+  },
+};
+
 export const NothingYet: Story = {
   args: { done: 0, count: "0/21" },
 };

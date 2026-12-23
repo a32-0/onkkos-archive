@@ -20,12 +20,17 @@ const TOUR_SEEN = "seen";
 const NEWS_COOKIE = "wf_news";
 const TOAST_COOKIE = "wf_toast";
 const CONNECTED = "connected";
+const PAGE_COOKIE = "wf_page";
+const SCROLL_COOKIE = "wf_scroll";
+const BEFORE_AN_ACCOUNT = /^\/(connect(\/.*)?)?$/;
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 const SYSTEM_ID = /^[a-z0-9-]{1,40}$/;
 const PLACE_NAME = /^[^/]{1,80}$/;
 
 const KEPT = { httpOnly: true, sameSite: "lax", path: "/", maxAge: ONE_YEAR_SECONDS } as const;
 const ONE_MINUTE = { httpOnly: false, sameSite: "lax", path: "/", maxAge: 60 } as const;
+
+const OWN = "http://localhost";
 
 const secured = <T extends object>(options: T) =>
   isDemoSite() ? { ...options, secure: true } : options;
@@ -60,6 +65,8 @@ export async function forgetAccount(): Promise<void> {
   store.delete(SINCE_COOKIE);
   store.delete(ONKKO_COOKIE);
   store.delete(TOAST_COOKIE);
+  store.delete(PAGE_COOKIE);
+  store.delete(SCROLL_COOKIE);
 }
 
 async function readChoice(cookie: string): Promise<Choice | null> {
@@ -102,6 +109,13 @@ export async function readNewsSeen(): Promise<string | null> {
 
 export async function writeNewsSeen(version: string): Promise<void> {
   (await cookies()).set(NEWS_COOKIE, version, secured(KEPT));
+}
+
+export async function readPage(): Promise<string | null> {
+  const page = (await cookies()).get(PAGE_COOKIE)?.value ?? "";
+  const address = page.startsWith("/") ? URL.parse(page, OWN) : null;
+  if (!address || address.origin !== OWN || BEFORE_AN_ACCOUNT.test(address.pathname)) return null;
+  return address.pathname + address.search;
 }
 
 export async function readSince(): Promise<string | null> {

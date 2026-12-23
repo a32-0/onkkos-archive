@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { linkTitle } from "@/domain/catalog/links";
 import type { Research, ResearchEntry } from "@/domain/place/schema";
 
 const recipePart = z.object({ name: z.string(), count: z.number(), type: z.string() });
@@ -184,6 +185,7 @@ export interface Wiki {
   incarnons: NameMap<WikiIncarnon>;
   honoriaTags: NameMap<WikiHonoriaTag>;
   pages: NameMap<string | null>;
+  sections: NameMap<string>;
 }
 
 function named<V>(record: Record<string, V>): NameMap<V> {
@@ -223,6 +225,10 @@ export function normalizeWiki(raw: Readonly<Record<WikiFile, unknown>>, research
     incarnons: keyed("incarnons", incarnon, raw.incarnons),
     honoriaTags: keyed("tags", honoriaTag, raw.honoriaTags),
     pages: keyed("pages", z.string().nullable(), raw.pages),
+    sections: named(
+      z.object({ sections: z.record(z.string(), z.string()).default({}) }).parse(raw.pages)
+        .sections,
+    ),
   };
 }
 
@@ -234,10 +240,28 @@ export function pageOf(wiki: Wiki, title: string): string | null | undefined {
   return wiki.pages.get(askedPage(wiki, title));
 }
 
-export function linkedPage(wiki: Wiki, title: string, owner: string | null): string | null {
-  const page = pageOf(wiki, title);
-  if (page !== null) return page ?? askedPage(wiki, title);
-  return owner === null ? null : (pageOf(wiki, owner) ?? null);
+export function linkPage(wiki: Wiki, title: string): string {
+  return linkTitle(askedPage(wiki, title));
+}
+
+function pageLinked(wiki: Wiki, title: string): string | null {
+  const asked = linkPage(wiki, title);
+  const page = wiki.pages.get(asked);
+  if (page === null) return null;
+  const found = page ?? asked;
+  const section = wiki.sections.get(asked);
+  return section === undefined || found.includes("#") ? found : `${found}#${section}`;
+}
+
+export function linkedPage(
+  wiki: Wiki,
+  title: string,
+  owner: string | null,
+  ownerLinked = false,
+): string | null {
+  const own = owner === null ? null : pageLinked(wiki, owner);
+  const page = pageLinked(wiki, title) ?? own;
+  return ownerLinked && page === own ? null : page;
 }
 
 export function researchFor(wiki: Wiki, name: string): ResearchEntry | undefined {

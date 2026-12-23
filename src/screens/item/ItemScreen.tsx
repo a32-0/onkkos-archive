@@ -21,6 +21,7 @@ import { SummaryRow } from "@/ui/SummaryRow/SummaryRow";
 import { Link } from "../shell/Link";
 import { Shell } from "../shell/Shell";
 import type { ShellChrome } from "../shell/voice";
+import { useItemMemory } from "./memory";
 import { Steps } from "./steps/Steps";
 import styles from "./Item.module.css";
 import type { ItemPageView } from "./state";
@@ -35,10 +36,13 @@ function isView(value: string): value is ItemView {
 }
 
 export function ItemScreen({ chrome, page }: { chrome: ShellChrome; page: ItemPageView }) {
-  const [view, setView] = useState<ItemView>(page.view);
+  const [memory, remember] = useItemMemory(page.steps.scope);
+  const [chosen, setChosen] = useState<ItemView | null>(null);
+  const view = chosen ?? (page.asked ? null : memory.view) ?? page.view;
   const choose = (value: string) => {
     if (!isView(value)) return;
-    setView(value);
+    setChosen(value);
+    remember({ view: value });
     window.history.replaceState(null, "", page.hrefs[value]);
   };
   return (

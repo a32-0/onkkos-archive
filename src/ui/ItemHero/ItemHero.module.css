@@ -27,8 +27,10 @@
 
 .description {
   composes: body from "../type.module.css";
+  box-sizing: border-box;
   max-width: 100%;
   margin: 0;
+  padding-inline: var(--hero-inset);
   color: var(--ink-muted);
   text-align: center;
 }

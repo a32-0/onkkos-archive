@@ -208,7 +208,8 @@ this form with a band.
    message show it with the retry time when one is known, and "try again in a
    few minutes." when not.
 5. A successful read of a player past Venus lands on `/features`; a new
-   player's lands on `/goals`.
+   player's lands on `/goals`. In the app, the account the device already
+   remembered returns to its last page (BR-100).
 6. Ordis and Cy land on `/features`, with no request to DE and no lookup
    spent.
 7. A failed read on any screen inside the shell lands on `/connect` with that

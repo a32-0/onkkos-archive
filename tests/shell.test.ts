@@ -33,6 +33,7 @@ const CHROME = {
   voice: { met: true, on: true },
   relief: "on" as const,
   motion: null,
+  keepsSpot: false,
   tour: false,
   news: false,
   unlocks: null,
@@ -205,6 +206,24 @@ describe("the shell around a screen (spec 04)", () => {
     expect(link).toContain('target="_blank"');
     expect(link).toContain('aria-label="Version 0.2.0: release notes on GitHub"');
     expect(html).toContain('0.2.0<span aria-hidden="true"> ↗</span></a>');
+  });
+
+  it("says what was unlocked on a page under the top bar too (BR-96)", () => {
+    const unlock = {
+      key: "item:koumei",
+      mark: { kind: "icon", icon: "bolt", tone: "green" } as const,
+      state: "Mastered",
+      name: "Koumei",
+      next: "Nothing left on Earth",
+      action: "Go to Earth",
+      href: "/system",
+    };
+    const chrome = { ...CHROME, unlocks: { shown: [unlock], more: 0 } };
+    const html = renderToStaticMarkup(
+      createElement(Profile, { chrome, tab: "goal", back: "/goals" }),
+    );
+    expect(html).toContain("Koumei");
+    expect(html).toContain("Go to Earth");
   });
 
   it("asks before Disconnect forgets the account", () => {

@@ -60,6 +60,7 @@ export interface ItemFacts {
   prime: boolean;
   state: ItemState;
   blocks: BriefBlock[];
+  syndicates: ReadonlySet<string>;
   lines: Readonly<Record<string, { reading: Part[]; where: Part[] }>>;
   place: ItemPlace | null;
   beyond: boolean;
@@ -109,6 +110,7 @@ export interface ItemPageView {
   owned: boolean;
   crumb: { href: string; place: string; orb: string | null } | null;
   view: ItemView;
+  asked: boolean;
   hrefs: Record<ItemView, string>;
   sections: ItemSectionView[];
   steps: StepsView;

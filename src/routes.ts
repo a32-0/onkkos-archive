@@ -23,6 +23,10 @@ export function releaseNotes(version: string): string {
   return `https://github.com/a32-0/onkkos-archive/releases/tag/v${version}`;
 }
 
+export function feedbackForm(version: string | null): string {
+  return `https://tally.so/r/zEezGa?${new URLSearchParams({ version: version ?? "web" }).toString()}`;
+}
+
 export function connectAfter(reason: string, retryAt: number | null): string {
   const query = new URLSearchParams({ reason });
   if (retryAt !== null) query.set("retry", String(retryAt));
