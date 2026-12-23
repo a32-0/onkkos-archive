@@ -16,11 +16,11 @@ twice counts once.
 
 Each item in the app has one.
 
-| Label      | What it means                                              | Where it comes from                       |
-| ---------- | ---------------------------------------------------------- | ----------------------------------------- |
-| Mastery    | Ranking it up gives mastery                                | `masterable` in `@wfcd/items`             |
-| Play       | The player uses it: mods, arcanes, relics, resources, gear | Everything that has neither of the others |
-| Collection | It only shows: Honoria and Ephemera                        | `family` in `collectibles.ts`             |
+| Label      | What it means                                              | Where it comes from                                                      |
+| ---------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Mastery    | Ranking it up gives mastery                                | `masteryWeights()`, which corrects `masterable` in `@wfcd/items` (BR-76) |
+| Play       | The player uses it: mods, arcanes, relics, resources, gear | Everything that has neither of the others                                |
+| Collection | It only shows: Honoria and Ephemera                        | `family` in `collectibles.ts`                                            |
 
 The labels live on this page only. The screens keep their own groups (Primary,
 Mods, Relics, Other), which the Group column gives.

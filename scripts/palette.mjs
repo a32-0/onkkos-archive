@@ -27,7 +27,7 @@ const SEMANTIC = [
   ["mastered", "--state-mastered"],
   ["rank", "--state-rank"],
   ["absent", "--state-absent"],
-  ["danger ink", "--danger-ink"],
+  ["information", "--alert-info-icon"],
 ];
 
 const BRAND_EXCLUSIVE = [
@@ -39,7 +39,6 @@ const BRAND_EXCLUSIVE = [
   ["mastered", "--state-mastered"],
   ["rank", "--state-rank"],
   ["absent", "--state-absent"],
-  ["timeline", "--timeline"],
 ];
 
 const CONTRAST = [
@@ -61,10 +60,12 @@ const CONTRAST = [
   ["accent on a card", "--accent", "--surface", TEXT_FLOOR],
   ["link on canvas", "--link", "--canvas", TEXT_FLOOR],
   ["link on a card", "--link", "--surface", TEXT_FLOOR],
-  ["Disconnect label on canvas", "--danger", "--canvas", TEXT_FLOOR],
-  ["Disconnect outline on canvas", "--danger", "--canvas", NON_TEXT_FLOOR],
+  ["Disconnect label on its red", "--ink", "--danger", TEXT_FLOOR],
+  ["Disconnect button on canvas", "--danger", "--canvas", NON_TEXT_FLOOR],
   ["place card system name on its band", "--ink-muted", "--surface-raised-strong", TEXT_FLOOR],
-  ["error band text", "--danger-ink", "--danger", TEXT_FLOOR],
+  ["error on its ground", "--alert-error-ink", "--alert-error", TEXT_FLOOR],
+  ["warning on its ground", "--alert-warning-ink", "--alert-warning", TEXT_FLOOR],
+  ["success on its ground", "--alert-success-ink", "--alert-success", TEXT_FLOOR],
   ["mastered on its ground", "--state-mastered", "--state-mastered-ground", TEXT_FLOOR],
   ["rank on its ground", "--state-rank", "--state-rank-ground", TEXT_FLOOR],
   ["not obtained on a card", "--state-absent", "--surface", TEXT_FLOOR],
@@ -76,7 +77,7 @@ const CONTRAST = [
   ["focus ring on a card", "--focus", "--surface", NON_TEXT_FLOOR],
   ["field outline on its ground", "--line-strong", "--surface-sunken", NON_TEXT_FLOOR],
   ["line on canvas", "--line", "--canvas", NON_TEXT_FLOOR],
-  ["timeline on canvas", "--timeline", "--canvas", NON_TEXT_FLOOR],
+  ["timeline on a card", "--fill-strong", "--surface", NON_TEXT_FLOOR],
 ];
 
 const declared = new Map(
@@ -91,10 +92,15 @@ function colour(name) {
   if (value === undefined) throw new Error(`token ${name} is not in tokens.css`);
   const alias = /^var\((--[a-z0-9-]+)\)$/.exec(value);
   if (alias) return colour(alias[1]);
-  const mix = /^color-mix\(in srgb, var\((--[a-z0-9-]+)\) (\d+)%, transparent\)$/.exec(value);
+  const mix =
+    /^color-mix\(in srgb, var\((--[a-z0-9-]+)\) (\d+)%, (?:transparent|var\((--[a-z0-9-]+)\))\)$/.exec(
+      value,
+    );
   if (mix) {
-    const base = colour(mix[1]);
-    return { rgb: base.rgb, alpha: base.alpha * (Number(mix[2]) / 100) };
+    const [top, share] = [colour(mix[1]), Number(mix[2]) / 100];
+    if (mix[3] === undefined) return { rgb: top.rgb, alpha: top.alpha * share };
+    const rest = colour(mix[3]);
+    return { rgb: top.rgb.map((c, i) => c * share + rest.rgb[i] * (1 - share)), alpha: 1 };
   }
   const hex = /^#([0-9a-f]{6})([0-9a-f]{2})?$/i.exec(value);
   if (!hex) throw new Error(`token ${name} is not a colour this script reads: ${value}`);
