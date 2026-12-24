@@ -17,6 +17,7 @@ export function wikiModules(): Wiki {
     {
       blueprints: readVendor(WIKI_FILES.blueprints),
       nodes: readVendor(WIKI_FILES.nodes),
+      bountyHubs: readVendor(WIKI_FILES.bountyHubs),
       resources: readVendor(WIKI_FILES.resources),
       vendors: readVendor(WIKI_FILES.vendors),
       traits: readVendor(WIKI_FILES.traits),

@@ -70,6 +70,9 @@ const BY_PHRASE: Readonly<Partial<Record<Phrase["say"], IconName>>> = {
   bundledTitle: ICONS.route.companion,
 };
 
+const HUB_TIER = / Bounty, Tier (\d+)$/;
+const STEEL_PATH_BOUNTY = / Bounty \(Steel Path\)$/;
+
 const NONE: ReadonlySet<string> = new Set();
 
 export function routeIcon(title: Phrase, syndicates = NONE): IconName {
@@ -92,6 +95,13 @@ function rest(place: string, head: string): string {
   return place.startsWith(`${head}${JOIN}`) ? place.slice(head.length + JOIN.length) : "";
 }
 
+function bountyLine(title: Extract<Phrase, { say: "bountyTitle" }>): string {
+  const tier = HUB_TIER.exec(title.tier)?.[1];
+  if (tier) return ITEM.route.bountyTier(tier);
+  if (STEEL_PATH_BOUNTY.test(title.tier)) return ITEM.route.steelPathBounty;
+  return ITEM.route.bounty(title.low, title.high, title.tier);
+}
+
 export function routeWords(title: Phrase, place: string): { title: string; line: string } {
   switch (title.say) {
     case "anyMissionTitle":
@@ -107,7 +117,7 @@ export function routeWords(title: Phrase, place: string): { title: string; line:
       return { title: title.place, line: ITEM.route.bounties };
     case "bountyTitle":
       return place
-        ? { title: lead(place), line: ITEM.route.bounty(title.low, title.high, title.tier) }
+        ? { title: lead(place), line: bountyLine(title) }
         : { title: titled(title), line: "" };
     case "foundryTitle":
       return { title: ITEM.route.foundry, line: ITEM.route.fromBlueprint };

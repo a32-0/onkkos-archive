@@ -107,6 +107,18 @@ const honoriaTag = z.object({
   line: z.string().nullable(),
 });
 
+const bountyHubs = z.object({
+  hubs: z.array(
+    z.object({
+      name: z.string(),
+      place: z.string(),
+      area: z.string().nullable(),
+      giver: z.string().nullable(),
+    }),
+  ),
+  bounties: z.record(z.string(), z.record(z.string(), z.array(z.string()))),
+});
+
 export type WikiNode = z.infer<typeof node>;
 export type WikiResource = z.infer<typeof resource>;
 type WikiVendor = z.infer<typeof vendor>;
@@ -119,6 +131,7 @@ type WikiAdversary = z.infer<typeof adversary>;
 type WikiRelic = z.infer<typeof relic>;
 type WikiIncarnon = z.infer<typeof incarnon>;
 type WikiHonoriaTag = z.infer<typeof honoriaTag>;
+type WikiBountyHubs = z.infer<typeof bountyHubs>;
 
 export class NameMap<V> extends Map<string, V> {
   override get(key: string): V | undefined {
@@ -150,6 +163,7 @@ export function honoriaSeller(
 export const WIKI_FILES = {
   blueprints: "wiki-blueprints.json",
   nodes: "wiki-nodes.json",
+  bountyHubs: "wiki-bounties.json",
   resources: "wiki-resources.json",
   vendors: "wiki-vendors.json",
   traits: "wiki-traits.json",
@@ -170,6 +184,7 @@ type WikiFile = keyof typeof WIKI_FILES;
 export interface Wiki {
   blueprints: NameMap<WikiBlueprint>;
   nodes: WikiNode[];
+  bountyHubs: WikiBountyHubs;
   resources: NameMap<WikiResource>;
   unavailable: NameMap<true>;
   research: NameMap<ResearchEntry>;
@@ -205,6 +220,7 @@ export function normalizeWiki(raw: Readonly<Record<WikiFile, unknown>>, research
   return {
     blueprints: keyed("blueprints", blueprint, raw.blueprints),
     nodes: z.object({ nodes: z.array(node) }).parse(raw.nodes).nodes,
+    bountyHubs: bountyHubs.parse(raw.bountyHubs),
     resources: keyed("resources", resource, raw.resources),
     unavailable: new NameMap(
       z

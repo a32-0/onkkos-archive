@@ -73,6 +73,10 @@
       "size": 540467,
       "sha256": "2a48b48c4c8e5040c6d4f08fef92dea7d41efc6572d0771223f4358ac51fef71"
     },
+    "vendor/wiki-bounties.json": {
+      "size": 5325,
+      "sha256": "7fd9b4fc8227dbbc48ebed3cf14e1c2d410d8f832f57dc377b0803619f0f8c20"
+    },
     "vendor/wiki-circuit.json": {
       "size": 3146,
       "sha256": "64cac121af9a3c0dea85e7e24f23326b8cad8dbd8edd812fb77484bb4acbc9df"

@@ -88,7 +88,7 @@ kept, not discarded.
 | Kind       | Carries                                                     | From                                                      |
 | ---------- | ----------------------------------------------------------- | --------------------------------------------------------- |
 | `drop`     | place, node, mission type, boss, rotation, chance, access   | DE's tables, plus the wiki node for type, boss and access |
-| `bounty`   | place, tier, rotation, stage, chance, hub access            | DE's bounty tables, plus the wiki hub node                |
+| `bounty`   | place, hub, tier, rotation, stage, chance, hub access       | DE's bounty tables, `wiki-bounties.json`, the wiki node   |
 | `relic`    | relic, refinement odds, vaulted, where the relic drops      | `@wfcd/items` component drops, `Relics.json`, DE's tables |
 | `enemy`    | the source named in the drop string, rotation, chance       | `@wfcd/items` drop strings with no node in them           |
 | `research` | the dojo lab, the research it depends on, blueprint credits | `Module:Research/data`, `Module:Blueprints/data`          |

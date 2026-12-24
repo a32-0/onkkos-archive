@@ -7,7 +7,7 @@ const meta = {
   component: RouteLine,
   args: {
     icon: "assignment",
-    title: "Venus",
+    title: "Fortuna",
     line: "Bounty, level 10–30",
     odds: "~4 Runs",
     rotation: "Rotation C",
@@ -62,7 +62,7 @@ export const List: Story = {
       <RouteLine icon="public" title="Saturn" line="Any mission" />
       <RouteLine
         icon="assignment"
-        title="Venus"
+        title="Fortuna"
         line="Bounty, level 10–30"
         odds="~4 Runs"
         rotation="Rotation C"

@@ -21,6 +21,8 @@ the materials they call for.
   its description the wiki's opening line.
 - [`1445:9095` Item>Overview — How to get, every kind of route](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1445-9095):
   one `Route line` per kind of route, with its icon.
+- [`1492:9476` Item>Overview — Bounties name their hub](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1492-9476):
+  a bounty at each hub, and how Components and Step by step name it (BR-90).
 - [`1394:8466` Item>Overview — Quest](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1394-8466) and
   [`1394:8533` Item>Overview — Game mode](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1394-8533):
   no state on the hero, and How to get with one row, where it starts.

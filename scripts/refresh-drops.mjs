@@ -4,6 +4,9 @@ import Items from "@wfcd/items";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { readBountyHubs, relateBounties } from "./bounty-hubs.mjs";
+import { parseLuaModule } from "./lua.mjs";
+
 const say = (line) => process.stdout.write(`${line}\n`);
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -23,6 +26,7 @@ const BOUNTY_PLACES = {
   "hexRewards.json": "Höllvania",
 };
 
+const BOUNTY_NAME = /\bBounty\b/;
 const FORNAX = "Fornax";
 const FORNAX_TITLE = "Tau Fornax Bounty Rewards:</h3>";
 const FORNAX_HUBS = {
@@ -254,19 +258,28 @@ async function main() {
   const info = await getJson(`${DROPS}/info.json`);
   const missions = buildMissions(await getJson(`${DROPS}/missionRewards.json`));
 
+  const bountyTables = Object.entries(missions).map(([place, entries]) => ({
+    place,
+    tiers: entries.map((entry) => entry.node).filter((node) => BOUNTY_NAME.test(node)),
+  }));
+
   for (const [file, place] of Object.entries(BOUNTY_PLACES)) {
     const { entries } = buildBounty(await getJson(`${DROPS}/${file}`), place);
     missions[place] = [...(missions[place] ?? []), ...entries];
+    bountyTables.push({ place, tiers: entries.map((entry) => entry.node) });
   }
 
-  missions[FORNAX] = [
-    ...(missions[FORNAX] ?? []),
-    ...buildFornaxBounties(await getText(DE_TABLES)),
-    ...(await steelPathBounty()),
-  ];
+  const fornax = [...buildFornaxBounties(await getText(DE_TABLES)), ...(await steelPathBounty())];
+  missions[FORNAX] = [...(missions[FORNAX] ?? []), ...fornax];
+  bountyTables.push({ place: FORNAX, tiers: fornax.map((entry) => entry.node) });
 
   const lua = await getText(`${WIKI}?title=Module:Missions/data&action=raw`);
   const regionResources = parseRegionResources(lua);
+  const hubs = readBountyHubs(
+    await getText(`${WIKI}?title=Bounty&action=raw`),
+    Object.values(parseLuaModule(lua).MissionDetails),
+  );
+  const bounties = relateBounties(bountyTables, hubs);
 
   const { art, asked } = await updateArt();
 
@@ -280,6 +293,10 @@ async function main() {
   writeFileSync(
     path.join(OUT, "place-rewards.json"),
     `${JSON.stringify({ places: missions }, null, 1)}\n`,
+  );
+  writeFileSync(
+    path.join(OUT, "wiki-bounties.json"),
+    `${JSON.stringify({ hubs, bounties }, null, 1)}\n`,
   );
   writeFileSync(
     path.join(OUT, "region-resources.json"),

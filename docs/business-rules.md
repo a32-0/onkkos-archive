@@ -1312,8 +1312,15 @@ opened the wiki while Nano Spores opened its own page.
   a vendor, the Market, the Foundry and the rest. Rows share one card, a
   hairline between them.
 - The row names where first and what to do there under it: "Deimos" over
-  "Any mission", "Venus" over "Bounty, level 10–30", "Suisei (Mercury)" over
-  "Spy". Any other route keeps its own words over the place it names.
+  "Any mission", "Suisei (Mercury)" over "Spy". Any other route keeps its own
+  words over the place it names.
+- A bounty names the hub that gives it, never its planet (owner, 2026-12-23):
+  "Fortuna" over "Bounty, level 10–30", "Manifold 90-BF" over "Bounty,
+  tier 1". The same holds in Components ("Fortuna · Bounty"), in Step by step
+  ("Play Chrysalith bounties") and in Aya's best odds ("Necralisk bounties").
+  A bounty that several hubs give keeps the planet: "Fornax" over "Any Steel
+  Path bounty". The hubs come from `wiki-bounties.json`. Drawn in
+  [`1492:9476` Item>Overview — Bounties name their hub](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1492-9476).
 - Short odds sit at the trailing edge, the runs or kills in gold over the
   rotation; a long price goes under the title, in gold. A line the title
   already says goes, and so does a reading that only repeats the title.

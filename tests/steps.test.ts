@@ -516,6 +516,25 @@ describe("a collection item reads like an item (spec 10, BR-72)", () => {
     expect(played("Neuroptics")[0]).toMatch(/^Lastbloom Lounge Bounty, Tier [34]$/);
   });
 
+  it("names the hub that gives a bounty, and the planet only when several do (BR-90)", () => {
+    const shared = (name: string) => rowsIn(planOf(name), "how")[0]?.title;
+    expect(shared("Gyre")).toEqual({ say: "playBountiesTitle", place: "Chrysalith" });
+    expect(shared("Qorvex")).toEqual({ say: "playBountiesTitle", place: "Sanctum Anatomica" });
+    expect(shared("Xaku")).toEqual({ say: "playBountiesTitle", place: "Necralisk" });
+    expect(shared("Brysko")).toEqual({ say: "playBountiesTitle", place: "Fornax" });
+    const first = (part: string) => rowsIn(planOf("Brysko"), `part:${part}`)[0]?.where;
+    expect(first("Systems")).toEqual(["Manifold 90-BF", "Bounty"]);
+    expect(first("Chassis")).toEqual(["Elder Rustgarden", "Bounty"]);
+    const steelPath = rowsIn(collectiblePlanOf("Arcane Transposition"), "how")[0];
+    expect(steelPath?.where).toEqual(["Fornax", "Bounty"]);
+  });
+
+  it("names the hub in Aya's best odds, and still opens the planet", () => {
+    const aya = rowsIn(planOf("Acceltra Prime"), "how").find((one) => one.id === "aya");
+    expect(aya?.detail).toMatchObject([{ say: "ayaDetail", place: "Necralisk" }]);
+    expect(rowsIn(planOf("Gyre"), "how")[0]?.place).toBe("Zariman");
+  });
+
   const sellers = (plan: StepPlan, id: string) =>
     rowsIn(plan, id).flatMap((one) =>
       one.title.say === "vendorTitle" ? [{ title: one.title, detail: one.detail[0] }] : [],

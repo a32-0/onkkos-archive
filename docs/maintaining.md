@@ -101,6 +101,10 @@ or removed something a curated file points at. The test names the rule:
 | An item the catalogue lacks     | Find the item's new name in `items.json` and change it in `sources.yaml`                        |
 | Mods without rarity or category | `@wfcd/items` dropped the field: wait for a fix, as above                                       |
 
+If it stops on `tests/bounty-hubs.test.ts`, a bounty has no hub or a hub has
+no bounties: DE added a bounty table. Add its file and place to
+`BOUNTY_PLACES` in `scripts/refresh-drops.mjs` and run `pnpm data:refresh`.
+
 5. Open a few new items in `pnpm dev`. A drop from an enemy shows the
    enemy's art from the wiki. If a new enemy shows its name with no art:
 

@@ -52,9 +52,19 @@ describe("a How to get row (BR-90)", () => {
     expect(
       routeWords(
         { say: "bountyTitle", tier: "Level 10–30", low: "10", high: "30" },
-        "Venus · Bounty",
+        "Fortuna · Bounty",
       ),
-    ).toEqual({ title: "Venus", line: "Bounty, level 10–30" });
+    ).toEqual({ title: "Fortuna", line: "Bounty, level 10–30" });
+    const fornax = (tier: string, place: string) =>
+      routeWords({ say: "bountyTitle", tier, low: null, high: null }, place);
+    expect(fornax("Manifold 90-BF Bounty, Tier 1", "Manifold 90-BF · Bounty")).toEqual({
+      title: "Manifold 90-BF",
+      line: "Bounty, tier 1",
+    });
+    expect(fornax("Fornax Bounty (Steel Path)", "Fornax · Bounty")).toEqual({
+      title: "Fornax",
+      line: "Any Steel Path bounty",
+    });
   });
 
   it("wears the icon of its kind of route, and a signpost for any other", () => {

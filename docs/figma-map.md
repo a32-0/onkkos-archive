@@ -257,6 +257,7 @@ Frames last compared with this page on 2026-12-23.
 | Item>Overview — Game mode                           | `1394:8533` |
 | Item>Overview — No category                         | `1441:9447` |
 | Item>Overview — How to get, every kind of route     | `1445:9095` |
+| Item>Overview — Bounties name their hub             | `1492:9476` |
 | Item>Overview — Keep it                             | `1004:7902` |
 | Item>Overview — Keep it — One recipe mastered       | `1009:7045` |
 | Item>Overview — Keep it — Three recipes             | `1009:7167` |

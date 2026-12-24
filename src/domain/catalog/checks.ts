@@ -13,7 +13,7 @@ import { oneIn } from "@/domain/catalog/odds";
 import { rewardRoutes } from "@/domain/catalog/rewards";
 import {
   blueprintRoutes,
-  bountyHub,
+  hubOf,
   chanceOf,
   collectibleRoutes,
   junctionTo,
@@ -933,7 +933,7 @@ function routeRow(
             }),
         {
           ...shared,
-          where: parts(route.place, BOUNTY),
+          where: parts(route.hub, BOUNTY),
           wikiTitle: BOUNTY,
           place: route.place,
         },
@@ -1057,6 +1057,12 @@ function rarityRank(rarity: string | null): number {
   return index === -1 ? RARITY_ORDER.length : index;
 }
 
+function sharedHub(routes: readonly (Route | undefined)[]): string | null {
+  const hubs = new Set(routes.flatMap((route) => (route?.kind === "bounty" ? [route.hub] : [])));
+  const [only = null] = hubs;
+  return hubs.size === 1 ? only : null;
+}
+
 function howRow(data: CatalogData, reader: Reader, route: Route): StepRow {
   if (route.kind === "drop") {
     return row("how", say(route.caches ? "cachesTitle" : "playTitle", { node: route.node }), {
@@ -1071,7 +1077,7 @@ function howRow(data: CatalogData, reader: Reader, route: Route): StepRow {
   }
   if (route.kind === "bounty") {
     const range = levels(route.tier);
-    return row("how", say("playBountiesTitle", { place: route.place }), {
+    return row("how", say("playBountiesTitle", { place: route.hub }), {
       detail: parts(
         range ? say("bountyTierDetail", range) : null,
         ...routeDetail(data, reader, route),
@@ -1965,7 +1971,7 @@ function systemPlan(
 
 function ayaRow(data: CatalogData): StepRow {
   const best = rewardRoutes(data.rewards, AYA).find((route) => route.mission === BOUNTY);
-  const place = best ? (bountyHub(best.node) ?? best.place) : null;
+  const place = best ? hubOf(data.wiki, best.place, best.node) : null;
   return row("aya", say("ayaTitle"), {
     detail: best && place !== null ? parts(say("ayaDetail", { place, chance: best.chance })) : [],
     brief: best && place !== null ? parts(say("ayaBrief", { place, chance: best.chance })) : [],
@@ -2342,7 +2348,10 @@ function itemPlan(data: CatalogData, reader: Reader, view: Dossier): StepPlan {
     );
   } else {
     if (shape === "one-place" && sharedRoute?.kind === "bounty") {
-      sections.push(section("how", say("sectionHowToGet"), [howRow(data, reader, sharedRoute)]));
+      const hub = sharedHub(listed.map((part) => part.routes[0])) ?? sharedRoute.place;
+      sections.push(
+        section("how", say("sectionHowToGet"), [howRow(data, reader, { ...sharedRoute, hub })]),
+      );
     }
     for (const part of byBestOdds(listed)) {
       const rows =

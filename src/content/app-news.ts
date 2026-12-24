@@ -10,8 +10,8 @@ export const APP_NEWS = {
       line: "MOAs, Hounds and K-Drives showed a higher rank than yours.",
     },
     {
-      title: "Clearer notes",
-      line: "Profile shows when your data was read, over Disconnect.",
+      title: "Bounties name their hub",
+      line: "Cetus, Fortuna or the Necralisk, instead of the planet.",
     },
   ],
   hasMore: true,
