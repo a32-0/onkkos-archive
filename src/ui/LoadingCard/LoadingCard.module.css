@@ -135,7 +135,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root:not(:has([data-motion="on"])) .stroke {
+  .stroke {
     display: none;
   }
 }
@@ -152,6 +152,6 @@
   white-space: nowrap;
 }
 
-:root:has([data-motion="off"]) .stroke {
+:root:has([data-performance="on"]) .stroke {
   display: none;
 }

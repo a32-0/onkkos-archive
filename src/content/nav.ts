@@ -32,7 +32,7 @@ const RANK_TITLES = [
   "True Master",
 ] as const;
 
-const LEGENDARY_FROM = RANK_TITLES.length;
+export const LEGENDARY_FROM = RANK_TITLES.length;
 
 export const NAV = {
   label: "Sections",
@@ -57,8 +57,7 @@ export const SHELL = {
   settings: "Settings",
   onkko: "Onkko’s phrases",
   zoom: "Zoom",
-  relief: "Planet textures",
-  motion: "Animations",
+  performance: "Performance mode",
   zoomLevel: (level: number) => `${level}%`,
   tutorial: "Tutorial",
   reset: "Reset",
@@ -76,8 +75,6 @@ export const SHELL = {
   feedback: "Ideas and bugs",
   shareFeedback: "Share feedback",
   throughStore: "Through the Microsoft Store",
-  on: "On",
-  off: "Off",
   age: (minutes: number, fresh: boolean) => {
     if (minutes < 1) return fresh ? "just now" : "less than a minute ago";
     if (minutes === 1) return "1 minute ago";
@@ -93,9 +90,10 @@ export const SHELL = {
   readCycle: (age: string, local: string) => [
     { text: "Data is read every " },
     { text: "12 hours", strong: true },
-    { text: ". The last read was " },
-    { text: `${age},`, strong: true },
-    { text: " and the next one will be at " },
-    { text: `${local}.`, strong: true },
+    { text: ". Last read: " },
+    { text: age, strong: true },
+    { text: ". Next: " },
+    { text: local, strong: true },
+    { text: "." },
   ],
 } as const;

@@ -97,12 +97,8 @@ export function mapCategoryRoute(
   return withQuery(`${ROUTES.system}/${category}`, { system, place, view });
 }
 
-export function placesRoute(system: string, place: string, list: string | null = null): string {
-  return withQuery(`${ROUTES.system}/places`, { system, place, list });
-}
-
-export function systemsRoute(system: string, place: string, list: string | null = null): string {
-  return withQuery(`${ROUTES.system}/systems`, { system, place, list });
+export function placesRoute(system: string, place: string): string {
+  return withQuery(`${ROUTES.system}/places`, { system, place });
 }
 
 export function advancedRoute(query: Record<string, string | null>): string {

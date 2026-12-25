@@ -5,7 +5,7 @@ import { ElementCombo } from "./ElementCombo";
 const meta = {
   title: "Item/ElementCombo",
   component: ElementCombo,
-  args: { meets: "Cold", makes: "Viral" },
+  args: { meets: "Cold", makes: "Viral", arrow: "makes" },
   decorators: [
     (Story) => (
       <div style={{ padding: "var(--space-7) var(--gutter)" }}>

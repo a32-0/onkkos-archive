@@ -17,6 +17,10 @@
   color: var(--alert-info-ink);
 }
 
+.info > svg {
+  color: var(--alert-info-icon);
+}
+
 .success {
   background: var(--alert-success);
   color: var(--alert-success-ink);

@@ -1,6 +1,7 @@
 import type { Collectible, CollectibleRecipe } from "@/domain/catalog/collectibles";
 import type { CatalogItem, CatalogResource } from "@/domain/catalog/items";
 import type { Relic } from "@/domain/catalog/relics";
+import type { Requirements } from "@/domain/catalog/requirements";
 import type { Curated } from "@/domain/catalog/sources";
 import type { Wiki } from "@/domain/catalog/wiki";
 import type { NarrativeSpine } from "@/domain/narrative/schema";
@@ -20,6 +21,7 @@ export interface DropSource {
 export interface CatalogData {
   wiki: Wiki;
   curated: Curated;
+  requirements: Requirements;
   rewards: PlaceRewards;
   regions: RegionResources;
   acquisition: readonly CuratedAcquisition[];

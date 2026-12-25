@@ -1,4 +1,5 @@
 import { CATALOGUES, GAPS, GOALS } from "@/content/goals";
+import type { SteelPathRules } from "@/domain/catalog/rules";
 import type { ReachGap } from "@/domain/place/reach";
 import { itemRoute, placeRoute, ROUTES } from "@/routes";
 import type { IconName } from "@/ui/Icon/glyphs";
@@ -39,7 +40,10 @@ const KIND_ICONS: Readonly<Record<GoalKind, IconName>> = {
   mode: ICONS.goal.mode,
 };
 
-function cardWords(goal: GoalInput): { title: string; line: string } | null {
+function cardWords(
+  goal: GoalInput,
+  steelPath: SteelPathRules,
+): { title: string; line: string } | null {
   if (goal.id === "unlock_next_planet") {
     const card = GOALS.cards.unlock_next_planet;
     return goal.junction
@@ -47,7 +51,9 @@ function cardWords(goal: GoalInput): { title: string; line: string } | null {
       : null;
   }
   if (goal.id in GOALS.cards && goal.id !== "unlock_next_planet") {
-    return GOALS.cards[goal.id as Exclude<keyof typeof GOALS.cards, "unlock_next_planet">];
+    const { title, line } =
+      GOALS.cards[goal.id as Exclude<keyof typeof GOALS.cards, "unlock_next_planet">];
+    return { title, line: typeof line === "string" ? line : line(steelPath) };
   }
   return null;
 }
@@ -56,14 +62,17 @@ function iconOf(goal: GoalInput): IconName {
   return GOAL_ICONS[goal.id] ?? KIND_ICONS[goal.kind];
 }
 
-export function goalCards(goals: readonly GoalInput[]): GoalCardView[] {
+export function goalCards(goals: readonly GoalInput[], steelPath: SteelPathRules): GoalCardView[] {
   return goals.flatMap((goal) => {
-    const words = cardWords(goal);
+    const words = cardWords(goal, steelPath);
     return words ? [{ id: goal.id, href: goal.href, icon: iconOf(goal), ...words }] : [];
   });
 }
 
-export function milestoneRows(done: readonly GoalInput[]): MilestoneRowView[] {
+export function milestoneRows(
+  done: readonly GoalInput[],
+  steelPath: SteelPathRules,
+): MilestoneRowView[] {
   return done.flatMap((goal) => {
     if (goal.id === "unlock_next_planet") {
       const card = GOALS.cards.unlock_next_planet;
@@ -77,7 +86,7 @@ export function milestoneRows(done: readonly GoalInput[]): MilestoneRowView[] {
         },
       ];
     }
-    const words = cardWords(goal);
+    const words = cardWords(goal, steelPath);
     return words ? [{ id: goal.id, href: goal.href, icon: iconOf(goal), ...words }] : [];
   });
 }

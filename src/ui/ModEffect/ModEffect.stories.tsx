@@ -64,6 +64,7 @@ export const Element: Story = {
     note: "Toxin goes through shields. It pairs with the next element in your mod order.",
     pairs: {
       label: "Pairs with",
+      arrow: "makes",
       combos: [
         { meets: "Heat", makes: "Gas" },
         { meets: "Cold", makes: "Viral" },

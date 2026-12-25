@@ -97,6 +97,9 @@ off_chart_places:
   - place: Perita
     after: Sedna
     unlocked_by: "Tau"
+  - place: Natahgasa
+    after: Sedna
+    unlocked_by: "Tau"
 
 update_names:
   - version: 17

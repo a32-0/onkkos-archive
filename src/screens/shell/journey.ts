@@ -13,7 +13,6 @@ export interface Flight {
 
 let begun = false;
 let flight: Flight | null = null;
-let opened = false;
 
 export function begin(): void {
   begun = true;
@@ -51,14 +50,4 @@ export function fadeGhost(ghost: HTMLElement): void {
   const fade = animate(ghost, [{ opacity: 1 }, { opacity: 0 }], FADE_MS, { fill: "both" });
   if (fade) fade.onfinish = () => ghost.remove();
   else ghost.remove();
-}
-
-export function openSystem(): void {
-  opened = true;
-}
-
-export function systemOpened(): boolean {
-  const was = opened;
-  opened = false;
-  return was;
 }

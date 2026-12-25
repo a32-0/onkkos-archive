@@ -1,0 +1,94 @@
+.switch {
+  --switch-target: 45px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--switch-target);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+
+.switch:focus-visible {
+  outline: none;
+}
+
+.switch:focus-visible .track {
+  outline: var(--border-2) solid var(--focus);
+  outline-offset: var(--border-2);
+}
+
+.switch:hover .track {
+  background-image: linear-gradient(var(--hover), var(--hover));
+}
+
+.track {
+  --switch-width: 56px;
+  --switch-height: 32px;
+  --switch-inset: 3px;
+  position: relative;
+  box-sizing: border-box;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  border: var(--border-1) solid var(--line);
+  border-radius: var(--radius-full);
+  transition:
+    background-color var(--motion-release) var(--motion-out),
+    border-color var(--motion-release) var(--motion-out);
+}
+
+.knob {
+  --switch-knob: 24px;
+  position: absolute;
+  top: var(--switch-inset);
+  left: var(--switch-inset);
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+  border-radius: var(--radius-full);
+  transition:
+    background-color var(--motion-release) var(--motion-out),
+    transform var(--motion-release) var(--motion-out);
+}
+
+.off {
+  composes: track;
+}
+
+.off .knob {
+  --switch-rest: 0.8333;
+  background-color: var(--fill-dim);
+  transform: scale(var(--switch-rest));
+}
+
+.on {
+  composes: track;
+  border-color: var(--fill-strong);
+  background-color: var(--fill-strong);
+}
+
+.on .knob {
+  --switch-travel: 24px;
+  background-color: var(--ink-inverse);
+  transform: translateX(var(--switch-travel));
+}
+
+@media (forced-colors: active) {
+  .track {
+    forced-color-adjust: none;
+    border-color: ButtonText;
+  }
+
+  .off .knob {
+    background-color: ButtonText;
+  }
+
+  .on {
+    background-color: Highlight;
+  }
+
+  .on .knob {
+    background-color: HighlightText;
+  }
+}

@@ -15,9 +15,10 @@ or where they should start.
   running up to the tab bar, with no gap.
 - [`656:211` Place overview](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=656-211): the place, In progress and Mastered.
 - [`662:6837` Star Chart>Warframes](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-6837): a category's page, To get chosen.
-- [`662:6528` Locations](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-6528): the place list, a page.
-- [`662:6556` Systems](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=662-6556): the system list, a page.
-
+- [`1499:9668` Locations — Origin](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1499-9668): the place list, a page.
+- [`1499:9941` Locations — Tau](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1499-9941) and
+  [`1504:9896` Locations — Search in both systems](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1504-9896):
+  the switch on Tau, and a search over both.
 - [`676:5988` Star Chart — Everything mastered](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=676-5988): the mastered place, its
   Arsenal categories tagged Mastered, and no empty state.
 - [`1375:7916` Star Chart — Every place mastered](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1375-7916): every item of every
@@ -38,8 +39,7 @@ or where they should start.
 - [`677:6385` Locations — New player](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-6385): the place list up to the
   frontier, then the beyond-reach state.
 - [`677:6457` Locations — No match](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-6457): the search with no hit: the empty
-  state (explore, "No place by that name", "None of {system}’s places is
-  called “{query}”. Try another system.").
+  state (explore, "No place by that name", "No place is called “{query}”.").
 - [`677:6512` Locations — Beyond reach](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=677-6512): a search hit beyond reach, its
   gap in place of the count.
 
@@ -68,7 +68,7 @@ or where they should start.
   [BR-62](../business-rules.md#br-62--a-search-shows-everything-and-says-the-gap):
   the lists hold the places and systems in reach, a category's page the items
   in reach, and the rest is counted; the place list's search reaches every
-  place.
+  place of both systems.
 - [BR-65](../business-rules.md#br-65--the-place-card-shows-what-is-still-to-master-by-kind):
   the place's Still to master here.
 - Threads `1933693172` (the system is chosen here, not from the tab bar) and
@@ -99,7 +99,7 @@ the top, as `662:5177` draws it:
    kept, both count from the newest update (BR-11, `newestMonth()`).
 3. **Change location** (`Place switcher`): "Change location" as kicker, the
    place's name in the display face and a chevron that opens the place list.
-   It, the Updates card above it and Change system on the place list are
+   It and the Updates card above it are
    84 px tall at every width. A name too long for one line shrinks its type,
    from the display size down to a floor (16 px here, 14 px for Change
    system, 11 px for an update's name); at the floor it takes a second
@@ -178,21 +178,25 @@ A row opens the item's page, with Star Chart as its origin (spec 04).
 
 ### The place list
 
-Change location opens `662:6528`, a page under the top bar (spec 04):
+Change location opens [`1499:9668` Locations — Origin](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1499-9668), a page under the top bar (spec 04):
 
 1. Onkko's line, "Ah, the history you will have.", then **Choose a location**
    in the screen titles' style (`.screen`, Display/Screen), and "You can switch at any time."
-2. The **system card**: the system's sphere, "Change system" and its name,
-   and a chevron that opens the system list.
-3. A search field, "Search a planet, location or celestial body...", which
-   filters the list by name as the player types. It reaches every place of
-   the system; a place beyond reach shows as the Beyond reach row
-   (`526:112`), the gap in place of its count: "Clear the Venus Junction, on
-   Earth, to reach it." or, for the Dojo, "Join a clan to enter its Dojo."
-   (BR-59, BR-62).
-4. The system's places in reach (BR-59, BR-60), in `star_chart_order`, as one
-   grouped list, each with its sphere, its name and "{n}/{m} Mastered", or the
-   **Mastered** tag in its place when all are. A place may also carry **Start
+2. The **switch** (`Segmented`, wide): Origin and Tau
+   ([`1499:9941` Locations — Tau](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1499-9941)), on the system of the place on view. It is there once
+   the player reaches a place of both (BR-47, BR-60).
+3. A search field, "Try Earth, Fornax or Höllvania", which filters by name as
+   the player types. It reaches every place of both systems, each hit under its
+   system's name ([`1504:9896` Search in both systems](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1504-9896)). While it holds text the
+   switch has none chosen, and choosing a system clears it. A place beyond reach
+   shows as the Beyond reach row (`526:112`), the gap in place of its count:
+   "Clear the Venus Junction, on Earth, to reach it." or, for the Dojo, "Join a
+   clan to enter its Dojo." (BR-59, BR-62).
+4. The system's places in reach (BR-59, BR-60), in `systems.yaml`'s order, as
+   one grouped list for each heading, "Origin System" and "Empyrean Proxima";
+   with one group alone there is no heading. Each row has its sphere, its name
+   and "{n}/{m} Mastered", or the **Mastered** tag in its place when all are;
+   Höllvania adds "From the Pom-2 PC". A place may also carry **Start
    here** (BR-44) and **New items** when it holds something new since the
    month. A row carries one tag at most, at its end:
    Mastered, else Start here, else New items. The place
@@ -203,23 +207,6 @@ Change location opens `662:6528`, a page under the top bar (spec 04):
    a clan. Next: …".
 
 Choosing a place returns to the map, on that place.
-
-### The system list
-
-The system card's chevron opens `662:6556`, a page under the top bar whose back
-returns to the place list: Onkko's line, **Choose a system**, "You can switch at
-any time.", and the systems in BR-47's order as one grouped list, each with its
-symbol (a large orb and a small one beside it, its satellite): its own
-colour, or its first place's when `systems.yaml` gives it none, and its second
-place's as the satellite, or the neutral sphere when it
-has no second place, as every `System row` draws one, its name and how many of
-its places are mastered, "{n}/{m} Mastered", counting the places that hold an
-item, or the Mastered tag when all are, **Start here** on the system that holds
-it, and the system on view highlighted. Only the systems with a place in reach
-are listed, then a More line, "2 more systems open as you go further." (BR-60).
-Tau is listed like the rest once it is in reach. A system not in the game yet
-reads "Soon™", cannot be chosen, and shows disabled, dimmed. Choosing a
-system returns to the place list, now listing that system's places.
 
 ## States
 
@@ -232,7 +219,7 @@ system returns to the place list, now listing that system's places.
 | Everything mastered                 | The ring closed in the mastered colour, no chips, no empty state (BR-45)                             |
 | Every place mastered                | The closed ring, the count of places and "Every place mastered"; no empty state (`1375:7916`, BR-77) |
 | Search with no match (place list)   | The empty state under the field                                                                      |
-| Places or systems beyond reach      | The lists end in the empty state (`1078:7370`, BR-60)                                                |
+| Places beyond reach                 | The list ends in the empty state (BR-60)                                                             |
 | A hit beyond reach (place list)     | `Place row` Beyond reach (`526:112`, BR-62)                                                          |
 | Items beyond reach in a category    | The page ends in the empty state; nothing else, `1078:7306` (BR-61)                                  |
 | A place beyond reach on view        | The place whole, still listed while on view (BR-60)                                                  |
@@ -243,9 +230,8 @@ system returns to the place list, now listing that system's places.
   (`src/domain/place/`), with node names from `warframe-worldstate-data`.
   `systems.yaml`'s `hubs` maps a hub to its place, for what a hub hands out
   (`src/domain/place/hubs.ts`).
-- A system's symbol: its own colour from `systems.yaml`, or its first place's
-  without one; its second place's as the satellite; the neutral sphere where
-  there is neither.
+- A system's `headings` name the place each group starts at, and `entrances`
+  says where a place outside the navigation is entered from.
 - What a place holds and each row's reading: the place index's tiles
   (`src/domain/place/tile.ts`) over DE's drop tables and the wiki's modules.
 - Item state: `src/domain/place/state.ts` (`done | ranked | absent | unknown`),
@@ -271,15 +257,14 @@ system returns to the place list, now listing that system's places.
 ## Components
 
 `PlaceSwitcher`, `PlaceOverview` (in progress, mastered), `PlaceCrumb`,
-`List`, `ListItem`, `SummaryRow`, `ControlRow` (View),
-`Segmented` (one chosen), `PlaceRow` and
-`SystemRow` (plain, on view, Start here, New, Mastered, Soon; `PlaceRow`
-also beyond reach), `SearchField`, `Badge` (Start here, New,
+`List`, `ListItem`, `SummaryRow`, `ControlRow` (View, stacked where it does not fit),
+`Segmented` (one chosen, none chosen, wide), `PlaceRow` (plain, on view, Start
+here, New, Mastered, beyond reach, with its entrance), `SearchField`, `Badge` (Start here, New,
 Mastered), `Divider`, `FeaturedCard`, `TopBar`, `EmptyState`, each with
 its stories.
 
-`PlaceRow` and `SystemRow` are Material two-line list items, as `SummaryRow` is
-a three-line one (spec 09): padded `space-5` above and below and `space-6` at
+`PlaceRow` is a Material two-line list item, as `SummaryRow` is a
+three-line one (spec 09): padded `space-5` above and below and `space-6` at
 the sides, with `space-6` between the orb and the text.
 
 ## Acceptance
@@ -288,13 +273,14 @@ the sides, with `space-6` between the orb and the text.
 2. At 360 and 600 nothing overlaps or is cut, and wider than 600 the page stays a centred 600 px column (BR-39).
 3. A category's page opens on To get and shows only what is left; Mastered
    and New show only theirs; one option is always chosen.
-4. Start here sits on exactly one place, and on its system; Skip and the
+4. Start here sits on exactly one place; Skip and the
    first Star Chart tab land there.
 5. The Star Chart tab reopens the last place viewed.
-6. Tau opens on Fornax and Perita, and is listed once Sedna is reached.
+6. Tau holds Fornax, Perita and Natahgasa, and the switch offers it once Sedna
+   is reached.
 7. With the Ordis fixture, the place list holds the places up to the frontier
-   and the ones off the chart after them, then the beyond-reach state; the system
-   list holds the systems with a place in reach; a category's page holds only
+   and the ones off the chart after them, then the beyond-reach state, with no
+   switch; a category's page holds only
    what is in reach. A search in the place list finds a place beyond reach and
    shows its gap; opened, it shows whole (BR-59 to BR-62).
 8. With no `Missions[]` and no `PlayerLevel`, every place, system and item

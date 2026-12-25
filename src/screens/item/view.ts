@@ -214,6 +214,7 @@ function modPage(mod: ModFactsView, facts: Pick<ItemFacts, "art" | "name">): Mod
         effect.pairs.length > 0
           ? {
               label: MOD.pairsWith,
+              arrow: MOD.makes,
               combos: effect.pairs.map((pair) => ({ meets: pair.with, makes: pair.makes })),
             }
           : null,

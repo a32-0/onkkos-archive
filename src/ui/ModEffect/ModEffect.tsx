@@ -27,7 +27,11 @@ export function ModEffect({
   stat?: string | null;
   example?: ModEffectExample | null;
   note?: string | null;
-  pairs?: { label: string; combos: readonly { meets: string; makes: string }[] } | null;
+  pairs?: {
+    label: string;
+    arrow: string;
+    combos: readonly { meets: string; makes: string }[];
+  } | null;
 }) {
   return (
     <section className={styles.card}>
@@ -64,7 +68,7 @@ export function ModEffect({
           <ul className={styles.combos}>
             {pairs.combos.map((combo) => (
               <li key={combo.meets}>
-                <ElementCombo meets={combo.meets} makes={combo.makes} />
+                <ElementCombo meets={combo.meets} makes={combo.makes} arrow={pairs.arrow} />
               </li>
             ))}
           </ul>

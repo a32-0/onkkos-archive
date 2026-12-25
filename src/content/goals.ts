@@ -1,4 +1,5 @@
 import { ENGINE } from "./engine";
+import { times } from "./numbers";
 
 export const GOALS = {
   title: "Search",
@@ -6,7 +7,7 @@ export const GOALS = {
   search: {
     title: "Search for anything",
     line: "Warframes, weapons, companions, mods, arcanes, relics, resources, quests and places.",
-    placeholder: "A warframe, a weapon, or planet...",
+    placeholder: "Try Rhino, Boltor or Mars",
     label: "Search for anything",
     list: "Results",
     noMatch: "Nothing by that name.",
@@ -52,7 +53,8 @@ export const GOALS = {
     },
     unlock_steel_path: {
       title: "Unlock The Steel Path",
-      line: "Enemies 100 levels higher, twice the mods and resources, and Steel Essence for Teshin's shop.",
+      line: ({ levels, drops }: { levels: number; drops: number }) =>
+        `Enemies ${levels} levels higher, ${times(drops)} the mods and resources, and Steel Essence for Teshin's shop.`,
     },
     hunt_kuva_lich: {
       title: "Hunt a Kuva Lich",

@@ -82,7 +82,7 @@ export function ItemScreen({ chrome, page }: { chrome: ShellChrome; page: ItemPa
           )}
         </div>
         <div className={styles.body}>
-          <ControlRow label={ITEM.view}>
+          <ControlRow label={ITEM.view} stacks>
             <Segmented label={ITEM.view} options={VIEWS} chosen={view} onChoose={choose} />
           </ControlRow>
           {view === "summary" && (

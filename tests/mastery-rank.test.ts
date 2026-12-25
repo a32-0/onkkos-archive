@@ -1,13 +1,19 @@
 import { describe, expect, it } from "vitest";
 
-import { HIGHEST_RANK, rankProgress, rankThreshold } from "@/domain/profile/mastery-rank";
-import { masteryCatalog } from "@/infra/catalog/items";
+import { rankProgress, rankThreshold } from "@/domain/profile/mastery-rank";
+import type { RawItem } from "@/domain/catalog/items";
+import { masteryCatalog, readItems } from "@/infra/catalog/items";
 import type { RawProfile } from "@/domain/types/profile";
 
 import { CY, fixture, NEW_PLAYER, testCatalog, testData } from "./helpers";
 
 const catalog = testCatalog();
-const sources = { catalog, weights: masteryCatalog(), nodes: testData().wiki.nodes };
+const {
+  nodes,
+  rules: { mastery: rules },
+} = testData().wiki;
+const HIGHEST_RANK = rules.ranks.highest;
+const sources = { catalog, weights: masteryCatalog(), nodes, rules };
 
 function weapon(name: string) {
   const item = catalog.find((one) => one.name === name);
@@ -27,15 +33,130 @@ function profileWith(level: number, ranks: Record<string, number>): RawProfile {
   };
 }
 
+function masteryOf(name: string): number {
+  const weights = masteryCatalog();
+  const item = readItems<RawItem>().find((one) => one.name === name && weights.has(one.uniqueName));
+  const weight = item && weights.get(item.uniqueName);
+  return weight ? (weight.factor / 5) * weight.maxRank : 0;
+}
+
+describe("what an item gives at max rank (BR-76)", () => {
+  it.each([
+    ["Shwaak Prism", 3_000],
+    ["Mote Prism", 3_000],
+    ["Sirocco", 3_000],
+    ["Sporelacer", 3_000],
+    ["Vermisplicer", 3_000],
+    ["Tombfinger", 3_000],
+    ["Akaten", 3_000],
+    ["Kuva Bramma", 4_000],
+    ["Venari", 6_000],
+    ["Venari Prime", 6_000],
+    ["Laika", 6_000],
+    ["Para Moa", 6_000],
+    ["Hec Hound", 6_000],
+    ["Bad Baby", 6_000],
+    ["Sirius & Orion", 6_000],
+    ["Voidrig", 8_000],
+    ["Orion & Sirius", 0],
+    ["Exalted Blade", 0],
+    ["Certus Brace", 0],
+    ["Adlet Core", 0],
+  ])("%s gives %i", (name, mastery) => {
+    expect(masteryOf(name)).toBe(mastery);
+  });
+
+  it("knows the eight Amp Prisms", () => {
+    const prisms = readItems<RawItem>().filter(
+      (item) => item.name.endsWith(" Prism") && masteryCatalog().has(item.uniqueName),
+    );
+    expect(prisms).toHaveLength(8);
+  });
+
+  it("counts the Plexus, which no source lists", () => {
+    const profile = profileWith(1, { Lex: 12 });
+    const plexus = "/Lotus/Types/Game/CrewShip/RailJack/DefaultHarness";
+    const before = rankProgress(profile, sources);
+    profile.LoadOutInventory?.XPInfo?.push({ ItemType: plexus, XP: 1_000 * 10 ** 2 });
+    const after = rankProgress(profile, sources);
+    if (before?.state !== "progress" || after?.state !== "progress") throw new Error("no progress");
+    expect(rankThreshold(2, rules) - after.left).toBe(1_200 + 2_000);
+  });
+
+  it("ranks a MOA and a K-Drive with a companion's affinity, not a weapon's", () => {
+    for (const name of ["Para Moa", "Bad Baby"]) expect(weapon(name).affinityFactor).toBe(1_000);
+  });
+});
+
+describe("the points the wiki gives (BR-76)", () => {
+  it("are what the catalogue's own weights add up to", () => {
+    for (const [name, rule] of [
+      ["Lex", rules.weapon],
+      ["Kuva Bramma", rules.forty],
+      ["Sirius & Orion", rules.warframe],
+      ["Voidrig", rules.necramech],
+    ] as const) {
+      expect(masteryOf(name), name).toBe(rule.points);
+      expect(weapon(name).maxRank, name).toBe(rule.maxRank);
+    }
+  });
+});
+
+describe("what the profile cannot tell apart: gilded or not (BR-76)", () => {
+  function gilds(name: string): boolean {
+    const weights = masteryCatalog();
+    const item = readItems<RawItem>().find(
+      (one) => one.name === name && weights.has(one.uniqueName),
+    );
+    if (!item) throw new Error(`${name} gives no mastery`);
+    const profile = profileWith(1, { Lex: 12 });
+    profile.LoadOutInventory?.XPInfo?.push({ ItemType: item.uniqueName, XP: 900_000 });
+    const progress = rankProgress(profile, sources);
+    if (progress?.state !== "progress") throw new Error("no progress");
+    return progress.gilds;
+  }
+
+  it.each([
+    "Shwaak Prism",
+    "Cantic Prism",
+    "Tombfinger",
+    "Sporelacer",
+    "Balla",
+    "Sepfahn",
+    "Plague Kripath",
+    "Para Moa",
+    "Hec Hound",
+    "Vizier Predasite",
+    "Sly Vulpaphyla",
+  ])("%s has to be gilded", (name) => {
+    expect(gilds(name)).toBe(true);
+  });
+
+  it.each(["Mote Prism", "Sirocco", "Bad Baby", "Venari", "Carrier", "Akaten", "Smeeta Kavat"])(
+    "%s has not",
+    (name) => {
+      expect(gilds(name)).toBe(false);
+    },
+  );
+
+  it("warns Cy, not Ordis", () => {
+    const [cy, ordis] = [fixture(CY), fixture("profile-ordis")].map((one) =>
+      rankProgress(one, sources),
+    );
+    expect(cy).toMatchObject({ gilds: true });
+    expect(ordis).toMatchObject({ gilds: false });
+  });
+});
+
 describe("rankThreshold", () => {
   it("follows the wiki's table, 2,500 times the rank squared up to 30", () => {
-    expect(rankThreshold(9)).toBe(202_500);
-    expect(rankThreshold(30)).toBe(2_250_000);
+    expect(rankThreshold(9, rules)).toBe(202_500);
+    expect(rankThreshold(30, rules)).toBe(2_250_000);
   });
 
   it("adds 147,500 for each Legendary rank", () => {
-    expect(rankThreshold(31)).toBe(2_397_500);
-    expect(rankThreshold(HIGHEST_RANK)).toBe(3_135_000);
+    expect(rankThreshold(31, rules)).toBe(2_397_500);
+    expect(rankThreshold(HIGHEST_RANK, rules)).toBe(3_135_000);
   });
 });
 
@@ -66,7 +187,7 @@ describe("rankProgress", () => {
     if (progress?.state !== "progress") throw new Error("no progress");
     expect(progress.shown.map((one) => one.item.name)).toEqual(["Boltor"]);
     expect(progress.covers).toBe(true);
-    expect(progress.more).toBe(1);
+    expect(progress.rest.map((one) => one.item.name)).toEqual(["Lex"]);
   });
 
   it("lists every way to the next rank, the most mastery a piece first", () => {
@@ -115,14 +236,14 @@ describe("rankProgress", () => {
     expect(progress.shown).toEqual([]);
   });
 
-  it("shows three and counts the rest", () => {
+  it("shows three and keeps the rest, the most mastery left first", () => {
     const progress = rankProgress(
-      profileWith(3, { Lex: 1, Boltor: 1, Paris: 1, Braton: 1, Lato: 1 }),
+      profileWith(3, { Lex: 1, Boltor: 1, Paris: 1, Koumei: 26, Braton: 12 }),
       sources,
     );
     if (progress?.state !== "progress") throw new Error("no progress");
     expect(progress.shown).toHaveLength(3);
-    expect(progress.more).toBe(2);
+    expect(progress.rest.map((one) => one.item.name)).toEqual(["Braton", "Koumei"]);
   });
 
   it("finds nothing to rank when everything is at max rank", () => {

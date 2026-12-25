@@ -21,10 +21,9 @@ import { ControlRow } from "@/ui/ControlRow/ControlRow";
 import { Divider } from "@/ui/Divider/Divider";
 import { LevelLine } from "@/ui/LevelLine/LevelLine";
 import { List, ListEntry } from "@/ui/List/List";
-import { LESS_MOTION } from "@/ui/motion";
 import { RankOverview } from "@/ui/RankOverview/RankOverview";
-import { Segmented } from "@/ui/Segmented/Segmented";
 import { Sheet } from "@/ui/Sheet/Sheet";
+import { Switch } from "@/ui/Switch/Switch";
 
 import { Drawn } from "./Drawn";
 import { forgetItems } from "../item/memory";
@@ -73,16 +72,6 @@ function ZoomRow({ zoom }: { zoom: ZoomSetting }) {
   );
 }
 
-function followMotion(notify: () => void): () => void {
-  const query = window.matchMedia(LESS_MOTION);
-  query.addEventListener("change", notify);
-  return () => query.removeEventListener("change", notify);
-}
-
-function asksLessMotion(): boolean {
-  return window.matchMedia(LESS_MOTION).matches;
-}
-
 function SwitchRow({
   label,
   name,
@@ -94,19 +83,16 @@ function SwitchRow({
   value: Choice;
   choose: (form: FormData) => Promise<void>;
 }) {
-  const [shown, show] = useOptimistic<string>(value);
+  const [shown, show] = useOptimistic(value);
   const [, start] = useTransition();
   return (
     <ControlRow label={label}>
-      <Segmented
+      <Switch
         label={label}
-        options={[
-          { value: "on", label: SHELL.on },
-          { value: "off", label: SHELL.off },
-        ]}
-        chosen={shown}
-        onChoose={(next) =>
+        on={shown === "on"}
+        onChange={(on) =>
           start(async () => {
+            const next = on ? "on" : "off";
             show(next);
             const form = new FormData();
             form.set(name, next);
@@ -147,7 +133,6 @@ export function Profile({
   zoom?: ZoomSetting | null;
 }) {
   const { player, voice, disconnect, resetTour } = chrome;
-  const calm = useSyncExternalStore(followMotion, asksLessMotion, () => false);
   const local = useLocalTime(player.nextReadAt);
   const [update, setUpdate] = useState<UpdateState | null>(null);
   const [checking, startCheck] = useTransition();
@@ -204,9 +189,6 @@ export function Profile({
             </div>
           </div>
         )}
-        {player.failedAt !== null && local !== null && (
-          <Alert tone="warning" message={staleLine(player, local)} />
-        )}
         <section className={styles.settings}>
           <Divider label={SHELL.settings} />
           <List label={SHELL.settings}>
@@ -217,18 +199,10 @@ export function Profile({
             )}
             <ListEntry>
               <SwitchRow
-                label={SHELL.relief}
-                name="relief"
-                value={chrome.relief}
-                choose={chrome.setRelief}
-              />
-            </ListEntry>
-            <ListEntry>
-              <SwitchRow
-                label={SHELL.motion}
-                name="motion"
-                value={chrome.motion ?? (calm ? "off" : "on")}
-                choose={chrome.setMotion}
+                label={SHELL.performance}
+                name="performance"
+                value={chrome.performance}
+                choose={chrome.setPerformance}
               />
             </ListEntry>
             {voice.met && (
@@ -327,6 +301,19 @@ export function Profile({
           </List>
         </section>
         <div className={styles.foot}>
+          {player.failedAt !== null && local !== null && (
+            <Alert tone="warning" message={staleLine(player, local)} />
+          )}
+          {player.failedAt === null && local !== null && (
+            <Alert
+              tone="info"
+              message={readCycle(player, local).map((part, index) => (
+                <span key={index} className={part.strong ? styles.strong : undefined}>
+                  {part.text}
+                </span>
+              ))}
+            />
+          )}
           <Button variant="danger" onClick={() => setLeaving(true)}>
             {SHELL.disconnect}
           </Button>
@@ -352,15 +339,6 @@ export function Profile({
               <FormWait />
             </form>
           </Sheet>
-          {player.failedAt === null && local !== null && (
-            <p className={styles.cycle}>
-              {readCycle(player, local).map((part, index) => (
-                <span key={index} className={part.strong ? styles.strong : undefined}>
-                  {part.text}
-                </span>
-              ))}
-            </p>
-          )}
         </div>
       </div>
     </Shell>

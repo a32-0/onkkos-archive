@@ -17,6 +17,7 @@ export function wikiModules(): Wiki {
     {
       blueprints: readVendor(WIKI_FILES.blueprints),
       nodes: readVendor(WIKI_FILES.nodes),
+      bountyHubs: readVendor(WIKI_FILES.bountyHubs),
       resources: readVendor(WIKI_FILES.resources),
       vendors: readVendor(WIKI_FILES.vendors),
       traits: readVendor(WIKI_FILES.traits),
@@ -29,6 +30,7 @@ export function wikiModules(): Wiki {
       circuit: readVendor(WIKI_FILES.circuit),
       incarnons: readVendor(WIKI_FILES.incarnons),
       honoriaTags: readVendor(WIKI_FILES.honoriaTags),
+      rules: readVendor(WIKI_FILES.rules),
       pages: readVendor(WIKI_FILES.pages),
     },
     loadResearch(),

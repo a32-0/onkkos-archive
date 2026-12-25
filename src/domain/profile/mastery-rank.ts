@@ -1,33 +1,22 @@
 import { catalogByUniqueName, type CatalogItem } from "@/domain/catalog/items";
 import { rankFromXp, type MasteryWeight } from "@/domain/catalog/mastery";
+import type { MasteryRules } from "@/domain/catalog/rules";
 import type { WikiNode } from "@/domain/catalog/wiki";
 import type { RawProfile } from "@/domain/types/profile";
 
-const POINTS_PER_RANK_STEP = 2_500;
-const LAST_PLAIN_RANK = 30;
-const LEGENDARY_STEP = 147_500;
-const POINTS_PER_INTRINSIC = 1_500;
-const POINTS_PER_AFFINITY_FACTOR = 5;
 const INTRINSIC_PREFIX = "LPS_";
 const SHOWN = 3;
 
-export const HIGHEST_RANK = 36;
+type GearKind = "necramech" | "warframe" | "forty" | "weapon";
+type PieceKind = "yours" | "intrinsic" | "node";
 
-const NEW_WEAPON_POINTS = 3_000;
-const NEW_FORTY_POINTS = 4_000;
-const NEW_WARFRAME_POINTS = 6_000;
-const NEW_NECRAMECH_POINTS = 8_000;
-const INTRINSIC_TREES = 9;
-const INTRINSIC_MAX_RANK = 10;
-
-type RankWayKind = "yours" | "necramech" | "warframe" | "forty" | "weapon" | "intrinsic" | "node";
-
-export interface RankWay {
-  kind: RankWayKind;
+interface Way {
   count: number;
   worth: number;
   covers: boolean;
 }
+
+export type RankWay = (Way & { kind: GearKind; maxRank: number }) | (Way & { kind: PieceKind });
 
 export interface RankItem {
   item: CatalogItem;
@@ -43,11 +32,13 @@ export type RankProgress =
       next: number;
       share: number;
       full: boolean;
+      gilds: boolean;
       left: number;
       shown: RankItem[];
-      more: number;
+      rest: RankItem[];
       covers: boolean;
       newWeapons: number;
+      newWeaponRank: number;
       ways: RankWay[];
       unlocks: CatalogItem[];
     };
@@ -56,13 +47,14 @@ function partsOf(left: number, worth: number): number {
   return Math.max(1, Math.ceil(left / worth));
 }
 
-export function rankThreshold(rank: number): number {
-  if (rank <= LAST_PLAIN_RANK) return POINTS_PER_RANK_STEP * rank * rank;
-  return POINTS_PER_RANK_STEP * LAST_PLAIN_RANK ** 2 + LEGENDARY_STEP * (rank - LAST_PLAIN_RANK);
+export function rankThreshold(rank: number, { ranks }: MasteryRules): number {
+  const { step, lastPlain, legendaryStep } = ranks;
+  if (rank <= lastPlain) return step * rank * rank;
+  return step * lastPlain ** 2 + legendaryStep * (rank - lastPlain);
 }
 
-function points(factor: number, rank: number): number {
-  return (rank * factor) / POINTS_PER_AFFINITY_FACTOR;
+function points(factor: number, rank: number, { affinity, warframe }: MasteryRules): number {
+  return (rank * factor * warframe.points) / (warframe.maxRank * affinity.warframe);
 }
 
 function nodePoints(profile: RawProfile, nodes: readonly WikiNode[]): number {
@@ -96,11 +88,16 @@ function intrinsicRanks(profile: RawProfile): number {
   return ranks;
 }
 
-function newItems(kind: RankWayKind, left: number, worth: number): RankWay {
-  return { kind, count: partsOf(left, worth), worth, covers: true };
+function newItems(
+  kind: Exclude<GearKind, "necramech">,
+  left: number,
+  rules: MasteryRules,
+): RankWay {
+  const { maxRank, points: worth } = rules[kind];
+  return { kind, maxRank, count: partsOf(left, worth), worth, covers: true };
 }
 
-function fromPieces(kind: RankWayKind, pieces: readonly number[], left: number): RankWay | null {
+function fromPieces(pieces: readonly number[], left: number): Way | null {
   let sum = 0;
   let count = 0;
   for (const piece of pieces) {
@@ -108,35 +105,47 @@ function fromPieces(kind: RankWayKind, pieces: readonly number[], left: number):
     sum += piece;
     count += 1;
   }
-  return count === 0 ? null : { kind, count, worth: sum / count, covers: sum >= left };
+  return count === 0 ? null : { count, worth: sum / count, covers: sum >= left };
+}
+
+function pieces(kind: PieceKind, worths: readonly number[], left: number): RankWay | null {
+  const way = fromPieces(worths, left);
+  return way && { kind, ...way };
+}
+
+function necramechWay(rules: MasteryRules, count: number, left: number): RankWay | null {
+  const { maxRank, points: worth } = rules.necramech;
+  const way = fromPieces(Array<number>(count).fill(worth), left);
+  return way && { kind: "necramech", maxRank, ...way };
 }
 
 function waysOf(
   profile: RawProfile,
-  nodes: readonly WikiNode[],
+  { nodes, rules }: MasterySources,
   shown: readonly RankItem[],
   left: number,
   necramechs: number,
 ): RankWay[] {
-  const intrinsics = Math.max(0, INTRINSIC_TREES * INTRINSIC_MAX_RANK - intrinsicRanks(profile));
+  const intrinsics = Math.max(0, rules.intrinsicRanks - intrinsicRanks(profile));
   const ways = [
-    fromPieces("necramech", Array<number>(necramechs).fill(NEW_NECRAMECH_POINTS), left),
-    newItems("warframe", left, NEW_WARFRAME_POINTS),
-    newItems("forty", left, NEW_FORTY_POINTS),
-    newItems("weapon", left, NEW_WEAPON_POINTS),
-    fromPieces(
+    necramechWay(rules, necramechs, left),
+    newItems("warframe", left, rules),
+    newItems("forty", left, rules),
+    newItems("weapon", left, rules),
+    pieces(
       "yours",
       shown.map((one) => one.left),
       left,
     ),
-    fromPieces("intrinsic", Array<number>(intrinsics).fill(POINTS_PER_INTRINSIC), left),
-    fromPieces("node", nodesLeft(profile, nodes), left),
+    pieces("intrinsic", Array<number>(intrinsics).fill(rules.intrinsic), left),
+    pieces("node", nodesLeft(profile, nodes), left),
   ];
   return ways.filter((way): way is RankWay => way !== null).sort((a, b) => b.worth - a.worth);
 }
 
 interface Ranked {
   owned: number;
+  gilds: boolean;
   items: RankItem[];
 }
 
@@ -144,29 +153,32 @@ function ranked(
   profile: RawProfile,
   catalog: CatalogItem[],
   weights: ReadonlyMap<string, MasteryWeight>,
+  rules: MasteryRules,
 ): Ranked | null {
   const xpInfo = profile.LoadOutInventory?.XPInfo;
   if (!Array.isArray(xpInfo) || xpInfo.length === 0) return null;
   const byUniqueName = catalogByUniqueName(catalog);
   const items: RankItem[] = [];
   let owned = 0;
+  let gilds = false;
   for (const entry of xpInfo) {
     const item = byUniqueName.get(entry.ItemType);
     const weight =
       weights.get(entry.ItemType) ??
-      (item ? { factor: item.affinityFactor, maxRank: item.maxRank } : null);
+      (item ? { factor: item.affinityFactor, maxRank: item.maxRank, gilded: false } : null);
     if (!weight) continue;
     const rank = rankFromXp(entry.XP ?? 0, weight.factor, weight.maxRank);
-    owned += points(weight.factor, rank);
+    owned += points(weight.factor, rank, rules);
+    if (weight.gilded && rank > 0) gilds = true;
     if (item) {
       items.push({
         item,
         rank,
-        left: points(weight.factor, weight.maxRank) - points(weight.factor, rank),
+        left: points(weight.factor, weight.maxRank, rules) - points(weight.factor, rank, rules),
       });
     }
   }
-  return { owned, items };
+  return { owned, gilds, items };
 }
 
 function shortestWay(below: readonly RankItem[], left: number): RankItem[] {
@@ -184,26 +196,25 @@ export interface MasterySources {
   catalog: CatalogItem[];
   weights: ReadonlyMap<string, MasteryWeight>;
   nodes: readonly WikiNode[];
+  rules: MasteryRules;
 }
 
-export function rankProgress(
-  profile: RawProfile,
-  { catalog, weights, nodes }: MasterySources,
-): RankProgress | null {
+export function rankProgress(profile: RawProfile, sources: MasterySources): RankProgress | null {
+  const { catalog, weights, nodes, rules } = sources;
   const rank = profile.PlayerLevel;
   if (typeof rank !== "number") return null;
-  const read = ranked(profile, catalog, weights);
+  const read = ranked(profile, catalog, weights, rules);
   if (read === null) return null;
-  if (rank >= HIGHEST_RANK) return { state: "highest", rank };
+  if (rank >= rules.ranks.highest) return { state: "highest", rank };
 
-  const { owned, items } = read;
+  const { owned, gilds, items } = read;
   const total = Math.max(
-    owned + nodePoints(profile, nodes) + intrinsicRanks(profile) * POINTS_PER_INTRINSIC,
-    rankThreshold(rank),
+    owned + nodePoints(profile, nodes) + intrinsicRanks(profile) * rules.intrinsic,
+    rankThreshold(rank, rules),
   );
   const next = rank + 1;
-  const from = rankThreshold(rank);
-  const to = rankThreshold(next);
+  const from = rankThreshold(rank, rules);
+  const to = rankThreshold(next, rules);
   const left = Math.max(0, to - total);
   const below = items
     .filter((one) => one.left > 0 && one.rank > 0)
@@ -216,16 +227,18 @@ export function rankProgress(
     next,
     share: Math.min(1, (total - from) / (to - from)),
     full: left === 0,
+    gilds,
     left,
     shown,
-    more: shown.length > 0 ? below.length - shown.length : 0,
+    rest: shown.length > 0 ? below.slice(shown.length) : [],
     covers: shown.reduce((sum, one) => sum + one.left, 0) >= left,
-    newWeapons: partsOf(left, NEW_WEAPON_POINTS),
+    newWeapons: partsOf(left, rules.weapon.points),
+    newWeaponRank: rules.weapon.maxRank,
     ways:
       left > 0
         ? waysOf(
             profile,
-            nodes,
+            sources,
             shown,
             left,
             catalog.filter((item) => item.kind === "Necramech" && !known.has(item.uniqueName))

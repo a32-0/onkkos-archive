@@ -44,6 +44,14 @@ export const StartHereOverNew: Story = {
   args: { name: "Earth", orb: "#4a9eff", onView: true, startHere: "Start here", isNew: "New" },
 };
 
+export const WithEntrance: Story = {
+  args: { name: "Höllvania", orb: "#39ff14", note: "From the Pom-2 PC" },
+};
+
+export const MasteredWithEntrance: Story = {
+  args: { name: "Höllvania", orb: "#39ff14", note: "From the Pom-2 PC", mastered: "Mastered" },
+};
+
 export const BeyondReach: Story = {
   args: {
     name: "Mars",

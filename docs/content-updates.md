@@ -61,7 +61,7 @@ What it does, in order (`scripts/content-update.ts`):
    keeps a copy of `package.json`, the lockfile, every file in `data/vendor/`
    and the mark, to put back.
 2. **Updates the sources**: `@wfcd/items` to its latest version, then its
-   snapshot (`pnpm data:items`), DE's drop tables and the update art
+   snapshot (`pnpm data:items`), DE's drop tables, the hub of each bounty and the update art
    (`pnpm data:refresh`), the wiki's data modules (`pnpm data:wiki`), the
    vendors' art and what each drop's source is, with its art (`pnpm data:vendor-art`), the wiki pages
    the steps link to (`pnpm data:wiki-pages`), the wiki's opening line of each

@@ -44,12 +44,19 @@ colors:
   "Dark Refractory": "#e00d00"
   Fornax: "#9a6464"
   Perita: "#3fae6a"
+  Natahgasa: "#7a4fe0"
+
+entrances:
+  Höllvania: Pom-2 PC
 
 systems:
   - id: origin
     name: Origin
     color: "#ffd23f"
     released: true
+    headings:
+      Earth: Origin System
+      Earth Proxima: Empyrean Proxima
     places:
       - Earth
       - Venus
@@ -72,21 +79,9 @@ systems:
       - Kuva Fortress
       - Zariman
       - Dojo
-  - id: pom2
-    name: Pom-2 PC
-    released: true
-    places:
-      - Höllvania
-  - id: duviri
-    name: Duviri
-    released: true
-    places:
       - Duviri
-  - id: empyrean
-    name: Empyrean Proxima
-    color: "#c9920a"
-    released: true
-    places:
+      - Dark Refractory
+      - Höllvania
       - Earth Proxima
       - Venus Proxima
       - Saturn Proxima
@@ -94,11 +89,6 @@ systems:
       - Neptune Proxima
       - Pluto Proxima
       - Veil Proxima
-  - id: refractory
-    name: Dark Refractory
-    released: true
-    places:
-      - Dark Refractory
   - id: tau
     name: Tau
     color: "#ffffff"
@@ -106,3 +96,4 @@ systems:
     places:
       - Fornax
       - Perita
+      - Natahgasa

@@ -64,6 +64,7 @@ export const REVIEW = {
     adversaries: "Adversaries",
     baro: "Baro",
     blueprints: "Blueprints",
+    bounties: "Bounty hubs",
     circuit: "The Circuit",
     companions: "Companions",
     "honoria-tags": "Honoria tags",

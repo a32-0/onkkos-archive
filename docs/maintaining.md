@@ -101,6 +101,10 @@ or removed something a curated file points at. The test names the rule:
 | An item the catalogue lacks     | Find the item's new name in `items.json` and change it in `sources.yaml`                        |
 | Mods without rarity or category | `@wfcd/items` dropped the field: wait for a fix, as above                                       |
 
+If it stops on `tests/bounty-hubs.test.ts`, a bounty has no hub or a hub has
+no bounties: DE added a bounty table. Add its file and place to
+`BOUNTY_PLACES` in `scripts/refresh-drops.mjs` and run `pnpm data:refresh`.
+
 5. Open a few new items in `pnpm dev`. A drop from an enemy shows the
    enemy's art from the wiki. If a new enemy shows its name with no art:
 
@@ -210,7 +214,8 @@ Rules that hold everywhere (the tests check most of them):
 ### The app's icon
 
 1. Change the frame App icon, in the Figma file's Brand section.
-2. Export it as SVG and render each size from it: the desktop's `icon.png`,
+2. Export it as SVG and render each size from it: the desktop's `icon.png`
+   and `icon-linux.png`,
    the Store's tiles and the site's icons.
    [`desktop.md`](desktop.md#the-packages) lists every file.
 3. Release a new version. Players see the new icon only after one.

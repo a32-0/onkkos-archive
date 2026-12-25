@@ -5,21 +5,40 @@ Which frame draws which screen, and which Figma component each component in
 code draws it; and which scenarios Figma lacks or has to spare.
 
 The file is [High-fi Wireframes](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe).
-Every screen is in the section "Mobile" of the page "High-fi Wireframes", one
-row per screen. Components are on the page "Design System". What was retired
+Every screen is on the page "High-fi Wireframes", in eight sections, one for each
+area of the app. Components are on the page "Design System". What was retired
 goes to the page "Archive".
+
+## Where each screen is
+
+Each section holds one smaller section for each screen, whose title carries the
+route. The frame "Index" (`1513:11341`), above them, links to all of them.
+
+| Section          | Node         | Holds                                                                                                    |
+| ---------------- | ------------ | -------------------------------------------------------------------------------------------------------- |
+| 1 · Entry        | `661:4302`   | Start · Find your ID · Where to start · Connect                                                          |
+| 2 · Catch up     | `1513:11277` | Catch up · Updates · What's new · What's new, a category                                                 |
+| 3 · Star Chart   | `1513:11282` | Star Chart · Star Chart, a category · Locations                                                          |
+| 4 · Search       | `1513:11286` | Search · Milestones reached · Mastery Rank goal · Advanced search                                        |
+| 5 · Item         | `1513:11299` | Overview: by state, How to get and Keep it, Mods · Step by step: parts, Prime, weapons, companions, more |
+| 6 · Profile      | `1513:11319` | Profile · Profile, Mastery Rank                                                                          |
+| 7 · Over the app | `1513:11325` | First tour · The wait · Toasts · Archive updated · Unlocked                                              |
+| 8 · Desktop app  | `1513:11337` | Desktop app                                                                                              |
+
+A new frame goes in its screen's section. A new section also gets its line in
+the Index.
 
 ## How to use it
 
-- **A frame's link.** The address ends in `node-id=662-6556`. Search this page
-  for `662:6556`, with a colon. If the id is a layer inside a frame, read its
+- **A frame's link.** The address ends in `node-id=662-5177`. Search this page
+  for `662:5177`, with a colon. If the id is a layer inside a frame, read its
   top frame first.
 - **A component's change.** Find it under "Components": the screens it reaches
   are the ones to check.
 - **A new frame, a retired one or a new component.** Change this page in the
   same piece of work, and the spec that names the frame.
 
-Frames last compared with this page on 2026-12-21.
+Frames last compared with this page on 2026-12-24.
 
 ## Screens
 
@@ -130,14 +149,16 @@ Frames last compared with this page on 2026-12-21.
 - Code: `src/screens/map/MapScreen.tsx`
 - Spec: [07-map](specs/07-map.md)
 
-| Frame                             | Node        |
-| --------------------------------- | ----------- |
-| Star Chart                        | `662:5177`  |
-| Star Chart — Viewport             | `662:6188`  |
-| Star Chart — Everything mastered  | `676:5988`  |
-| Star Chart — Every place mastered | `1375:7916` |
-| Star Chart — Zoom 130%            | `1298:8454` |
-| Star Chart — Nothing to master    | `1461:9528` |
+| Frame                             | Node         |
+| --------------------------------- | ------------ |
+| Star Chart                        | `662:5177`   |
+| Star Chart — Viewport             | `662:6188`   |
+| Star Chart — Everything mastered  | `676:5988`   |
+| Star Chart — Every place mastered | `1375:7916`  |
+| Star Chart — Zoom 130%            | `1298:8454`  |
+| Star Chart — Nothing to master    | `1461:9528`  |
+| Star Chart — At 320 px            | `1530:11952` |
+| Star Chart — Performance mode     | `1532:12027` |
 
 ### Star Chart, a category
 
@@ -145,15 +166,16 @@ Frames last compared with this page on 2026-12-21.
 - Code: `src/screens/map/MapCategory.tsx`
 - Spec: [07-map](specs/07-map.md)
 
-| Frame                                   | Node        |
-| --------------------------------------- | ----------- |
-| Star Chart>Warframes                    | `662:6837`  |
-| Star Chart>Warframes — Mastered chosen  | `676:6098`  |
-| Star Chart>Warframes — Beyond reach     | `676:6158`  |
-| Star Chart>Warframes — All beyond reach | `1078:7306` |
-| Star Chart>Warframes — Nothing to get   | `676:6220`  |
-| Star Chart>Warframes — Nothing mastered | `676:6285`  |
-| Star Chart>Warframes — Nothing new      | `676:6350`  |
+| Frame                                   | Node         |
+| --------------------------------------- | ------------ |
+| Star Chart>Warframes                    | `662:6837`   |
+| Star Chart>Warframes — Mastered chosen  | `676:6098`   |
+| Star Chart>Warframes — Beyond reach     | `676:6158`   |
+| Star Chart>Warframes — All beyond reach | `1078:7306`  |
+| Star Chart>Warframes — Nothing to get   | `676:6220`   |
+| Star Chart>Warframes — Nothing mastered | `676:6285`   |
+| Star Chart>Warframes — Nothing new      | `676:6350`   |
+| Star Chart>Warframes — View at 320 px   | `1526:11689` |
 
 ### Locations
 
@@ -161,23 +183,14 @@ Frames last compared with this page on 2026-12-21.
 - Code: `src/screens/map/PlaceList.tsx`
 - Spec: [07-map](specs/07-map.md)
 
-| Frame                    | Node       |
-| ------------------------ | ---------- |
-| Locations                | `662:6528` |
-| Locations — New player   | `677:6385` |
-| Locations — Beyond reach | `677:6512` |
-| Locations — No match     | `677:6457` |
-
-### Systems
-
-- Route: `/system/systems`
-- Code: `src/screens/map/SystemList.tsx`
-- Spec: [07-map](specs/07-map.md)
-
-| Frame                  | Node        |
-| ---------------------- | ----------- |
-| Systems                | `662:6556`  |
-| Systems — Beyond reach | `1078:7370` |
+| Frame                              | Node        |
+| ---------------------------------- | ----------- |
+| Locations — Origin                 | `1499:9668` |
+| Locations — Tau                    | `1499:9941` |
+| Locations — Search in both systems | `1504:9896` |
+| Locations — New player             | `677:6385`  |
+| Locations — Beyond reach           | `677:6512`  |
+| Locations — No match               | `677:6457`  |
 
 ### Search
 
@@ -218,12 +231,14 @@ Frames last compared with this page on 2026-12-21.
 - Code: `src/screens/rank/RankScreen.tsx`
 - Spec: [10-step-by-step](specs/10-step-by-step.md)
 
-| Frame                                              | Node        |
-| -------------------------------------------------- | ----------- |
-| Goal>Step by step — Mastery Rank                   | `1001:7231` |
-| Goal>Step by step — Mastery Rank — Many to rank    | `1009:7703` |
-| Goal>Step by step — Mastery Rank — Nothing to rank | `1009:7862` |
-| Goal>Step by step — Mastery Rank — Test ready      | `1009:8025` |
+| Frame                                                       | Node        |
+| ----------------------------------------------------------- | ----------- |
+| Goal>Step by step — Mastery Rank                            | `1001:7231` |
+| Goal>Step by step — Mastery Rank — Many to rank             | `1009:7703` |
+| Goal>Step by step — Mastery Rank — Many to rank — All shown | `1495:9955` |
+| Goal>Step by step — Mastery Rank — Nothing to rank          | `1009:7862` |
+| Goal>Step by step — Mastery Rank — Test ready               | `1009:8025` |
+| Goal>Step by step — Mastery Rank — Gilded note              | `1480:347`  |
 
 ### Advanced search
 
@@ -245,33 +260,35 @@ Frames last compared with this page on 2026-12-21.
 - Code: `src/screens/item/ItemScreen.tsx`
 - Spec: [09-item-summary](specs/09-item-summary.md)
 
-| Frame                                               | Node        |
-| --------------------------------------------------- | ----------- |
-| Item>Overview                                       | `662:5503`  |
-| Item>Overview — Mastered                            | `677:6582`  |
-| Item>Overview — Not obtained                        | `677:6640`  |
-| Item>Overview — Not obtained Prime                  | `677:6694`  |
-| Item>Overview — Collectible                         | `677:6750`  |
-| Item>Overview — Quest                               | `1394:8466` |
-| Item>Overview — Game mode                           | `1394:8533` |
-| Item>Overview — No category                         | `1441:9447` |
-| Item>Overview — How to get, every kind of route     | `1445:9095` |
-| Item>Overview — Keep it                             | `1004:7902` |
-| Item>Overview — Keep it — One recipe mastered       | `1009:7045` |
-| Item>Overview — Keep it — Three recipes             | `1009:7167` |
-| Item>Overview — How to get row, Dojo research       | `928:5859`  |
-| Item>Overview — How to get row that names a vendor  | `1263:7250` |
-| Item>Overview — Mod — Point Strike                  | `1156:9487` |
-| Item>Overview — Mod — Serration                     | `1156:9543` |
-| Item>Overview — Mod — Intensify                     | `1156:9599` |
-| Item>Overview — Mod — Infected Clip                 | `1156:9655` |
-| Item>Overview — Mod — Berserker Fury                | `1156:9711` |
-| Item>Overview — Mod — Hunter Adrenaline             | `1239:7362` |
-| Item>Overview — Mod — Acid Shells                   | `1239:7457` |
-| Item>Overview — Mod — Aerial Ace                    | `1239:7552` |
-| Item>Overview — Mod — Aura — Growing Power          | `1242:7907` |
-| Item>Overview — Mod — Lua challenge — Cunning Drift | `1242:8001` |
-| Item>Overview — Mod — No number — Truth's Flame     | `1246:7441` |
+| Frame                                               | Node         |
+| --------------------------------------------------- | ------------ |
+| Item>Overview                                       | `662:5503`   |
+| Item>Overview — Mastered                            | `677:6582`   |
+| Item>Overview — Not obtained                        | `677:6640`   |
+| Item>Overview — Not obtained Prime                  | `677:6694`   |
+| Item>Overview — Collectible                         | `677:6750`   |
+| Item>Overview — Quest                               | `1394:8466`  |
+| Item>Overview — Game mode                           | `1394:8533`  |
+| Item>Overview — No category                         | `1441:9447`  |
+| Item>Overview — How to get, every kind of route     | `1445:9095`  |
+| Item>Overview — Bounties name their hub             | `1492:9476`  |
+| Item>Overview — Keep it                             | `1004:7902`  |
+| Item>Overview — Keep it — One recipe mastered       | `1009:7045`  |
+| Item>Overview — Keep it — Three recipes             | `1009:7167`  |
+| Item>Overview — How to get row, Dojo research       | `928:5859`   |
+| Item>Overview — How to get row that names a vendor  | `1263:7250`  |
+| Item>Overview — Mod — Point Strike                  | `1156:9487`  |
+| Item>Overview — Mod — Serration                     | `1156:9543`  |
+| Item>Overview — Mod — Intensify                     | `1156:9599`  |
+| Item>Overview — Mod — Infected Clip                 | `1156:9655`  |
+| Item>Overview — Mod — Berserker Fury                | `1156:9711`  |
+| Item>Overview — Mod — Hunter Adrenaline             | `1239:7362`  |
+| Item>Overview — Mod — Acid Shells                   | `1239:7457`  |
+| Item>Overview — Mod — Aerial Ace                    | `1239:7552`  |
+| Item>Overview — Mod — Aura — Growing Power          | `1242:7907`  |
+| Item>Overview — Mod — Lua challenge — Cunning Drift | `1242:8001`  |
+| Item>Overview — Mod — No number — Truth's Flame     | `1246:7441`  |
+| Item>Overview — View at 320 px                      | `1526:11615` |
 
 ### Item, Step by step
 
@@ -315,20 +332,21 @@ Frames last compared with this page on 2026-12-21.
 - Code: `src/screens/shell/Profile.tsx`
 - Spec: [04-shell](specs/04-shell.md)
 
-| Frame                                    | Node        |
-| ---------------------------------------- | ----------- |
-| Profile                                  | `662:4642`  |
-| Profile — App                            | `819:48`    |
-| Profile — App — Installs on restart      | `913:5958`  |
-| Profile — App — Check states             | `827:4748`  |
-| Profile — Demo site                      | `1478:9324` |
-| Profile — Disconnect — Sheet             | `1404:8096` |
-| Profile — Stale read                     | `943:5889`  |
-| Profile — Mastery Rank                   | `1004:7696` |
-| Profile — Mastery Rank — Many to rank    | `1009:7351` |
-| Profile — Mastery Rank — Nothing to rank | `1009:7440` |
-| Profile — Mastery Rank — Test ready      | `1009:7526` |
-| Profile — Mastery Rank — Highest rank    | `1009:7612` |
+| Frame                                    | Node         |
+| ---------------------------------------- | ------------ |
+| Profile                                  | `662:4642`   |
+| Profile — App                            | `819:48`     |
+| Profile — App — Performance mode — On    | `1532:11963` |
+| Profile — App — Installs on restart      | `913:5958`   |
+| Profile — App — Check states             | `827:4748`   |
+| Profile — Demo site                      | `1478:9324`  |
+| Profile — Disconnect — Sheet             | `1404:8096`  |
+| Profile — Stale read                     | `943:5889`   |
+| Profile — Mastery Rank                   | `1004:7696`  |
+| Profile — Mastery Rank — Many to rank    | `1009:7351`  |
+| Profile — Mastery Rank — Nothing to rank | `1009:7440`  |
+| Profile — Mastery Rank — Test ready      | `1009:7526`  |
+| Profile — Mastery Rank — Highest rank    | `1009:7612`  |
 
 ### First tour
 
@@ -373,6 +391,39 @@ Frames last compared with this page on 2026-12-21.
 | Desktop — Starting    | `886:5808` |
 | Desktop — Can't start | `764:5389` |
 
+## Archived on 2026-12-24
+
+On the Archive page: Goal>Step by step — Mastery Rank — Many to rank — More
+opens (`1495:9764`), the approved proposal of the More chip as a link, now
+drawn in Many to rank itself.
+
+Two proposals the owner turned down: Locations — Origin — Empyrean Proxima open
+(`1501:9850`), with folding sections, and Locations — Pom-2 PC (`1502:9843`), a
+third option in the switch.
+
+Replaced by the switch on Locations: Locations (`662:6528`), Systems
+(`662:6556`), Systems — Beyond reach (`1078:7370`) and the component `System row`
+(`465:310`). Search fields — Placeholders (`1504:10111`), the approved proposal of
+the search fields' words, now in every frame that draws one.
+
+## Archived on 2026-12-25
+
+On the Archive page: Profile — App — Performance mode (`1532:11895`), the
+approved proposal of the single row, now drawn in every Profile frame.
+
+The section "Proposed · On and Off" (`1538:12033`): the switch (A) and the
+unchosen views in grey, both approved and now in their components, next to the
+two options turned down, B (Off goes dark) and C (On in colour).
+
+Goal>Step by step — Mastery Rank — Test ready — Retry right away (Proposed)
+(`1543:11958`), the approved proposal of the retry sentence, now in the six
+Mastery Rank frames and in the `Rank overview` component.
+
+## Archived on 2026-12-23
+
+On the Archive page: Profile — Mastery Rank — Read note (`1482:372`), the
+approved proposal of the read note, now drawn in every Profile frame.
+
 ## Archived on 2026-12-19
 
 In the section "Retired — 2026-12-19" of the Archive page: Profile —
@@ -404,7 +455,7 @@ component that holds it. The shell is on every screen under a tab.
 
 | Code             | Figma                              | Node        | Screens                                                                                                                                                                                                                                      |
 | ---------------- | ---------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Alert`          | Alert                              | `947:159`   | Connect · Profile · Notices and the wait                                                                                                                                                                                                     |
+| `Alert`          | Alert                              | `947:159`   | Connect · Mastery Rank goal · Profile · Notices and the wait                                                                                                                                                                                 |
 | `AppUpdated`     | App updated                        | `1358:270`  | Notices and the wait                                                                                                                                                                                                                         |
 | `Badge`          | Badge                              | `461:628`   | Catch up · What's new · Updates · Star Chart · Locations · Systems · Search · Item, Overview · Item, Step by step                                                                                                                            |
 | `BuiltInto`      | Built into                         | `1007:238`  | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
@@ -413,7 +464,8 @@ component that holds it. The shell is on every screen under a tab.
 | `ChoiceCard`     | Choice card                        | `463:241`   | Connect · Where to start · Search                                                                                                                                                                                                            |
 | `CompareBars`    | Compare bars                       | `1188:469`  | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
 | `ComponentRow`   | Component row                      | `465:477`   | Item, Step by step                                                                                                                                                                                                                           |
-| `Divider`        | Divider                            | `465:225`   | What's new · Star Chart · Search · Advanced search · Item, Overview · Item, Step by step · Profile                                                                                                                                           |
+| `ControlRow`     | Control row                        | `1512:365`  | What's new, a category · Star Chart, a category · Item, Overview · Item, Step by step · Profile                                                                                                                                              |
+| `Divider`        | Divider                            | `465:225`   | What's new · Star Chart · Locations · Search · Advanced search · Item, Overview · Item, Step by step · Profile                                                                                                                               |
 | `ElementCombo`   | Element combo                      | `1163:229`  | Item, Overview · Item, Step by step                                                                                                                                                                                                          |
 | `EmptyState`     | Empty state                        | `485:122`   | Catch up · What's new · What's new, a category · Updates · Star Chart, a category · Locations · Systems · Search · Mastery Rank goal · Advanced search · Profile                                                                             |
 | `FeaturedCard`   | Featured card                      | `463:275`   | What's new · Star Chart                                                                                                                                                                                                                      |
@@ -431,20 +483,21 @@ component that holds it. The shell is on every screen under a tab.
 | `OnkkoLine`      | Onkko line                         | `461:751`   | Start · Connect · Where to start · Catch up · What's new · What's new, a category · Updates · Star Chart · Star Chart, a category · Locations · Systems · Search · Mastery Rank goal · Advanced search · Item, Overview · Item, Step by step |
 | `PlaceCrumb`     | Place crumb                        | `465:316`   | Star Chart, a category · Item, Overview · Item, Step by step                                                                                                                                                                                 |
 | `PlaceOverview`  | Place overview                     | `656:211`   | Star Chart                                                                                                                                                                                                                                   |
-| `PlaceRow`       | Place row                          | `465:273`   | Locations · Systems                                                                                                                                                                                                                          |
+| `PlaceRow`       | Place row                          | `465:273`   | Locations                                                                                                                                                                                                                                    |
 | `RouteLine`      | Route line                         | `1441:8843` | Item, Overview                                                                                                                                                                                                                               |
 | `PlaceSwitcher`  | Place switcher                     | `656:186`   | Star Chart                                                                                                                                                                                                                                   |
 | `RankCard`       | Rank card                          | `1007:407`  | Search                                                                                                                                                                                                                                       |
 | `RankOverview`   | Rank overview                      | `1007:390`  | Mastery Rank goal · Profile                                                                                                                                                                                                                  |
+| `SearchCard`     | Search card                        | `1518:438`  | Search                                                                                                                                                                                                                                       |
 | `SearchField`    | Search field                       | `463:79`    | Catch up · Updates · Locations · Search · Advanced search                                                                                                                                                                                    |
 | `SectionHeader`  | Section header                     | `466:150`   | Item, Step by step                                                                                                                                                                                                                           |
-| `Segmented`      | Segmented                          | `463:98`    | What's new, a category · Star Chart, a category · Item, Overview · Item, Step by step · Profile                                                                                                                                              |
+| `Segmented`      | Segmented                          | `463:98`    | What's new, a category · Locations · Star Chart, a category · Item, Overview · Item, Step by step                                                                                                                                            |
 | `Sheet`          | Sheet handle, the grip on top      | `1403:283`  | Advanced search · Profile · Notices and the wait                                                                                                                                                                                             |
 | `StepRow`        | Step row                           | `479:3620`  | Item, Step by step                                                                                                                                                                                                                           |
 | `SuggestionList` | Suggestion list                    | `466:206`   | Search · Advanced search                                                                                                                                                                                                                     |
+| `Switch`         | Switch                             | `1541:426`  | Profile                                                                                                                                                                                                                                      |
 | `SuggestionRow`  | Suggestion row                     | `512:4420`  | Search · Advanced search                                                                                                                                                                                                                     |
 | `SummaryRow`     | Summary row                        | `479:3589`  | What's new, a category · Star Chart, a category · Item, Overview · Item, Step by step                                                                                                                                                        |
-| `SystemRow`      | System row                         | `465:310`   | Systems                                                                                                                                                                                                                                      |
 | `Tab`            | Tab                                | `463:130`   | The shell                                                                                                                                                                                                                                    |
 | `TabBar`         | Tab bar                            | `476:148`   | The shell                                                                                                                                                                                                                                    |
 | `TopBar`         | Top bar                            | `652:132`   | The shell · Find your ID                                                                                                                                                                                                                     |
@@ -455,25 +508,23 @@ component that holds it. The shell is on every screen under a tab.
 
 These have no component of their own in Figma:
 
-| Code           | Where Figma draws it                                                            |
-| -------------- | ------------------------------------------------------------------------------- |
-| `BlueprintArt` | The art inside `Summary row`                                                    |
-| `ControlRow`   | The row around `Segmented` and the settings; drawn loose                        |
-| `GameIcon`     | The game art inside `List item`, `Item chip` and `Section header`               |
-| `Icon`         | The `Icon/*` components                                                         |
-| `List`         | The stack of `List item`                                                        |
-| `Orb`          | The sphere inside `Place row`, `System row`, `Place overview` and `Place crumb` |
-| `PlayerChip`   | The chip inside `Header`                                                        |
-| `ResultList`   | The stack of `Suggestion row` on the advanced search                            |
-| `RowDetail`    | The detail line inside `Step row`                                               |
-| `RowProse`     | The wiki's passage inside `Step row`                                            |
-| `SearchCard`   | The card around `Search field` on Search; drawn loose                           |
-| `Timeline`     | The line that joins the `Step row`s                                             |
-| `Toast`        | `Alert`, State=Success, over a screen                                           |
+| Code           | Where Figma draws it                                              |
+| -------------- | ----------------------------------------------------------------- |
+| `BlueprintArt` | The art inside `Summary row`                                      |
+| `GameIcon`     | The game art inside `List item`, `Item chip` and `Section header` |
+| `Icon`         | The `Icon/*` components                                           |
+| `List`         | The stack of `List item`                                          |
+| `Orb`          | The sphere inside `Place row`, `Place overview` and `Place crumb` |
+| `PlayerChip`   | The chip inside `Header`                                          |
+| `ResultList`   | The stack of `Suggestion row` on the advanced search              |
+| `RowDetail`    | The detail line inside `Step row`                                 |
+| `RowProse`     | The wiki's passage inside `Step row`                              |
+| `Timeline`     | The line that joins the `Step row`s                               |
+| `Toast`        | `Alert`, State=Success, over a screen                             |
 
 ## What Figma lacks
 
-Nothing known, as of 2026-12-18. Screens wider than 390 px are not drawn on
+Nothing known, as of 2026-12-24. Screens wider than 390 px are not drawn on
 purpose: the width changes no content
 ([BR-39](business-rules.md#br-39--wider-than-the-frames-the-layout-follows-width-classes)).
 
@@ -493,15 +544,25 @@ Kind=Route (`479:3588`), which How to get no longer uses since it draws
 `Route line` (BR-90). `Summary row` keeps Blueprint and Component, as the code
 does: a row with no art keeps its sunken ground.
 
-`System row`, State=Soon, has no frame since Tau opened. It stays: the code
-draws it for a system announced and not yet released.
+## Nothing drawn loose
 
-## Drawn loose
+Since 2026-12-24 every frame places the component instead of drawing it by hand:
+Segmented, Place crumb, Summary row, Featured card, Item hero, Mod overview, Mod
+effect, Header, Rank overview, Control row and Search card had copies. A change to a component now reaches
+every frame. Look for a loose copy after drawing a screen: a frame that carries a
+component's name and is not an instance.
 
-These frames draw a component by hand instead of placing it, so a change to the
-component does not reach them: Featured card, Segmented, and, on some frames,
-Item hero, Place crumb, Mod overview and Mod effect. After changing one, look
-for its name on the frames.
+Code and frames were compared on 2026-12-24: every variable, text style and
+component against `src/ui/`, and the words of its 155 screens against the app.
+A figure in a frame (a count, a rank, an update) is a sample (BR-33), not a
+difference.
+
+Star Chart — At 320 px is the exception: its card and its two rows with a tag are
+taken apart, since the app lays them out differently only when they do not fit.
+
+Two things carry no style or variable on purpose: Star Chart — Zoom 130%, whose
+text is scaled, and the brands' own colours in Connect — Demo. A place's colour
+is data (`systems.yaml`), not a variable.
 
 ## Ids that no longer open
 

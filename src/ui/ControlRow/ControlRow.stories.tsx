@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "../Button/Button";
 import { List, ListEntry } from "../List/List";
 import { Segmented } from "../Segmented/Segmented";
+import { Switch } from "../Switch/Switch";
 import { ControlRow } from "./ControlRow";
 
 const meta = {
@@ -38,20 +39,23 @@ type Story = StoryObj<typeof meta>;
 
 export const View: Story = {};
 
+export const Stacked: Story = {
+  args: { stacks: true },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 288 }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
 export const Settings: Story = {
   render: () => (
     <List label="Settings">
       <ListEntry>
         <ControlRow label="Onkko’s phrases">
-          <Segmented
-            label="Onkko’s phrases"
-            options={[
-              { value: "on", label: "On" },
-              { value: "off", label: "Off" },
-            ]}
-            chosen="on"
-            onChoose={() => {}}
-          />
+          <Switch label="Onkko’s phrases" on onChange={() => {}} />
         </ControlRow>
       </ListEntry>
       <ListEntry>

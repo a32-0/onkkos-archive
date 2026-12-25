@@ -328,17 +328,31 @@ has `item`, `place`, `verb` (how it is obtained) and `from`, and `verify`
 marks the rows still waiting on a player's eye. A row with `place: null`
 has no place on the map. `place-index.md` explains where the rows are read.
 
+## `requirements.yaml`: what a system asks for before it starts
+
+The quest, the gear and the place that a companion or an adversary needs
+and that no wiki module lists: the Incubator's quest, core, template and
+upgrade; a Kubrow's egg; a Kavat's segment and code; the two templates a
+Vasca takes; Son's place and rifle; the hub that puts a Hound together; the
+Railjack's quest; and the store that sells for Focus. Each block has a `cite`,
+the wiki page that says it. `src/domain/catalog/checks.ts` reads the names
+from here and writes none of its own.
+
+How many Kavat Genetic Codes a Kavat takes is not here: the wiki gives it in a
+table, so `wiki-rules.json` has it. Son's quest is in `sources.yaml`, with the
+other vendors'.
+
 ## `systems.yaml`: the systems and their places
 
-The systems in BR-47's order, each with `id`, `name`, `released`, its
-`places` and, when its sphere isn't its first place's, its `color`. `colors`
-gives every place's sphere. The owner chose the systems' on 2026-12-18: Origin
-yellow like its sun, Pom-2 console green, Duviri electric blue, Empyrean a
-darker yellow, the Dark Refractory infernal red, and Tau bright white, with
-Fornax a greyish red and Perita green. The Origin System's places follow `star_chart_order`, each place off
-the chart after the planet it sits `after` in `grafo.yaml`, and the Dojo
-(BR-57) last. A system announced and not in the game yet is `released: false`
-with no places; none is today. `aliases` maps a
+The two systems in BR-47's order, each with `id`, `name`, `released` and its
+`places`. `colors` gives every place's sphere. Origin's places are the chart's,
+following `star_chart_order` with each place off the chart after the planet it
+sits `after` in `grafo.yaml`; then the Dojo (BR-57), Duviri, the Dark Refractory
+and Höllvania; then the seven Proxima. `headings` names the place a group of the
+list starts at. `entrances` says where a place outside the game's navigation is
+entered from. `color` stays only for the released apps that still draw it. A
+system announced and not in the game yet is `released: false` with no places;
+none is today. `aliases` maps a
 source's spelling of a place to the one used here, applied as the drop tables
 and the wiki's region resources are read. `place-index.md` explains why.
 
@@ -403,10 +417,13 @@ effect`. Every mod with numbers has a rarity, and nine in ten or
 - `sources.yaml` parses against its schema, names no item twice, and leaves no
   arsenal item or collectible answered by prose alone.
 - `acquisition.yaml` names no item twice, and only items the catalog has.
+- `requirements.yaml` parses against its schema, each block with its cite; its
+  quests are the spine's and what it asks to gather has a wiki page.
 - `systems.yaml` lists the systems in BR-47's order and every place once;
   every place is on `star_chart_order`, in `off_chart_places` or the Dojo,
-  and every place there is in a system; the Origin System's places follow the
-  chart, the Dojo last.
+  and every place there is in a system; Origin's places follow the chart, then
+  the Dojo, Duviri, the Dark Refractory, Höllvania and the Proxima. Every
+  heading and every entrance names a place it lists.
 
 ## Vendored snapshots
 
@@ -450,6 +467,7 @@ the script.
 | `wiki-items.json`        | What `@wfcd/items` lacks and the wiki has, in the package's own shape: mods, arcanes, mission keys, the Railjack's ordnance and the Tektolyst Artifacts (`Module:Mods/data`, `Module:Arcane/data`, `Module:Resources/data`, `Module:Weapons/data/railjack`, the page "Tektolyst Artifact"), with their drops from `warframe-drop-data`. `names` gives each Honoria the package calls only "Honoria" its name in `Module:Honorias/data`, matched by its path in the game's files. `src/infra/catalog/items.ts` reads both files as one; an entry leaves this file on its own once the package carries it                                                                                                                                                                                                                                                    |
 | `wiki-blueprints.json`   | `Module:Blueprints/data`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `wiki-nodes.json`        | `Module:Missions/data`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `wiki-bounties.json`     | The wiki's page "Bounty", asked by `pnpm data:refresh`: each hub that gives bounties, with its place from `Module:Missions/data`, its area and who gives them; and every bounty of `place-rewards.json` with its hub. A bounty goes to the hub whose name or area it carries, else to the one hub its drop table names, else to the only hub left on its place; a Steel Path bounty of all Fornax keeps its three hubs                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `wiki-resources.json`    | `Module:Resources/data`: each resource's rarity, type, image file and where it comes from, read from its "Location", its "Source" or the sentence of its description that says how it is earned; and the pages of `Category:Currently unavailable`, under `unavailable`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `wiki-research.json`     | `Module:Research/data`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `wiki-vendors.json`      | `Module:Vendors/data`, and the pages of the vendors the module lacks (`VENDOR_PAGES` in the script: Catulast, Garvon, Helamek, Takkatamma, Vyathan), read from their offer boxes; of what a gallery prices in a resource, only Honoria and Ephemera. Their place and quest come from the hub the wiki puts them in; a rank their own page leaves out comes from the page of what they sell. A vendor the module starts carrying is read from the module. An event whose page is marked over and calls it a limited-time event is left out, since nobody can buy from it; one that comes back, as Belly of the Beast does, stays                                                                                                                                                                                                                            |
@@ -464,6 +482,7 @@ the script.
 | `wiki-circuit.json`      | The wiki's page "The Circuit"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `wiki-incarnons.json`    | Each Incarnon weapon's page on the wiki                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `wiki-honoria-tags.json` | The wiki's page "Honoria"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `wiki-rules.json`        | The figures the logic and the copy use, each read from the wiki page that says it: Mastery Rank (what gear and an Intrinsic rank give, the ranks' thresholds, how many Intrinsic ranks there are), Affinity (what a level asks for), Kavat Genetic Code (codes per Kavat), Void Relic (odds by rarity, Intact and Radiant), The Steel Path (levels and drops), Invasion (missions), Search Pulse and Archon Hunt (pulses, stages, weekly reset), The Circuit (tiers that give an Incarnon Genesis), Predasite (rank to gild), Helminth (hours until the cyst shows) and Anniversary (its month). The refresh stops and names the page when one no longer says its figure; the patterns are in `scripts/wiki-rules.ts`                                                                                                                                      |
 | `wiki-adversaries.json`  | Each adversary's pages on the wiki                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 The licences, read from each source on 2026-10-13:

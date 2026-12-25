@@ -31,11 +31,15 @@ export interface MapAt {
 
 function located(
   systems: readonly SystemEntry[],
-  system: string | null,
+  id: string | null,
   place: string | null,
 ): MapAt | null {
-  const entry = systems.find((one) => one.id === system && one.released);
-  return entry && place !== null && entry.places.includes(place) ? { system: entry, place } : null;
+  if (id === null || place === null) return null;
+  const retired = !systems.some((one) => one.id === id);
+  const system = systems.find(
+    (one) => one.released && (retired || one.id === id) && one.places.includes(place),
+  );
+  return system ? { system, place } : null;
 }
 
 function startOf(screen: Screen): PlaceRef | null {
@@ -77,7 +81,7 @@ export async function mapOf(
   const updateData = updateSources();
   const chosen = await readSince();
   const since = chosen ?? newestMonth(screen.graph, updateData) ?? toYearMonth(new Date());
-  const { systems, colors } = loadSystems();
+  const { systems, colors, entrances } = loadSystems();
   const index = placeIndex();
   const data = catalogData();
   const ranks = itemRanks(screen.profile, placeCatalog().entries);
@@ -114,6 +118,7 @@ export async function mapOf(
       start,
       icons: await gameIcons(),
       orbs: colors,
+      entrances,
     }),
     card,
   };

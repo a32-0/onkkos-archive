@@ -1,0 +1,269 @@
+{
+ "hubs": [
+  {
+   "name": "Cetus",
+   "place": "Earth",
+   "area": "Plains of Eidolon",
+   "giver": "Konzu"
+  },
+  {
+   "name": "Fortuna",
+   "place": "Venus",
+   "area": "Orb Vallis",
+   "giver": "Eudico"
+  },
+  {
+   "name": "Necralisk",
+   "place": "Deimos",
+   "area": "Cambion Drift",
+   "giver": "Mother"
+  },
+  {
+   "name": "Chrysalith",
+   "place": "Zariman",
+   "area": "Zariman Ten Zero",
+   "giver": "Quinn"
+  },
+  {
+   "name": "Sanctum Anatomica",
+   "place": "Deimos",
+   "area": "Albrecht's Laboratories",
+   "giver": "Fibonacci"
+  },
+  {
+   "name": "Höllvania Central Mall",
+   "place": "Höllvania",
+   "area": "Höllvania",
+   "giver": null
+  },
+  {
+   "name": "Lastbloom Lounge",
+   "place": "Fornax",
+   "area": null,
+   "giver": "Larynde"
+  },
+  {
+   "name": "Manifold 90-BF",
+   "place": "Fornax",
+   "area": null,
+   "giver": "Ikkilyst"
+  },
+  {
+   "name": "Elder Rustgarden",
+   "place": "Fornax",
+   "area": null,
+   "giver": "Mantanimax"
+  }
+ ],
+ "bounties": {
+  "Höllvania": {
+   "Antivirus Bounty": [
+    "Höllvania Central Mall"
+   ],
+   "Antivirus Bounty (Caches)": [
+    "Höllvania Central Mall"
+   ],
+   "Level  55 - 60 WF1999 Bounty": [
+    "Höllvania Central Mall"
+   ],
+   "Level  65 - 70 WF1999 Bounty": [
+    "Höllvania Central Mall"
+   ],
+   "Level  75 - 80 WF1999 Bounty": [
+    "Höllvania Central Mall"
+   ],
+   "Level  85 - 90 WF1999 Bounty": [
+    "Höllvania Central Mall"
+   ],
+   "Level  95 - 100 WF1999 Bounty": [
+    "Höllvania Central Mall"
+   ],
+   "Level  105 - 110 WF1999 Bounty": [
+    "Höllvania Central Mall"
+   ],
+   "Level  115 - 120 WF1999 Bounty": [
+    "Höllvania Central Mall"
+   ]
+  },
+  "Earth": {
+   "Level 5 - 15 Cetus Bounty": [
+    "Cetus"
+   ],
+   "Level 10 - 30 Cetus Bounty": [
+    "Cetus"
+   ],
+   "Level 20 - 40 Cetus Bounty": [
+    "Cetus"
+   ],
+   "Level 30 - 50 Cetus Bounty": [
+    "Cetus"
+   ],
+   "Level 40 - 60 Cetus Bounty": [
+    "Cetus"
+   ],
+   "Level 100 - 100 Cetus Bounty": [
+    "Cetus"
+   ],
+   "Level 50 - 70 Cetus Bounty": [
+    "Cetus"
+   ],
+   "Level 15 - 25 Ghoul Bounty": [
+    "Cetus"
+   ],
+   "Level 40 - 50 Ghoul Bounty": [
+    "Cetus"
+   ],
+   "Level 15 - 25 Plague Star": [
+    "Cetus"
+   ]
+  },
+  "Venus": {
+   "Level 5 - 15 Orb Vallis Bounty": [
+    "Fortuna"
+   ],
+   "Level 10 - 30 Orb Vallis Bounty": [
+    "Fortuna"
+   ],
+   "Level 20 - 40 Orb Vallis Bounty": [
+    "Fortuna"
+   ],
+   "Level 30 - 50 Orb Vallis Bounty": [
+    "Fortuna"
+   ],
+   "Level 40 - 60 Orb Vallis Bounty": [
+    "Fortuna"
+   ],
+   "Level 100 - 100 Orb Vallis Bounty": [
+    "Fortuna"
+   ],
+   "Level 50 - 70 Orb Vallis Bounty": [
+    "Fortuna"
+   ],
+   "Level 40 - 60 PROFIT-TAKER - PHASE 1": [
+    "Fortuna"
+   ],
+   "Level 40 - 60 PROFIT-TAKER - PHASE 2": [
+    "Fortuna"
+   ],
+   "Level 40 - 60 PROFIT-TAKER - PHASE 3": [
+    "Fortuna"
+   ],
+   "Level 50 - 60 PROFIT-TAKER - PHASE 4": [
+    "Fortuna"
+   ]
+  },
+  "Deimos": {
+   "Level 5 - 15 Cambion Drift Bounty": [
+    "Necralisk"
+   ],
+   "Level 15 - 25 Cambion Drift Bounty": [
+    "Necralisk"
+   ],
+   "Level 25 - 30 Cambion Drift Bounty": [
+    "Necralisk"
+   ],
+   "Level 30 - 40 Cambion Drift Bounty": [
+    "Necralisk"
+   ],
+   "Level 40 - 60 Cambion Drift Bounty": [
+    "Necralisk"
+   ],
+   "Level 100 - 100 Cambion Drift Bounty": [
+    "Necralisk"
+   ],
+   "Level 30 - 40 Isolation Vault": [
+    "Necralisk"
+   ],
+   "Level 40 - 50 Isolation Vault": [
+    "Necralisk"
+   ],
+   "Level 50 - 60 Isolation Vault": [
+    "Necralisk"
+   ],
+   "Level 30 - 40 Arcana Isolation Vault": [
+    "Necralisk"
+   ],
+   "Level 40 - 50 Arcana Isolation Vault": [
+    "Necralisk"
+   ],
+   "Level 50 - 60 Arcana Isolation Vault": [
+    "Necralisk"
+   ],
+   "Level  55 - 60 Entrati Lab Bounty": [
+    "Sanctum Anatomica"
+   ],
+   "Level  65 - 70 Entrati Lab Bounty": [
+    "Sanctum Anatomica"
+   ],
+   "Level  75 - 80 Entrati Lab Bounty": [
+    "Sanctum Anatomica"
+   ],
+   "Level  95 - 100 Entrati Lab Bounty": [
+    "Sanctum Anatomica"
+   ],
+   "Level  115 - 120 Entrati Lab Bounty": [
+    "Sanctum Anatomica"
+   ]
+  },
+  "Zariman": {
+   "Level  50 - 55 Zariman Bounty": [
+    "Chrysalith"
+   ],
+   "Level  60 - 65 Zariman Bounty": [
+    "Chrysalith"
+   ],
+   "Level  70 - 75 Zariman Bounty": [
+    "Chrysalith"
+   ],
+   "Level  90 - 95 Zariman Bounty": [
+    "Chrysalith"
+   ],
+   "Level  110 - 115 Zariman Bounty": [
+    "Chrysalith"
+   ]
+  },
+  "Fornax": {
+   "Manifold 90-BF Bounty, Tier 1": [
+    "Manifold 90-BF"
+   ],
+   "Manifold 90-BF Bounty, Tier 2": [
+    "Manifold 90-BF"
+   ],
+   "Manifold 90-BF Bounty, Tier 3": [
+    "Manifold 90-BF"
+   ],
+   "Manifold 90-BF Bounty, Tier 4": [
+    "Manifold 90-BF"
+   ],
+   "Elder Rustgarden Bounty, Tier 1": [
+    "Elder Rustgarden"
+   ],
+   "Elder Rustgarden Bounty, Tier 2": [
+    "Elder Rustgarden"
+   ],
+   "Elder Rustgarden Bounty, Tier 3": [
+    "Elder Rustgarden"
+   ],
+   "Elder Rustgarden Bounty, Tier 4": [
+    "Elder Rustgarden"
+   ],
+   "Lastbloom Lounge Bounty, Tier 1": [
+    "Lastbloom Lounge"
+   ],
+   "Lastbloom Lounge Bounty, Tier 2": [
+    "Lastbloom Lounge"
+   ],
+   "Lastbloom Lounge Bounty, Tier 3": [
+    "Lastbloom Lounge"
+   ],
+   "Lastbloom Lounge Bounty, Tier 4": [
+    "Lastbloom Lounge"
+   ],
+   "Fornax Bounty (Steel Path)": [
+    "Lastbloom Lounge",
+    "Manifold 90-BF",
+    "Elder Rustgarden"
+   ]
+  }
+ }
+}

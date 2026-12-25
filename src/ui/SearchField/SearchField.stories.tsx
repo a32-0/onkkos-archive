@@ -9,7 +9,7 @@ const meta = {
   component: SearchField,
   args: {
     label: "Search",
-    placeholder: "A warframe, a weapon, or planet",
+    placeholder: "Try Rhino, Boltor or Mars",
     onChange: () => {},
   },
   decorators: [

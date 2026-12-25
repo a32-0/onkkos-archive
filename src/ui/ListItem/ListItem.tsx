@@ -39,14 +39,16 @@ export function ListItem({
           </span>
         )
       )}
-      <span className={styles.text}>
-        <span className={styles.headline}>
-          <span className={styles.title}>{title}</span>
-          {badge && <span className={styles.badge}>{badge}</span>}
+      <span className={styles.body}>
+        <span className={styles.text}>
+          <span className={styles.headline}>
+            <span className={styles.title}>{title}</span>
+            {badge && <span className={styles.badge}>{badge}</span>}
+          </span>
+          {supporting && <span className={styles.supporting}>{supporting}</span>}
         </span>
-        {supporting && <span className={styles.supporting}>{supporting}</span>}
+        {tag && <Badge kind={tag.kind} label={tag.label} />}
       </span>
-      {tag && <Badge kind={tag.kind} label={tag.label} />}
       <span className={styles.trailing}>
         <Icon name={ICONS.control.back} />
       </span>

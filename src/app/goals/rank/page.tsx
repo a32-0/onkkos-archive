@@ -28,6 +28,7 @@ export default async function RankPage() {
         kicker: RANK.kicker,
         name: RANK.name(progress.next),
         overview: rankOverview(progress, icons, art.get(file) ?? null, "goal"),
+        note: progress.gilds ? RANK.gilds : null,
         steps: rankSteps(progress),
       }}
     />

@@ -22,10 +22,9 @@ import {
   readPage,
   writeAccountId,
   writeConnected,
-  writeMotion,
   writeNewsSeen,
   writeOnkko,
-  writeRelief,
+  writePerformance,
   writeSince,
   writeTourSeen,
 } from "@/infra/session";
@@ -112,12 +111,8 @@ export async function setOnkko(form: FormData): Promise<void> {
   await choose(form, "onkko", writeOnkko);
 }
 
-export async function setRelief(form: FormData): Promise<void> {
-  await choose(form, "relief", writeRelief);
-}
-
-export async function setMotion(form: FormData): Promise<void> {
-  await choose(form, "motion", writeMotion);
+export async function setPerformance(form: FormData): Promise<void> {
+  await choose(form, "performance", writePerformance);
 }
 
 export async function endTour(): Promise<void> {

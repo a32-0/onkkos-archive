@@ -1,0 +1,30 @@
+incubator:
+  quest: Howl of the Kubrow
+  core: Incubator Power Core
+  template: Genetic Code Template
+  templates: 2
+  upgrade: Nutrio Incubator Upgrade Segment
+  cite: Kubrow
+kubrow:
+  egg: Kubrow Egg
+  cite: Kubrow
+kavat:
+  segment: Kavat Incubator Upgrade Segment
+  code: Kavat Genetic Code
+  cite: Kavat
+vasca:
+  templates: 2
+  cite: Kavat
+son:
+  place: Deimos
+  rifle: Tranq Rifle
+  cite: Conservation
+hound:
+  hub: Fortuna
+  cite: Legs
+railjack:
+  quest: Rising Tide
+  cite: Railjack
+focus:
+  store: the Focus Represent Store
+  cite: Honoria

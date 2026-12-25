@@ -2,7 +2,7 @@ import { RANK } from "@/content/rank";
 import { itemRoute } from "@/routes";
 import type { CatalogItem } from "@/domain/catalog/items";
 import type { RankItem, RankProgress, RankWay } from "@/domain/profile/mastery-rank";
-import type { RankOverviewChip } from "@/ui/RankOverview/RankOverview";
+import type { RankOverviewChip, RankOverviewLeft } from "@/ui/RankOverview/RankOverview";
 
 import type { StepRowView, StepsView } from "../item/steps/state";
 import type { RankCardView, RankOverviewView } from "./state";
@@ -27,24 +27,28 @@ export function groupIcon(icons: IconMap, item: CatalogItem): string | null {
   return icons[GROUP_ICONS[item.group]] ?? null;
 }
 
-function chipsOf(progress: Progress, icons: IconMap, from: string): RankOverviewChip[] {
-  const chips: RankOverviewChip[] = progress.shown.map((one) => ({
+function chipsOf(items: readonly RankItem[], icons: IconMap, from: string): RankOverviewChip[] {
+  return items.map((one) => ({
     key: one.item.uniqueName,
     label: one.item.name,
     icon: groupIcon(icons, one.item),
-    state: "default",
     href: itemRoute(one.item.name, from),
   }));
-  if (progress.more > 0) {
-    chips.push({
-      key: "more",
-      label: RANK.more(progress.more),
-      icon: null,
-      state: "more",
-      name: RANK.moreName(progress.more),
-    });
-  }
-  return chips;
+}
+
+function leftOf(progress: Progress, icons: IconMap, from: string): RankOverviewLeft {
+  const count = progress.rest.length;
+  return {
+    caption: RANK.toRank,
+    chips: chipsOf(progress.shown, icons, from),
+    ...(count > 0 && {
+      more: {
+        label: RANK.more(count),
+        name: RANK.moreName(count),
+        chips: chipsOf(progress.rest, icons, from),
+      },
+    }),
+  };
 }
 
 export function rankOverview(
@@ -87,7 +91,7 @@ export function rankOverview(
       empty: { icon: ICONS.progress.masteryRank, ...RANK.nothingToRank },
     };
   }
-  return { ...base, left: { caption: RANK.toRank, chips: chipsOf(progress, icons, from) } };
+  return { ...base, left: leftOf(progress, icons, from) };
 }
 
 export function profileRank(
@@ -120,7 +124,7 @@ export function rankCard(progress: RankProgress | null, href: string): RankCardV
     line:
       progress.covers && progress.shown.length > 0
         ? RANK.card.named(progress.shown.map((one) => one.item.name))
-        : RANK.steps.newWeapon(progress.newWeapons),
+        : RANK.steps.newWeapon(progress.newWeapons, progress.newWeaponRank),
     href,
   };
 }
@@ -158,7 +162,7 @@ function wayTitle(progress: Progress, way: RankWay): string {
     case "warframe":
       return RANK.steps.warframeTitle(way.count);
     case "forty":
-      return RANK.steps.fortyTitle(way.count);
+      return RANK.steps.fortyTitle(way);
     case "weapon":
       return RANK.steps.weaponTitle(way.count);
     case "intrinsic":
@@ -175,15 +179,15 @@ function wayDetail(progress: Progress, way: RankWay): string {
         way.covers ? RANK.steps.enough(progress.next) : RANK.steps.closer
       }`;
     case "necramech":
-      return RANK.steps.necramechDetail(way.count, way.covers);
+      return RANK.steps.necramechDetail(way);
     case "warframe":
-      return RANK.steps.warframeDetail(way.count);
+      return RANK.steps.warframeDetail(way);
     case "forty":
-      return RANK.steps.fortyDetail(way.count);
+      return RANK.steps.fortyDetail(way);
     case "weapon":
-      return RANK.steps.weaponDetail(way.count);
+      return RANK.steps.weaponDetail(way);
     case "intrinsic":
-      return RANK.steps.intrinsicDetail(way.count, way.covers);
+      return RANK.steps.intrinsicDetail(way);
     case "node":
       return RANK.steps.nodeDetail(way.count, way.covers);
   }

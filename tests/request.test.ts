@@ -839,7 +839,7 @@ describe("the map (spec 07, BR-46)", () => {
     const { requireScreen, startHereOf } = await import("@/app/screen");
     const skip = startHereOf(await requireScreen());
     expect(await landing({ system: "tau", place: "Earth" })).toBe(skip);
-    expect(await landing({ system: "duviri", place: "Earth" })).toBe(skip);
+    expect(await landing({ system: "origin", place: "Fornax" })).toBe(skip);
     expect(await landing({ system: "origin", place: "Atlantis" })).toBe(skip);
   });
 
@@ -913,7 +913,6 @@ describe("the map (spec 07, BR-46)", () => {
     jar.set("wf_since", { value: "2025-08", options: {} });
     const { renderToStaticMarkup } = await import("react-dom/server");
     const { default: PlacesPage } = await import("@/app/system/places/page");
-    const { default: SystemsPage } = await import("@/app/system/systems/page");
     const query = { system: "origin", place: "Earth" };
     const places = renderToStaticMarkup(await PlacesPage({ searchParams: Promise.resolve(query) }));
     const rows = places.split("<li").filter((row) => row.includes('href="/system?'));
@@ -924,36 +923,36 @@ describe("the map (spec 07, BR-46)", () => {
       );
       expect(tags.length).toBeLessThanOrEqual(1);
     }
-    const systems = renderToStaticMarkup(
-      await SystemsPage({ searchParams: Promise.resolve(query) }),
-    );
-    expect(systems).not.toContain(">Tau<");
-    expect(systems).not.toContain("Soon™");
-    const { loadSystems } = await import("@/infra/place/load");
-    const origin = loadSystems().systems.find((one) => one.id === "origin");
-    const counts = [...systems.matchAll(/(\d+)\/(\d+)</g)].map((match) => Number(match[2]));
-    expect(counts.length).toBeGreaterThan(0);
-    expect(Math.max(...counts)).toBeLessThanOrEqual(origin?.places.length ?? 0);
+    expect(places).not.toContain(">Tau<");
+    expect(places).not.toContain(">Fornax<");
   });
 
-  it("lists the places and the systems on their own pages", async () => {
+  it("lists the places on their own page", async () => {
     const { renderToStaticMarkup } = await import("react-dom/server");
     const { default: PlacesPage } = await import("@/app/system/places/page");
-    const { default: SystemsPage } = await import("@/app/system/systems/page");
     const query = { system: "origin", place: "Earth" };
     const places = renderToStaticMarkup(await PlacesPage({ searchParams: Promise.resolve(query) }));
     expect(places).toContain("Locations");
-    expect(places).toContain(
-      'href="/system/systems?system=origin&amp;place=Earth&amp;list=origin"',
-    );
     expect(places).toContain('href="/system?system=origin&amp;place=Mars"');
-    const systems = renderToStaticMarkup(
-      await SystemsPage({ searchParams: Promise.resolve(query) }),
-    );
-    expect(systems).toContain("Choose a system");
-    expect(systems).toContain(
-      'href="/system/places?system=origin&amp;place=Earth&amp;list=origin"',
-    );
+    expect(places).not.toContain("Change system");
+  });
+
+  it("opens a place kept or linked under the system it had before", async () => {
+    const { mapAt } = await import("@/app/system/map");
+    const { requireScreen } = await import("@/app/screen");
+    const screen = await requireScreen();
+    for (const [system, place] of [
+      ["pom2", "Höllvania"],
+      ["duviri", "Duviri"],
+      ["empyrean", "Veil Proxima"],
+      ["refractory", "Dark Refractory"],
+    ] as const) {
+      const linked = await mapAt(screen, { system, place }, true);
+      expect([linked.at.system.id, linked.at.place]).toEqual(["origin", place]);
+      jar.set("wf_place", { value: `${system}/${place}`, options: {} });
+      const kept = await mapAt(screen, {}, false);
+      expect([kept.at.system.id, kept.at.place]).toEqual(["origin", place]);
+    }
   });
 
   it("keeps the month chosen in Updates and returns to the map", async () => {

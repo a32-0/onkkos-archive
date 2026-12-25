@@ -7,13 +7,13 @@ import { bestPlaces, masteryReqOf } from "@/domain/catalog/whats-new";
 import type { Group } from "@/domain/place/catalog";
 import { rankGap, readReach } from "@/domain/place/reach";
 import { completionOf, itemRanks, stateOf } from "@/domain/place/state";
-import { HIGHEST_RANK } from "@/domain/profile/mastery-rank";
 import { unlocksBetween, type Unlock } from "@/domain/profile/unlocks";
 import { catalogData } from "@/infra/catalog/data";
 import { loadSystems, placeCatalog, placeIndex } from "@/infra/place/load";
 import { forgetPreviousRead } from "@/infra/profile/read";
 import { previousScreen, type Screen } from "@/infra/screen";
 import { gameIcons } from "@/infra/wiki/icons";
+import { gameRules } from "@/infra/wiki/rules";
 import { mapCategoryRoute, placeRoute, ROUTES } from "@/routes";
 import { milestoneRows } from "@/screens/goals/view";
 import { GROUP_SYMBOLS, ITEM_MASTERED } from "@/screens/map/symbols";
@@ -30,7 +30,7 @@ function systemOf(place: string): string | null {
 }
 
 function rankView(rank: number): UnlockView {
-  const highest = rank >= HIGHEST_RANK;
+  const highest = rank >= gameRules().mastery.ranks.highest;
   return {
     key: "rank",
     mark: { kind: "rank", seal: RANK.seal(rank) },
@@ -43,7 +43,8 @@ function rankView(rank: number): UnlockView {
 }
 
 function milestoneView(screen: Screen, id: string): UnlockView | null {
-  const row = milestoneRows(goalState(screen).done).find((one) => one.id === id);
+  const { steelPath } = gameRules();
+  const row = milestoneRows(goalState(screen).done, steelPath).find((one) => one.id === id);
   const words = UNLOCKS.milestones[id];
   if (!row || !words) return null;
   const system = words.place ? systemOf(words.place) : null;
@@ -52,7 +53,7 @@ function milestoneView(screen: Screen, id: string): UnlockView | null {
     mark: { kind: "icon", icon: row.icon, tone: "gold" },
     state: UNLOCKS.states.milestone,
     name: words.name,
-    next: words.line,
+    next: typeof words.line === "string" ? words.line : words.line(steelPath),
     ...(words.place && system
       ? {
           action: UNLOCKS.goTo(words.place),

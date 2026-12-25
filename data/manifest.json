@@ -6,8 +6,8 @@
       "sha256": "c2800320b3d3463da60847fef4e38fabcf14f02f121c160751ae2bd33f3cac74"
     },
     "grafo.yaml": {
-      "size": 7204,
-      "sha256": "204dab18530feabd80a01423009d81d7eac9c685febd68a92cd53b6bf9e2eb9d"
+      "size": 7265,
+      "sha256": "193507711a1155ff364fdba939c531c4542b47d24eb42258312894cdde1c657f"
     },
     "mod_stats.yaml": {
       "size": 352967,
@@ -21,13 +21,17 @@
       "size": 16438,
       "sha256": "ad8ed2fad564a6ce075aaf3a4e202138dc6a7306f8856c89868c30f4e7934e9c"
     },
+    "requirements.yaml": {
+      "size": 548,
+      "sha256": "f6f5e06df2198352a534c9345a7c80a852da9c8698038f345ceae568329dbd17"
+    },
     "sources.yaml": {
       "size": 61506,
       "sha256": "f35eb433ffbdfa736f0ae85bf7e962088426958c4bf5cf3f73dbb2c8fd6321bc"
     },
     "systems.yaml": {
-      "size": 2013,
-      "sha256": "124a46376c3a6e5a9cb2e4f93c5e3ab79d290f1be34defdff7bc3ad71ee2fc67"
+      "size": 1870,
+      "sha256": "0a488aaa25deb7461812ef0f70f5817c89763e78c130c95bdb0a8fd6559b4d70"
     },
     "vendor/drop-sources.json": {
       "size": 120373,
@@ -72,6 +76,10 @@
     "vendor/wiki-blueprints.json": {
       "size": 540467,
       "sha256": "2a48b48c4c8e5040c6d4f08fef92dea7d41efc6572d0771223f4358ac51fef71"
+    },
+    "vendor/wiki-bounties.json": {
+      "size": 5325,
+      "sha256": "7fd9b4fc8227dbbc48ebed3cf14e1c2d410d8f832f57dc377b0803619f0f8c20"
     },
     "vendor/wiki-circuit.json": {
       "size": 3146,
@@ -120,6 +128,10 @@
     "vendor/wiki-resources.json": {
       "size": 176209,
       "sha256": "d6881da32041cf759ac59cb2c3eb2402c815093f8b9ea2e5fede5ac9c0d3cf29"
+    },
+    "vendor/wiki-rules.json": {
+      "size": 977,
+      "sha256": "46a85ba41500745d0238ce98f37e1e36e313f70508760bda7222fbdbdc625e19"
     },
     "vendor/wiki-titles.json": {
       "size": 37306,

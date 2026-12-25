@@ -27,6 +27,8 @@ export const ITEM = {
     bounties: "Bounties",
     bounty: (low: string | null, high: string | null, tier: string) =>
       low !== null && high !== null ? `Bounty, level ${low}–${high}` : tier,
+    bountyTier: (tier: string) => `Bounty, tier ${tier}`,
+    steelPathBounty: "Any Steel Path bounty",
   },
   kicker: {
     warframes: "Warframe",

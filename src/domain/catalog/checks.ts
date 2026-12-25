@@ -1,3 +1,4 @@
+import type { GameRules } from "@/domain/catalog/rules";
 import { circuitStatus, type CircuitMode } from "@/domain/catalog/circuit";
 import type { CollectibleView } from "@/domain/catalog/collectibles";
 import {
@@ -13,7 +14,7 @@ import { oneIn } from "@/domain/catalog/odds";
 import { rewardRoutes } from "@/domain/catalog/rewards";
 import {
   blueprintRoutes,
-  bountyHub,
+  hubOf,
   chanceOf,
   collectibleRoutes,
   junctionTo,
@@ -164,7 +165,7 @@ interface Says {
   currencyTitle: { cost: number; currency: string; vendor: string };
   ducatsTitle: { ducats: number };
   ducatsDetail: None;
-  invasionDetail: None;
+  invasionDetail: { missions: number };
   standingDetail: { vendor: string };
 
   anyMissionTitle: { place: string };
@@ -195,7 +196,7 @@ interface Says {
   acquireTitle: { name: string; count: number };
   addTitle: { name: string };
   useIncubatorTitle: None;
-  incubateDetail: { item: string };
+  incubateDetail: { item: string; templates: number };
   cystIncubateDetail: None;
   existingKavatTitle: None;
   existingKavatDetail: None;
@@ -205,7 +206,7 @@ interface Says {
   imprintTitle: None;
   imprintDetail: None;
   secondImprintTitle: None;
-  secondImprintDetail: None;
+  secondImprintDetail: { imprints: number };
   breedTitle: { item: string };
   breedDetail: None;
   visitSonTitle: None;
@@ -217,7 +218,7 @@ interface Says {
   returnTitle: None;
   returnDetail: { species: string };
   gildTitle: None;
-  gildDetail: None;
+  gildDetail: { rank: number };
   houndTitle: None;
   houndDetail: None;
 
@@ -275,7 +276,7 @@ interface Says {
   enigmaTitle: None;
   enigmaDetail: { chance: number };
   anniversaryTitle: None;
-  anniversaryDetail: { year: number | null };
+  anniversaryDetail: { year: number | null; month: string };
   unavailableTitle: None;
   unavailableDetail: { reason: string; event: string | null; until: string | null };
   raceTitle: { race: string };
@@ -301,7 +302,7 @@ interface Says {
   scanTitle: { target: string };
   scanDetail: { chance: number };
   cystTitle: { warframe: string };
-  cystDetail: { days: number };
+  cystDetail: { days: number; hours: number };
   dojoTitle: { room: string };
   dojoDetail: { room: string; credits: number | null };
   eventTitle: { event: string };
@@ -310,10 +311,15 @@ interface Says {
   weeklyTitle: { mission: string };
   tributeTitle: None;
   tributeDetail: { days: number[] };
-  weeklyDetail: { boss: string | null; pulses: number | null; rank: string | null };
+  weeklyDetail: {
+    boss: string | null;
+    pulses: number | null;
+    rank: string | null;
+    weekly: GameRules["weekly"];
+  };
   goalDetail: None;
   circuitModeTitle: { mode: CircuitMode };
-  circuitWeeksDetail: { mode: CircuitMode; weeksAway: number | null; tier: number | null };
+  circuitWeeksDetail: { weeksAway: number | null; tiers: readonly number[] };
   circuitBrief: { weeksAway: number };
   cavaleroDetail: { platinum: number; now: boolean };
   honoriaEarnTitle: None;
@@ -400,28 +406,14 @@ const BOUNTY = "Bounty";
 const SON = "Son";
 const BOUNTY_LEVELS = /Level\s+(\d+)\s*-\s*(\d+)/;
 
-const INCUBATOR_QUEST = "Howl of the Kubrow";
-const KUBROW_EGG = "Kubrow Egg";
-const POWER_CORE = "Incubator Power Core";
-const KAVAT_SEGMENT = "Kavat Incubator Upgrade Segment";
-const KAVAT_CODE = "Kavat Genetic Code";
-const KAVAT_CODES = 10;
-const TEMPLATE = "Genetic Code Template";
-const NUTRIO = "Nutrio Incubator Upgrade Segment";
-const SON_QUEST = "Heart of Deimos";
-const TRANQ_RIFLE = "Tranq Rifle";
-const RAILJACK_QUEST = "Rising Tide";
 const MUTAGEN = "Mutagen";
 const ANTIGEN = "Antigen";
-const HOUND_HUB = "Fortuna";
 const STEEL_PATH = "The Steel Path";
 const FOCUS_TAG = "Focus";
-const FOCUS_STORE = "the Focus Represent Store";
 const AYA = "Aya";
 const CAVALERO = "Cavalero";
 const CREDITS = "Credits";
 const DUCATS = "Orokin Ducats";
-const DEIMOS = "Deimos";
 const VOID_RELIC_WIKI = "Void Relic";
 
 const MASTERY_WIKI = "Mastery Rank";
@@ -449,6 +441,15 @@ const TRADING_WIKI = "Trading";
 const STAR_CHART_WIKI = "Star Chart";
 const STAR_CHART_ROW = "star-chart";
 const RELAY_NEED = /\bRelay\b/;
+
+function circuitTiers(
+  data: CatalogData,
+  mode: CircuitMode,
+  tier: number | null,
+): readonly number[] {
+  if (mode === "steelPath") return data.wiki.rules.incarnonTiers;
+  return tier === null ? [] : [tier];
+}
 
 function slotWiki(kind: SlotKind): string {
   return kind === "Companion" ? "Companion" : "Slots";
@@ -681,7 +682,10 @@ function curatedFacts(
     case "anniversary":
       return {
         title: say("anniversaryTitle"),
-        detail: say("anniversaryDetail", { year: source.year ?? null }),
+        detail: say("anniversaryDetail", {
+          year: source.year ?? null,
+          month: data.wiki.rules.anniversaryMonth,
+        }),
         brief: [],
       };
     case "unavailable":
@@ -753,7 +757,7 @@ function curatedFacts(
     case "cyst":
       return {
         title: say("cystTitle", { warframe: source.warframe }),
-        detail: say("cystDetail", { days: source.days }),
+        detail: say("cystDetail", { days: source.days, hours: data.wiki.rules.cystHours }),
         brief: [],
       };
     case "dojo":
@@ -797,6 +801,7 @@ function curatedFacts(
         detail: say("weeklyDetail", {
           boss: source.boss ?? null,
           pulses: source.pulses ?? null,
+          weekly: data.wiki.rules.weekly,
           rank: source.rank ?? null,
         }),
         brief: parts(source.boss),
@@ -807,9 +812,8 @@ function curatedFacts(
       return {
         title: say("circuitModeTitle", { mode: source.mode }),
         detail: say("circuitWeeksDetail", {
-          mode: source.mode,
           weeksAway: away,
-          tier: source.tier ?? null,
+          tiers: circuitTiers(data, source.mode, source.tier ?? null),
         }),
         brief: away === null ? [] : parts(say("circuitBrief", { weeksAway: away })),
       };
@@ -933,7 +937,7 @@ function routeRow(
             }),
         {
           ...shared,
-          where: parts(route.place, BOUNTY),
+          where: parts(route.hub, BOUNTY),
           wikiTitle: BOUNTY,
           place: route.place,
         },
@@ -1057,6 +1061,12 @@ function rarityRank(rarity: string | null): number {
   return index === -1 ? RARITY_ORDER.length : index;
 }
 
+function sharedHub(routes: readonly (Route | undefined)[]): string | null {
+  const hubs = new Set(routes.flatMap((route) => (route?.kind === "bounty" ? [route.hub] : [])));
+  const [only = null] = hubs;
+  return hubs.size === 1 ? only : null;
+}
+
 function howRow(data: CatalogData, reader: Reader, route: Route): StepRow {
   if (route.kind === "drop") {
     return row("how", say(route.caches ? "cachesTitle" : "playTitle", { node: route.node }), {
@@ -1071,7 +1081,7 @@ function howRow(data: CatalogData, reader: Reader, route: Route): StepRow {
   }
   if (route.kind === "bounty") {
     const range = levels(route.tier);
-    return row("how", say("playBountiesTitle", { place: route.place }), {
+    return row("how", say("playBountiesTitle", { place: route.hub }), {
       detail: parts(
         range ? say("bountyTierDetail", range) : null,
         ...routeDetail(data, reader, route),
@@ -1664,7 +1674,10 @@ function adversaryPrerequisites(data: CatalogData, system: AdversarySystem): Ste
   const rows: StepRow[] = [];
   if (system.hound) rows.push(slotRow("Companion"));
   rows.push(
-    ...questRowsFor(data, system.railjack ? [...system.quests, RAILJACK_QUEST] : system.quests),
+    ...questRowsFor(
+      data,
+      system.railjack ? [...system.quests, data.requirements.railjack.quest] : system.quests,
+    ),
   );
   if (system.railjack) {
     rows.push(
@@ -1687,10 +1700,11 @@ function adversaryPrerequisites(data: CatalogData, system: AdversarySystem): Ste
     );
   }
   if (system.hound) {
+    const { hub } = data.requirements.hound;
     rows.push(
-      row(`hub:${HOUND_HUB}`, say("unlockTitle", { hub: HOUND_HUB }), {
-        prose: lead(HOUND_HUB),
-        wikiTitle: HOUND_HUB,
+      row(`hub:${hub}`, say("unlockTitle", { hub }), {
+        prose: lead(hub),
+        wikiTitle: hub,
       }),
     );
   }
@@ -1743,7 +1757,7 @@ function sonOffers(data: CatalogData, word: string): { rank: string | null; cost
 
 function curatedSource(data: CatalogData, item: string): string[] {
   const from = data.acquisition.find((entry) => entry.item === item)?.from ?? null;
-  return from === null || from === KUBROW_EGG ? [] : [from];
+  return from === null || from === data.requirements.kubrow.egg ? [] : [from];
 }
 
 function companionPrerequisites(
@@ -1754,22 +1768,24 @@ function companionPrerequisites(
 ): StepRow[] {
   const gear = (id: string, name: string, count = 1) =>
     gearRow(data, reader, id, say("acquireTitle", { name, count }), name, count);
+  const { incubator, kubrow, kavat, vasca, son } = data.requirements;
+  const codes = data.wiki.rules.kavatCodes[item];
   const rows = [slotRow("Companion")];
   switch (system.mechanism) {
     case "kubrow":
       rows.push(
-        ...questRowsFor(data, [INCUBATOR_QUEST]),
-        gear("egg", KUBROW_EGG),
+        ...questRowsFor(data, [incubator.quest]),
+        gear("egg", kubrow.egg),
         ...curatedSource(data, item).map((from) => gear(`from:${from}`, from)),
-        gear("core", POWER_CORE),
+        gear("core", incubator.core),
       );
       break;
     case "kavat":
       rows.push(
-        ...questRowsFor(data, [INCUBATOR_QUEST]),
-        gear("segment", KAVAT_SEGMENT),
-        gear("codes", KAVAT_CODE, KAVAT_CODES),
-        gear("core", POWER_CORE),
+        ...questRowsFor(data, [incubator.quest]),
+        gear("segment", kavat.segment),
+        ...(codes === undefined ? [] : [gear("codes", kavat.code, codes)]),
+        gear("core", incubator.core),
       );
       break;
     case "vasca":
@@ -1778,11 +1794,11 @@ function companionPrerequisites(
           detail: parts(say("existingKavatDetail")),
           wikiTitle: KAVAT_WIKI,
         }),
-        gear("template", TEMPLATE, 2),
+        gear("template", incubator.template, vasca.templates),
       );
       break;
     case "son":
-      rows.push(...questRowsFor(data, [SON_QUEST]), gear("tranq", TRANQ_RIFLE));
+      rows.push(...questRowsFor(data, vendorGates(data.curated, SON)), gear("tranq", son.rifle));
       break;
   }
   return rows;
@@ -1800,17 +1816,18 @@ function companionSteps(
   system: CompanionSystem,
   item: string,
 ): StepRow[] {
+  const { template, upgrade } = data.requirements.incubator;
   switch (system.mechanism) {
     case "kubrow":
     case "kavat":
       return [
-        gearRow(data, reader, "template", say("addTitle", { name: TEMPLATE }), TEMPLATE, 1, true),
-        gearRow(data, reader, "nutrio", say("addTitle", { name: NUTRIO }), NUTRIO, 1, true),
+        gearRow(data, reader, "template", say("addTitle", { name: template }), template, 1, true),
+        gearRow(data, reader, "nutrio", say("addTitle", { name: upgrade }), upgrade, 1, true),
         row("incubate", say("useIncubatorTitle"), {
           detail: parts(
             curatedSource(data, item).length > 0
               ? say("cystIncubateDetail")
-              : say("incubateDetail", { item }),
+              : say("incubateDetail", { item, templates: data.requirements.incubator.templates }),
           ),
           wikiTitle: INCUBATOR_WIKI,
         }),
@@ -1824,10 +1841,12 @@ function companionSteps(
         ...lureRow(data, reader, system.lure),
         row("imprint", say("imprintTitle"), {
           detail: parts(say("imprintDetail")),
-          wikiTitle: TEMPLATE,
+          wikiTitle: template,
         }),
         row("again", say("secondImprintTitle"), {
-          detail: parts(say("secondImprintDetail")),
+          detail: parts(
+            say("secondImprintDetail", { imprints: data.requirements.vasca.templates }),
+          ),
           wikiTitle: item,
         }),
         row("breed", say("breedTitle", { item }), {
@@ -1841,7 +1860,7 @@ function companionSteps(
       return [
         row("son", say("visitSonTitle"), {
           detail: parts(say("sonDetail")),
-          where: [DEIMOS],
+          where: [data.requirements.son.place],
           prose: lead(SON_WIKI),
           wikiTitle: SON_WIKI,
         }),
@@ -1863,7 +1882,7 @@ function companionSteps(
           wikiTitle: system.species,
         }),
         row("gild", say("gildTitle"), {
-          detail: parts(say("gildDetail")),
+          detail: parts(say("gildDetail", { rank: data.wiki.rules.gildRank })),
           wikiTitle: GILD_WIKI,
           optional: true,
         }),
@@ -1904,7 +1923,7 @@ function systemSteps(
   }
   return [
     row("invasion", say("invasionTitle"), {
-      detail: parts(say("invasionDetail")),
+      detail: parts(say("invasionDetail", { missions: data.wiki.rules.invasionMissions })),
       prose: mechanics(INVASION_WIKI),
       wikiTitle: INVASION_WIKI,
     }),
@@ -1965,7 +1984,7 @@ function systemPlan(
 
 function ayaRow(data: CatalogData): StepRow {
   const best = rewardRoutes(data.rewards, AYA).find((route) => route.mission === BOUNTY);
-  const place = best ? (bountyHub(best.node) ?? best.place) : null;
+  const place = best ? hubOf(data.wiki, best.place, best.node) : null;
   return row("aya", say("ayaTitle"), {
     detail: best && place !== null ? parts(say("ayaDetail", { place, chance: best.chance })) : [],
     brief: best && place !== null ? parts(say("ayaBrief", { place, chance: best.chance })) : [],
@@ -1974,12 +1993,6 @@ function ayaRow(data: CatalogData): StepRow {
     thing: AYA,
   });
 }
-
-const RELIC_ODDS: Record<string, { intact: number; radiant: number }> = {
-  Common: { intact: 25.33, radiant: 16.67 },
-  Uncommon: { intact: 11, radiant: 20 },
-  Rare: { intact: 2, radiant: 10 },
-};
 
 function resurgenceRows(
   data: CatalogData,
@@ -2001,7 +2014,7 @@ function resurgenceRows(
         (one) => sameName(one.item, item) && wanted.some((name) => sameName(one.part, name)),
       );
     if (!drop) continue;
-    const chances = RELIC_ODDS[drop.rarity] ?? null;
+    const chances = data.wiki.rules.relicOdds[drop.rarity] ?? null;
     rows.push(
       row(`resurgence:${relic.name}`, say("resurgenceRelicTitle", { relic: relic.name }), {
         detail: parts(
@@ -2342,7 +2355,10 @@ function itemPlan(data: CatalogData, reader: Reader, view: Dossier): StepPlan {
     );
   } else {
     if (shape === "one-place" && sharedRoute?.kind === "bounty") {
-      sections.push(section("how", say("sectionHowToGet"), [howRow(data, reader, sharedRoute)]));
+      const hub = sharedHub(listed.map((part) => part.routes[0])) ?? sharedRoute.place;
+      sections.push(
+        section("how", say("sectionHowToGet"), [howRow(data, reader, { ...sharedRoute, hub })]),
+      );
     }
     for (const part of byBestOdds(listed)) {
       const rows =
@@ -2501,7 +2517,9 @@ function incarnonRows(data: CatalogData, reader: Reader, name: string): StepRow[
   const away = status?.weeksAway ?? null;
   const rows = [
     row("circuit", say("circuitModeTitle", { mode: "steelPath" }), {
-      detail: parts(say("circuitWeeksDetail", { mode: "steelPath", weeksAway: away, tier: null })),
+      detail: parts(
+        say("circuitWeeksDetail", { weeksAway: away, tiers: data.wiki.rules.incarnonTiers }),
+      ),
       brief: away === null ? [] : parts(say("circuitBrief", { weeksAway: away })),
       prose: lead(CIRCUIT_WIKI),
       wikiTitle: CIRCUIT_WIKI,
@@ -2542,7 +2560,7 @@ function honoriaRows(
     tag?.vendor ??
     seller?.vendor ??
     honoria.price.map((one) => vendorByCurrency(data, one.currency)).find(Boolean) ??
-    (honoria.tags.includes(FOCUS_TAG) ? FOCUS_STORE : null);
+    (honoria.tags.includes(FOCUS_TAG) ? data.requirements.focus.store : null);
   if (price !== null && vendor !== null) {
     return {
       rows: [

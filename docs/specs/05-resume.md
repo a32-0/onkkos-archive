@@ -45,7 +45,7 @@ top, as `662:4709` draws it:
    Cetus and has not turned the phrases off (BR-64).
 3. **Catch up**, and "Pick an update. Onkko shows what came out from then
    on."
-4. The search field, "Search an update or a date...", alone (`Search field`, `463:79`).
+4. The search field, "Try Tau, 45 or March 2024", alone (`Search field`, `463:79`).
 5. The update cards, newest first, one per name (BR-09). The newest wears
    **Newest**, and the one the player already chose wears **Selected**
    (BR-75). Five show, then "Show more", a `Button` in its text style,

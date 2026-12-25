@@ -81,26 +81,11 @@ describe("systems", () => {
     }
   });
 
-  it("keeps Dark Refractory a peer of Duviri, not a child of Deimos", () => {
-    const refractory = systems().find((system) => system.id === "refractory");
-    expect(refractory?.places).toEqual(["Dark Refractory"]);
-    const origin = systems().find((system) => system.id === "origin");
-    expect(origin?.places).toContain("Deimos");
-    expect(origin?.places).not.toContain("Dark Refractory");
+  it("holds two systems, as the game's navigation does (BR-47)", () => {
+    expect(systems().map((system) => system.name)).toEqual(["Origin", "Tau"]);
   });
 
-  it("lists the systems in BR-47's order", () => {
-    expect(systems().map((system) => system.name)).toEqual([
-      "Origin",
-      "Pom-2 PC",
-      "Duviri",
-      "Empyrean Proxima",
-      "Dark Refractory",
-      "Tau",
-    ]);
-  });
-
-  it("orders the Origin System's places as the chart does, the Dojo last", () => {
+  it("orders Origin as the chart does, then the Dojo, what opens apart and the Proxima", () => {
     const graph = testGraph();
     const chart = graph.starChartOrder.map((entry) => entry.planet);
     const order = (place: string): number => {
@@ -110,9 +95,30 @@ describe("systems", () => {
       const entry = graph.offChartPlaces[off];
       return entry ? chart.indexOf(entry.after) * 100 + off + 1 : Number.MAX_SAFE_INTEGER;
     };
-    const origin = systems().find((system) => system.id === "origin")?.places ?? [];
-    expect(origin).toEqual([...origin].sort((a, b) => order(a) - order(b)));
-    expect(origin.at(-1)).toBe(DOJO);
+    const origin = systems()[0]?.places ?? [];
+    const planets = origin.slice(0, origin.indexOf(DOJO));
+    expect(planets).toEqual([...planets].sort((a, b) => order(a) - order(b)));
+    expect(origin.slice(origin.indexOf(DOJO), origin.indexOf("Earth Proxima"))).toEqual([
+      DOJO,
+      "Duviri",
+      "Dark Refractory",
+      "Höllvania",
+    ]);
+    const proxima = origin.slice(origin.indexOf("Earth Proxima"));
+    expect(proxima).toHaveLength(7);
+    expect(proxima.every((place) => place.endsWith(" Proxima"))).toBe(true);
+  });
+
+  it("puts every heading and every entrance on a place it lists", () => {
+    for (const system of systems()) {
+      const headed = Object.keys(system.headings ?? {});
+      expect(headed.filter((place) => !system.places.includes(place))).toEqual([]);
+      if (headed.length > 0) expect(headed[0]).toBe(system.places[0]);
+    }
+    const places = systems().flatMap((system) => system.places);
+    expect(Object.keys(loadSystems().entrances).filter((place) => !places.includes(place))).toEqual(
+      [],
+    );
   });
 
   it("names every place as grafo.yaml does, so reach can measure it", () => {
@@ -136,11 +142,11 @@ describe("systems", () => {
     expect(loadRegionResources().Zariman?.length).toBeGreaterThan(0);
   });
 
-  it("opens Tau on Fornax and Perita, both with things to find", () => {
+  it("opens Tau on Fornax and Perita, both with things to find, and Natahgasa", () => {
     const tau = systems().find((system) => system.id === "tau");
     expect(tau?.released).toBe(true);
-    expect(tau?.places).toEqual(["Fornax", "Perita"]);
-    for (const place of tau?.places ?? []) {
+    expect(tau?.places).toEqual(["Fornax", "Perita", "Natahgasa"]);
+    for (const place of ["Fornax", "Perita"]) {
       expect(placeView(place)?.items.length, place).toBeGreaterThan(0);
     }
   });
@@ -175,8 +181,10 @@ describe("place index", () => {
       new Set(placeView(place)?.items.flatMap((item) => item.routes.map((route) => route.node)));
     expect(nodesOf("Venus").has("Bifrost Echo")).toBe(false);
     expect(nodesOf("Venus Proxima").has("Bifrost Echo")).toBe(true);
-    const empyrean = systems().find((system) => system.id === "empyrean");
-    expect(empyrean?.places.filter((place) => placeView(place) === null)).toEqual([]);
+    const proxima = systems().flatMap((system) =>
+      system.places.filter((place) => place.endsWith(" Proxima")),
+    );
+    expect(proxima.filter((place) => placeView(place) === null)).toEqual([]);
   });
 
   it("files a Railjack node under its Proxima wherever it is read", () => {

@@ -1,17 +1,17 @@
 export const APP_NEWS = {
-  version: "2.7.0",
+  version: "2.8.0",
   notes: [
     {
-      title: "Right where you left it",
-      line: "The app opens on the page where you closed it.",
+      title: "Origin and Tau",
+      line: "Locations has two systems, and one search for both.",
     },
     {
-      title: "How to get comes first",
-      line: "See where an item comes from before its blueprints.",
+      title: "A truer Mastery Rank",
+      line: "Your progress now counts Amps, the Plexus, Venari and more.",
     },
     {
-      title: "Wiki links that help",
-      line: "Each step opens the page that explains it.",
+      title: "Bounties name their hub",
+      line: "Cetus, Fortuna or the Necralisk, instead of the planet.",
     },
   ],
   hasMore: true,

@@ -1,3 +1,4 @@
+import { fit } from "../fit";
 import { Icon } from "../Icon/Icon";
 import type { LinkComponent } from "../link";
 import styles from "./TopBar.module.css";
@@ -23,7 +24,9 @@ export function TopBar({
       <Link href={back} className={styles.back} aria-label={backLabel}>
         <Icon name={ICONS.control.back} />
       </Link>
-      <Title className={styles.title}>{title}</Title>
+      <Title className={styles.title} style={fit(title)}>
+        {title}
+      </Title>
     </header>
   );
 }

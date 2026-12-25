@@ -1,4 +1,4 @@
-const LEGENDARY_FROM = 31;
+import { LEGENDARY_FROM } from "./nav";
 
 const SHARES: Readonly<Record<number, string>> = {
   2: "about half",
@@ -27,12 +27,22 @@ function counted(count: number, one: string, many: string): string {
   return `${count} ${count === 1 ? one : many}`;
 }
 
+function points(worth: number): string {
+  return `${worth.toLocaleString("en-US")} mastery`;
+}
+
 function covering(count: number): string {
   return count === 1 ? "so one covers what is left." : `so ${count} cover what is left.`;
 }
 
 function lowerFirst(text: string): string {
   return `${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+}
+
+interface Gear {
+  count: number;
+  worth: number;
+  maxRank: number;
 }
 
 export const RANK = {
@@ -50,15 +60,16 @@ export const RANK = {
   highest: "The highest rank there is",
   toRank: "Rank these to get there",
   more: (count: number) => `+${count}`,
-  moreName: (count: number) => `${count} more below max rank`,
+  moreName: (count: number) => `Show ${count} more below max rank`,
   nothingToRank: {
     title: "Everything you own is at max rank",
     line: "Build something new or clear more of the Star Chart to keep going.",
   },
   testReady: {
     title: (rank: number) => `Ready for the ${rankName(rank)} test`,
-    line: "Take it in the game. If you fail, you can try again after 24 hours.",
+    line: "Take it in the game. If you fail, you can try again right away.",
   },
+  gilds: "Items you haven’t gilded may be counted, so you may need a bit more than shown.",
   card: {
     reach: (rank: number) =>
       rank >= LEGENDARY_FROM ? `Reach ${rankName(rank)}` : `Reach Mastery Rank ${rank}`,
@@ -81,10 +92,10 @@ export const RANK = {
     or: (title: string) => `Or ${lowerFirst(title)}`,
     necramechTitle: (count: number) =>
       count === 1 ? "Rank a new Necramech" : `Rank ${count} new Necramechs`,
-    necramechDetail: (count: number, covers: boolean) =>
+    necramechDetail: ({ count, worth, maxRank, covers }: Gear & { covers: boolean }) =>
       covers
-        ? `A Necramech goes to rank 40 and gives 8,000 mastery, ${covering(count)}`
-        : `A Necramech goes to rank 40 and gives 8,000 mastery. ${
+        ? `A Necramech goes to rank ${maxRank} and gives ${points(worth)}, ${covering(count)}`
+        : `A Necramech goes to rank ${maxRank} and gives ${points(worth)}. ${
             count === 1
               ? "The one you have not ranked takes you part of the way."
               : `The ${count} you have not ranked take you part of the way.`
@@ -93,22 +104,24 @@ export const RANK = {
       count === 1
         ? "Rank a new Warframe, companion or Archwing"
         : `Rank ${count} new Warframes, companions or Archwings`,
-    warframeDetail: (count: number) => `Each gives 6,000 mastery at rank 30, ${covering(count)}`,
-    fortyTitle: (count: number) =>
+    warframeDetail: ({ count, worth, maxRank }: Gear) =>
+      `Each gives ${points(worth)} at rank ${maxRank}, ${covering(count)}`,
+    fortyTitle: ({ count, maxRank }: Gear) =>
       count === 1
-        ? "Rank a new weapon that goes to rank 40"
-        : `Rank ${count} new weapons that go to rank 40`,
-    fortyDetail: (count: number) =>
-      `Kuva, Tenet and Coda weapons, and a few others, go to rank 40 and give 4,000 mastery, ${covering(count)}`,
+        ? `Rank a new weapon that goes to rank ${maxRank}`
+        : `Rank ${count} new weapons that go to rank ${maxRank}`,
+    fortyDetail: ({ count, worth, maxRank }: Gear) =>
+      `Kuva, Tenet and Coda weapons, and a few others, go to rank ${maxRank} and give ${points(worth)}, ${covering(count)}`,
     weaponTitle: (count: number) =>
       count === 1 ? "Rank a new weapon" : `Rank ${count} new weapons`,
-    weaponDetail: (count: number) => `Each gives 3,000 mastery at rank 30, ${covering(count)}`,
+    weaponDetail: ({ count, worth, maxRank }: Gear) =>
+      `Each gives ${points(worth)} at rank ${maxRank}, ${covering(count)}`,
     intrinsicTitle: (count: number) =>
       count === 1 ? "Raise an Intrinsic one rank" : `Raise your Intrinsics ${count} ranks`,
-    intrinsicDetail: (count: number, covers: boolean) =>
+    intrinsicDetail: ({ count, worth, covers }: Omit<Gear, "maxRank"> & { covers: boolean }) =>
       covers
-        ? `Each rank of a Railjack or Drifter Intrinsic gives 1,500 mastery, ${covering(count)}`
-        : `Each rank of a Railjack or Drifter Intrinsic gives 1,500 mastery. The ${counted(count, "rank", "ranks")} you have left take you part of the way.`,
+        ? `Each rank of a Railjack or Drifter Intrinsic gives ${points(worth)}, ${covering(count)}`
+        : `Each rank of a Railjack or Drifter Intrinsic gives ${points(worth)}. The ${counted(count, "rank", "ranks")} you have left take you part of the way.`,
     nodeTitle: (count: number) =>
       count === 1 ? "Complete a Star Chart node" : `Complete ${count} Star Chart nodes`,
     nodeDetail: (count: number, covers: boolean) =>
@@ -119,13 +132,13 @@ export const RANK = {
             : `The ${count} you have left that give the most cover what is left.`
           : `The ${counted(count, "node", "nodes")} you have left take you part of the way.`
       }`,
-    newWeapon: (parts: number) =>
+    newWeapon: (parts: number, maxRank: number) =>
       parts === 1
-        ? "One new weapon at rank 30 covers what is left."
-        : `Each new weapon you take to rank 30 covers ${shareOf(parts)} of what is left.`,
+        ? `One new weapon at rank ${maxRank} covers what is left.`
+        : `Each new weapon you take to rank ${maxRank} covers ${shareOf(parts)} of what is left.`,
     takeTest: (rank: number) => `Take the ${rankName(rank)} test`,
     testLine:
-      "Take it in the game once your bar is full. If you fail, you can try again after 24 hours.",
+      "Take it in the game once your bar is full. If you fail, you can try again right away.",
     unlocks: (rank: number) => `What ${rankName(rank)} unlocks`,
     unlocked: (counts: { warframes: number; weapons: number; companions: number; other: number }) =>
       `${listed(

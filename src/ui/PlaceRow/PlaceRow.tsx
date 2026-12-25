@@ -11,6 +11,7 @@ export function PlaceRow({
   orb,
   count,
   gap,
+  note,
   mastered,
   startHere,
   isNew,
@@ -22,6 +23,7 @@ export function PlaceRow({
   orb: string | null;
   count?: RowCount;
   gap?: string;
+  note?: string;
   mastered?: string;
   startHere?: string;
   isNew?: string;
@@ -29,17 +31,24 @@ export function PlaceRow({
   link?: LinkComponent;
 }) {
   const Link = link ?? "a";
+  const counted = mastered ? undefined : count;
   return (
     <Link href={href} className={styles.row} aria-current={onView || undefined}>
       <Orb color={orb} size="m" />
       <span className={styles.text}>
         <span className={styles.name}>{name}</span>
-        {mastered ? null : gap ? (
+        {gap && !mastered ? (
           <span className={styles.gap}>{gap}</span>
         ) : (
-          count && (
+          (counted || note) && (
             <span className={styles.count}>
-              <b className={styles.strong}>{count.count}</b> {count.label}
+              {counted && (
+                <>
+                  <b className={styles.strong}>{counted.count}</b> {counted.label}
+                </>
+              )}
+              {counted && note && " · "}
+              {note}
             </span>
           )
         )}

@@ -35,7 +35,7 @@ how much a screen shows.
 | `/catch-up/updates`                       | Every update, with Catch up's search; opened from What's new or from the map                                                                 | 06     | `662:6072` What's new>Updates                                                |
 | `/system?system=&place=`                  | The Star Chart: a place, what it holds for this player, its mastery and the update card                                                      | 07     | `662:5177` Star Chart, `662:6188` Star Chart — Viewport                      |
 | `/system/{category}?system=&place=&view=` | What a category holds at the place, by lens (To get, Mastered, New)                                                                          | 07     | `662:6837` Star Chart>Warframes and its states                               |
-| `/system/places`, `/system/systems`       | The place list and the system list                                                                                                           | 07     | `662:6528` Locations, `662:6556` Systems                                     |
+| `/system/places`                          | The place list, with the switch between Origin and Tau                                                                                       |
 | `/goals`                                  | Search: the search and the goals offered                                                                                                     | 08     | `662:4811` Search and its states                                             |
 | `/search?q=&type=&state=&reach=&vaulted=` | The advanced search: a term and filters over the whole catalog                                                                               | 12     | `1404:8281` Search, `753:5217` Filtered, `753:5317` No match                 |
 | `/item?name=&from=&view=`                 | The one item page, Overview or Step by step (`view=steps`), for anything the catalog holds                                                   | 09, 10 | `662:5503` Item>Overview, `677:7827` Item>Step by step and their states      |
@@ -105,8 +105,7 @@ The app asks only what it cannot read.
 | The month the player counts from            | the `wf_since` cookie, as `YYYY-MM`                 | the server                                              |
 | The last place opened                       | the `wf_place` cookie, as `{system}/{place}`        | the server, and `proxy.ts`, which opens `/system` at it |
 | Whether Onkko speaks                        | the `wf_onkko` cookie, a year (BR-64)               | the server                                              |
-| Whether spheres show their relief           | the `wf_relief` cookie, a year (BR-95)              | the server                                              |
-| Whether things move                         | the `wf_motion` cookie, a year (BR-95)              | the server                                              |
+| Whether Performance mode is on              | the `wf_performance` cookie, a year (BR-95)         | the server                                              |
 | The version whose notice was closed         | the `wf_news` cookie, a year (BR-93)                | the server                                              |
 | The last twenty reads whose toast was shown | `wf_toasts` in `localStorage` (BR-70)               | the browser                                             |
 | The view and the folded rows of each item   | `wf_items` in `localStorage`, the last 100 (BR-101) | the browser                                             |
@@ -167,30 +166,34 @@ Under [BR-95](business-rules.md#br-95--motion-says-what-changed-and-stops-when-a
 A screen opened by its address, or the first one after a start, does not
 animate its entrance.
 
-| What                    | How it moves                                                                                                                    | How long                  | Where in code                       |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------- |
-| Choosing a place        | Its sphere leaves the row and grows into the Star Chart's; the list fades and the screen's parts rise one after the other       | 520 ms, the list 200 ms   | `screens/map/Landing.tsx`           |
-| Choosing a system       | Its satellite goes round it once, behind and in front; then Locations opens                                                     | 760 ms                    | `screens/map/SystemList.tsx`        |
-| The planet              | Its surface turns and its glow breathes, behind the cards; its light stays still                                                | 48 s a turn, 6 s a breath | `ui/Orb`, `ui/PlaceOverview`        |
-| The ring and its count  | The ring draws itself and the number counts with it                                                                             | 700 ms                    | `ui/motion.ts`                      |
-| Mastery Rank's square   | The same, in Profile and in the Mastery Rank goal                                                                               | 800 ms                    | `screens/shell/Drawn.tsx`           |
-| A screen                | It rises 6 px as it appears                                                                                                     | 220 ms                    | `screens/shell/Main.tsx`            |
-| The tab bar             | The red rule slides to the tab as it is pressed, without waiting for the screen; the next screen's bar goes on from where it is | 260 ms                    | `ui/TabBar`                         |
-| The first tour          | Its light, its card and the card's pointer slide to what the next step names                                                    | 320 ms                    | `screens/shell/Tour.tsx`            |
-| A bottom sheet          | It comes up, goes down, or returns after a short drag; the scrim follows it                                                     | 460 ms, 280 ms, 320 ms    | `ui/Sheet`                          |
-| A button, a card, a row | It gives a little under the finger                                                                                              | 120 ms down, 160 ms back  | `ui/motion.module.css`, `ui/Button` |
-| The notice of an update | As an unlock: its icon, its ring, its glow, its words                                                                           | 1.9 s in all              | `ui/AppUpdated`, `ui/Unlock`        |
-| An unlock               | Its icon lights up, its ring closes, its glow rises and its words follow, once                                                  | 1.9 s in all              | `ui/Unlock`                         |
-| A checkbox              | Its tick draws itself                                                                                                           | 240 ms                    | `ui/Checkbox`                       |
+| What                    | How it moves                                                                                                                    | How long                 | Where in code                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ----------------------------------- |
+| Choosing a place        | Its sphere leaves the row and grows into the Star Chart's; the list fades and the screen's parts rise one after the other       | 520 ms, the list 200 ms  | `screens/map/Landing.tsx`           |
+| Choosing a system       | The spheres of its places grow into their rows                                                                                  | 320 ms                   | `screens/map/PlaceList.tsx`         |
+| The planet              | Its surface turns; its light and its atmosphere stay still                                                                      | 48 s a turn              | `ui/Orb`, `ui/PlaceOverview`        |
+| The ring and its count  | The ring draws itself and the number counts with it                                                                             | 700 ms                   | `ui/motion.ts`                      |
+| Mastery Rank's square   | The same, in Profile and in the Mastery Rank goal                                                                               | 800 ms                   | `screens/shell/Drawn.tsx`           |
+| A screen                | It rises 6 px as it appears                                                                                                     | 220 ms                   | `screens/shell/Main.tsx`            |
+| The tab bar             | The red rule slides to the tab as it is pressed, without waiting for the screen; the next screen's bar goes on from where it is | 260 ms                   | `ui/TabBar`                         |
+| The first tour          | Its light, its card and the card's pointer slide to what the next step names                                                    | 320 ms                   | `screens/shell/Tour.tsx`            |
+| A bottom sheet          | It comes up, goes down, or returns after a short drag; the scrim follows it                                                     | 460 ms, 280 ms, 320 ms   | `ui/Sheet`                          |
+| A button, a card, a row | It gives a little under the finger                                                                                              | 120 ms down, 160 ms back | `ui/motion.module.css`, `ui/Button` |
+| The notice of an update | As an unlock: its icon, its ring, its glow, its words                                                                           | 1.9 s in all             | `ui/AppUpdated`, `ui/Unlock`        |
+| An unlock               | Its icon lights up, its ring closes, its glow rises and its words follow, once                                                  | 1.9 s in all             | `ui/Unlock`                         |
+| A checkbox              | Its tick draws itself                                                                                                           | 240 ms                   | `ui/Checkbox`                       |
+| A switch                | Its knob slides and its track fills or empties                                                                                  | 160 ms                   | `ui/Switch`                         |
 
 The sphere's journey is a copy of it over the new screen: `journey.ts` keeps
 the row's sphere and a picture of the list when the player presses, and
-`Landing` uses them when the Star Chart appears. Choosing a system waits for
-the orbit to end before it asks for the next page.
+`Landing` uses them when the Star Chart appears.
 
-Every `Orb` wears the same relief, unless Planet textures is off, `src/ui/Orb/relief.webp`: 512 × 256 px of
+Every `Orb` wears the same relief, unless Performance mode is on, `src/ui/Orb/relief.webp`: 512 × 256 px of
 noise in black and white with transparency, which repeats from left to right
 so it can turn with no seam. Its colour stays the system's or the place's.
+
+At rest only the planet's turn costs anything: about 3% of one core on the
+owner's machine, 2026-12-25. Still, the relief of 31 spheres in Locations
+measured 0%, and no difference while scrolling.
 
 ## One item page
 

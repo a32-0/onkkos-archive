@@ -50,6 +50,7 @@ interface EndlessRoute {
 interface BountyRoute {
   kind: "bounty";
   place: string;
+  hub: string;
   tier: string;
   rotation: string | null;
   stage: string | null;
@@ -295,8 +296,13 @@ function wikiNode(wiki: Wiki, name: string, place: string | null): WikiNode | nu
   return found.find((node) => node.planet === place) ?? found[0] ?? null;
 }
 
-export function bountyHub(tier: string): string | null {
+function bountyHub(tier: string): string | null {
   return BOUNTY_HUB.exec(tier)?.[1] ?? null;
+}
+
+export function hubOf(wiki: Wiki, place: string, tier: string): string {
+  const [hub, ...others] = wiki.bountyHubs.bounties[place]?.[tier] ?? [];
+  return hub !== undefined && others.length === 0 ? hub : place;
 }
 
 function hubRequirements(wiki: Wiki, place: string, tier: string): Requirement[] {
@@ -325,6 +331,7 @@ function rewardRoute(wiki: Wiki, route: RewardRoute): DropRoute | EndlessRoute |
     return {
       kind: "bounty",
       place: route.place,
+      hub: hubOf(wiki, route.place, route.node),
       tier: route.node,
       rotation: route.rotation,
       stage: route.stage,
@@ -591,7 +598,7 @@ function mergeKey(route: Route): string | null {
     case "endless":
       return `endless:${route.mode}`;
     case "bounty":
-      return `bounty:${route.place}:${route.tier.match(LEVELS)?.join("-") ?? route.tier}`;
+      return `bounty:${route.hub}:${route.tier.match(LEVELS)?.join("-") ?? route.tier}`;
     case "enemy":
       return `enemy:${route.source}`;
     case "vendor":

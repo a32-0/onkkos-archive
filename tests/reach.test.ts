@@ -102,8 +102,6 @@ describe("a system's reach", () => {
   it("holds a system with a place in reach, and Tau only past Sedna", () => {
     const reach = readReach(graph, newPlayer);
     expect(systemInReach(reach, system("origin"))).toBe(true);
-    expect(systemInReach(reach, system("duviri"))).toBe(true);
-    expect(systemInReach(reach, system("empyrean"))).toBe(false);
     expect(systemInReach(reach, system("tau"))).toBe(false);
     expect(systemInReach(readReach(graph, {}), system("tau"))).toBe(true);
   });

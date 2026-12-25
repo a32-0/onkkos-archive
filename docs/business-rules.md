@@ -83,6 +83,14 @@ cite one. The Figma comment id is given beside each for traceability.
   twice that from 480 px up (`--reading-inset`). The hero's description keeps
   `--space-6` on each side, in line with the text inside the cards, and the
   same 64 px from 480 (`--hero-inset`).
+- A View row whose label and options do not fit on one line stacks them: the
+  label above, the options below across the row. It follows what fits, not a
+  width. Where the options alone do not fit, each keeps 12 px at its sides
+  instead of 16 (owner, 2026-12-24).
+- On the same terms, a list row's tag goes under its title when both do not fit
+  on one line, a settings button narrows below its 200 px, the art beside
+  "Counting from" shrinks in proportion, and a top bar's title shrinks from
+  24 px, to 16 at the least, before it is cut (owner, 2026-12-24).
 - Background art covers the whole column at every width.
 - An illustration keeps the proportions its frame draws as it grows: an update
   card's art grows taller with its width, 358 by 202 in the frame, and is never
@@ -283,9 +291,8 @@ cite one. The Figma comment id is given beside each for traceability.
   the gold-outlined "Start here" badge.
 - Type: content.
 - Rule: Start here marks the one place Skip opens: the frontier, or the
-  focus when the player has no frontier (BR-36). Exactly one place carries it,
-  and so does that place's system in the system list. A player with neither
-  sees no badge.
+  focus when the player has no frontier (BR-36). Exactly one place carries it.
+  A player with neither sees no badge.
 
 ### BR-45 · The map shows what is left; Mastered and New are the two lenses
 
@@ -337,14 +344,24 @@ cite one. The Figma comment id is given beside each for traceability.
 
 ### BR-47 · The systems in the frame's order
 
-- Frame `270:786`, the system list.
+- Frames [`1499:9668` Locations — Origin](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1499-9668), [`1499:9941` Locations — Tau](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1499-9941) and [`1504:9896` Locations — Search in both systems](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1504-9896)
+  (owner, 2026-12-24).
 - Type: content.
-- Rule: the systems are listed in this order: Origin, Pom-2 PC, Duviri,
-  Empyrean Proxima, Dark Refractory, Tau. Tau opened with Update 45, and opens
-  here like any other system. A system announced and not in the game yet reads
-  "Soon™" and cannot be opened; none is today.
-- The list holds the systems with a place in the player's reach, in this
-  order, and counts the rest (BR-60).
+- Rule: there are two systems, Origin and Tau, as in the game's navigation
+  since Tau opened with Update 45. A switch on the place list chooses between
+  them.
+- Origin holds every other place. Under "Origin System": the chart's places,
+  the Dojo, Duviri, the Dark Refractory and Höllvania. Under "Empyrean
+  Proxima": the seven Proxima. Nothing folds: the search is there for the jump.
+- Höllvania is not in the navigation: it is Earth in 1999, entered from the
+  Orbiter. Its row says so, "From the Pom-2 PC". It is not worth an option of
+  its own in the switch.
+- The switch holds the systems with a place in the player's reach, and the one
+  on view (BR-60). With one alone there is no switch. A system announced and
+  not in the game yet is not offered; none is today.
+- Pom-2 PC, Duviri, Empyrean Proxima and Dark Refractory were systems until
+  2026-12-24. A link or a kept place that names one opens the same place in
+  Origin.
 
 ## Onboarding and the account
 
@@ -428,9 +445,10 @@ cite one. The Figma comment id is given beside each for traceability.
   hours as an example and settled on twelve on 2026-10-04: nothing the app
   reads about an item changes faster than its build, and twelve hours is the
   arsenal's floor ([`public-release.md`](history/public-release.md#how-long-a-read-lasts)).
-- The footer reads as the frame draws it: "Data is read every **12 hours**.
-  The last read was **12 minutes ago,** and the next one will be at **9:30
-  AM.**", the next time being the last read plus `PROFILE_TTL_MS` (`nextReadAt()`
+- Over Disconnect, an `Alert` in its Informative state reads: "Data is read
+  every **12 hours**. Last read: **12 minutes ago**. Next: **9:30 AM**.", two
+  lines on a phone (owner, 2026-12-23; until then a longer line of plain
+  text), the next time being the last read plus `PROFILE_TTL_MS` (`nextReadAt()`
   in `src/infra/screen.ts`). The age is said in whole words: "just now" after a
   fresh read, "less than a minute ago", "1 minute ago", "{n} minutes ago", "1
   hour ago", "{n} hours ago".
@@ -1024,16 +1042,19 @@ past it.
 
 ### BR-60 · The map lists the places in reach
 
-- Frames `215:610` (the place list) and `270:786` (the system list);
+- Frames `215:610` (the place list) and `270:786` (the system list, retired);
   `Place row` Beyond reach (`526:112`) on the Design System page.
 - Type: behaviour.
 - Rule: the place list shows the system's places in reach, in their order,
   then the empty state of BR-61: "3 more out of reach", "Clear the Venus
-  Junction, on Earth, to open the next." The system list shows the systems with
-  a place in reach, then "2 more out of reach", "They open as you go further."
-  Tau's places, Fornax and Perita, come into reach with Sedna, as the Dark
-  Refractory does.
-- The place list's search filters every place of the system. A place beyond
+  Junction, on Earth, to open the next." The switch offers a system once it has
+  a place in reach (BR-47). Tau's places, Fornax, Perita and Natahgasa, come
+  into reach with Sedna, as the Dark Refractory does. Natahgasa asks for Rank 5
+  with the Fornax Alliance too, which the app can't read yet: no source gives
+  that syndicate's tag.
+- The place list's search filters every place of both systems, whichever is
+  chosen, each hit under its system's name. While it holds text no system is
+  chosen; choosing one clears it. With no hit: "No place is called “{query}”." A place beyond
   reach shows in its hits as the Beyond reach row, the gap in place of the
   mastered count.
 - A place beyond reach opened on purpose (from a search, from You're on, or
@@ -1134,6 +1155,10 @@ is never an Alert, which is for the app's own states.
   does the sums.
 - What lies beyond reach is not counted here; the groups' ends count it
   (BR-61). A mastered place shows no row.
+- The sphere is lit from the upper left. A thin atmosphere in its own colour,
+  lightened, edges the lit side, inside the ring; the far side falls into
+  shade. Nothing pulses (owner, 2026-12-24): it replaces the glow that breathed
+  around the ring.
 - The card counts items alone. It carried the place's nodes until
 - Since the Material pass (T-27b) the place sits on the
   page (`Place overview`, `656:211`): the count is one chip per category,
@@ -1221,8 +1246,8 @@ opened the wiki while Nano Spores opened its own page.
 - Rule: when the twelve hours have passed and the next read fails, for any
   reason, the app keeps showing the profile it read last and tries again
   twelve hours after the failed try. Nothing sends the player back to
-  `/connect`. Profile shows a Warning alert in place of the read cycle, under
-  the player's name and rank: "Warframe didn't answer. You're seeing your
+  `/connect`. Profile shows a Warning alert in place of the read cycle, over
+  Disconnect (owner, 2026-12-23; until then under the player's name and rank): "Warframe didn't answer. You're seeing your
   data from 14 hours ago. We'll try again at 9:30 PM.".
   The age and the time follow BR-07: the time is the player's own, and the
   alert shows once the page has loaded.
@@ -1311,8 +1336,15 @@ opened the wiki while Nano Spores opened its own page.
   a vendor, the Market, the Foundry and the rest. Rows share one card, a
   hairline between them.
 - The row names where first and what to do there under it: "Deimos" over
-  "Any mission", "Venus" over "Bounty, level 10–30", "Suisei (Mercury)" over
-  "Spy". Any other route keeps its own words over the place it names.
+  "Any mission", "Suisei (Mercury)" over "Spy". Any other route keeps its own
+  words over the place it names.
+- A bounty names the hub that gives it, never its planet (owner, 2026-12-23):
+  "Fortuna" over "Bounty, level 10–30", "Manifold 90-BF" over "Bounty,
+  tier 1". The same holds in Components ("Fortuna · Bounty"), in Step by step
+  ("Play Chrysalith bounties") and in Aya's best odds ("Necralisk bounties").
+  A bounty that several hubs give keeps the planet: "Fornax" over "Any Steel
+  Path bounty". The hubs come from `wiki-bounties.json`. Drawn in
+  [`1492:9476` Item>Overview — Bounties name their hub](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1492-9476).
 - Short odds sit at the trailing edge, the runs or kills in gold over the
   rotation; a long price goes under the title, in gold. A line the title
   already says goes, and so does a reading that only repeats the title.
@@ -1465,17 +1497,41 @@ The other proposals went to the Archive page.
 - Mastery comes from three readable parts, added up with the wiki's
   [Mastery Rank](https://wiki.warframe.com/w/Mastery_Rank) rules:
 - each item in `XPInfo`: 100 points a rank for a weapon, 200 for a
-  Warframe, a companion, an Archwing or a Necramech, up to the item's own
-  max rank;
+  Warframe, a companion, an Archwing, a Necramech, a K-Drive or the Plexus,
+  up to the item's own max rank;
 - each Star Chart node completed (`Missions`), worth the node's
   `MasteryExp` on the wiki's `Module:Missions/data`, and the same again
   when the Steel Path completed it (`Tier`);
 - each rank of an Intrinsics tree (`PlayerSkills`), 1,500 points.
 - A rank needs 2,500 × rank² points up to 30, and each Legendary rank 147,500
   more. Legendary 6 is the highest there is (read on 2026-11-02).
-- The sum never falls below what the player's rank already proves. The
-  catalog marks a few masterable items (amps, Venari) as not masterable, so
-  the sum may run short; it is lifted to the rank's own threshold.
+- `@wfcd/items` gets some of these wrong, and `src/domain/catalog/mastery.ts`
+  sets them right from the item's path and category (owner, 2026-12-23), as
+  the wiki's [Mastery Rank Checklist](https://wiki.warframe.com/w/Mastery_Rank_Checklist)
+  counts them:
+  - the eight Amp Prisms (the Mote's included), the Sporelacer and Vermisplicer
+    Kitgun chambers, Venari, Venari Prime and Laika give mastery, though the
+    package says they don't;
+  - the Plexus gives 6,000, and the package doesn't list it;
+  - MOAs, Hounds and K-Drives rank as companions do, 200 points a rank, though
+    the package files them as pistols. Their rank is read that way on every
+    screen;
+  - Orion, the second half of Sirius & Orion, gives none of his own.
+- They count towards the sum only: this adds no item page and no suggestion.
+- A modular item gives mastery once gilded. The profile doesn't say whether it
+  is, so the app takes its `XPInfo` as it comes and says so: under the
+  overview, on the goal only, an `Alert` in its Informative state reads "Items
+  you haven't gilded may be counted, so you may need a bit more than shown."
+  ([`1480:347` — Gilded note](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1480-347),
+  owner, 2026-12-23). It shows when the player ranked an Amp other than the
+  Mote, a Kitgun, a Zaw, a MOA, a Hound, a Predasite or a Vulpaphyla, with the
+  bar full or nothing left to rank too; Profile and Search's card don't repeat
+  it.
+- The sum never falls below what the player's rank already proves: if it runs
+  short, it is lifted to the rank's own threshold.
+- What a new item and an Intrinsic rank give, the rank an item goes to, what
+  each rank asks for and the highest rank come from `wiki-rules.json`, read from the wiki by `pnpm data:wiki`. The copy
+  prints those figures and has none of its own.
 - The shortest way lists every source of mastery, the most mastery a piece
   first, in the accent with "(Most mastery)", the rest as "Or" alternatives
   : a new Necramech (8,000 at rank 40, only the ones never
@@ -1517,8 +1573,12 @@ The other proposals went to the Archive page.
   get there" over the chips, so the label is read before what it names
   (it sat under them from 2026-11-02). Each item chip opens
   the item's page, so its name reads in `--link`, as
-  every `Item chip` that opens something does; More opens nothing and keeps
-  its grey.
+  every `Item chip` that opens something does; More does too.
+- More is a button: pressed, it goes, and the rest join the row as chips, all
+  at once and in the same order
+  ([`1009:7703` — Many to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7703),
+  [`1495:9955` — All shown](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1495-9955),
+  owner, 2026-12-24). The keyboard's focus moves to the first one added.
 - Nothing to rank, and a full bar, are empty states (BR-80): "Everything you
   own is at max rank", or "Ready for the Rank {n} test".
 - The highest rank: the edge closes in `--state-mastered`, as a mastered
@@ -1898,12 +1958,17 @@ The other proposals went to the Archive page.
 - Rule: a thing moves to say where it came from or what changed, once. Only
   the planet on the Star Chart keeps moving. What moves, and for how long, is
   in [ui.md](ui.md#what-moves).
-- Profile's Settings carry two rows of their own, On or Off, kept for a year
-  on the device ([`819:48` Profile — App](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=819-48)). **Animations** (`wf_motion`)
-  follows the system until the player chooses: when the system asks for less
-  motion it reads Off. Off, nothing moves and each screen shows its final state
-  at once. **Planet textures** (`wf_relief`), on by default, draws the surface of
-  every sphere; off, a sphere is its colour and its shade.
+- Profile's Settings carry one row for it, **Performance mode**
+  (`wf_performance`), off by default and kept for a year on the device
+  ([`819:48` Profile — App](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=819-48),
+  [`1532:12027` Star Chart — Performance mode](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1532-12027)).
+  On, nothing moves, each screen shows its final state at once, and the
+  effects go: a sphere is its colour and a plain shade, with no surface, no
+  rim of light and no atmosphere, and an unlock has no glow. It replaced
+  Planet textures and Animations (owner, 2026-12-25); a player who had turned
+  Animations off starts with it on.
+- When the system asks for less motion nothing moves either, whatever the row
+  says. The effects that stay still are kept.
 - No animation library: CSS for what a style can do, and the browser's own
   animations (`src/ui/motion.ts`) for the rest.
 
