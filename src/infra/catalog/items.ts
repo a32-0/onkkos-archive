@@ -17,6 +17,7 @@ import {
 import { masteryWeights, type MasteryWeight } from "@/domain/catalog/mastery";
 import { RELIC_SOURCES, type RawRelic } from "@/domain/catalog/relics";
 import type { Introduced } from "@/domain/catalog/updates";
+import { gameRules } from "@/infra/wiki/rules";
 
 interface Snapshot {
   categories: Record<string, RawItem[]>;
@@ -81,12 +82,12 @@ export function readItems<T>(category?: readonly string[]): T[] {
 }
 
 export function arsenalCatalog(): CatalogItem[] {
-  cached ??= buildArsenalCatalog(readItems<RawItem>(ARSENAL_SOURCES));
+  cached ??= buildArsenalCatalog(readItems<RawItem>(ARSENAL_SOURCES), gameRules().mastery);
   return cached;
 }
 
 export function masteryCatalog(): ReadonlyMap<string, MasteryWeight> {
-  cachedWeights ??= masteryWeights(readItems<RawItem>());
+  cachedWeights ??= masteryWeights(readItems<RawItem>(), gameRules().mastery);
   return cachedWeights;
 }
 

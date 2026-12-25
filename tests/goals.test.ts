@@ -5,12 +5,21 @@ import { lackingNecramechs } from "@/domain/catalog/necramechs";
 import { placeWithNodesLeft } from "@/domain/graph/steel-path";
 import { goalAtPlace, suggestedGoals } from "@/domain/graph/suggest";
 import type { SearchInput } from "@/screens/goals/state";
-import { goalCards, milestoneRows, suggestionRows } from "@/screens/goals/view";
+import { gameRules } from "@/infra/wiki/rules";
+import {
+  goalCards as cardsOf,
+  milestoneRows as rowsOf,
+  suggestionRows,
+} from "@/screens/goals/view";
 
 import { CY, fixture, testData, testGraph } from "./helpers";
 
 const data = testData();
 const graph = testGraph();
+
+const { steelPath } = gameRules();
+const goalCards = (goals: Parameters<typeof cardsOf>[0]) => cardsOf(goals, steelPath);
+const milestoneRows = (goals: Parameters<typeof rowsOf>[0]) => rowsOf(goals, steelPath);
 
 describe("Build a Necramech (BR-54)", () => {
   it("names Voidrig first, then Bonewidow, when the profile shows none", () => {
@@ -62,6 +71,18 @@ describe("the goals offered (BR-05)", () => {
       ["Build a Necramech", "smart-toy"],
     ]);
     expect(cards[0]?.line).toBe("Clear the Mars Junction, on Earth, to open the next planet.");
+  });
+});
+
+describe("the Steel Path's figures", () => {
+  it("are the ones the card is given", () => {
+    const goal = { id: "unlock_steel_path", kind: "mode", href: "/", junction: null } as const;
+    expect(cardsOf([goal], { levels: 100, drops: 2 })[0]?.line).toBe(
+      "Enemies 100 levels higher, twice the mods and resources, and Steel Essence for Teshin's shop.",
+    );
+    expect(cardsOf([goal], { levels: 80, drops: 3 })[0]?.line).toContain(
+      "80 levels higher, three times the mods",
+    );
   });
 });
 

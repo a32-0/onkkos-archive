@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { HIGHEST_RANK, rankProgress, rankThreshold } from "@/domain/profile/mastery-rank";
+import { rankProgress, rankThreshold } from "@/domain/profile/mastery-rank";
 import type { RawItem } from "@/domain/catalog/items";
 import { masteryCatalog, readItems } from "@/infra/catalog/items";
 import type { RawProfile } from "@/domain/types/profile";
@@ -8,7 +8,12 @@ import type { RawProfile } from "@/domain/types/profile";
 import { CY, fixture, NEW_PLAYER, testCatalog, testData } from "./helpers";
 
 const catalog = testCatalog();
-const sources = { catalog, weights: masteryCatalog(), nodes: testData().wiki.nodes };
+const {
+  nodes,
+  rules: { mastery: rules },
+} = testData().wiki;
+const HIGHEST_RANK = rules.ranks.highest;
+const sources = { catalog, weights: masteryCatalog(), nodes, rules };
 
 function weapon(name: string) {
   const item = catalog.find((one) => one.name === name);
@@ -75,11 +80,25 @@ describe("what an item gives at max rank (BR-76)", () => {
     profile.LoadOutInventory?.XPInfo?.push({ ItemType: plexus, XP: 1_000 * 10 ** 2 });
     const after = rankProgress(profile, sources);
     if (before?.state !== "progress" || after?.state !== "progress") throw new Error("no progress");
-    expect(rankThreshold(2) - after.left).toBe(1_200 + 2_000);
+    expect(rankThreshold(2, rules) - after.left).toBe(1_200 + 2_000);
   });
 
   it("ranks a MOA and a K-Drive with a companion's affinity, not a weapon's", () => {
     for (const name of ["Para Moa", "Bad Baby"]) expect(weapon(name).affinityFactor).toBe(1_000);
+  });
+});
+
+describe("the points the wiki gives (BR-76)", () => {
+  it("are what the catalogue's own weights add up to", () => {
+    for (const [name, rule] of [
+      ["Lex", rules.weapon],
+      ["Kuva Bramma", rules.forty],
+      ["Sirius & Orion", rules.warframe],
+      ["Voidrig", rules.necramech],
+    ] as const) {
+      expect(masteryOf(name), name).toBe(rule.points);
+      expect(weapon(name).maxRank, name).toBe(rule.maxRank);
+    }
   });
 });
 
@@ -131,13 +150,13 @@ describe("what the profile cannot tell apart: gilded or not (BR-76)", () => {
 
 describe("rankThreshold", () => {
   it("follows the wiki's table, 2,500 times the rank squared up to 30", () => {
-    expect(rankThreshold(9)).toBe(202_500);
-    expect(rankThreshold(30)).toBe(2_250_000);
+    expect(rankThreshold(9, rules)).toBe(202_500);
+    expect(rankThreshold(30, rules)).toBe(2_250_000);
   });
 
   it("adds 147,500 for each Legendary rank", () => {
-    expect(rankThreshold(31)).toBe(2_397_500);
-    expect(rankThreshold(HIGHEST_RANK)).toBe(3_135_000);
+    expect(rankThreshold(31, rules)).toBe(2_397_500);
+    expect(rankThreshold(HIGHEST_RANK, rules)).toBe(3_135_000);
   });
 });
 

@@ -11,5 +11,6 @@ export function rankOf(screen: Screen): RankProgress | null {
     catalog: data.arsenal,
     weights: masteryCatalog(),
     nodes: data.wiki.nodes,
+    rules: data.wiki.rules.mastery,
   });
 }

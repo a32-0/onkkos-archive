@@ -1,4 +1,5 @@
 import { SHELL } from "./nav";
+import { times } from "./numbers";
 import { RANK } from "./rank";
 import { MAP } from "./system";
 
@@ -73,7 +74,8 @@ export const UNLOCKS = {
     },
     unlock_steel_path: {
       name: "The Steel Path unlocked",
-      line: "Enemies are tougher, and drop twice the mods and resources.",
+      line: ({ drops }: { drops: number }) =>
+        `Enemies are tougher, and drop ${times(drops)} the mods and resources.`,
     },
     hunt_archon: {
       name: "Veilbreaker completed",
@@ -83,5 +85,10 @@ export const UNLOCKS = {
       name: "First Kuva Lich hunted",
       line: "Its Kuva weapon deals bonus damage of one type.",
     },
-  } as Readonly<Record<string, { name: string; line: string; place?: string }>>,
+  } as Readonly<
+    Record<
+      string,
+      { name: string; line: string | ((rules: { drops: number }) => string); place?: string }
+    >
+  >,
 } as const;

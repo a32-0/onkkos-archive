@@ -1,0 +1,69 @@
+{
+ "mastery": {
+  "weapon": {
+   "maxRank": 30,
+   "points": 3000
+  },
+  "forty": {
+   "maxRank": 40,
+   "points": 4000
+  },
+  "warframe": {
+   "maxRank": 30,
+   "points": 6000
+  },
+  "necramech": {
+   "maxRank": 40,
+   "points": 8000
+  },
+  "intrinsic": 1500,
+  "intrinsicRanks": 90,
+  "ranks": {
+   "step": 2500,
+   "lastPlain": 30,
+   "legendaryStep": 147500,
+   "highest": 36
+  },
+  "affinity": {
+   "warframe": 1000,
+   "weapon": 500
+  }
+ },
+ "kavatCodes": {
+  "Adarza Kavat": 10,
+  "Smeeta Kavat": 10,
+  "Vasca Kavat": 10
+ },
+ "relicOdds": {
+  "Common": {
+   "intact": 25.33,
+   "radiant": 16.67
+  },
+  "Uncommon": {
+   "intact": 11,
+   "radiant": 20
+  },
+  "Rare": {
+   "intact": 2,
+   "radiant": 10
+  }
+ },
+ "steelPath": {
+  "levels": 100,
+  "drops": 2
+ },
+ "weekly": {
+  "pulses": 5,
+  "stages": 3,
+  "day": "Monday",
+  "time": "00:00 UTC"
+ },
+ "invasionMissions": 3,
+ "incarnonTiers": [
+  5,
+  10
+ ],
+ "gildRank": 30,
+ "cystHours": 24,
+ "anniversaryMonth": "March"
+}

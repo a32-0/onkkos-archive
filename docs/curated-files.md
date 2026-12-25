@@ -328,6 +328,20 @@ has `item`, `place`, `verb` (how it is obtained) and `from`, and `verify`
 marks the rows still waiting on a player's eye. A row with `place: null`
 has no place on the map. `place-index.md` explains where the rows are read.
 
+## `requirements.yaml`: what a system asks for before it starts
+
+The quest, the gear and the place that a companion or an adversary needs
+and that no wiki module lists: the Incubator's quest, core, template and
+upgrade; a Kubrow's egg; a Kavat's segment and code; the two templates a
+Vasca takes; Son's place and rifle; the hub that puts a Hound together; the
+Railjack's quest; and the store that sells for Focus. Each block has a `cite`,
+the wiki page that says it. `src/domain/catalog/checks.ts` reads the names
+from here and writes none of its own.
+
+How many Kavat Genetic Codes a Kavat takes is not here: the wiki gives it in a
+table, so `wiki-rules.json` has it. Son's quest is in `sources.yaml`, with the
+other vendors'.
+
 ## `systems.yaml`: the systems and their places
 
 The two systems in BR-47's order, each with `id`, `name`, `released` and its
@@ -403,6 +417,8 @@ effect`. Every mod with numbers has a rarity, and nine in ten or
 - `sources.yaml` parses against its schema, names no item twice, and leaves no
   arsenal item or collectible answered by prose alone.
 - `acquisition.yaml` names no item twice, and only items the catalog has.
+- `requirements.yaml` parses against its schema, each block with its cite; its
+  quests are the spine's and what it asks to gather has a wiki page.
 - `systems.yaml` lists the systems in BR-47's order and every place once;
   every place is on `star_chart_order`, in `off_chart_places` or the Dojo,
   and every place there is in a system; Origin's places follow the chart, then
@@ -466,6 +482,7 @@ the script.
 | `wiki-circuit.json`      | The wiki's page "The Circuit"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `wiki-incarnons.json`    | Each Incarnon weapon's page on the wiki                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `wiki-honoria-tags.json` | The wiki's page "Honoria"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `wiki-rules.json`        | The figures the logic and the copy use, each read from the wiki page that says it: Mastery Rank (what gear and an Intrinsic rank give, the ranks' thresholds, how many Intrinsic ranks there are), Affinity (what a level asks for), Kavat Genetic Code (codes per Kavat), Void Relic (odds by rarity, Intact and Radiant), The Steel Path (levels and drops), Invasion (missions), Search Pulse and Archon Hunt (pulses, stages, weekly reset), The Circuit (tiers that give an Incarnon Genesis), Predasite (rank to gild), Helminth (hours until the cyst shows) and Anniversary (its month). The refresh stops and names the page when one no longer says its figure; the patterns are in `scripts/wiki-rules.ts`                                                                                                                                      |
 | `wiki-adversaries.json`  | Each adversary's pages on the wiki                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 The licences, read from each source on 2026-10-13:

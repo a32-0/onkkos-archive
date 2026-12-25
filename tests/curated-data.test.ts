@@ -90,6 +90,26 @@ describe("sources.yaml still names what the game has", () => {
   });
 });
 
+describe("requirements.yaml still names what the game has", () => {
+  it("every quest is in the spine, and everything to gather has its wiki page", () => {
+    const data = catalogData();
+    const { incubator, kubrow, kavat, son, railjack } = data.requirements;
+    const quests = new Set(data.spine.arcs.flatMap((arc) => arc.quests.map((one) => one.name)));
+    expect([incubator.quest, railjack.quest].filter((name) => !quests.has(name))).toEqual([]);
+    const gear = [
+      incubator.core,
+      incubator.template,
+      incubator.upgrade,
+      kubrow.egg,
+      kavat.segment,
+      kavat.code,
+      son.rifle,
+    ];
+    const pages = data.wiki.pages;
+    expect(gear.filter((name) => !pages.get(name))).toEqual([]);
+  });
+});
+
 describe("sources.yaml syndicates", () => {
   it("gives each syndicate its own tag, its own vendors, a cite and its ranks", () => {
     const tags = syndicates.map((one) => one.tag);

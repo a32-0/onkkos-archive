@@ -1,4 +1,5 @@
 import { affinityFactor, maxRankOf } from "@/domain/catalog/mastery";
+import type { MasteryRules } from "@/domain/catalog/rules";
 import { registerTarget, type RewardTarget } from "@/domain/place/resolve";
 import { wikiFileUrl } from "@/domain/wiki-links";
 
@@ -154,7 +155,7 @@ export interface PlaceCatalog {
 
 const STORE_ITEM = "/Lotus/StoreItems/";
 
-export function buildPlaceCatalog(raw: readonly RawEntry[]): PlaceCatalog {
+export function buildPlaceCatalog(raw: readonly RawEntry[], rules: MasteryRules): PlaceCatalog {
   const entries = new Map<string, CatalogEntry>();
   const index = new Map<string, RewardTarget>();
 
@@ -186,8 +187,8 @@ export function buildPlaceCatalog(raw: readonly RawEntry[]): PlaceCatalog {
         wikiUrl: item.wikiaUrl ?? null,
         masterable,
         releaseDate: item.releaseDate ?? item.introduced?.date ?? null,
-        maxRank: maxRankOf(item.maxLevelCap, item.productCategory),
-        affinityFactor: affinityFactor(item),
+        maxRank: maxRankOf(item, rules),
+        affinityFactor: affinityFactor(item, rules),
       });
     }
 

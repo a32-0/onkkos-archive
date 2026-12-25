@@ -8,6 +8,7 @@ import { parse as parseYaml } from "yaml";
 import { buildCollectibleCatalog, buildGearRecipes } from "@/domain/catalog/collectibles";
 import type { CatalogData, Opening } from "@/domain/catalog/data";
 import { buildRelicCatalog } from "@/domain/catalog/relics";
+import { normalizeRequirements } from "@/domain/catalog/requirements";
 import { normalizeSources, withStores } from "@/domain/catalog/sources";
 import type { UpdateSources } from "@/domain/catalog/updates";
 import {
@@ -28,6 +29,10 @@ import { wikiModules } from "@/infra/wiki/modules";
 let cached: CatalogData | undefined;
 let cachedUpdates: UpdateSources | undefined;
 
+function readYaml(file: string): unknown {
+  return parseYaml(readFileSync(path.join(process.cwd(), "data", file), "utf8"));
+}
+
 export function catalogData(): CatalogData {
   if (cached) return cached;
   const rewards = loadPlaceRewards();
@@ -35,14 +40,13 @@ export function catalogData(): CatalogData {
   const arsenal = arsenalCatalog();
   const relics = buildRelicCatalog(relicEntries(), rewards);
   const raw = collectibleEntries();
-  const curated = normalizeSources(
-    parseYaml(readFileSync(path.join(process.cwd(), "data", "sources.yaml"), "utf8")),
-  );
+  const curated = normalizeSources(readYaml("sources.yaml"));
 
   const wiki = withStores(wikiModules(), curated);
   cached = {
     wiki,
     curated,
+    requirements: normalizeRequirements(readYaml("requirements.yaml")),
     rewards,
     regions,
     acquisition: loadAcquisition(),

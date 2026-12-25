@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { linkTitle } from "@/domain/catalog/links";
+import { normalizeRules, type GameRules } from "@/domain/catalog/rules";
 import type { Research, ResearchEntry } from "@/domain/place/schema";
 
 const recipePart = z.object({ name: z.string(), count: z.number(), type: z.string() });
@@ -176,6 +177,7 @@ export const WIKI_FILES = {
   circuit: "wiki-circuit.json",
   incarnons: "wiki-incarnons.json",
   honoriaTags: "wiki-honoria-tags.json",
+  rules: "wiki-rules.json",
   pages: "wiki-pages.json",
 } as const;
 
@@ -199,6 +201,7 @@ export interface Wiki {
   circuit: WikiCircuit;
   incarnons: NameMap<WikiIncarnon>;
   honoriaTags: NameMap<WikiHonoriaTag>;
+  rules: GameRules;
   pages: NameMap<string | null>;
   sections: NameMap<string>;
 }
@@ -240,6 +243,7 @@ export function normalizeWiki(raw: Readonly<Record<WikiFile, unknown>>, research
     circuit: circuit.parse(raw.circuit),
     incarnons: keyed("incarnons", incarnon, raw.incarnons),
     honoriaTags: keyed("tags", honoriaTag, raw.honoriaTags),
+    rules: normalizeRules(raw.rules),
     pages: keyed("pages", z.string().nullable(), raw.pages),
     sections: named(
       z.object({ sections: z.record(z.string(), z.string()).default({}) }).parse(raw.pages)

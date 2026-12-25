@@ -88,7 +88,7 @@ export const NothingToRank: Story = {
   args: {
     left: undefined,
     empty: {
-      icon: "military-tech",
+      icon: "workspace-premium",
       title: "Everything you own is at max rank",
       line: "Build something new or clear more of the Star Chart to keep going.",
     },
@@ -101,9 +101,9 @@ export const TestReady: Story = {
     figure: "100%",
     left: undefined,
     empty: {
-      icon: "military-tech",
+      icon: "workspace-premium",
       title: "Ready for the Rank 9 test",
-      line: "Take it in the game. If you fail, you can try again after 24 hours.",
+      line: "Take it in the game. If you fail, you can try again right away.",
     },
   },
 };

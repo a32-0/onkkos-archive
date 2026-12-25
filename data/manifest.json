@@ -21,6 +21,10 @@
       "size": 16438,
       "sha256": "ad8ed2fad564a6ce075aaf3a4e202138dc6a7306f8856c89868c30f4e7934e9c"
     },
+    "requirements.yaml": {
+      "size": 548,
+      "sha256": "f6f5e06df2198352a534c9345a7c80a852da9c8698038f345ceae568329dbd17"
+    },
     "sources.yaml": {
       "size": 61506,
       "sha256": "f35eb433ffbdfa736f0ae85bf7e962088426958c4bf5cf3f73dbb2c8fd6321bc"
@@ -124,6 +128,10 @@
     "vendor/wiki-resources.json": {
       "size": 176209,
       "sha256": "d6881da32041cf759ac59cb2c3eb2402c815093f8b9ea2e5fede5ac9c0d3cf29"
+    },
+    "vendor/wiki-rules.json": {
+      "size": 977,
+      "sha256": "46a85ba41500745d0238ce98f37e1e36e313f70508760bda7222fbdbdc625e19"
     },
     "vendor/wiki-titles.json": {
       "size": 37306,

@@ -42,7 +42,7 @@ export interface ModPageView {
   effects: (Omit<ModEffect, "family" | "example" | "pairs"> & {
     icon: IconName;
     example: ModEffectExample | null;
-    pairs: { label: string; combos: { meets: string; makes: string }[] } | null;
+    pairs: { label: string; arrow: string; combos: { meets: string; makes: string }[] } | null;
   })[];
 }
 

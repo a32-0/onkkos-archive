@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { parseLuaLocal, parseLuaModule, parseLuaTable } from "./lua.mjs";
 import { buildWikiItems } from "./wiki-items.mjs";
+import { buildRules, RULE_PAGES } from "./wiki-rules.ts";
 
 const say = (line) => process.stdout.write(`${line}\n`);
 
@@ -617,6 +618,9 @@ async function main() {
   const circuit = buildCircuit(await page("The Circuit"));
   const honoriaTags = buildHonoriaTags(await page(HONORIA_PAGE));
   const incarnons = await buildIncarnons(circuit.steelPath.weeks.flatMap((week) => week.choices));
+  const rulePages = {};
+  for (const [key, title] of Object.entries(RULE_PAGES)) rulePages[key] = await page(title);
+  const rules = buildRules(rulePages);
   const companionTable = await module("Companions");
   const companions = buildCompanions(companionTable);
   const honoriaTable = await module("Honorias");
@@ -645,6 +649,7 @@ async function main() {
   write("wiki-relics.json", { relics });
   write("wiki-circuit.json", circuit);
   write("wiki-incarnons.json", { incarnons });
+  write("wiki-rules.json", rules);
   write("wiki-honoria-tags.json", { tags: honoriaTags });
   write("wiki-blueprints.json", { blueprints });
   write("wiki-nodes.json", { nodes });

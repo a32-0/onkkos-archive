@@ -34,9 +34,10 @@ function progress(over: Partial<Progress> = {}): Progress {
     rest: [],
     covers: true,
     newWeapons: 1,
+    newWeaponRank: 30,
     ways: [
-      { kind: "warframe", count: 1, worth: 6_000, covers: true },
-      { kind: "weapon", count: 1, worth: 3_000, covers: true },
+      { kind: "warframe", maxRank: 30, count: 1, worth: 6_000, covers: true },
+      { kind: "weapon", maxRank: 30, count: 1, worth: 3_000, covers: true },
       { kind: "yours", count: 2, worth: 1_500, covers: true },
       { kind: "node", count: 4, worth: 60, covers: false },
     ],
@@ -111,6 +112,13 @@ describe("rankOverview", () => {
     expect(view.empty?.title).toBe("Everything you own is at max rank");
   });
 
+  it("says a failed test can be tried again right away", () => {
+    const view = rankOverview(progress({ full: true, share: 1, shown: [] }), {}, null, "goal");
+    expect(view.empty?.line).toBe(
+      "Take it in the game. If you fail, you can try again right away.",
+    );
+  });
+
   it("closes in the mastered colour at the highest rank", () => {
     const view = rankOverview({ state: "highest", rank: 36 }, {}, null, "goal");
     expect(view.highest).toBe(true);
@@ -160,9 +168,31 @@ describe("rankSteps", () => {
     );
   });
 
+  it("writes the points and ranks it is given, not its own", () => {
+    const view = rankSteps(
+      progress({
+        ways: [
+          { kind: "necramech", maxRank: 50, count: 1, worth: 10_000, covers: true },
+          { kind: "forty", maxRank: 45, count: 2, worth: 4_500, covers: true },
+          { kind: "intrinsic", count: 3, worth: 1_600, covers: true },
+        ],
+      }),
+    );
+    const rows = view.blocks[0]?.cards[0]?.groups[0]?.rows ?? [];
+    expect(rows.map((row) => row.detail)).toEqual([
+      "A Necramech goes to rank 50 and gives 10,000 mastery, so one covers what is left.",
+      "Kuva, Tenet and Coda weapons, and a few others, go to rank 45 and give 4,500 mastery, so 2 cover what is left.",
+      "Each rank of a Railjack or Drifter Intrinsic gives 1,600 mastery, so 3 cover what is left.",
+    ]);
+    expect(rows[1]?.title).toBe("Or rank 2 new weapons that go to rank 45");
+  });
+
   it("leaves only the test when the bar is full", () => {
     const view = rankSteps(progress({ full: true, shown: [] }));
     expect(view.blocks.map((block) => block.title)).toEqual(["The test"]);
+    expect(view.blocks[0]?.cards[0]?.groups[0]?.rows[0]?.detail).toBe(
+      "Take it in the game once your bar is full. If you fail, you can try again right away.",
+    );
   });
 });
 

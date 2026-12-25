@@ -32,7 +32,7 @@ const RANK_TITLES = [
   "True Master",
 ] as const;
 
-const LEGENDARY_FROM = RANK_TITLES.length;
+export const LEGENDARY_FROM = RANK_TITLES.length;
 
 export const NAV = {
   label: "Sections",

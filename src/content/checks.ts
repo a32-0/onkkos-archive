@@ -1,3 +1,5 @@
+import { spelled } from "./numbers";
+
 type OddsUnit = "run" | "kill";
 
 interface Odds {
@@ -469,7 +471,8 @@ export const DETAILS = {
   partResearchedDetail: ({ lab }: { lab: string }) =>
     `The ${lab}'s research gives its blueprint; build it in your foundry.`,
   ducatsDetail: () => "Trade Prime parts for Ducats at the Ducat Kiosk of a Tenno Relay.",
-  invasionDetail: () => "Win three missions for one side of an Invasion to earn its reward.",
+  invasionDetail: ({ missions }: { missions: number }) =>
+    `Win ${spelled(missions)} missions for one side of an Invasion to earn its reward.`,
   standingDetail: ({ vendor }: { vendor: string }) =>
     `Standing with ${vendor}, earned by doing what they ask of you.`,
   creditsDetail: () => "Every mission pays them; The Index, on Neptune, pays the most.",
@@ -528,14 +531,15 @@ export const DETAILS = {
     return `He sells it for ${sold}${last}`;
   },
 
-  incubateDetail: ({ item }: { item: string }) =>
-    `The breed is random; two Genetic Code Templates pass on their parents' traits, often but not always ${article(item)} ${item}.`,
+  incubateDetail: ({ item, templates }: { item: string; templates: number }) =>
+    `The breed is random; ${spelled(templates)} Genetic Code Templates pass on their parents' traits, often but not always ${article(item)} ${item}.`,
   cystIncubateDetail: () => "With the cyst grown, choose Begin Incubation under Kubrow Breeding.",
   existingKavatDetail: () => "It is the one that gets infected.",
   infectDetail: () => "Wild Vasca roam the Plains at night; a bitten Kavat glows red.",
   imprintDetail: () =>
     "Use a Genetic Code Template on it in the Incubator; that cures it and keeps a Vasca imprint.",
-  secondImprintDetail: () => "Breeding takes two imprints, so infect and imprint again.",
+  secondImprintDetail: ({ imprints }: { imprints: number }) =>
+    `Breeding takes ${spelled(imprints)} imprints, so infect and imprint again.`,
   breedDetail: () => "Use both imprints in the Incubator.",
   captureDetail: ({ species }: { species: string }) =>
     `Tranquilize a weakened ${species} in the Cambion Drift and capture it through Conservation.`,
@@ -546,7 +550,8 @@ export const DETAILS = {
   },
   returnDetail: ({ species }: { species: string }) =>
     `Choose ${species} Revivification and pick the subspecies, Mutagen and Antigen.`,
-  gildDetail: () => "At rank 30, Son gilds it under Experimental Procedures.",
+  gildDetail: ({ rank }: { rank: number }) =>
+    `At rank ${rank}, Son gilds it under Experimental Procedures.`,
   houndDetail: () => "Each vanquished Sister drops one Hound part at random; Legs assembles them.",
 
   vaultedDetail: ({ item }: { item: string }) =>
@@ -640,10 +645,10 @@ export const DETAILS = {
     from ? `On ${from}; clearing it gives the reward.` : "Clearing it gives the reward.",
   enigmaDetail: ({ chance }: { chance: number }) =>
     `Each solved puzzle has a ${chance}% chance to drop one part.`,
-  anniversaryDetail: ({ year }: { year: number | null }) =>
+  anniversaryDetail: ({ year, month }: { year: number | null; month: string }) =>
     year === null
-      ? "The anniversary alerts return every March."
-      : `It marked the game's ${ordinal(year)} anniversary and returns with the alerts every March.`,
+      ? `The anniversary alerts return every ${month}.`
+      : `It marked the game's ${ordinal(year)} anniversary and returns with the alerts every ${month}.`,
   unavailableDetail: ({
     reason,
     event,
@@ -656,7 +661,7 @@ export const DETAILS = {
     const date = until === null ? null : longDate(until);
     switch (reason) {
       case "founders":
-        return `It came with the Founders packs, which closed on ${date ?? "1 November 2013"}.`;
+        return `It came with the Founders packs${date ? `, which closed on ${date}` : ""}.`;
       case "stream":
         return `It was a ${event ?? "Twitch"} drop${date ? ` on ${date}` : ""}.`;
       case "exclusive":
@@ -699,8 +704,8 @@ export const DETAILS = {
   dropBlueprintDetail: ({ chance }: { chance: number | null }) =>
     chance === null ? "It drops this blueprint." : `${chance}% chance to drop the blueprint.`,
   scanDetail: ({ chance }: { chance: number }) => `Each scan has a ${chance}% chance to give one.`,
-  cystDetail: ({ days }: { days: number }) =>
-    `The cyst appears on the infected Warframe after a day and matures by day ${days}.`,
+  cystDetail: ({ days, hours }: { days: number; hours: number }) =>
+    `The cyst appears on the infected Warframe after ${hours === 24 ? "a day" : `${hours} hours`} and matures by day ${days}.`,
   dojoDetail: ({ room, credits }: { room: string; credits: number | null }) => {
     const cost = credits === null ? "" : `, for ${number(credits)} credits`;
     return `${room} in your clan dojo sells it without research${cost}.`;
@@ -727,32 +732,30 @@ export const DETAILS = {
     boss,
     pulses,
     rank,
+    weekly,
   }: {
     boss: string | null;
     pulses: number | null;
     rank: string | null;
+    weekly: { pulses: number; stages: number; day: string; time: string };
   }) => {
     const what = boss
-      ? `A weekly three-stage mission like a Sortie, its last stage against ${boss}.`
-      : `It costs ${pulses ?? 1} of the five Search Pulses you get each week.`;
+      ? `A weekly ${spelled(weekly.stages)}-stage mission like a Sortie, its last stage against ${boss}.`
+      : `It costs ${pulses ?? 1} of the ${spelled(weekly.pulses)} Search Pulses you get each week.`;
     const opens = rank ? ` It opens at ${rank} with the Cavia.` : "";
-    return `${what}${opens} It resets every Monday at 00:00 UTC.`;
+    return `${what}${opens} It resets every ${weekly.day} at ${weekly.time}.`;
   },
   circuitWeeksDetail: ({
-    mode,
     weeksAway,
-    tier,
+    tiers,
   }: {
-    mode: string;
     weeksAway: number | null;
-    tier: number | null;
+    tiers: readonly number[];
   }) => {
     const reward =
-      mode === "steelPath"
-        ? "as the tier 5 or tier 10 reward"
-        : tier === null
-          ? "as a tier reward"
-          : `as the tier ${tier} reward`;
+      tiers.length === 0
+        ? "as a tier reward"
+        : `as the ${tiers.map((tier) => `tier ${tier}`).join(" or ")} reward`;
     if (weeksAway === null) return `It rotates through the weekly choices, ${reward}.`;
     if (weeksAway === 0) return `It is in this week's choices, ${reward}.`;
     return `It returns to the choices in ${weeksAway} ${plural(weeksAway, "week", "weeks")}, ${reward}.`;

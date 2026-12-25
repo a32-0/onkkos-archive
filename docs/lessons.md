@@ -51,3 +51,15 @@ short", and nobody had measured by how much.
 difference, to the last point. It names what is missing better than reading the
 code. When a rule admits an error, measure it before accepting it.
 **Replaced by:** —
+
+## L-003 · 2026-12-25 · Mastery Rank
+
+**Seen:** the app told players to wait 24 hours after failing a Mastery Rank
+test. The game stopped asking for that in Update 38.0.
+**Cause (proven):** the figure was typed into the sentence, so no refresh could
+correct it and no test could doubt it. It was found only because the sentence
+was being moved to read its figures from the wiki.
+**Do:** let copy take its figures from `wiki-rules.json`. When a sentence states
+a rule of the game with no figure, check it against the wiki's page and its
+patch history before writing it.
+**Replaced by:** —

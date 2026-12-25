@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 
 import { APP_NEWS } from "@/content/app-news";
 import { DESKTOP } from "@/content/desktop";
-import { SHELL } from "@/content/nav";
+import { LEGENDARY_FROM, SHELL } from "@/content/nav";
+import { gameRules } from "@/infra/wiki/rules";
 import { feedbackForm, releaseNotes } from "@/routes";
 
 describe("the player's rank title (spec 04)", () => {
@@ -14,6 +15,10 @@ describe("the player's rank title (spec 04)", () => {
     expect(SHELL.rankTitle(27)).toBe("Gold Sage");
     expect(SHELL.rankTitle(29)).toBe("Middle Master");
     expect(SHELL.rankTitle(30)).toBe("True Master");
+  });
+
+  it("has a title for every rank before the Legendary ones the wiki counts", () => {
+    expect(LEGENDARY_FROM).toBe(gameRules().mastery.ranks.lastPlain + 1);
   });
 
   it("counts the legendary ranks past True Master", () => {

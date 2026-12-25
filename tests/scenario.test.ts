@@ -566,6 +566,23 @@ describe("companions", () => {
     });
   });
 
+  it("asks for the Kavat Genetic Codes the wiki counts, for every Kavat it incubates", () => {
+    const kavats = data.arsenal.filter((item) => {
+      const plan = planOf(item.name);
+      return rowsOf(plan.sections[0]).some((row) => row.id === "segment");
+    });
+    expect(kavats.length).toBeGreaterThan(0);
+    for (const { name } of kavats) {
+      const count = data.wiki.rules.kavatCodes[name];
+      expect(count, name).toBeGreaterThan(0);
+      expect(titlesOf(planOf(name).sections[0]), name).toContainEqual({
+        say: "acquireTitle",
+        name: "Kavat Genetic Code",
+        count,
+      });
+    }
+  });
+
   it("revives a Predasite through Son, pricing his blueprints from his stock", () => {
     const plan = planOf("Vizier Predasite");
     expect(titlesOf(plan.sections[0])).toContainEqual({

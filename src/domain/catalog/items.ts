@@ -1,4 +1,5 @@
 import { affinityFactor, maxRankOf } from "@/domain/catalog/mastery";
+import type { MasteryRules } from "@/domain/catalog/rules";
 
 type ArsenalGroup = "Warframes" | "Primary" | "Secondary" | "Melee" | "Archwing" | "Companions";
 
@@ -160,12 +161,12 @@ function partOwners(raw: RawItem[]): Map<string, string> {
   return new Map([...owners].map(([unique, owner]) => [unique, owner.name]));
 }
 
-export function buildArsenalCatalog(raw: RawItem[]): CatalogItem[] {
+export function buildArsenalCatalog(raw: RawItem[], rules: MasteryRules): CatalogItem[] {
   const seen = new Set<string>();
   const owners = partOwners(raw);
   return raw
     .filter((item) => item.masterable !== false && Boolean(item.name))
-    .map((item) => toCatalogItem(item, owners))
+    .map((item) => toCatalogItem(item, owners, rules))
     .filter((item): item is CatalogItem => {
       if (!item || seen.has(item.uniqueName)) return false;
       seen.add(item.uniqueName);
@@ -229,7 +230,11 @@ function readDrops(item: RawItem): CatalogDrop[] {
   return out;
 }
 
-function toCatalogItem(item: RawItem, owners: Map<string, string>): CatalogItem | null {
+function toCatalogItem(
+  item: RawItem,
+  owners: Map<string, string>,
+  rules: MasteryRules,
+): CatalogItem | null {
   const group = item.category ? SOURCE_CATEGORIES[item.category] : undefined;
   if (!group) return null;
 
@@ -245,8 +250,8 @@ function toCatalogItem(item: RawItem, owners: Map<string, string>): CatalogItem 
     kind: productCategory === "MechSuits" ? "Necramech" : group,
     slot: slotOf(group, productCategory),
     masteryReq: typeof item.masteryReq === "number" ? item.masteryReq : 0,
-    maxRank: maxRankOf(item.maxLevelCap, productCategory),
-    affinityFactor: affinityFactor(item),
+    maxRank: maxRankOf(item, rules),
+    affinityFactor: affinityFactor(item, rules),
     imageUrl: iconUrl(item.imageName),
     isPrime: item.isPrime === true,
     vaulted: item.vaulted === true,

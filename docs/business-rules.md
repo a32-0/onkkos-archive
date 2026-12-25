@@ -1529,6 +1529,9 @@ The other proposals went to the Archive page.
   it.
 - The sum never falls below what the player's rank already proves: if it runs
   short, it is lifted to the rank's own threshold.
+- What a new item and an Intrinsic rank give, the rank an item goes to, what
+  each rank asks for and the highest rank come from `wiki-rules.json`, read from the wiki by `pnpm data:wiki`. The copy
+  prints those figures and has none of its own.
 - The shortest way lists every source of mastery, the most mastery a piece
   first, in the accent with "(Most mastery)", the rest as "Or" alternatives
   : a new Necramech (8,000 at rank 40, only the ones never

@@ -124,7 +124,7 @@ export function rankCard(progress: RankProgress | null, href: string): RankCardV
     line:
       progress.covers && progress.shown.length > 0
         ? RANK.card.named(progress.shown.map((one) => one.item.name))
-        : RANK.steps.newWeapon(progress.newWeapons),
+        : RANK.steps.newWeapon(progress.newWeapons, progress.newWeaponRank),
     href,
   };
 }
@@ -162,7 +162,7 @@ function wayTitle(progress: Progress, way: RankWay): string {
     case "warframe":
       return RANK.steps.warframeTitle(way.count);
     case "forty":
-      return RANK.steps.fortyTitle(way.count);
+      return RANK.steps.fortyTitle(way);
     case "weapon":
       return RANK.steps.weaponTitle(way.count);
     case "intrinsic":
@@ -179,15 +179,15 @@ function wayDetail(progress: Progress, way: RankWay): string {
         way.covers ? RANK.steps.enough(progress.next) : RANK.steps.closer
       }`;
     case "necramech":
-      return RANK.steps.necramechDetail(way.count, way.covers);
+      return RANK.steps.necramechDetail(way);
     case "warframe":
-      return RANK.steps.warframeDetail(way.count);
+      return RANK.steps.warframeDetail(way);
     case "forty":
-      return RANK.steps.fortyDetail(way.count);
+      return RANK.steps.fortyDetail(way);
     case "weapon":
-      return RANK.steps.weaponDetail(way.count);
+      return RANK.steps.weaponDetail(way);
     case "intrinsic":
-      return RANK.steps.intrinsicDetail(way.count, way.covers);
+      return RANK.steps.intrinsicDetail(way);
     case "node":
       return RANK.steps.nodeDetail(way.count, way.covers);
   }

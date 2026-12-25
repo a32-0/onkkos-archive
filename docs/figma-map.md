@@ -415,6 +415,10 @@ The section "Proposed · On and Off" (`1538:12033`): the switch (A) and the
 unchosen views in grey, both approved and now in their components, next to the
 two options turned down, B (Off goes dark) and C (On in colour).
 
+Goal>Step by step — Mastery Rank — Test ready — Retry right away (Proposed)
+(`1543:11958`), the approved proposal of the retry sentence, now in the six
+Mastery Rank frames and in the `Rank overview` component.
+
 ## Archived on 2026-12-23
 
 On the Archive page: Profile — Mastery Rank — Read note (`1482:372`), the

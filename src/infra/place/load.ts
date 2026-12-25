@@ -23,6 +23,7 @@ import {
 } from "@/domain/place/schema";
 import { readItems } from "@/infra/catalog/items";
 import { wikiModules } from "@/infra/wiki/modules";
+import { gameRules } from "@/infra/wiki/rules";
 
 function readYaml(file: string): unknown {
   return parseYaml(readFileSync(path.join(process.cwd(), "data", file), "utf8"));
@@ -72,7 +73,7 @@ export function loadResearch(): Research {
 }
 
 export function placeCatalog(): PlaceCatalog {
-  cachedCatalog ??= buildPlaceCatalog(readItems<RawEntry>());
+  cachedCatalog ??= buildPlaceCatalog(readItems<RawEntry>(), gameRules().mastery);
   return cachedCatalog;
 }
 

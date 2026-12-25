@@ -23,6 +23,7 @@ import { buildPlaceCatalog } from "@/domain/place/catalog";
 import { glyphArt, GLYPH_SOURCES } from "@/domain/profile/avatar";
 import { readItems, wikiItems, withWikiItems } from "@/infra/catalog/items";
 
+import { gameRules } from "@/infra/wiki/rules";
 import { testData, testGraph, testUpdates } from "./helpers";
 
 function fromPackage<T>(category?: readonly string[]): T[] {
@@ -74,7 +75,9 @@ describe("the items snapshot", () => {
   });
 
   it("builds the arsenal, the resources and the glyphs as the package does", () => {
-    const [arsenal, arsenalThen] = both(ARSENAL_SOURCES, buildArsenalCatalog);
+    const [arsenal, arsenalThen] = both(ARSENAL_SOURCES, (raw: RawItem[]) =>
+      buildArsenalCatalog(raw, gameRules().mastery),
+    );
     expect(arsenal).toEqual(arsenalThen);
     const [resources, resourcesThen] = both(RESOURCE_SOURCES, buildResourceCatalog);
     expect(resources).toEqual(resourcesThen);
@@ -104,7 +107,11 @@ describe("the items snapshot", () => {
   });
 
   it("builds the places' catalog and the updates as the package does", () => {
-    const [places, placesThen] = both(undefined, buildPlaceCatalog);
+    const [places, placesThen] = both(
+      undefined,
+      (raw: Parameters<typeof buildPlaceCatalog>[0][number][]) =>
+        buildPlaceCatalog(raw, gameRules().mastery),
+    );
     expect(places).toEqual(placesThen);
     const graph = testGraph();
     const sources = testUpdates();

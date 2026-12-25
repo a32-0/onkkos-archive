@@ -263,7 +263,7 @@ grammar as an item's Step by step:
   section is gone.
 
 4. **The test**: "Take the Rank {n} test", "Take it in the game once your bar
-   is full. If you fail, you can try again after 24 hours.", then "What Rank
+   is full. If you fail, you can try again right away.", then "What Rank
    {n} unlocks" when the catalog has items that need exactly that rank and
    the player never ranked ("14 weapons and 2 companions you cannot build
    yet.").
@@ -278,7 +278,9 @@ rank, has no goal, and the route returns to Search.
   every item that gives mastery (`masteryWeights()`, which corrects what
   `@wfcd/items` gets wrong, BR-76) and the node mastery the wiki keeps
   (`tag` and `mastery` in `wiki-nodes.json`, from `MasteryExp` in
-  `Module:Missions/data`). Its words are in `src/content/rank.ts`.
+  `Module:Missions/data`). What each kind of gear and an Intrinsic rank give is
+  in `wiki-rules.json`. Its words are in `src/content/rank.ts`, which prints
+  those figures and has none of its own.
 - The plan: `stepPlan()` and `collectibleStepPlan()` in `src/domain/catalog/`,
   over the vendored wiki modules, DE's drop tables and the curated files. A
   collection item's ways come from `collectibleRoutes()` in `scenario.ts`, the
