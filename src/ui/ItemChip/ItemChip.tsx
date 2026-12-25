@@ -17,6 +17,7 @@ export function ItemChip({
   name,
   href,
   link,
+  onPress,
 }: {
   label: string;
   icon?: string | null;
@@ -24,6 +25,7 @@ export function ItemChip({
   name?: string;
   href?: string;
   link?: LinkComponent;
+  onPress?: () => void;
 }) {
   const content = (
     <>
@@ -31,7 +33,21 @@ export function ItemChip({
       <span className={styles.label}>{label}</span>
     </>
   );
-  if (href === undefined || state === "more") {
+  if (state === "more") {
+    return (
+      <li className={styles.item}>
+        <button
+          type="button"
+          className={`${CLASSES.more} ${styles.link}`}
+          aria-label={name}
+          onClick={onPress}
+        >
+          {content}
+        </button>
+      </li>
+    );
+  }
+  if (href === undefined) {
     return (
       <li className={CLASSES[state]} aria-label={name}>
         {content}

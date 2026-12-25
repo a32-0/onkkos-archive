@@ -330,15 +330,15 @@ has no place on the map. `place-index.md` explains where the rows are read.
 
 ## `systems.yaml`: the systems and their places
 
-The systems in BR-47's order, each with `id`, `name`, `released`, its
-`places` and, when its sphere isn't its first place's, its `color`. `colors`
-gives every place's sphere. The owner chose the systems' on 2026-12-18: Origin
-yellow like its sun, Pom-2 console green, Duviri electric blue, Empyrean a
-darker yellow, the Dark Refractory infernal red, and Tau bright white, with
-Fornax a greyish red and Perita green. The Origin System's places follow `star_chart_order`, each place off
-the chart after the planet it sits `after` in `grafo.yaml`, and the Dojo
-(BR-57) last. A system announced and not in the game yet is `released: false`
-with no places; none is today. `aliases` maps a
+The two systems in BR-47's order, each with `id`, `name`, `released` and its
+`places`. `colors` gives every place's sphere. Origin's places are the chart's,
+following `star_chart_order` with each place off the chart after the planet it
+sits `after` in `grafo.yaml`; then the Dojo (BR-57), Duviri, the Dark Refractory
+and Höllvania; then the seven Proxima. `headings` names the place a group of the
+list starts at. `entrances` says where a place outside the game's navigation is
+entered from. `color` stays only for the released apps that still draw it. A
+system announced and not in the game yet is `released: false` with no places;
+none is today. `aliases` maps a
 source's spelling of a place to the one used here, applied as the drop tables
 and the wiki's region resources are read. `place-index.md` explains why.
 
@@ -405,8 +405,9 @@ effect`. Every mod with numbers has a rarity, and nine in ten or
 - `acquisition.yaml` names no item twice, and only items the catalog has.
 - `systems.yaml` lists the systems in BR-47's order and every place once;
   every place is on `star_chart_order`, in `off_chart_places` or the Dojo,
-  and every place there is in a system; the Origin System's places follow the
-  chart, the Dojo last.
+  and every place there is in a system; Origin's places follow the chart, then
+  the Dojo, Duviri, the Dark Refractory, Höllvania and the Proxima. Every
+  heading and every entrance names a place it lists.
 
 ## Vendored snapshots
 

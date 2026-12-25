@@ -1,7 +1,7 @@
 export const RESUME = {
   title: "Catch up",
   lead: "Pick an update. Onkko shows what came out from then on.",
-  search: "Search an update or a date...",
+  search: "Try Tau, 45 or March 2024",
   newest: "Newest",
   selected: "Selected",
   meta: (version: string, month: string) => `Update ${version} · ${month}`,

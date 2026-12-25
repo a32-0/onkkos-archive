@@ -3,7 +3,7 @@ import "server-only";
 import { APP_NEWS } from "@/content/app-news";
 import { appVersion } from "@/infra/edition";
 import type { Screen } from "@/infra/screen";
-import { readMotion, readNewsSeen, readRelief, readTourSeen } from "@/infra/session";
+import { readNewsSeen, readPerformance, readTourSeen } from "@/infra/session";
 import type { ShellChrome } from "@/screens/shell/voice";
 
 import {
@@ -12,9 +12,8 @@ import {
   endTour,
   endUnlocks,
   resetTour,
-  setMotion,
   setOnkko,
-  setRelief,
+  setPerformance,
 } from "./actions";
 import { playerOf, voiceOf } from "./screen";
 import { unlocksOf } from "./unlocks";
@@ -30,16 +29,14 @@ export async function chromeOf(screen: Screen): Promise<ShellChrome> {
   return {
     player: playerOf(screen),
     voice: await voiceOf(screen),
-    relief: (await readRelief()) ?? "on",
-    motion: await readMotion(),
+    performance: await readPerformance(),
     keepsSpot: appVersion() !== null,
     tour,
     news,
     unlocks: tour || news ? null : await unlocksOf(screen),
     disconnect,
     setOnkko,
-    setRelief,
-    setMotion,
+    setPerformance,
     endTour,
     endNews,
     endUnlocks,

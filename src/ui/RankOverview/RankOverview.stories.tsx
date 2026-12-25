@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect } from "storybook/test";
 
 import { SAMPLE_ART } from "../stories/art";
 import { RankOverview } from "./RankOverview";
@@ -21,8 +22,8 @@ const meta = {
     left: {
       caption: "Rank these to get there",
       chips: [
-        { key: "Lex", label: "Lex", icon: ICON, state: "default" },
-        { key: "Boltor", label: "Boltor", icon: ICON, state: "default" },
+        { key: "Lex", label: "Lex", icon: ICON, href: "#" },
+        { key: "Boltor", label: "Boltor", icon: ICON, href: "#" },
       ],
     },
   },
@@ -46,12 +47,40 @@ export const ManyToRank: Story = {
     left: {
       caption: "Rank these to get there",
       chips: [
-        { key: "Lex", label: "Lex", icon: ICON, state: "default" },
-        { key: "Boltor", label: "Boltor", icon: ICON, state: "default" },
-        { key: "Paris", label: "Paris", icon: ICON, state: "default" },
-        { key: "more", label: "+4", icon: null, state: "more", name: "4 more" },
+        { key: "Lex", label: "Lex", icon: ICON, href: "#" },
+        { key: "Boltor", label: "Boltor", icon: ICON, href: "#" },
+        { key: "Paris", label: "Paris", icon: ICON, href: "#" },
       ],
+      more: {
+        label: "+4",
+        name: "Show 4 more below max rank",
+        chips: ["Braton", "Burston", "Strun", "Latron"].map((label) => ({
+          key: label,
+          label,
+          icon: ICON,
+          href: "#",
+        })),
+      },
     },
+  },
+};
+
+export const AllShown: Story = {
+  args: ManyToRank.args,
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getAllByRole("link")).toHaveLength(3);
+    await userEvent.click(canvas.getByRole("button", { name: "Show 4 more below max rank" }));
+    await expect(canvas.getAllByRole("link").map((chip) => chip.textContent)).toEqual([
+      "Lex",
+      "Boltor",
+      "Paris",
+      "Braton",
+      "Burston",
+      "Strun",
+      "Latron",
+    ]);
+    await expect(canvas.queryByRole("button")).toBeNull();
+    await expect(canvas.getByRole("link", { name: "Braton" })).toHaveFocus();
   },
 };
 

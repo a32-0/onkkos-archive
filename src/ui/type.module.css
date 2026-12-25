@@ -180,6 +180,14 @@
   line-clamp: 2;
 }
 
+.fit-line {
+  font-size: clamp(
+    var(--fit-min),
+    calc(var(--fit-room) / (var(--chars) * var(--fit-glyph))),
+    var(--fit-max)
+  );
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

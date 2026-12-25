@@ -57,8 +57,7 @@ export const SHELL = {
   settings: "Settings",
   onkko: "Onkko’s phrases",
   zoom: "Zoom",
-  relief: "Planet textures",
-  motion: "Animations",
+  performance: "Performance mode",
   zoomLevel: (level: number) => `${level}%`,
   tutorial: "Tutorial",
   reset: "Reset",
@@ -76,8 +75,6 @@ export const SHELL = {
   feedback: "Ideas and bugs",
   shareFeedback: "Share feedback",
   throughStore: "Through the Microsoft Store",
-  on: "On",
-  off: "Off",
   age: (minutes: number, fresh: boolean) => {
     if (minutes < 1) return fresh ? "just now" : "less than a minute ago";
     if (minutes === 1) return "1 minute ago";

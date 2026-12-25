@@ -47,8 +47,8 @@ function arrive(root: HTMLElement, { from, ghost }: Flight): void {
       { delay: 160 + index * 30 },
     ),
   );
-  const halo = planet.querySelector("[data-halo]");
-  if (halo) animate(halo, [{ opacity: 0 }, { opacity: 0.08 }], 500, { delay: 420 });
+  const air = planet.querySelector("[data-air]");
+  if (air) animate(air, [{ opacity: 0, offset: 0 }], 500, { delay: 420 });
   const ring = planet.querySelector("svg");
   if (ring) animate(ring, [{ opacity: 0 }, { opacity: 1 }], 200, { delay: 330 });
 

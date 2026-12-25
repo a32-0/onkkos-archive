@@ -33,6 +33,7 @@ nsis:
   include: installer.nsh
   artifactName: onkkos-archive-${version}-setup.${ext}
 linux:
+  icon: icon-linux.png
   target: AppImage
   executableName: onkkos-archive
   syncDesktopName: true

@@ -322,7 +322,8 @@ A change is done when all of these hold:
 
 Nothing is left open.
 
-- **The pinned design** is the section `661:4302` "App flows" on the page
+- **The pinned design** is the eight numbered sections of the page "High-fi
+  Wireframes", from `661:4302` "1 · Entry" on ([figma-map](../figma-map.md)).
   It replaced `421:590` "High-fi Wireframes", pinned on 2026-10-04 and since
   deleted. Every spec is written against it. A frame changed inside it after that
   date is a design change: the spec is updated before the code follows.

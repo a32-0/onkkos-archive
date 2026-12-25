@@ -8,8 +8,18 @@
   background: transparent;
 }
 
+.wide {
+  composes: segmented;
+  display: flex;
+}
+
+.wide > button {
+  flex: 1 0 0;
+}
+
 .segment {
   display: flex;
+  flex: 1 0 auto;
   align-items: center;
   justify-content: center;
   padding: var(--space-5) var(--space-6);
@@ -19,6 +29,12 @@
   color: var(--ink);
   white-space: nowrap;
   cursor: pointer;
+}
+
+@container (max-width: 264px) {
+  .segment {
+    padding-inline: var(--space-5);
+  }
 }
 
 .segment:hover {
@@ -42,6 +58,7 @@
 .option {
   composes: segment;
   composes: body-l from "../type.module.css";
+  color: var(--ink-muted);
 }
 
 .chosen {

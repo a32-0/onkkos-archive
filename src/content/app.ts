@@ -16,7 +16,6 @@ export const PAGE_TITLES = {
   updates: "Updates",
   map: "Star Chart",
   locations: "Locations",
-  systems: "Systems",
   goal: "Search",
   search: "Advanced search",
   profile: "Profile",

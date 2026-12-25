@@ -2,12 +2,12 @@ export const APP_NEWS = {
   version: "2.8.0",
   notes: [
     {
-      title: "A truer Mastery Rank",
-      line: "Your progress now counts Amps, the Plexus, Venari and more.",
+      title: "Origin and Tau",
+      line: "Locations has two systems, and one search for both.",
     },
     {
-      title: "Companions at their real rank",
-      line: "MOAs, Hounds and K-Drives showed a higher rank than yours.",
+      title: "A truer Mastery Rank",
+      line: "Your progress now counts Amps, the Plexus, Venari and more.",
     },
     {
       title: "Bounties name their hub",

@@ -109,11 +109,11 @@ Dojo through the research table.
 No source groups places into systems: the node catalog has 452 nodes and no
 system field. `data/systems.yaml` is therefore hand-written:
 
-- The systems come in BR-47's order: Origin, Pom-2 PC, Duviri, Empyrean
-  Proxima, Dark Refractory, Tau.
+- The systems come in BR-47's order: Origin and Tau, as the game's navigation
+  and the wiki's Star Chart page group them.
 - The Origin System's places follow `star_chart_order`, each place off the
-  chart right after the planet it sits `after` in `grafo.yaml`, and the Dojo
-  last. A test holds the order.
+  chart right after the planet it sits `after` in `grafo.yaml`, then the Dojo
+  and what opens apart from the chart, then the Proxima. A test holds the order.
 - Every place is spelled as `grafo.yaml` spells it, so reach can measure it.
   The sources spell three of them otherwise, and `aliases` reads those under the
   same name: the drop tables' `Dark Refractory, Deimos` and `Eris Mortem`, and
@@ -123,8 +123,12 @@ system field. `data/systems.yaml` is therefore hand-written:
   The item-level drop string suggests a sub-area, but DE's own mission table
   lists it as a top-level key with four nodes, and in game it is reached from
   the Orbiter rather than from Deimos.
-- Tau holds Fornax and Perita since Update 45. Both open with the quest Tau,
-  which the map does not read, so they sit after Sedna, as the Dark Refractory
+- Natahgasa has no mission node: she is a relay whose shop changes each week at
+  random, so no item is filed there. The node catalog never names her, and
+  nothing warns of a place like her; look at the wiki's Star Chart page when an
+  update adds places.
+- Tau holds Fornax, Perita and Natahgasa since Update 45. They open with the
+  quest Tau, which the map does not read, so they sit after Sedna, as the Dark Refractory
   does.
 - Eris is renamed Eris Mortem in the game once Prologue to Tau is completed, its
   nodes unchanged, and the drop tables spell it so for everyone. The app keeps

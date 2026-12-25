@@ -51,7 +51,7 @@ export function PlaceOverview({
           style={orb ? ({ "--planet-color": orb } as CSSProperties) : undefined}
           data-planet
         >
-          <span className={styles.halo} data-halo aria-hidden />
+          <span className={styles.air} data-air aria-hidden />
           <span className={styles.orb}>
             <Orb color={orb} size="l" live />
           </span>
@@ -75,7 +75,7 @@ export function PlaceOverview({
         aria-valuemax={readable}
         aria-valuenow={done}
       >
-        <span className={styles.halo} data-halo aria-hidden />
+        <span className={styles.air} data-air aria-hidden />
         <svg className={styles.arcs} viewBox={`0 0 ${RING} ${RING}`} aria-hidden focusable="false">
           <circle className={styles.track} cx={RING / 2} cy={RING / 2} r={RADIUS} />
           {share > 0 && (

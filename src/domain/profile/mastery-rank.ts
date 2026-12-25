@@ -46,7 +46,7 @@ export type RankProgress =
       gilds: boolean;
       left: number;
       shown: RankItem[];
-      more: number;
+      rest: RankItem[];
       covers: boolean;
       newWeapons: number;
       ways: RankWay[];
@@ -223,7 +223,7 @@ export function rankProgress(
     gilds,
     left,
     shown,
-    more: shown.length > 0 ? below.length - shown.length : 0,
+    rest: shown.length > 0 ? below.slice(shown.length) : [],
     covers: shown.reduce((sum, one) => sum + one.left, 0) >= left,
     newWeapons: partsOf(left, NEW_WEAPON_POINTS),
     ways:

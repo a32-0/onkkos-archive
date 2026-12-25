@@ -214,7 +214,8 @@ Rules that hold everywhere (the tests check most of them):
 ### The app's icon
 
 1. Change the frame App icon, in the Figma file's Brand section.
-2. Export it as SVG and render each size from it: the desktop's `icon.png`,
+2. Export it as SVG and render each size from it: the desktop's `icon.png`
+   and `icon-linux.png`,
    the Store's tiles and the site's icons.
    [`desktop.md`](desktop.md#the-packages) lists every file.
 3. Release a new version. Players see the new icon only after one.

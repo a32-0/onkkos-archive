@@ -168,7 +168,7 @@ describe("rankProgress", () => {
     if (progress?.state !== "progress") throw new Error("no progress");
     expect(progress.shown.map((one) => one.item.name)).toEqual(["Boltor"]);
     expect(progress.covers).toBe(true);
-    expect(progress.more).toBe(1);
+    expect(progress.rest.map((one) => one.item.name)).toEqual(["Lex"]);
   });
 
   it("lists every way to the next rank, the most mastery a piece first", () => {
@@ -217,14 +217,14 @@ describe("rankProgress", () => {
     expect(progress.shown).toEqual([]);
   });
 
-  it("shows three and counts the rest", () => {
+  it("shows three and keeps the rest, the most mastery left first", () => {
     const progress = rankProgress(
-      profileWith(3, { Lex: 1, Boltor: 1, Paris: 1, Braton: 1, Lato: 1 }),
+      profileWith(3, { Lex: 1, Boltor: 1, Paris: 1, Koumei: 26, Braton: 12 }),
       sources,
     );
     if (progress?.state !== "progress") throw new Error("no progress");
     expect(progress.shown).toHaveLength(3);
-    expect(progress.more).toBe(2);
+    expect(progress.rest.map((one) => one.item.name)).toEqual(["Braton", "Koumei"]);
   });
 
   it("finds nothing to rank when everything is at max rank", () => {

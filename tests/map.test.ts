@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { MAP } from "@/content/system";
 import { NameMap, type Wiki } from "@/domain/catalog/wiki";
 import type { CatalogEntry } from "@/domain/place/catalog";
 import { hubAcquisition } from "@/domain/place/hubs";
@@ -12,14 +13,15 @@ import { itemRanks } from "@/domain/place/state";
 import type { RawProfile } from "@/domain/types/profile";
 import { loadSystems, placeCatalog, placeIndex } from "@/infra/place/load";
 import { nextLens, shownIn, shownUnder } from "@/screens/map/lens";
-import type { Lens, MapView } from "@/screens/map/state";
-import { mapView, systemOrb } from "@/screens/map/view";
+import type { Lens, MapView, PlaceListSystem } from "@/screens/map/state";
+import { sectionsFor } from "@/screens/map/place-search";
+import { mapView } from "@/screens/map/view";
 
 import { fixture, testData, testGraph } from "./helpers";
 
 const graph = testGraph();
 const data = testData();
-const { systems, colors } = loadSystems();
+const { systems, entrances } = loadSystems();
 const index = placeIndex();
 const masteryOf = new Map(data.arsenal.map((item) => [item.name, item.masteryReq]));
 
@@ -62,9 +64,11 @@ function viewOf(
     start: startHere(graph, profile, systems, index, ranks),
     icons: {},
     orbs: {},
+    entrances,
   });
 }
 
+const rowsOf = (one: PlaceListSystem) => one.sections.flatMap((section) => section.rows);
 const tilesOf = (view: MapView) => view.sections.flatMap((s) => s.groups.flatMap((g) => g.tiles));
 const shown = (view: MapView, lens: Lens) => tilesOf(view).filter((tile) => shownUnder(tile, lens));
 
@@ -137,42 +141,39 @@ describe("reach on the map (BR-59 to BR-62)", () => {
   it("lists the places up to the frontier, then what is beyond, and finds the rest by search", () => {
     const view = viewOf(ordis, "origin", "Earth", "2026-12");
     const origin = view.places.find((one) => one.id === "origin")!;
-    const listed = origin.rows.filter((row) => row.listed);
+    const listed = rowsOf(origin).filter((row) => row.listed);
     expect(listed.length).toBeGreaterThan(0);
-    expect(listed.length).toBeLessThan(origin.rows.length);
+    expect(listed.length).toBeLessThan(rowsOf(origin).length);
     expect(origin.more?.title).toMatch(/^\d+ more out of reach$/);
     expect(origin.more?.line).toMatch(
       /^Clear the junctions and join a clan\. Next: the .+ Junction, on .+\.$/,
     );
-    const beyond = origin.rows.find((row) => !row.listed && row.gap?.startsWith("Clear the"));
+    const beyond = rowsOf(origin).find((row) => !row.listed && row.gap?.startsWith("Clear the"));
     expect(beyond?.gap).toMatch(/^Clear the .+ Junction, on .+, to reach it\.$/);
   });
 
   it("shows a place beyond reach whole when it is opened, and keeps it listed", () => {
     const view = viewOf(ordis, "origin", "Earth", "2026-12");
-    const far = view.places.find((one) => one.id === "origin")!.rows.find((row) => !row.listed)!;
+    const far = rowsOf(view.places[0]!).find((row) => !row.listed)!;
     const opened = viewOf(ordis, "origin", far.name, "2026-12");
     expect(tilesOf(opened).every((tile) => !tile.beyond)).toBe(true);
-    const row = opened.places
-      .find((one) => one.id === "origin")!
-      .rows.find((r) => r.name === far.name);
+    const row = rowsOf(opened.places[0]!).find((one) => one.name === far.name);
     expect(row?.listed && row.onView).toBe(true);
   });
 
-  it("lists the systems in reach, and counts the rest, Tau among them", () => {
-    const view = viewOf(ordis, "origin", "Earth", "2026-12");
-    expect(view.systems.some((one) => one.id === "tau")).toBe(false);
-    expect(view.systems.length).toBeLessThan(systems.length);
-    expect(view.moreSystems?.line).toMatch(/^(It opens|They open) as you go further\.$/);
+  it("offers Tau once it is in reach, or while one of its places is on view", () => {
+    const tau = (view: MapView) => view.places.find((one) => one.id === "tau")?.listed;
+    expect(tau(viewOf(ordis, "origin", "Earth", "2026-12"))).toBe(false);
+    expect(tau(viewOf(ordis, "tau", "Fornax", "2026-12"))).toBe(true);
+    expect(tau(viewOf(fixture("profile-cy"), "origin", "Earth", "2026-12"))).toBe(true);
   });
 
   it("shows every place, system and item, with nothing counted away, to a profile it cannot place", () => {
     const view = viewOf({}, "origin", "Earth", "2026-12");
     const origin = view.places.find((one) => one.id === "origin")!;
-    expect(origin.rows.every((row) => row.listed && row.gap === undefined)).toBe(true);
+    expect(rowsOf(origin).every((row) => row.listed && row.gap === undefined)).toBe(true);
     expect(origin.more).toBeNull();
-    expect(view.moreSystems).toBeNull();
-    expect(view.systems.find((one) => one.id === "tau")?.soon).toBeUndefined();
+    expect(view.places.every((one) => one.listed)).toBe(true);
     expect(tilesOf(view).every((tile) => !tile.beyond)).toBe(true);
   });
 });
@@ -187,32 +188,57 @@ describe("a lens with nothing to show", () => {
   });
 });
 
-describe("the system list", () => {
-  it("draws a system in its own colour, or its first place's when it has none", () => {
-    const orbOf = (id: string) =>
-      systemOrb(
-        systems.find((one) => one.id === id)!,
-        colors,
-      );
-    expect(orbOf("origin")).not.toBe(colors["Earth"]);
-    expect(orbOf("origin")).toBe(systems.find((one) => one.id === "origin")?.color);
-    expect(orbOf("duviri")).toBe(colors["Duviri"]);
-    expect(systemOrb({ ...systems[0]!, color: undefined, places: [] }, colors)).toBeNull();
+describe("the place list (BR-47)", () => {
+  const view = viewOf(fixture("profile-cy"), "origin", "Earth", "2026-12");
+  const names = (query: string, chosen = "origin") =>
+    sectionsFor(view.places, chosen, query).map((section) => [
+      section.title,
+      section.rows.map((row) => row.name),
+    ]);
+
+  it("lists Origin under two headings, and Tau under none", () => {
+    const origin = sectionsFor(view.places, "origin", "");
+    expect(origin.map((section) => [section.title, section.rows.length])).toEqual([
+      ["Origin System", 24],
+      ["Empyrean Proxima", 7],
+    ]);
+    expect(names("", "tau")).toEqual([[null, ["Fornax", "Perita", "Natahgasa"]]]);
   });
 
-  it("gives every system a satellite, its second place's or the neutral one", () => {
-    const view = viewOf(fixture("profile-cy"), "origin", "Earth", "2026-12");
-    expect(view.systems.every((one) => "satellite" in one)).toBe(true);
-    expect(view.systems.find((one) => one.id === "duviri")?.satellite ?? null).toBeNull();
+  it("needs no heading while only one section has a place in reach", () => {
+    const start = viewOf(fixture("profile-ordis"), "origin", "Earth", "2026-12");
+    const sections = sectionsFor(start.places, "origin", "");
+    expect(sections.map((section) => section.title)).toEqual([null]);
+  });
+
+  it("searches both systems whichever is chosen, each hit under its own", () => {
+    const both = [
+      ["Origin", ["Kuva Fortress"]],
+      ["Tau", ["Fornax"]],
+    ];
+    expect(names("for")).toEqual(both);
+    expect(names(" FOR ", "tau")).toEqual(both);
+    expect(names("zzz")).toEqual([]);
+  });
+
+  it("finds every place its search field suggests", () => {
+    for (const place of ["Earth", "Fornax", "Höllvania"]) {
+      expect(MAP.search).toContain(place);
+      expect(names(place).flatMap(([, rows]) => rows)).toContain(place);
+    }
+  });
+
+  it("says where Höllvania is entered from, and nothing on any other", () => {
+    const noted = view.places.flatMap(rowsOf).filter((row) => row.note);
+    expect(noted.map((row) => [row.name, row.note])).toEqual([["Höllvania", "From the Pom-2 PC"]]);
   });
 });
 
 describe("Start here (BR-44)", () => {
-  it("sits on exactly one place, and on its system", () => {
+  it("sits on exactly one place", () => {
     const view = viewOf(fixture("profile-ordis"), "origin", "Earth", "2026-12");
-    const marked = view.places.flatMap((one) => one.rows).filter((row) => row.startHere);
+    const marked = view.places.flatMap(rowsOf).filter((row) => row.startHere);
     expect(marked).toHaveLength(1);
-    expect(view.systems.filter((one) => one.startHere)).toHaveLength(1);
   });
 });
 
@@ -278,8 +304,8 @@ describe("the Collection groups with a place (owner, 2026-10-16)", () => {
       "Swordmaster",
     ]);
     for (const [system, place, group] of [
-      ["duviri", "Duviri", "map-incarnons"],
-      ["empyrean", "Uranus Proxima", "map-honoria"],
+      ["origin", "Duviri", "map-incarnons"],
+      ["origin", "Uranus Proxima", "map-honoria"],
       ["origin", "Deimos", "map-honoria"],
       ["origin", "Venus", "map-ephemera"],
     ] as const) {
@@ -408,14 +434,14 @@ describe("every place mastered", () => {
     }
   });
 
-  it("counts the places that hold an item, and tags every one of them and every system", () => {
+  it("counts the places that hold an item, and tags every one of them", () => {
     const view = viewOf(all, "origin", "Earth", "2026-12");
     const held = systems
       .filter((one) => one.released)
       .flatMap((one) => one.places)
       .filter((place) => (index.get(place)?.items ?? []).some((item) => item.masterable));
     expect(view.overview.count).toBe(`${held.length}/${held.length}`);
-    const tagged = view.places.flatMap((one) => one.rows).filter((row) => row.mastered);
+    const tagged = view.places.flatMap(rowsOf).filter((row) => row.mastered);
     expect(tagged).toHaveLength(held.length);
   });
 

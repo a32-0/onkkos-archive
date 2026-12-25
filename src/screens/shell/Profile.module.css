@@ -73,6 +73,7 @@
 .notes {
   color: var(--link);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .notes:hover {

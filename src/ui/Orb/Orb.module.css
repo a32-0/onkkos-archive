@@ -75,6 +75,37 @@
   height: var(--orb-size);
 }
 
+.l::after {
+  --orb-rim-x: 57%;
+  --orb-rim-y: 58%;
+  --orb-rim-start: 61%;
+  --orb-rim-light: 60%;
+  --orb-rim-strength: 80%;
+  --orb-lit-x: 30%;
+  --orb-lit-y: 32%;
+  --orb-lit: 8%;
+  --orb-dusk: 46%;
+  --orb-dusk-strength: 65%;
+  --orb-night: 70%;
+  background:
+    radial-gradient(
+      circle at var(--orb-rim-x) var(--orb-rim-y),
+      transparent var(--orb-rim-start),
+      color-mix(
+        in srgb,
+        color-mix(in oklab, var(--orb-color), var(--fill-strong) var(--orb-rim-light))
+          var(--orb-rim-strength),
+        transparent
+      )
+    ),
+    radial-gradient(
+      circle at var(--orb-lit-x) var(--orb-lit-y),
+      transparent var(--orb-lit),
+      color-mix(in srgb, var(--orb-shade) var(--orb-dusk-strength), transparent) var(--orb-dusk),
+      var(--orb-shade) var(--orb-night)
+    );
+}
+
 .row {
   --orb-size: 40px;
   composes: orb;
@@ -89,6 +120,14 @@
   height: var(--orb-size);
 }
 
-:root:has([data-relief="off"]) .orb::before {
+:root:has([data-performance="on"]) .orb::before {
   display: none;
+}
+
+:root:has([data-performance="on"]) .orb::after {
+  background: radial-gradient(
+    circle at var(--orb-light-x) var(--orb-light-y),
+    transparent,
+    var(--orb-shade) var(--orb-reach)
+  );
 }

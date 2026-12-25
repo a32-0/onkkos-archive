@@ -21,7 +21,7 @@ import type {
   MapView,
   PlaceListSystem,
   PlaceRowView,
-  SystemRowView,
+  PlaceSectionView,
 } from "./state";
 import { GROUP_SYMBOLS } from "./symbols";
 
@@ -36,6 +36,7 @@ export interface MapViewInput {
   start: PlaceRef | null;
   icons: Art;
   orbs: Art;
+  entrances: Readonly<Record<string, string>>;
 }
 
 function tileWords(tile: MapTile): { reading: string; place: string } {
@@ -125,6 +126,7 @@ function placeRow(
   onView: boolean,
 ): PlaceRowView {
   const gap = gapWords(standing.gap);
+  const entrance = input.entrances[standing.place];
   return {
     name: standing.place,
     href: placeRoute(system, standing.place),
@@ -135,14 +137,14 @@ function placeRow(
     ...(isStartAt(input.start, system, standing.place) && { startHere: MAP.startHere }),
     ...(standing.fresh && { isNew: MAP.newItems }),
     ...(gap && { gap }),
+    ...(entrance && { note: MAP.entrance(entrance) }),
     listed: standing.gap === null || onView,
     onView,
   };
 }
 
-function isStartAt(start: PlaceRef | null, system: string, place?: string): boolean {
-  if (!start || start.system !== system) return false;
-  return place === undefined || start.place === place;
+function isStartAt(start: PlaceRef | null, system: string, place: string): boolean {
+  return start?.system === system && start.place === place;
 }
 
 function moreFor(
@@ -159,6 +161,23 @@ function moreFor(
   };
 }
 
+function sectionsOf(
+  standing: SystemStanding,
+  input: MapViewInput,
+  onView: string | null,
+): PlaceSectionView[] {
+  const { system, places } = standing;
+  const sections: PlaceSectionView[] = [];
+  for (const place of places) {
+    const title = system.headings?.[place.place];
+    if (title !== undefined || sections.length === 0) {
+      sections.push({ title: title ?? null, rows: [] });
+    }
+    sections.at(-1)?.rows.push(placeRow(place, system.id, input, place.place === onView));
+  }
+  return sections;
+}
+
 function placeList(input: MapViewInput): PlaceListSystem[] {
   const { map } = input;
   return input.standings
@@ -169,37 +188,11 @@ function placeList(input: MapViewInput): PlaceListSystem[] {
       return {
         id: standing.system.id,
         name: standing.system.name,
-        orb: systemOrb(standing.system, input.orbs),
-        rows: standing.places.map((place) =>
-          placeRow(place, standing.system.id, input, place.place === onView),
-        ),
+        listed: here || standing.inReach,
+        sections: sectionsOf(standing, input, onView),
         more: moreFor(standing.places, onView),
       };
     });
-}
-
-export function systemOrb(system: SystemStanding["system"], orbs: Art): string | null {
-  return system.color ?? orbs[system.places[0] ?? ""] ?? null;
-}
-
-function systemRow(standing: SystemStanding, input: MapViewInput): SystemRowView {
-  const { system } = standing;
-  const second = system.places[1];
-  const places = standing.places.filter((place) => place.readable > 0);
-  const done = places.filter((place) => place.mastered).length;
-  return {
-    id: system.id,
-    name: system.name,
-    orb: systemOrb(system, input.orbs),
-    satellite: second ? (input.orbs[second] ?? null) : null,
-    ...(!system.released
-      ? { soon: MAP.soon }
-      : standing.mastered
-        ? { mastered: MAP.mastered }
-        : places.length > 0 && { count: fraction(done, places.length) }),
-    ...(isStartAt(input.start, system.id) && { startHere: MAP.startHere }),
-    onView: system.id === input.map.system.id,
-  };
 }
 
 function leftByKind(map: PlaceMap, input: MapViewInput): PlaceOverviewKind[] {
@@ -224,11 +217,6 @@ function leftByKind(map: PlaceMap, input: MapViewInput): PlaceOverviewKind[] {
 
 export function mapView(input: MapViewInput): MapView {
   const { map } = input;
-  const listed = input.standings.filter(
-    (standing) =>
-      !standing.system.released || standing.inReach || standing.system.id === map.system.id,
-  );
-  const hidden = input.standings.length - listed.length;
   const kinds = leftByKind(map, input);
   const every = input.everyPlace;
   const nothing = every === null && !map.sections.some((section) => section.catalog === "arsenal");
@@ -261,7 +249,5 @@ export function mapView(input: MapViewInput): MapView {
     })),
     system: map.system.id,
     places: placeList(input),
-    systems: listed.map((standing) => systemRow(standing, input)),
-    moreSystems: hidden > 0 ? { title: REACH.title(hidden), line: MAP.moreSystems(hidden) } : null,
   };
 }

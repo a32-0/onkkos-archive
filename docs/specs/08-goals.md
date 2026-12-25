@@ -12,10 +12,10 @@ Their texts are sample values; on 2026-11-08 every frame gained the Milestones
 divider, the Mastery Rank card and Advanced search, with the cards the app shows
 for the demo player Cy (Next planet: Ordis):
 
-- [`675:5962` Search — Results](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-5962): typing, the suggestion list under the field.
+- [`675:5962` Search — Results](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-5962): typing, the suggestion list under the field, inside the card, with Continue below it.
 - [`675:5989` Search — No match](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-5989): typing, "Nothing by that name."
 - [`675:6049` Search — Every goal done](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-6049): the search card, then the empty state (flag, "Nothing left to suggest", "You've done every suggestion. Search above for anything else.") where the goal cards would be.
-- [`675:6022` Search — Beyond reach](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-6022): the last match beyond reach, after those in reach, with its gap.
+- [`675:6022` Search — Beyond reach](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=675-6022): two matches beyond reach, each with its gap.
 - [`1001:7542` Search — Mastery Rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1001-7542), [`1009:7199` — Test ready](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7199) and
   [`1009:7275` — Highest rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7275): the Mastery Rank card first among the
   suggestions, and gone at the highest rank (BR-78).

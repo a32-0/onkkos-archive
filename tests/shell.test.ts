@@ -31,16 +31,14 @@ const text = (parts: readonly { text: string }[]) => parts.map((part) => part.te
 const CHROME = {
   player: PLAYER,
   voice: { met: true, on: true },
-  relief: "on" as const,
-  motion: null,
+  performance: "off" as const,
   keepsSpot: false,
   tour: false,
   news: false,
   unlocks: null,
   disconnect: async () => {},
   setOnkko: async () => {},
-  setRelief: async () => {},
-  setMotion: async () => {},
+  setPerformance: async () => {},
   endUnlocks: async () => {},
   endTour: async () => {},
   endNews: async () => {},
@@ -54,21 +52,25 @@ function shell(tab: ShellTab | null, tabs: boolean, bar?: ShellBar): string {
 }
 
 describe("the look chosen in Profile (BR-95)", () => {
-  const profile = (look: Partial<typeof CHROME> | { motion: "on" | "off" }) =>
+  const profile = (look: { performance?: "on" | "off" }) =>
     renderToStaticMarkup(
       createElement(Profile, { chrome: { ...CHROME, ...look }, tab: null, back: "/system" }),
     );
 
-  it("offers Planet textures and Animations, both on until the player says otherwise", () => {
+  it("offers Performance mode alone, off until the player says otherwise", () => {
     const html = profile({});
-    expect(html).toContain("Planet textures");
-    expect(html).toContain("Animations");
-    expect(html).toContain('data-relief="on"');
-    expect(html).not.toContain("data-motion");
+    expect(html).toContain("Performance mode");
+    expect(html).not.toContain("Planet textures");
+    expect(html).not.toContain("Animations");
+    expect(html).toContain('data-performance="off"');
   });
 
   it("tells the page what was chosen", () => {
-    expect(profile({ motion: "off" })).toContain('data-motion="off"');
+    expect(profile({ performance: "on" })).toContain('data-performance="on"');
+    const row = (html: string) => /<button[^>]*aria-label="Performance mode"[^>]*>/.exec(html)?.[0];
+    expect(row(profile({ performance: "on" }))).toContain('aria-checked="true"');
+    expect(row(profile({}))).toContain('role="switch"');
+    expect(row(profile({}))).toContain('aria-checked="false"');
   });
 });
 

@@ -16,6 +16,8 @@
 
 .more {
   composes: chip;
+  border: 0;
+  cursor: pointer;
 }
 
 .label {

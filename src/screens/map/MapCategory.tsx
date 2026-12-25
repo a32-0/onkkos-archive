@@ -69,7 +69,7 @@ export function MapCategory({
           link={Link}
         />
         {group.lenses && (
-          <ControlRow label={MAP.view}>
+          <ControlRow label={MAP.view} stacks>
             <Segmented
               label={MAP.view}
               options={[TO_GET, MASTERED, NEW]}

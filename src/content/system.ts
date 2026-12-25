@@ -16,7 +16,6 @@ export const MAP = {
   newItems: "New items",
   stillToMaster: "Still to master here",
   changeLocation: "Change location",
-  changeSystem: "Change system",
   itemsMastered: "Items mastered",
   everyPlace: "Every place mastered",
   nothingToMaster: "Nothing to master here",
@@ -60,11 +59,11 @@ export const MAP = {
       line: "Nothing from this place came out in the update you chose, or after it.",
     }),
   },
-  search: "Search a planet, location or celestial body...",
+  search: "Try Earth, Fornax or Höllvania",
   searchLabel: "Search the places",
   noPlace: "No place by that name",
-  noPlaceLine: (system: string, query: string) =>
-    `None of ${system}’s places is called “${query}”. Try another system.`,
+  noPlaceLine: (query: string) => `No place is called “${query}”.`,
+  entrance: (from: string) => `From the ${from}`,
   startHere: "Start here",
   junctionGap: (from: string, to: string) => `Clear ${ENGINE.junctionAt(from, to)}, to reach it.`,
   clanGap: "Join a clan to enter its Dojo.",
@@ -75,8 +74,5 @@ export const MAP = {
         ? `Clear the junctions and join a clan. Next: ${ENGINE.junctionAt(next.from, next.to)}.`
         : `Clear ${ENGINE.junctionAt(next.from, next.to)}, to open the next.`,
   systems: "Systems",
-  chooseSystem: "Choose a system",
   switchAnyTime: "You can switch at any time.",
-  soon: "Soon™",
-  moreSystems: (count: number) => `${plural(count, "It opens", "They open")} as you go further.`,
 } as const;

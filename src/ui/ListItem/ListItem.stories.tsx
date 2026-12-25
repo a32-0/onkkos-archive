@@ -34,6 +34,17 @@ export const WithSupporting: Story = { args: { supporting: "Three more to master
 
 export const Mastered: Story = { args: { tag: { kind: "mastered", label: "Mastered" } } };
 
+export const TagUnderTitle: Story = {
+  args: { title: "Companion", tag: { kind: "mastered", label: "Mastered" } },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 288 }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
 export const Symbol: Story = { args: { icon: null, symbol: "rocket-launch", title: "Archgun" } };
 
 export const Grouped: Story = {

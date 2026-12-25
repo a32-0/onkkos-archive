@@ -31,7 +31,7 @@ function progress(over: Partial<Progress> = {}): Progress {
       { item: item("Lex"), rank: 12, left: 1_800 },
       { item: item("Boltor"), rank: 18, left: 1_200 },
     ],
-    more: 0,
+    rest: [],
     covers: true,
     newWeapons: 1,
     ways: [
@@ -70,7 +70,7 @@ describe("rankCard", () => {
 });
 
 describe("rankOverview", () => {
-  it("counts the items beyond the three it shows", () => {
+  it("keeps the items beyond the three it shows for the More chip", () => {
     const view = rankOverview(
       progress({
         shown: [
@@ -78,20 +78,31 @@ describe("rankOverview", () => {
           { item: item("Boltor"), rank: 18, left: 1_200 },
           { item: item("Paris"), rank: 2, left: 2_800 },
         ],
-        more: 4,
+        rest: [
+          { item: item("Braton"), rank: 20, left: 1_000 },
+          { item: item("Koumei"), rank: 26, left: 800 },
+        ],
       }),
       {},
       null,
       "goal",
     );
-    expect(view.left?.chips.map((chip) => chip.label)).toEqual(["Lex", "Boltor", "Paris", "+4"]);
+    expect(view.left?.chips.map((chip) => chip.label)).toEqual(["Lex", "Boltor", "Paris"]);
     expect(view.left?.chips.map((chip) => chip.href)).toEqual([
       "/item?name=Lex&from=goal",
       "/item?name=Boltor&from=goal",
       "/item?name=Paris&from=goal",
-      undefined,
+    ]);
+    expect(view.left?.more).toMatchObject({ label: "+2", name: "Show 2 more below max rank" });
+    expect(view.left?.more?.chips.map((chip) => [chip.label, chip.href])).toEqual([
+      ["Braton", "/item?name=Braton&from=goal"],
+      ["Koumei", "/item?name=Koumei&from=goal"],
     ]);
     expect(view.figure).toBe("92%");
+  });
+
+  it("has no More chip when the items it shows are all there are", () => {
+    expect(rankOverview(progress(), {}, null, "goal").left?.more).toBeUndefined();
   });
 
   it("shows an empty state when nothing is left to rank", () => {

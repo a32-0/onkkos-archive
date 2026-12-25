@@ -13,8 +13,8 @@ const ACCOUNT_COOKIE = "wf_account";
 const SINCE_COOKIE = "wf_since";
 const PLACE_COOKIE = "wf_place";
 const ONKKO_COOKIE = "wf_onkko";
-const RELIEF_COOKIE = "wf_relief";
-const MOTION_COOKIE = "wf_motion";
+const PERFORMANCE_COOKIE = "wf_performance";
+const OLD_MOTION_COOKIE = "wf_motion";
 const TOUR_COOKIE = "wf_tour";
 const TOUR_SEEN = "seen";
 const NEWS_COOKIE = "wf_news";
@@ -81,11 +81,12 @@ async function writeChoice(cookie: string, choice: Choice): Promise<void> {
 export const readOnkko = () => readChoice(ONKKO_COOKIE);
 export const writeOnkko = (choice: Choice) => writeChoice(ONKKO_COOKIE, choice);
 
-export const readRelief = () => readChoice(RELIEF_COOKIE);
-export const writeRelief = (choice: Choice) => writeChoice(RELIEF_COOKIE, choice);
+export async function readPerformance(): Promise<Choice> {
+  const chosen = await readChoice(PERFORMANCE_COOKIE);
+  return chosen ?? ((await readChoice(OLD_MOTION_COOKIE)) === "off" ? "on" : "off");
+}
 
-export const readMotion = () => readChoice(MOTION_COOKIE);
-export const writeMotion = (choice: Choice) => writeChoice(MOTION_COOKIE, choice);
+export const writePerformance = (choice: Choice) => writeChoice(PERFORMANCE_COOKIE, choice);
 
 export async function readZoom(): Promise<ZoomLevel> {
   return zoomFrom((await cookies()).get(ZOOM_COOKIE)?.value);

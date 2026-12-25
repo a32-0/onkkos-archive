@@ -7,7 +7,7 @@ player's id when this device remembers them.
 ## Frames
 
 - [`661:4307` Start](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=661-4307),
-  in the pinned section `661:4302`. It is the only frame for this screen.
+  in the section "1 · Entry" (`661:4302`). It is the only frame for this screen.
 
 The frame is the design (BR-33). This spec says what the frame cannot:
 behaviour and where things come from.

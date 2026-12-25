@@ -54,11 +54,7 @@ export function Shell({
   const { player } = chrome;
   const items = tabItems(tab);
   return (
-    <div
-      className={styles.shell}
-      data-relief={chrome.relief}
-      data-motion={chrome.motion ?? undefined}
-    >
+    <div className={styles.shell} data-performance={chrome.performance}>
       <Visit />
       {chrome.keepsSpot && <KeepSpot />}
       <div className={styles.top}>

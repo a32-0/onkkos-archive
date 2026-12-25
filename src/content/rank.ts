@@ -50,7 +50,7 @@ export const RANK = {
   highest: "The highest rank there is",
   toRank: "Rank these to get there",
   more: (count: number) => `+${count}`,
-  moreName: (count: number) => `${count} more below max rank`,
+  moreName: (count: number) => `Show ${count} more below max rank`,
   nothingToRank: {
     title: "Everything you own is at max rank",
     line: "Build something new or clear more of the Star Chart to keep going.",

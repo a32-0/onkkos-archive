@@ -1,6 +1,11 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+
 import { EmptyState } from "../EmptyState/EmptyState";
 import type { IconName } from "../Icon/glyphs";
-import { ItemChip, type ItemChipState } from "../ItemChip/ItemChip";
+import { ItemChip } from "../ItemChip/ItemChip";
 import type { LinkComponent } from "../link";
 import styles from "./RankOverview.module.css";
 
@@ -8,9 +13,13 @@ export interface RankOverviewChip {
   key: string;
   label: string;
   icon: string | null;
-  state: ItemChipState;
-  name?: string;
   href?: string;
+}
+
+export interface RankOverviewLeft {
+  caption: string;
+  chips: readonly RankOverviewChip[];
+  more?: { label: string; name: string; chips: readonly RankOverviewChip[] };
 }
 
 const FRAME = 172;
@@ -38,11 +47,19 @@ export function RankOverview({
   figure: string;
   label: string;
   progressLabel: string;
-  left?: { caption: string; chips: readonly RankOverviewChip[] };
+  left?: RankOverviewLeft;
   empty?: { icon: IconName; title: string; line: string };
   href?: string;
   link?: LinkComponent;
 }) {
+  const list = useRef<HTMLUListElement>(null);
+  const [open, setOpen] = useState(false);
+  const chips = left ? [...left.chips, ...(open ? (left.more?.chips ?? []) : [])] : [];
+  const showRest = () => {
+    flushSync(() => setOpen(true));
+    const first = list.current?.children[left?.chips.length ?? 0];
+    first?.querySelector("a")?.focus({ preventScroll: true });
+  };
   const filled = Math.max(0, Math.min(100, share * 100));
   const Link = link ?? "a";
   const progress = (
@@ -96,18 +113,24 @@ export function RankOverview({
       {left && left.chips.length > 0 && (
         <div className={styles.left}>
           <p className={styles.caption}>{left.caption}</p>
-          <ul className={styles.chips}>
-            {left.chips.map((chip) => (
+          <ul ref={list} className={styles.chips}>
+            {chips.map((chip) => (
               <ItemChip
                 key={chip.key}
                 label={chip.label}
                 icon={chip.icon}
-                state={chip.state}
-                name={chip.name}
                 href={chip.href}
                 link={link}
               />
             ))}
+            {left.more && !open && (
+              <ItemChip
+                label={left.more.label}
+                state="more"
+                name={left.more.name}
+                onPress={showRest}
+              />
+            )}
           </ul>
         </div>
       )}

@@ -6,7 +6,7 @@ export const GOALS = {
   search: {
     title: "Search for anything",
     line: "Warframes, weapons, companions, mods, arcanes, relics, resources, quests and places.",
-    placeholder: "A warframe, a weapon, or planet...",
+    placeholder: "Try Rhino, Boltor or Mars",
     label: "Search for anything",
     list: "Results",
     noMatch: "Nothing by that name.",

@@ -56,7 +56,7 @@ export function SummaryCategory({
           <p className={styles.lead}>{SUMMARY.categoryLead}</p>
         </div>
         {group.lenses && (
-          <ControlRow label={SUMMARY.view}>
+          <ControlRow label={SUMMARY.view} stacks>
             <Segmented label={SUMMARY.view} options={LENSES} chosen={lens} onChoose={choose} />
           </ControlRow>
         )}

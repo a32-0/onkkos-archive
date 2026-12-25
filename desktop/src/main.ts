@@ -17,7 +17,10 @@ const APP_ID = "onkkos-archive";
 const GROUND = "#16130e";
 const ACCOUNT_COOKIE = "wf_account";
 const STARTING = path.join(import.meta.dirname, "starting");
-const ICON = path.join(import.meta.dirname, "icon.png");
+const ICON = path.join(
+  import.meta.dirname,
+  process.platform === "linux" ? "icon-linux.png" : "icon.png",
+);
 const NO_SCROLL_BAR = "html { scrollbar-width: none; }";
 const ZOOM_COOKIE = "wf_zoom";
 const KEPT_SECONDS = 60 * 60 * 24 * 365;

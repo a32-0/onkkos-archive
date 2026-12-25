@@ -73,7 +73,7 @@ page's title in the display face. Back is the browser's back: it returns to
 the screen the player came from, where they were on it.
 When nothing in the app came before the page, it goes to the screen above
 it instead: a category to its menu, Updates to where it was opened, the place
-and system lists to the map and to the place list, Profile and an item to the
+list to the map, Profile and an item to the
 root of the tab they were opened from (T-27b).
 
 ### Tab bar
@@ -128,8 +128,8 @@ replaced the player menu, a full-screen sheet:
    and the rank as `662:4642` draws them.
 2. **Settings**: a divider, then the settings as a grouped list, one row
    each: **Zoom** (100%, 115%, 130%; the app
-   alone, BR-92), **Planet textures** and **Animations** (On, Off; BR-95),
-   **Onkko's phrases** (On, Off) and
+   alone, BR-92), **Performance mode** (a switch; BR-95),
+   **Onkko's phrases** (a switch) and
    **Tutorial** (Reset, a button 200 px wide). Onkko's phrases shows once the
    player has reached Cetus (BR-64). A Language row was shown disabled until
    2026-12-19; it is hidden until the app has a second language. Tutorial's Reset shows the first tour again: it forgets `wf_tour` and
@@ -239,7 +239,7 @@ short sentences:
 - It is a modal dialog: the focus starts on Next, Escape skips. Skip, Done
   or Escape end the tour and keep `wf_tour` for a year, so it never shows
   again on this device. Disconnect leaves it: the tour belongs to the
-  device, not the account. So do `wf_relief` and `wf_motion`.
+  device, not the account. So does `wf_performance`.
 - The server leaves the tour out of the page once `wf_tour` is set, so it
   never flashes in.
 
@@ -307,7 +307,7 @@ Each is one component with its Storybook stories: `Alert`, `AppUpdated`
 `RankOverview` (In progress, Many to rank, Nothing to rank, Test ready,
 Highest rank), `ItemChip` (Default, Done, More, Hover, Focus), `EmptyState`,
 `TopBar`, `TabBar` and `Tab` (active, inactive), `List` holding a
-`ControlRow` per setting, `Segmented`, and `Button` in the red filled variant
+`ControlRow` per setting, `Switch` (off, on), and `Button` in the red filled variant
 Disconnect uses; Profile is a screen.
 
 ## Acceptance

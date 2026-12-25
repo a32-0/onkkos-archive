@@ -2,7 +2,7 @@ import { RANK } from "@/content/rank";
 import { itemRoute } from "@/routes";
 import type { CatalogItem } from "@/domain/catalog/items";
 import type { RankItem, RankProgress, RankWay } from "@/domain/profile/mastery-rank";
-import type { RankOverviewChip } from "@/ui/RankOverview/RankOverview";
+import type { RankOverviewChip, RankOverviewLeft } from "@/ui/RankOverview/RankOverview";
 
 import type { StepRowView, StepsView } from "../item/steps/state";
 import type { RankCardView, RankOverviewView } from "./state";
@@ -27,24 +27,28 @@ export function groupIcon(icons: IconMap, item: CatalogItem): string | null {
   return icons[GROUP_ICONS[item.group]] ?? null;
 }
 
-function chipsOf(progress: Progress, icons: IconMap, from: string): RankOverviewChip[] {
-  const chips: RankOverviewChip[] = progress.shown.map((one) => ({
+function chipsOf(items: readonly RankItem[], icons: IconMap, from: string): RankOverviewChip[] {
+  return items.map((one) => ({
     key: one.item.uniqueName,
     label: one.item.name,
     icon: groupIcon(icons, one.item),
-    state: "default",
     href: itemRoute(one.item.name, from),
   }));
-  if (progress.more > 0) {
-    chips.push({
-      key: "more",
-      label: RANK.more(progress.more),
-      icon: null,
-      state: "more",
-      name: RANK.moreName(progress.more),
-    });
-  }
-  return chips;
+}
+
+function leftOf(progress: Progress, icons: IconMap, from: string): RankOverviewLeft {
+  const count = progress.rest.length;
+  return {
+    caption: RANK.toRank,
+    chips: chipsOf(progress.shown, icons, from),
+    ...(count > 0 && {
+      more: {
+        label: RANK.more(count),
+        name: RANK.moreName(count),
+        chips: chipsOf(progress.rest, icons, from),
+      },
+    }),
+  };
 }
 
 export function rankOverview(
@@ -87,7 +91,7 @@ export function rankOverview(
       empty: { icon: ICONS.progress.masteryRank, ...RANK.nothingToRank },
     };
   }
-  return { ...base, left: { caption: RANK.toRank, chips: chipsOf(progress, icons, from) } };
+  return { ...base, left: leftOf(progress, icons, from) };
 }
 
 export function profileRank(

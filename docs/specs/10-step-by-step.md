@@ -225,7 +225,8 @@ no Components unless the quest asks for an item to be built.
 ## The Mastery Rank goal (BR-76)
 
 Frames [`1001:7231` Goal>Step by step — Mastery Rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1001-7231),
-[`1009:7703` — Many to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7703), [`1009:7862` — Nothing to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7862),
+[`1009:7703` — Many to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7703), [`1495:9955` — All shown](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1495-9955),
+[`1009:7862` — Nothing to rank](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-7862),
 [`1009:8025` — Test ready](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1009-8025) and
 [`1480:347` — Gilded note](https://www.figma.com/design/unteOMr3YYUIyBE6XF0AD6/Warframe?node-id=1480-347). The page sits under Search's tab at
 `/goals/rank`, with Search's top bar and Back to Search. It is built in the same
@@ -235,6 +236,7 @@ grammar as an item's Step by step:
    ("Rank 9", "Legendary 1").
 2. The `Rank overview` (BR-77) with the wiki's icon of that rank in the
    square. Each item chip opens the item's page, with Search as its origin.
+   Past three items, the More chip ("+4") adds the rest to the row (BR-77).
    Under it, when the player ranked an item that has to be gilded, an `Alert`,
    Informative: "Items you haven't gilded may be counted, so you may need a bit
    more than shown." (BR-76).

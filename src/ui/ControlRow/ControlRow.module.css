@@ -9,6 +9,26 @@
   background-color: var(--surface);
 }
 
+.stacks {
+  --control-label-share: 9999;
+  composes: row;
+  container-type: inline-size;
+  flex-wrap: wrap;
+  row-gap: var(--space-4);
+}
+
+.stacks .label {
+  flex: var(--control-label-share) 0 auto;
+}
+
+.stacks .control {
+  flex: 1 0 auto;
+}
+
+.stacks .control > * {
+  flex: 1 0 auto;
+}
+
 .label {
   composes: body-l from "../type.module.css";
   color: var(--ink);
@@ -20,6 +40,6 @@
 
 .action {
   display: flex;
-  flex: none;
-  width: var(--control-action);
+  flex: 0 1 var(--control-action);
+  min-width: 0;
 }

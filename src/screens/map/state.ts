@@ -55,28 +55,22 @@ export interface PlaceRowView {
   startHere?: string;
   isNew?: string;
   gap?: string;
+  note?: string;
   listed: boolean;
   onView: boolean;
+}
+
+export interface PlaceSectionView {
+  title: string | null;
+  rows: PlaceRowView[];
 }
 
 export interface PlaceListSystem {
   id: string;
   name: string;
-  orb: string | null;
-  rows: PlaceRowView[];
+  listed: boolean;
+  sections: PlaceSectionView[];
   more: { title: string; line: string } | null;
-}
-
-export interface SystemRowView {
-  id: string;
-  name: string;
-  orb: string | null;
-  satellite: string | null;
-  count?: RowCount;
-  mastered?: string;
-  startHere?: string;
-  soon?: string;
-  onView: boolean;
 }
 
 export interface MapView {
@@ -87,6 +81,4 @@ export interface MapView {
   sections: MapSectionView[];
   system: string;
   places: PlaceListSystem[];
-  systems: SystemRowView[];
-  moreSystems: { title: string; line: string } | null;
 }

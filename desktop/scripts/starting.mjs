@@ -67,7 +67,9 @@ ${state === "starting" ? opening : failing}
 `;
 writeFileSync(path.join(out, "starting.html"), page("starting"));
 writeFileSync(path.join(out, "failed.html"), page("failed"));
-copyFileSync(path.join(root, "desktop", "icon.png"), path.join(out, "..", "icon.png"));
+for (const icon of ["icon.png", "icon-linux.png"]) {
+  copyFileSync(path.join(root, "desktop", icon), path.join(out, "..", icon));
+}
 writeFileSync(
   path.join(out, "..", "words.json"),
   JSON.stringify({ ready: DESKTOP.ready("{version}") }),

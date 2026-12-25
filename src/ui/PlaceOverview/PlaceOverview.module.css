@@ -16,30 +16,31 @@
   height: var(--place-ring-size);
 }
 
-.halo {
-  --halo-reach: -34px;
-  --halo-core: 45%;
-  --halo-edge: 70%;
-  --halo-rest: 0.08;
-  --halo-full: 0.34;
+.air {
+  --air-inset: 7px;
+  --air-inner: 87%;
+  --air-start: 88.5%;
+  --air-light: 45%;
+  --air-lit: 12%;
+  --air-dark: 60%;
+  --air-angle: 135deg;
+  --air-strength: 0.75;
   position: absolute;
-  z-index: -1;
-  inset: var(--halo-reach);
+  inset: var(--air-inset);
   border-radius: var(--radius-full);
   background: radial-gradient(
-    circle,
-    var(--planet-color) var(--halo-core),
-    transparent var(--halo-edge)
+    circle closest-side,
+    transparent var(--air-inner),
+    color-mix(in oklab, var(--planet-color), var(--fill-strong) var(--air-light)) var(--air-start),
+    transparent
   );
-  opacity: var(--halo-rest);
-  animation: breathe var(--motion-breath) var(--motion-ease) infinite;
+  mask: linear-gradient(var(--air-angle), var(--ink) var(--air-lit), transparent var(--air-dark));
+  opacity: var(--air-strength);
   pointer-events: none;
 }
 
-@keyframes breathe {
-  50% {
-    opacity: var(--halo-full);
-  }
+:root:has([data-performance="on"]) .air {
+  display: none;
 }
 
 .arcs {

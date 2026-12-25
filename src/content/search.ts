@@ -2,7 +2,7 @@ export const ADVANCED = {
   title: "Advanced search",
   open: "Advanced search",
   label: "Search for anything",
-  placeholder: "A warframe, a mod, a relic, a place...",
+  placeholder: "Try Serration, Lith G1 or Molt Augmented",
   filters: "Filters",
   clear: "Clear",
   type: "Type",

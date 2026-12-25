@@ -41,6 +41,18 @@ export const SummaryChosen: Story = { args: { label: "View", options: VIEW, chos
 
 export const StepByStepChosen: Story = { args: { label: "View", options: VIEW, chosen: "steps" } };
 
+export const Wide: Story = {
+  args: {
+    label: "Systems",
+    options: [
+      { value: "origin", label: "Origin" },
+      { value: "tau", label: "Tau" },
+    ],
+    chosen: "origin",
+    wide: true,
+  },
+};
+
 export const Disabled: Story = {
   args: {
     label: "Language",

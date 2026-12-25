@@ -1,17 +1,17 @@
-export const LESS_MOTION = "(prefers-reduced-motion: reduce)";
+const LESS_MOTION = "(prefers-reduced-motion: reduce)";
 
 export const EASE = {
   out: "cubic-bezier(0.2, 0.8, 0.2, 1)",
   fill: "cubic-bezier(0.33, 1, 0.68, 1)",
   flight: "cubic-bezier(0.3, 0.7, 0.2, 1)",
-  orbit: "cubic-bezier(0.45, 0.05, 0.35, 1)",
   rise: "cubic-bezier(0.32, 0.72, 0, 1)",
   fall: "cubic-bezier(0.4, 0, 0.9, 0.6)",
 } as const;
 
 export function moves(): boolean {
-  const chosen = document.querySelector<HTMLElement>("[data-motion]")?.dataset.motion;
-  return chosen ? chosen === "on" : !window.matchMedia(LESS_MOTION).matches;
+  return (
+    !document.querySelector('[data-performance="on"]') && !window.matchMedia(LESS_MOTION).matches
+  );
 }
 
 export function animate(
